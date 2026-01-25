@@ -1,0 +1,201 @@
+<template>
+    <div
+        class="relative z-10 w-full max-w-7xl mx-auto px-4 flex items-center justify-center gap-16"
+        style="height: 97%"
+    >
+        <!-- Left side - Image -->
+        <div
+            class="hidden lg:flex items-center justify-center w-3/5"
+        >
+            <img
+                src="@/assets/images/login image2.png"
+                alt="Login"
+                class="w-full max-h-[90vh] object-contain"
+            />
+        </div>
+
+        <!-- Login card -->
+        <div class="w-full max-w-md lg:mr-auto lg:ml-0">
+            <div
+                class="relative backdrop-blur-xl bg-white/80 dark:bg-slate-800/80 rounded-2xl shadow-xl border border-black/10 dark:border-gray-700/50 p-12 space-y-8"
+            >
+                <!-- Header -->
+                <div class="text-center space-y-4 pt-4">
+                    <h2
+                        class="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent"
+                    >
+                        LMS & SIS
+                    </h2>
+                    <div class="space-y-1">
+                        <p class="text-gray-600 dark:text-gray-400">
+                            {{ $t("auth.login.loginSubtitle") }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Login form -->
+                <form @submit.prevent="Login" class="space-y-6">
+                    <!-- Email field -->
+                    <div class="space-y-2">
+                        <label
+                            for="email"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 text-start"
+                        >
+                            {{ $t("auth.login.emailUsername") }}
+                        </label>
+                        <div class="relative">
+                            <Mail
+                                class="absolute top-1/2 -mt-3 text-surface-400 leading-none start-2 z-1"
+                            />
+                            <InputText
+                                pt:root="ps-10"
+                                id="email"
+                                :placeholder="$t('auth.login.emailPlaceholder')"
+                                v-bind="username"
+                                aria-describedby="email-help"
+                                class="w-full"
+                                :class="{
+                                    'border-red-500 focus:ring-red-500':
+                                        errors.username,
+                                }"
+                                :invalid="errors.username"
+                            />
+                        </div>
+                        <small
+                            v-if="errors.username"
+                            class="text-red-500 text-sm block text-start"
+                        >
+                            {{ errors.username }}
+                        </small>
+                    </div>
+
+                    <!-- Password field -->
+                    <div class="space-y-2">
+                        <label
+                            for="password"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 text-start"
+                        >
+                            {{ $t("password") }}
+                        </label>
+                        <div class="relative">
+                            <Lock
+                                class="absolute top-1/2 -mt-3 text-surface-400 leading-none start-2 z-1"
+                            />
+                            <InputText
+                                id="password"
+                                pt:root="ps-10"
+                                :placeholder="
+                                    $t('auth.login.passwordPlaceholder')
+                                "
+                                :type="showPassword ? 'text' : 'password'"
+                                v-bind="password"
+                                class="w-full"
+                                :class="{
+                                    'border-red-500 focus:ring-red-500':
+                                        errors.password,
+                                }"
+                                aria-describedby="password-help"
+                                :invalid="errors.password"
+                            />
+                        </div>
+
+                        <small
+                            v-if="errors.password"
+                            class="text-red-500 text-sm block text-start"
+                        >
+                            {{ errors.password }}
+                        </small>
+                    </div>
+
+                    <!-- Login button -->
+                    <Button
+                        type="submit"
+                        :loading="authStore.loading"
+                        :label="$t('auth.login.login')"
+                        class="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-purple-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
+                    >
+                    </Button>
+                </form>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import { ref, onBeforeMount } from "vue";
+import { useForm } from "vee-validate";
+import * as Yup from "yup";
+import { useAuthStore } from "../../stores/authStore.js";
+import { useI18n } from "vue-i18n";
+import { useRouter } from "vue-router";
+import { useBaseStore } from "@/stores/baseStore";
+const router = useRouter();
+const authStore = useAuthStore();
+const baseStore = useBaseStore();
+const { t } = useI18n();
+const showPassword = ref(false);
+const schema = Yup.object({
+    username: Yup.string().required(t("validation.emailRequired")).label(""),
+    password: Yup.string()
+        .required(t("validation.passwordRequired"))
+        .min(6, t("validation.passwordMinLength"))
+        .label("password"),
+});
+const { defineComponentBinds, handleSubmit, resetForm, errors } = useForm({
+    validationSchema: schema,
+});
+const username = defineComponentBinds("username");
+const password = defineComponentBinds("password");
+
+const Login = handleSubmit(async (values) => {
+    await authStore.login(values);
+});
+
+onBeforeMount(() => {
+    baseStore.$reset();
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("useTotp");
+    localStorage.removeItem("sections");
+});
+onBeforeUnmount(() => {
+    authStore.$dispose();
+});
+</script>
+
+<style scoped>
+/* Custom animations */
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Glass morphism effect */
+.backdrop-blur-xl {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Enhanced focus states */
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Smooth transitions */
+* {
+    transition-property: color, background-color, border-color,
+        text-decoration-color, fill, stroke, opacity, box-shadow, transform,
+        filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+</style>

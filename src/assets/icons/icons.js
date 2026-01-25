@@ -1,0 +1,175 @@
+import {
+    Camera,
+    Sun,
+    Moon,
+    Mail,
+    Lock,
+    Globe,
+    Shield,
+    File,
+    Search,
+    Calendar,
+    CalendarDays,
+    Clock,
+    Bell,
+    BellRing,
+    User,
+    Inbox,
+    Upload,
+    Users,
+    LogOut,
+    Settings,
+    Eye,
+    Pen,
+    UserPlus,
+    X,
+    OctagonX,
+    HousePlus,
+    Building2,
+    BriefcaseBusiness,
+    ScrollText,
+    ClipboardCheck,
+    ClipboardList,
+    FileText,
+    FilePlus,
+    CheckCircle,
+    FilePen,
+    ArrowLeft,
+    Trash2,
+    ChevronLeft,
+    ChevronRight,
+    UserCog,
+    Plus,
+    BadgePlus,
+    BookUser,
+    CircleOff,
+    List,
+    ListPlus,
+    ShieldUser,
+    BriefcaseMedical,
+    KeyRound,
+    ShieldX,
+    Copy,
+    Download,
+    FileX2,
+    Mails,
+    MailPlus,
+    FileWarning,
+    FileLock,
+    FileDigit,
+    EllipsisVertical,
+    FileX,
+    FileDiff,
+    FileQuestionMark,
+    FileCog,
+    ArrowRight,
+    Building,
+    ChevronsRight,
+    Menu,
+    FileUser,
+    GripVertical,
+    CalendarCog,
+    Columns3Cog,
+    Image,
+    ArrowUp,
+    Sparkles,
+    SquarePen,
+    Mic,
+    MicOff,
+    Speech,
+    Contact,
+    CalendarPlus,
+    ExternalLink,
+    PhoneCall,
+    Scale,
+    DoorOpen,
+    LayoutGrid,
+} from "lucide-vue-next";
+
+export const importIcons = (app) => {
+    app.component("Camera", Camera);
+    app.component("Sun", Sun);
+    app.component("Moon", Moon);
+    app.component("Mail", Mail);
+    app.component("Lock", Lock);
+    app.component("Globe", Globe);
+    app.component("Shield", Shield);
+    app.component("File", File);
+    app.component("Search", Search);
+    app.component("Calendar", Calendar);
+    app.component("CalendarDays", CalendarDays);
+    app.component("Clock", Clock);
+    app.component("Bell", Bell);
+    app.component("BellRing", BellRing);
+    app.component("User", User);
+    app.component("Inbox", Inbox);
+    app.component("Upload", Upload);
+    app.component("Users", Users);
+    app.component("LogOut", LogOut);
+    app.component("Settings", Settings);
+    app.component("Eye", Eye);
+    app.component("Pen", Pen);
+    app.component("UserPlus", UserPlus);
+    app.component("X", X);
+    app.component("OctagonX", OctagonX);
+    app.component("HousePlus", HousePlus);
+    app.component("Building2", Building2);
+    app.component("BriefcaseBusiness", BriefcaseBusiness);
+    app.component("ScrollText", ScrollText);
+    app.component("ClipboardCheck", ClipboardCheck);
+    app.component("ClipboardList", ClipboardList);
+    app.component("FileText", FileText);
+    app.component("FilePlus", FilePlus);
+    app.component("CheckCircle", CheckCircle);
+    app.component("FilePen", FilePen);
+    app.component("ArrowLeft", ArrowLeft);
+    app.component("Trash", Trash2);
+    app.component("ChevronLeft", ChevronLeft);
+    app.component("ChevronRight", ChevronRight);
+    app.component("FileDiff", FileDiff);
+    app.component("FileQuestionMark", FileQuestionMark);
+    app.component("BookUser", BookUser);
+    app.component("Plus", Plus);
+    app.component("BadgePlus", BadgePlus);
+    app.component("CircleOff", CircleOff);
+    app.component("List", List);
+    app.component("ListPlus", ListPlus);
+    app.component("ShieldUser", ShieldUser);
+    app.component("BriefcaseMedical", BriefcaseMedical);
+    app.component("Key", KeyRound);
+    app.component("ShieldX", ShieldX);
+    app.component("Copy", Copy);
+    app.component("Download", Download);
+    app.component("FileX2", FileX2);
+    app.component("Mails", Mails);
+    app.component("MailPlus", MailPlus);
+    app.component("FileWarning", FileWarning);
+    app.component("FileLock", FileLock);
+    app.component("FileDigit", FileDigit);
+    app.component("EllipsisVertical", EllipsisVertical);
+    app.component("FileX", FileX);
+    app.component("FileCog", FileCog);
+    app.component("ArrowRight", ArrowRight);
+    app.component("Building", Building);
+    app.component("ChevronsRight", ChevronsRight);
+    app.component("Menu", Menu);
+    app.component("FileUser", FileUser);
+    app.component("UserCog", UserCog);
+    app.component("GripVertical", GripVertical);
+    app.component("CalendarCog", CalendarCog);
+    app.component("Columns3Cog", Columns3Cog);
+    app.component("Image", Image);
+    app.component("ArrowUp", ArrowUp);
+    app.component("Sparkles", Sparkles);
+    app.component("SquarePen", SquarePen);
+    app.component("Mic", Mic);
+    app.component("MicOff", MicOff);
+    app.component("Speech", Speech);
+    app.component("Contact", Contact);
+    app.component("CalendarPlus", CalendarPlus);
+    app.component("ExternalLink", ExternalLink);
+    app.component("PhoneCall", PhoneCall);
+    app.component("Scale", Scale);
+    app.component("DoorOpen", DoorOpen);
+    app.component("LayoutGrid", LayoutGrid);
+};
