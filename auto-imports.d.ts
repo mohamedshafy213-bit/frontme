@@ -28,6 +28,7 @@ declare global {
   const formatFileSize: typeof import('./src/utilities/fileProcessor.js').formatFileSize
   const formatNumber: typeof import('./src/utilities/functions.js').formatNumber
   const formatTime: typeof import('./src/utilities/functions.js').formatTime
+  const generateRoutes: typeof import('./src/utilities/exports.js').generateRoutes
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
   const getCurrentWatcher: typeof import('vue').getCurrentWatcher
@@ -35,6 +36,7 @@ declare global {
   const getFileTypeClass: typeof import('./src/utilities/fileProcessor.js').getFileTypeClass
   const getFileTypeLabel: typeof import('./src/utilities/fileProcessor.js').getFileTypeLabel
   const h: typeof import('vue').h
+  const importComponents: typeof import('./src/utilities/exports.js').importComponents
   const inject: typeof import('vue').inject
   const isImageFile: typeof import('./src/utilities/fileProcessor.js').isImageFile
   const isPdfFile: typeof import('./src/utilities/fileProcessor.js').isPdfFile

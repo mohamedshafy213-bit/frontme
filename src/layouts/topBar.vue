@@ -1,68 +1,50 @@
 <template>
-    <div
-        class="bg-surface-0 dark:bg-surface-900 rounded-md shadow-xs p-2 flex justify-between items-center"
-    >
+    <div class="topbar-container">
         <!-- Breadcrumb Section -->
-        <nav class="flex items-center space-x-1 rtl:space-x-reverse">
+        <nav class="breadcrumb-nav">
             <template v-for="(crumb, index) in breadcrumbs" :key="index">
                 <span
                     @click="crumb.path && navigateTo(crumb.path)"
                     :class="[
-                        'text-sm font-medium transition-all duration-200',
+                        'breadcrumb-item',
                         index === breadcrumbs.length - 1
-                            ? 'text-primary-600 dark:text-primary-400 font-semibold'
-                            : 'text-gray-500 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer',
+                            ? 'breadcrumb-active'
+                            : 'breadcrumb-link',
                     ]"
                 >
                     {{ crumb.name }}
                 </span>
                 <ChevronRight
                     v-if="index < breadcrumbs.length - 1"
-                    class="h-4 w-4 text-gray-400 dark:text-gray-500 mx-1 rtl:rotate-180"
+                    class="breadcrumb-separator"
                 />
             </template>
         </nav>
 
         <!-- Right Section -->
-        <div class="hidden md:flex items-center space-x-4">
+        <div class="right-section">
             <!-- Date Display -->
             <div
                 @click="navigateTo('/user/calendar')"
-                :class="[
-                    'group flex items-center bg-surface-0 dark:bg-surface-900 rounded-xl ps-1 pe-3 py-1 gap-2 border-1 border-gray-200 dark:border-gray-600 hover:border-gray-500 dark:hover:border-gray-300 transition-all duration-200 cursor-pointer',
-                ]"
+                class="date-display"
             >
-                <div
-                    class="flex items-center bg-surface-100 dark:bg-surface-800 rounded-lg p-2 gap-2 group-hover:bg-primary-800 dark:group-hover:bg-primary-50 transition-all duration-200"
-                >
-                    <Calendar
-                        class="h-4 w-4 text-gray-800 dark:text-surface-200 group-hover:text-primary-50 dark:group-hover:text-primary-500 transition-all duration-200"
-                    />
+                <div class="icon-wrapper date-icon-wrapper">
+                    <Calendar class="icon date-icon" />
                 </div>
-                <span
-                    class="text-sm font-medium text-gray-800 dark:text-white"
-                    >{{ currentDate }}</span
-                >
+                <span class="date-text">{{ currentDate }}</span>
             </div>
 
             <!-- Time Display -->
             <div
                 :class="[
-                    'flex items-center bg-surface-0 dark:bg-surface-900 rounded-xl ps-1 pe-3 py-1 gap-2 border-1 border-gray-200 dark:border-gray-600 justify-between',
-                    currentLocale === 'ar' ? 'w-[130px]' : 'w-[140px]',
+                    'time-display',
+                    currentLocale === 'ar' ? 'time-display-ar' : 'time-display-en',
                 ]"
             >
-                <div
-                    class="flex items-center bg-surface-100 dark:bg-surface-800 rounded-lg p-2 gap-2"
-                >
-                    <Clock
-                        class="h-4 w-4 text-gray-800 dark:text-surface-200"
-                    />
+                <div class="icon-wrapper">
+                    <Clock class="icon" />
                 </div>
-                <span
-                    class="text-sm font-medium dark:text-white text-gray-800"
-                    >{{ currentTime }}</span
-                >
+                <span class="time-text">{{ currentTime }}</span>
             </div>
 
             <!-- Language Selector -->
@@ -72,14 +54,11 @@
             <!-- <NotificationMenu /> -->
 
             <!-- User Profile -->
-
-            <div
-                class="w-10 h-10 rounded-full border-2 border-gray-200 dark:border-gray-600 overflow-hidden hover:border-gray-300 dark:hover:border-gray-500 transition-colors duration-200 me-1"
-            >
+            <div class="user-avatar">
                 <img
                     src="https://img.freepik.com/premium-vector/wavy-hair-caucasian-man-relaxed-standing-2d-vector-avatar-illustration-cheerful-western-european-male-cartoon-character-face-confident-headshot-posing-flat-color-user-profile-image-isolated-white_151150-21132.jpg?semt=ais_hybrid&w=740&q=80"
                     alt="User"
-                    class="w-full h-full object-cover"
+                    class="avatar-image"
                 />
             </div>
         </div>
@@ -87,6 +66,9 @@
 </template>
 
 <script setup>
+import I18nSwitch from "../components/I18nSwitch.vue";
+import ThemeSwitch from "../components/themeSwitch.vue";
+import { Calendar, Clock, ChevronRight } from "lucide-vue-next";
 import { getCurrentLocale } from "@/i18n";
 import { useRouter } from "vue-router";
 
@@ -125,3 +107,229 @@ onUnmounted(() => {
     }
 });
 </script>
+
+<style scoped>
+.topbar-container {
+    background-color: var(--p-surface-0);
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    padding: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+:deep(.dark) .topbar-container,
+.dark .topbar-container {
+    background-color: var(--p-surface-900);
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+[dir="rtl"] .breadcrumb-nav {
+    flex-direction: row-reverse;
+}
+
+.breadcrumb-item {
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.breadcrumb-active {
+    color: var(--p-primary-600);
+    font-weight: 600;
+}
+
+.dark .breadcrumb-active {
+    color: var(--p-primary-400);
+}
+
+.breadcrumb-link {
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.dark .breadcrumb-link {
+    color: #d1d5db;
+}
+
+.breadcrumb-link:hover {
+    color: var(--p-primary-600);
+}
+
+.dark .breadcrumb-link:hover {
+    color: var(--p-primary-400);
+}
+
+.breadcrumb-separator {
+    height: 1rem;
+    width: 1rem;
+    color: #9ca3af;
+    margin: 0 0.25rem;
+}
+
+.dark .breadcrumb-separator {
+    color: #6b7280;
+}
+
+[dir="rtl"] .breadcrumb-separator {
+    transform: rotate(180deg);
+}
+
+/* Right Section */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Date Display */
+.date-display {
+    display: flex;
+    align-items: center;
+    background-color: var(--p-surface-0);
+    border-radius: 0.75rem;
+    padding: 0.25rem;
+    padding-inline-start: 0.25rem;
+    padding-inline-end: 0.75rem;
+    gap: 0.5rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.dark .date-display {
+    background-color: var(--p-surface-900);
+    border-color: #4b5563;
+}
+
+.date-display:hover {
+    border-color: #6b7280;
+}
+
+.dark .date-display:hover {
+    border-color: #d1d5db;
+}
+
+/* Icon Wrapper */
+.icon-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--p-surface-100);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.dark .icon-wrapper {
+    background-color: var(--p-surface-800);
+}
+
+.date-icon-wrapper {
+    transition: all 0.2s ease;
+}
+
+.date-display:hover .date-icon-wrapper {
+    background-color: var(--p-primary-800);
+}
+
+.dark .date-display:hover .date-icon-wrapper {
+    background-color: var(--p-primary-50);
+}
+
+/* Icons */
+.icon {
+    height: 1rem;
+    width: 1rem;
+    color: #1f2937;
+    transition: all 0.2s ease;
+}
+
+.dark .icon {
+    color: var(--p-surface-200);
+}
+
+.date-display:hover .date-icon {
+    color: var(--p-primary-50);
+}
+
+.dark .date-display:hover .date-icon {
+    color: var(--p-primary-500);
+}
+
+/* Text Styles */
+.date-text,
+.time-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.dark .date-text,
+.dark .time-text {
+    color: #ffffff;
+}
+
+/* Time Display */
+.time-display {
+    display: flex;
+    align-items: center;
+    background-color: var(--p-surface-0);
+    border-radius: 0.75rem;
+    padding: 0.25rem;
+    padding-inline-start: 0.25rem;
+    padding-inline-end: 0.75rem;
+    gap: 0.5rem;
+    border: 1px solid #e5e7eb;
+    justify-content: space-between;
+}
+
+.dark .time-display {
+    background-color: var(--p-surface-900);
+    border-color: #4b5563;
+}
+
+.time-display-ar {
+    width: 130px;
+}
+
+.time-display-en {
+    width: 140px;
+}
+
+/* User Avatar */
+.user-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+    margin-inline-end: 0.25rem;
+}
+
+.dark .user-avatar {
+    border-color: #4b5563;
+}
+
+.user-avatar:hover {
+    border-color: #d1d5db;
+}
+
+.dark .user-avatar:hover {
+    border-color: #6b7280;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
