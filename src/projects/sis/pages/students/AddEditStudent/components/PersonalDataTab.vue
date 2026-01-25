@@ -132,7 +132,7 @@
             <div class="col-span-1 md:col-span-2 flex flex-col gap-2">
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.address") }}
-                </label>
+                </label>b
                 <Textarea v-model="address" :placeholder="$t('sis.students.address')" rows="2" />
             </div>
         </div>
