@@ -37,7 +37,7 @@ const router = createRouter({
                     name: "User Settings",
                     component: () =>
                         import(
-                            "../projects/authentication/pages/user/userSettings.vue"
+                            "@/projects/authentication/pages/user/userSettings.vue"
                         ),
                 },
                 {

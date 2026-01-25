@@ -84,6 +84,11 @@ import {
     Scale,
     DoorOpen,
     LayoutGrid,
+    GraduationCap,
+    Save,
+    Phone,
+    Pencil,
+    UserX,
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -172,4 +177,9 @@ export const importIcons = (app) => {
     app.component("Scale", Scale);
     app.component("DoorOpen", DoorOpen);
     app.component("LayoutGrid", LayoutGrid);
+    app.component("GraduationCap", GraduationCap);
+    app.component("Save", Save);
+    app.component("Phone", Phone);
+    app.component("Pencil", Pencil);
+    app.component("UserX", UserX);
 };
