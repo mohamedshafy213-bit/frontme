@@ -192,6 +192,41 @@ Custom PrimeVue wrapper components styled with Tailwind CSS:
 
 **Note:** Volt components are auto-imported.
 
+## Icons (`src/assets/icons/icons.js`)
+
+### Global Icon Registration
+Icons are globally registered from `lucide-vue-next` in `src/assets/icons/icons.js`. They are available in all components without import.
+
+### Usage
+```vue
+<template>
+    <!-- Use icons directly in templates - no import needed -->
+    <User class="w-4 h-4" />
+    <Search class="w-5 h-5 text-surface-500" />
+    <Trash class="w-4 h-4 text-red-500" />
+</template>
+
+<script setup>
+// No import needed - icons are globally registered
+</script>
+```
+
+### Adding New Icons
+To add a new icon:
+1. Import it in `src/assets/icons/icons.js`:
+```javascript
+import { NewIcon } from "lucide-vue-next";
+```
+2. Register it in the `importIcons` function:
+```javascript
+app.component("NewIcon", NewIcon);
+```
+
+### Available Icons
+Common icons include: `User`, `Users`, `UserPlus`, `UserX`, `Search`, `Plus`, `Trash`, `Pencil`, `Save`, `Eye`, `Calendar`, `Phone`, `Mail`, `ArrowRight`, `ArrowLeft`, `GraduationCap`, `FileText`, `LayoutGrid`, `List`, `Camera`, and many more.
+
+**Important:** Do NOT import icons from `lucide-vue-next` directly in components. Always use the global registration.
+
 ## Internationalization (i18n)
 
 ### Configuration

@@ -24,6 +24,21 @@ const routes = [
         name: "Sections",
         component: () => import("./pages/sections/sectionsPage.vue"),
     },
+    {
+        path: "students",
+        name: "Students",
+        component: () => import("./pages/students/studentsPage.vue"),
+    },
+    {
+        path: "students/add",
+        name: "Add Student",
+        component: () => import("./pages/students/AddEditStudent/Index.vue"),
+    },
+    {
+        path: "students/edit/:studentId",
+        name: "Edit Student",
+        component: () => import("./pages/students/AddEditStudent/Index.vue"),
+    },
     // Add more SIS routes here
 ];
 
