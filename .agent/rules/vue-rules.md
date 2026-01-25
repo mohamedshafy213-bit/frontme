@@ -278,6 +278,26 @@ export default [
 - `tailwindcss-primeui` for PrimeVue integration
 - `tailwind-merge` and `clsx` for class management
 
+### Required Field Indicator
+To mark a form field as required, add the `required` class to the label element. This automatically appends a red asterisk (*) after the label text.
+
+**CSS Definition** (in `src/assets/main.css`):
+```css
+.required::after {
+    content: " *";
+    color: #ef4444; /* text-red-500 */
+}
+```
+
+**Usage:**
+```vue
+<label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+    {{ $t("fieldName") }}
+</label>
+```
+
+**Important:** Do NOT use inline `<span class="text-red-500">*</span>` for required indicators. Always use the `required` class.
+
 ## Project Module Structure
 
 Each module in `src/projects/` follows this structure:

@@ -17,8 +17,8 @@
 
             <!-- Name Arabic -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.nameAr") }} <span class="text-red-500">*</span>
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("sis.students.nameAr") }}
                 </label>
                 <InputText v-model="nameAr" :placeholder="$t('sis.students.nameAr')" :invalid="!!errors.nameAr" />
                 <small class="text-red-500">{{ errors.nameAr }}</small>
@@ -34,8 +34,8 @@
 
             <!-- National ID -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.nationalId") }} <span class="text-red-500">*</span>
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("sis.students.nationalId") }}
                 </label>
                 <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')"
                     :invalid="!!errors.nationalId" dir="ltr" />
@@ -53,8 +53,8 @@
 
             <!-- Gender -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.gender") }} <span class="text-red-500">*</span>
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("sis.students.gender") }}
                 </label>
                 <Select v-model="genderId" :options="studentsStore.genders" optionLabel="name" optionValue="id"
                     :placeholder="$t('sis.students.gender')" :invalid="!!errors.genderId" />
@@ -63,8 +63,8 @@
 
             <!-- Nationality -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.nationality") }} <span class="text-red-500">*</span>
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("sis.students.nationality") }}
                 </label>
                 <Select v-model="nationalityId" :options="studentsStore.nationalities" optionLabel="name"
                     optionValue="id" :placeholder="$t('sis.students.nationality')" :invalid="!!errors.nationalityId"
@@ -74,7 +74,7 @@
 
             <!-- Religion -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("sis.students.religion") }}
                 </label>
                 <Select v-model="religionId" :options="studentsStore.religions" optionLabel="name" optionValue="id"
@@ -101,8 +101,8 @@
 
             <!-- Phone -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.phone") }} <span class="text-red-500">*</span>
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("sis.students.phone") }}
                 </label>
                 <InputText v-model="phone" :placeholder="$t('sis.students.phone')" :invalid="!!errors.phone"
                     dir="ltr" />
