@@ -33,27 +33,11 @@ const router = createRouter({
                     children: sisRoutes,
                 },
                 {
-                    path: "/user/calendar",
-                    name: "Calendar",
-                    component: () =>
-                        import(
-                            "../projects/correspondence/pages/userCalendar.vue"
-                        ),
-                },
-                {
-                    path: "/user/chatbot",
-                    name: "ChatBot",
-                    component: () =>
-                        import(
-                            "../projects/correspondence/pages/chatBot.vue"
-                        ),
-                },
-                {
                     path: "/user/settings",
                     name: "User Settings",
                     component: () =>
                         import(
-                            "../projects/authentication/pages/user/userSettings.vue"
+                            "@/projects/authentication/pages/user/userSettings.vue"
                         ),
                 },
                 {
