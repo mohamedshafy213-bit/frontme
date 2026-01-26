@@ -3,11 +3,12 @@
         <form @submit.prevent="onSubmit" class="flex flex-col gap-4 p-2">
             <!-- Parent Unit (TreeSelect) -->
             <div v-if="props.parentId !== null" class="flex flex-col gap-1">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("hierarchy.parentUnit") }}
                 </label>
-                <TreeSelect v-model="selectedParentId" :options="hierarchyStore.hierarchyTree"
-                    :placeholder="$t('hierarchy.selectParent')" class="w-full" :disabled="props.editData !== null" />
+                <TreeSelect v-model="selectedParentId" :optionLabel="localizationLabel"
+                    :options="transformedTreeOptions" :placeholder="$t('hierarchy.selectParent')" class="w-full"
+                    :disabled="true" />
             </div>
 
             <!-- Arabic Name -->
@@ -49,13 +50,13 @@
 
 <script setup>
 import * as yup from "yup";
-import TreeSelect from "primevue/treeselect";
+import TreeSelect from "@/volt/TreeSelect.vue";
 import { useHierarchyStore } from "../../stores/hierarchyStore.js";
 import { validateName, validateCode } from "@/utilities/validations.js";
 
 const visible = defineModel({ type: Boolean, default: false });
 const hierarchyStore = useHierarchyStore();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const props = defineProps({
     editData: {
@@ -70,6 +71,23 @@ const props = defineProps({
 
 // Parent ID as regular ref (not validated)
 const selectedParentId = ref(null);
+const localizationLabel = computed(() => {
+    return locale.value === "ar" ? "label" : "labelEn";
+});
+
+// Transform tree to use correct locale label for display
+const transformTreeForLocale = (nodes) => {
+    if (!nodes || !Array.isArray(nodes)) return [];
+    return nodes.map((node) => ({
+        ...node,
+        label: locale.value === "ar" ? node.label : (node.labelEn || node.label),
+        children: transformTreeForLocale(node.children),
+    }));
+};
+
+const transformedTreeOptions = computed(() => {
+    return transformTreeForLocale(hierarchyStore.hierarchyTree);
+});
 
 // Dialog title based on mode
 const dialogTitle = computed(() => {
