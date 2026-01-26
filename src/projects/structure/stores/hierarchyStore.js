@@ -1,74 +1,12 @@
 import { defineStore } from "pinia";
-// import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi.js";
+import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi.js";
 
 export const useHierarchyStore = defineStore("hierarchy", {
     state: () => ({
-        // Static data until API is ready
-        hierarchyTree: [
-            {
-                key: "1",
-                label: "جامعة القاهرة",
-                labelEn: "Cairo University",
-                code: "CU",
-                parentId: null,
-                children: [
-                    {
-                        key: "2",
-                        label: "كلية الهندسة",
-                        labelEn: "Faculty of Engineering",
-                        code: "ENG",
-                        parentId: "1",
-                        children: [
-                            {
-                                key: "5",
-                                label: "قسم الحاسبات",
-                                labelEn: "Computer Science Dept",
-                                code: "CS",
-                                parentId: "2",
-                                children: [],
-                            },
-                            {
-                                key: "6",
-                                label: "قسم الكهرباء",
-                                labelEn: "Electrical Dept",
-                                code: "ELEC",
-                                parentId: "2",
-                                children: [],
-                            },
-                        ],
-                    },
-                    {
-                        key: "3",
-                        label: "كلية الطب",
-                        labelEn: "Faculty of Medicine",
-                        code: "MED",
-                        parentId: "1",
-                        children: [
-                            {
-                                key: "7",
-                                label: "قسم الجراحة",
-                                labelEn: "Surgery Dept",
-                                code: "SURG",
-                                parentId: "3",
-                                children: [],
-                            },
-                        ],
-                    },
-                    {
-                        key: "4",
-                        label: "كلية العلوم",
-                        labelEn: "Faculty of Science",
-                        code: "SCI",
-                        parentId: "1",
-                        children: [],
-                    },
-                ],
-            },
-        ],
+        hierarchyTree: [],
         selectedNode: null,
         editedNode: null,
         loading: false,
-        nextId: 8, // For generating new IDs in static mode
     }),
 
     getters: {
@@ -106,6 +44,43 @@ export const useHierarchyStore = defineStore("hierarchy", {
     },
 
     actions: {
+        // Transform API flat array to tree format using parentId relationships
+        transformApiToTree(apiNodes) {
+            if (!apiNodes || !Array.isArray(apiNodes)) return [];
+
+            // First, convert all nodes to the tree format
+            const nodeMap = new Map();
+            const transformedNodes = apiNodes.map((node) => {
+                const transformed = {
+                    key: String(node.id),
+                    label: node.nameAr || "",
+                    labelEn: node.nameEn || "",
+                    code: node.shortName || "",
+                    icon: node.icon || "",
+                    parentId: node.parentId ? String(node.parentId) : null,
+                    level: node.level || 1,
+                    children: [],
+                };
+                nodeMap.set(transformed.key, transformed);
+                return transformed;
+            });
+
+            // Build the tree by assigning children to their parents
+            const rootNodes = [];
+            transformedNodes.forEach((node) => {
+                if (node.parentId && nodeMap.has(node.parentId)) {
+                    // Has parent - add as child
+                    const parent = nodeMap.get(node.parentId);
+                    parent.children.push(node);
+                } else {
+                    // No parent or parent not found - root node
+                    rootNodes.push(node);
+                }
+            });
+
+            return rootNodes;
+        },
+
         // Find parent node in tree
         findParentNode(tree, targetKey) {
             for (const node of tree) {
@@ -210,21 +185,26 @@ export const useHierarchyStore = defineStore("hierarchy", {
             return false;
         },
 
-        // CRUD Operations (Static for now)
+        // CRUD Operations
 
-        // Get hierarchy - placeholder for API
+        // Get hierarchy from API
         async getHierarchy() {
             this.loading = true;
-            // TODO: Replace with API call when ready
-            // const response = await apiPost("structure_api/OrganizationalUnit/GetUnitsAsTreeMode", {});
-            // this.hierarchyTree = response.data.listOfObjects;
-            this.loading = false;
+            try {
+                const response = await apiGet("/University");
+                
+                if (response && response.data && response.data.objects) {
+                    this.hierarchyTree = this.transformApiToTree(response.data.objects);
+                }
+            } catch (error) {
+                console.error("Failed to fetch hierarchy:", error);
+            } finally {
+                this.loading = false;
+            }
         },
 
         // Get unit by ID
         async getUnitById(id, edit = false) {
-            // TODO: Replace with API call when ready
-            // const response = await apiGet(`structure_api/OrganizationalUnit/${id}`);
             const unit = this.getUnitByKey(id);
             if (!unit) return;
 
@@ -243,74 +223,64 @@ export const useHierarchyStore = defineStore("hierarchy", {
             }
         },
 
-        // Add new unit
+        // Add new unit via API
         async addUnit(data) {
             this.loading = true;
-
-            // TODO: Replace with API call when ready
-            // await apiPost("structure_api/OrganizationalUnit", data);
-            // await this.getHierarchy();
-
-            // Static implementation
-            const newUnit = {
-                key: String(this.nextId++),
-                label: data.nameAr,
-                labelEn: data.nameEn,
-                code: data.code,
-                parentId: data.parentId,
-                children: [],
-            };
-
-            if (data.parentId) {
-                const parentNode = this.findNodeInTree(
-                    this.hierarchyTree,
-                    data.parentId
-                );
-                if (parentNode) {
-                    if (!parentNode.children) {
-                        parentNode.children = [];
-                    }
-                    parentNode.children.push(newUnit);
-                }
-            } else {
-                this.hierarchyTree.push(newUnit);
+            try {
+                const payload = {
+                    nameAr: data.nameAr,
+                    nameEn: data.nameEn,
+                    shortName: data.shortName,
+                    icon: data.icon || null,
+                    parentId: data.parentId ? parseInt(data.parentId) : null,
+                };
+                await apiPost("/University", payload);
+                // Refresh the tree after adding
+                await this.getHierarchy();
+            } catch (error) {
+                console.error("Failed to add unit:", error);
+            } finally {
+                this.loading = false;
             }
-
-            this.loading = false;
         },
 
-        // Edit existing unit
+        // Edit existing unit via API
         async editUnit(data) {
             this.loading = true;
-
-            // TODO: Replace with API call when ready
-            // await apiPut("structure_api/OrganizationalUnit", data);
-            // await this.getHierarchy();
-
-            // Static implementation
-            const node = this.findNodeInTree(this.hierarchyTree, data.key);
-            if (node) {
-                node.label = data.nameAr;
-                node.labelEn = data.nameEn;
-                node.code = data.code;
+            try {
+                const payload = {
+                    id: parseInt(data.key),
+                    nameAr: data.nameAr,
+                    nameEn: data.nameEn,
+                    shortName: data.shortName,
+                    icon: data.icon || null,
+                    parentId: data.parentId ? parseInt(data.parentId) : null,
+                };
+                await apiPut("/University", payload);
+                // Refresh the tree after editing
+                await this.getHierarchy();
+                this.selectedNode = null;
+            } catch (error) {
+                console.error("Failed to edit unit:", error);
+            } finally {
+                this.loading = false;
             }
-
-            this.selectedNode = null;
-            this.loading = false;
         },
 
-        // Delete unit
+        // Delete unit via API (only if no children)
         async deleteUnit(key) {
             this.loading = true;
-
-            // TODO: Replace with API call when ready
-            // await apiDelete(`structure_api/OrganizationalUnit/${key}`);
-            // await this.getHierarchy();
-
-            // Static implementation
-            this.removeNodeFromTree(this.hierarchyTree, key);
-            this.selectedNode = null;
-            this.loading = false;
+            try {
+                const id = parseInt(key);
+                await apiDelete(`/University/${id}`);
+                // Refresh the tree after deleting
+                await this.getHierarchy();
+                this.selectedNode = null;
+            } catch (error) {
+                console.error("Failed to delete unit:", error);
+            } finally {
+                this.loading = false;
+            }
         },
 
         // Clear selection

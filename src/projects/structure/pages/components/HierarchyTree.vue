@@ -31,6 +31,12 @@
                         </span>
                     </div>
                 </template>
+                <template #empty>
+                    <div class="flex flex-col items-center justify-center h-full">
+                        <ExclamationCircle class="w-12 h-12 text-surface-500" />
+                        <p class="mt-2 text-surface-500">{{ $t("hierarchy.noUnits") }}</p>
+                    </div>
+                </template>
             </Tree>
         </div>
 

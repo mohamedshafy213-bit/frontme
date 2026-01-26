@@ -26,12 +26,12 @@
                 <InputTextValid name="nameEn" />
             </div>
 
-            <!-- Code -->
+            <!-- Short Name -->
             <div class="flex flex-col gap-1">
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
-                    {{ $t("hierarchy.code") }}
+                    {{ $t("hierarchy.shortName") }}
                 </label>
-                <InputTextValid name="code" />
+                <InputTextValid name="shortName" />
             </div>
 
             <!-- Action Buttons -->
@@ -83,7 +83,7 @@ const dialogTitle = computed(() => {
 const schema = yup.object().shape({
     nameAr: validateName(),
     nameEn: validateName(),
-    code: validateCode(),
+    shortName: validateCode(),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
@@ -101,7 +101,7 @@ const onSubmit = handleSubmit(
         const data = {
             nameAr: values.nameAr,
             nameEn: values.nameEn,
-            code: values.code,
+            shortName: values.shortName,
             parentId: parentIdValue,
         };
 
@@ -120,27 +120,26 @@ const onSubmit = handleSubmit(
     }
 );
 
-// Initialize form values
-onMounted(() => {
-    if (props.parentId !== null) {
-        selectedParentId.value = { [props.parentId]: true };
-    }
-
-    if (props.editData) {
-        setValues({
-            nameAr: props.editData.label,
-            nameEn: props.editData.labelEn,
-            code: props.editData.code,
-        });
-        if (props.editData.parentId) {
-            selectedParentId.value = { [props.editData.parentId]: true };
-        }
-    }
-});
-
-// Reset form when dialog closes
+// Initialize form values when dialog opens
 watch(visible, (newVal) => {
-    if (!newVal) {
+    if (newVal) {
+        // Dialog opened - set values
+        if (props.parentId !== null) {
+            selectedParentId.value = { [props.parentId]: true };
+        }
+
+        if (props.editData) {
+            setValues({
+                nameAr: props.editData.label,
+                nameEn: props.editData.labelEn,
+                shortName: props.editData.code,
+            });
+            if (props.editData.parentId) {
+                selectedParentId.value = { [props.editData.parentId]: true };
+            }
+        }
+    } else {
+        // Dialog closed - reset form
         resetForm();
         selectedParentId.value = null;
     }

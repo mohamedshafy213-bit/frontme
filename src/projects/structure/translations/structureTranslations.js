@@ -28,6 +28,8 @@ export default {
             childrenCount: "Children Count",
             selectUnit: "Select a unit to view details",
             deleteConfirm: "Are you sure you want to delete this unit?",
+            shortName: "Short Name",
+            noUnits: "No units found",
         },
         common: {
             add: "Add",
@@ -66,6 +68,8 @@ export default {
             childrenCount: "عدد الوحدات الفرعية",
             selectUnit: "اختر وحدة لعرض التفاصيل",
             deleteConfirm: "هل أنت متأكد من حذف هذه الوحدة؟",
+            shortName: "الاسم المختصر",
+            noUnits: "لا يوجد وحدات",
         },
         common: {
             add: "إضافة",

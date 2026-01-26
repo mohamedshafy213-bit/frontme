@@ -10,7 +10,7 @@
                     {{ getNodeLabel(selectedNode) }}
                 </h2>
                 <span v-if="selectedNode.code" class="text-sm text-surface-500 dark:text-surface-400">
-                    {{ $t("hierarchy.code") }}: {{ selectedNode.code }}
+                    {{ $t("hierarchy.shortName") }}: {{ selectedNode.code }}
                 </span>
             </div>
         </div>
@@ -91,7 +91,7 @@
 
     <!-- Delete Confirmation -->
     <DeleteDialog v-model="deleteVisible" :itemName="getNodeLabel(selectedNode)" :itemType="$t('hierarchy.unit')"
-        @confirm="confirmDelete" />
+        :confirm="confirmDelete" />
 </template>
 
 <script setup>
