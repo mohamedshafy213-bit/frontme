@@ -1,24 +1,12 @@
 <template>
     <div class="flex flex-col">
         <!-- Empty State: Upload Button Mode -->
-        <div
-            v-if="showEmptyButtonMode"
-            class="flex flex-row items-center gap-2 border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg p-3 text-center"
-        >
-            <input
-                ref="fileInput"
-                type="file"
-                class="hidden"
-                :accept="accept"
-                :multiple="multiple"
-                @change="handleFileSelect"
-            />
+        <div v-if="showEmptyButtonMode"
+            class="flex flex-row items-center gap-2 border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg p-3 text-center">
+            <input ref="fileInput" type="file" class="hidden" :accept="accept" :multiple="multiple"
+                @change="handleFileSelect" />
 
-            <Button
-                @click="triggerFileInput"
-                :disabled="disabled"
-                class="!p-2 text-sm gap-2"
-            >
+            <Button @click="triggerFileInput" :disabled="disabled" class="p-2! text-sm gap-2">
                 <Upload class="w-4 h-4" />
                 {{ t("upload.clickToUpload") }}
             </Button>
@@ -32,23 +20,12 @@
         </div>
 
         <!-- Empty State: Drag and Drop Mode -->
-        <div
-            v-else-if="showEmptyDragDropMode"
+        <div v-else-if="showEmptyDragDropMode"
             class="border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg p-4 text-center hover:border-primary transition-colors duration-200 cursor-pointer"
-            :class="dragDropClasses"
-            @drop="handleDrop"
-            @dragover.prevent="isDragOver = true"
-            @dragleave="isDragOver = false"
-            @click="triggerFileInput"
-        >
-            <input
-                ref="fileInput"
-                type="file"
-                class="hidden"
-                :accept="accept"
-                :multiple="multiple"
-                @change="handleFileSelect"
-            />
+            :class="dragDropClasses" @drop="handleDrop" @dragover.prevent="isDragOver = true"
+            @dragleave="isDragOver = false" @click="triggerFileInput">
+            <input ref="fileInput" type="file" class="hidden" :accept="accept" :multiple="multiple"
+                @change="handleFileSelect" />
 
             <div class="flex flex-col items-center gap-3">
                 <Upload class="w-12 h-12 text-surface-400" />
@@ -60,171 +37,101 @@
                 <div class="text-xs text-surface-500 dark:text-surface-500">
                     {{ acceptText }}
                 </div>
-                <div
-                    v-if="!multiple"
-                    class="text-xs text-surface-500 dark:text-surface-500"
-                >
+                <div v-if="!multiple" class="text-xs text-surface-500 dark:text-surface-500">
                     {{ maxSizeText }}
                 </div>
             </div>
         </div>
 
         <!-- Empty State: Disabled -->
-        <div
-            v-else-if="showEmptyDisabled"
-            class="border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg p-4 text-center"
-        >
+        <div v-else-if="showEmptyDisabled"
+            class="border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg p-4 text-center">
             <div class="flex flex-col items-center gap-3">
                 <FileX2 class="w-8 h-8 text-surface-400" />
                 <div class="text-sm text-surface-600 dark:text-surface-400">
-                    <span
-                        class="font-medium text-surface-600 dark:text-surface-400"
-                        >{{ t("cm.noAttachments") }}</span
-                    >
+                    <span class="font-medium text-surface-600 dark:text-surface-400">{{ t("cm.noAttachments") }}</span>
                 </div>
             </div>
         </div>
 
         <!-- Single File Card -->
-        <div
-            v-else-if="!multiple && hasFiles"
-            @click="openViewer(0)"
-            class="flex items-center justify-between p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 cursor-pointer"
-        >
+        <div v-else-if="!multiple && hasFiles" @click="openViewer(0)"
+            class="flex items-center justify-between p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 cursor-pointer">
             <div class="flex items-center gap-3">
                 <div class="relative">
-                    <component
-                        :is="selectedFiles[0].fileIcon"
-                        class="w-5 h-5"
-                        :class="selectedFiles[0].fileIconClass"
-                    />
+                    <component :is="selectedFiles[0].fileIcon" class="w-5 h-5"
+                        :class="selectedFiles[0].fileIconClass" />
                     <div
-                        class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-surface-800"
-                    ></div>
+                        class="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white dark:border-surface-800">
+                    </div>
                 </div>
 
                 <div class="flex flex-col">
-                    <span
-                        class="text-sm font-medium text-surface-900 dark:text-surface-0"
-                    >
+                    <span class="text-sm font-medium text-surface-900 dark:text-surface-0">
                         {{ selectedFiles[0].name }}
                     </span>
                     <div class="flex items-center gap-2">
-                        <span
-                            class="text-xs text-surface-500 dark:text-surface-400"
-                        >
+                        <span class="text-xs text-surface-500 dark:text-surface-400">
                             {{ selectedFiles[0].formattedSize }}
                         </span>
-                        <span
-                            class="text-xs text-surface-400 dark:text-surface-500"
-                            >•</span
-                        >
-                        <span
-                            class="text-xs font-medium"
-                            :class="selectedFiles[0].fileTypeClass"
-                        >
+                        <span class="text-xs text-surface-400 dark:text-surface-500">•</span>
+                        <span class="text-xs font-medium" :class="selectedFiles[0].fileTypeClass">
                             {{ selectedFiles[0].fileTypeLabel }}
                         </span>
                     </div>
                 </div>
             </div>
 
-            <Button
-                type="button"
-                variant="text"
-                size="small"
-                @click.stop="removeFile(0)"
-                :disabled="disabled"
-                class="!text-red-500 hover:!text-red-700 hover:!bg-red-50 dark:hover:!bg-red-950 !p-2"
-            >
+            <Button type="button" variant="text" size="small" @click.stop="removeFile(0)" :disabled="disabled"
+                class="text-red-500 hover:text-red-700! hover:bg-red-50! dark:hover:bg-red-950! p-2!">
                 <Trash class="w-4 h-4" />
             </Button>
         </div>
 
         <!-- Multiple Files List -->
         <div v-else-if="multiple && hasFiles" class="space-y-3">
-            <input
-                ref="fileInput"
-                type="file"
-                class="hidden"
-                :accept="accept"
-                multiple
-                @change="handleFileSelect"
-            />
+            <input ref="fileInput" type="file" class="hidden" :accept="accept" multiple @change="handleFileSelect" />
 
             <div class="flex items-center gap-3 justify-between">
-                <h3
-                    class="text-lg font-semibold text-surface-900 dark:text-surface-0"
-                >
+                <h3 class="text-lg font-semibold text-surface-900 dark:text-surface-0">
                     {{ attachmentsCountText }}
                 </h3>
 
-                <Button
-                    v-if="!disabled"
-                    type="button"
-                    variant="outline"
-                    size="small"
-                    @click="triggerFileInput"
-                    class="flex items-center gap-2"
-                >
+                <Button v-if="!disabled" type="button" variant="outline" size="small" @click="triggerFileInput"
+                    class="flex items-center gap-2">
                     <Plus class="w-4 h-4" />
                     {{ t("cm.addAttachment") }}
                 </Button>
             </div>
 
-            <div
-                class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3"
-            >
-                <div
-                    v-for="(file, index) in selectedFiles"
-                    :key="file.name"
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
+                <div v-for="(file, index) in selectedFiles" :key="file.name"
                     class="flex items-center justify-between p-4 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 hover:bg-surface-100 dark:hover:bg-surface-700 transition-colors cursor-pointer"
-                    @click="openViewer(index)"
-                >
+                    @click="openViewer(index)">
                     <div class="flex items-center gap-3 flex-1 min-w-0">
                         <div class="shrink-0">
-                            <component
-                                :is="file.fileIcon"
-                                class="w-8 h-8"
-                                :class="file.fileIconClass"
-                            />
+                            <component :is="file.fileIcon" class="w-8 h-8" :class="file.fileIconClass" />
                         </div>
 
                         <div class="flex flex-col min-w-0 flex-1">
-                            <span
-                                class="text-sm font-medium text-surface-900 dark:text-surface-0 truncate"
-                                :title="file.name"
-                            >
+                            <span class="text-sm font-medium text-surface-900 dark:text-surface-0 truncate"
+                                :title="file.name">
                                 {{ file.name }}
                             </span>
                             <div class="flex items-center gap-2">
-                                <span
-                                    class="text-xs text-surface-500 dark:text-surface-400"
-                                >
+                                <span class="text-xs text-surface-500 dark:text-surface-400">
                                     {{ file.formattedSize }}
                                 </span>
-                                <span
-                                    class="text-xs text-surface-400 dark:text-surface-500"
-                                    >•</span
-                                >
-                                <span
-                                    class="text-xs font-medium"
-                                    :class="file.fileTypeClass"
-                                >
+                                <span class="text-xs text-surface-400 dark:text-surface-500">•</span>
+                                <span class="text-xs font-medium" :class="file.fileTypeClass">
                                     {{ file.fileTypeLabel }}
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <Button
-                        v-if="!disabled"
-                        type="button"
-                        variant="text"
-                        size="small"
-                        @click.stop="removeFile(index)"
-                        class="shrink-0 !text-red-500 hover:!text-red-700 hover:!bg-red-50 dark:hover:!bg-red-950 !p-2"
-                    >
+                    <Button v-if="!disabled" type="button" variant="text" size="small" @click.stop="removeFile(index)"
+                        class="shrink-0 text-red-500! hover:text-red-700! hover:bg-red-50! dark:hover:bg-red-950! p-2!">
                         <X class="w-4 h-4" />
                     </Button>
                 </div>
@@ -232,17 +139,13 @@
         </div>
 
         <!-- Error Message -->
-        <span v-if="errorMessage" class="text-red-500 text-sm mt-1">{{
+        <span v-if="errorMessage" class="text-red-500! text-sm! mt-1!">{{
             errorMessage
         }}</span>
     </div>
 
     <!-- Attachment Viewer Dialog -->
-    <AttachmentViewer
-        v-model="viewerVisible"
-        :attachments="selectedFiles"
-        :initialIndex="selectedAttachmentIndex"
-    />
+    <AttachmentViewer v-model="viewerVisible" :attachments="selectedFiles" :initialIndex="selectedAttachmentIndex" />
 </template>
 
 <script setup>
@@ -333,12 +236,12 @@ const attachmentsCountText = computed(() => {
 // Helper function to normalize modelValue (handles File, URL string, or object with presignedUrl)
 const normalizeModelValue = (value) => {
     if (!value) return null;
-    
+
     // If it's already a File object
     if (value instanceof File) {
         return value;
     }
-    
+
     // If it's an object with presignedUrl (from API) - this is the primary case
     if (value && typeof value === "object" && value.presignedUrl) {
         // Ensure the object has required properties for fileProcessor
@@ -351,7 +254,7 @@ const normalizeModelValue = (value) => {
         };
         return normalized;
     }
-    
+
     // If it's a URL string (fallback, but presignedUrl object is preferred)
     if (typeof value === "string") {
         return {
@@ -362,7 +265,7 @@ const normalizeModelValue = (value) => {
             lastModified: Date.now(),
         };
     }
-    
+
     return null;
 };
 
@@ -380,7 +283,7 @@ const extractFileNameFromUrl = (url) => {
 // Helper to extract MIME type from URL/file name
 const extractTypeFromUrl = (url) => {
     if (!url) return "image/*";
-    
+
     try {
         const fileName = extractFileNameFromUrl(url);
         const extension = fileName.split(".").pop()?.toLowerCase();
@@ -392,7 +295,7 @@ const extractTypeFromUrl = (url) => {
             webp: "image/webp",
             svg: "image/svg+xml",
         };
-        
+
         return imageTypes[extension] || "image/*";
     } catch {
         return "image/*";
