@@ -1,6 +1,6 @@
 <script setup>
 import { setLocale, getCurrentLocale } from "@/i18n";
-
+import { Globe } from "lucide-vue-next";
 const currentLocale = ref(getCurrentLocale());
 
 function toggleLanguage() {

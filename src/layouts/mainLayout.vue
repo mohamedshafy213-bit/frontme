@@ -1,24 +1,56 @@
 <template>
-    <div class="flex flex-row h-screen bg-surface-100 dark:bg-surface-950">
+    <div class="main-layout">
         <!-- Sidebar on the left -->
-        <div class="shrink-0 p-4 pe-0">
+        <div class="sidebar-wrapper">
             <!-- <SideBar /> -->
         </div>
         
         <!-- Main content area with TopBar and router-view -->
-        <div class="flex flex-col flex-1 min-w-0 ">
+        <div class="content-area">
             <TopBar />
-            <div class="flex-1 overflow-auto px-2">
+            <div class="content-scroll">
                 <router-view />
             </div>
         </div>
     </div>
 </template>
+
 <script setup>
 import TopBar from "./topBar.vue";
-import SideBar from "./SideBar new.vue";
-import NavBar from "./navBar.vue";
-import { useBaseStore } from "@/stores/baseStore";
-
-const baseStore = useBaseStore();
+//import SideBar from "./SideBar new.vue";
+//import NavBar from "./navBar.vue";
 </script>
+
+<style scoped>
+.main-layout {
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    background-color: var(--p-surface-100);
+}
+
+.dark .main-layout {
+    background-color: var(--p-surface-950);
+}
+
+.sidebar-wrapper {
+    flex-shrink: 0;
+    padding: 1rem;
+    padding-inline-end: 0;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.content-scroll {
+    flex: 1;
+    overflow: auto;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+</style>

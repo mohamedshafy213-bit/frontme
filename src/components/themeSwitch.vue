@@ -1,6 +1,6 @@
 <script setup>
 import { useDark, useToggle } from "@vueuse/core";
-
+import { Sun, Moon } from "lucide-vue-next";
 const isDark = useDark();
 const toggleDark = useToggle(isDark);
 </script>

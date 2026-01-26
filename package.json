@@ -42,6 +42,7 @@
         "yup": "^1.7.0"
     },
     "devDependencies": {
+        "@originjs/vite-plugin-federation": "^1.4.1",
         "@vitejs/plugin-vue": "^6.0.1",
         "electron": "^38.4.0",
         "electron-builder": "^26.4.0",
