@@ -82,6 +82,13 @@ export const usePersonStore = defineStore("person", {
             { id: PersonType.Employee, name: "موظف", nameEn: "Employee" },
             { id: PersonType.Student, name: "طالب", nameEn: "Student" },
             { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
+            { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
+        ],
+        militaryRanks: [
+            { id: 1, name: "جندي", nameEn: "Soldier" },
+            { id: 2, name: "ملازم", nameEn: "Lieutenant" },
+            { id: 3, name: "نقيب", nameEn: "Captain" },
+            { id: 4, name: "رائد", nameEn: "Major" },
         ]
     }),
     getters: {
@@ -117,8 +124,8 @@ export const usePersonStore = defineStore("person", {
                 // If generic API structure is used, it might be response.data or response.items.
                 
                 if (response) {
-                     this.people = response; // Adjust based on actual API response structure
-                     this.totalCount = response.length; // Or response.totalCount
+                     this.people = response.data.objects; // Adjust based on actual API response structure
+                     this.totalCount = response.data.objects.count; // Or response.totalCount
                 }
                 
                 return this.people;
@@ -162,10 +169,6 @@ export const usePersonStore = defineStore("person", {
                 const payload = {
                     ...personData,
                     universityId: 2,
-                     // If nameAr is single string, split it? 
-                     // API wants firstName, middleName, lastName.
-                     // Front end uses nameAr. 
-                     // Let's split simple space.
                      firstName: nameParts[0] || "",
                      middleName: nameParts.slice(1, -1).join(" ") || "",
                      lastName: nameParts[nameParts.length - 1] || "",

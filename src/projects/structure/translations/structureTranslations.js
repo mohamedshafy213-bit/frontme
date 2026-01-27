@@ -35,6 +35,7 @@ export default {
                 filterByType: "Filter by Type",
                 person: "Person",
                 personType: "Person Type",
+                militaryRank: "Military Rank",
             },
         },
         hierarchy: {
@@ -114,6 +115,7 @@ export default {
                 filterByType: "تصفية حسب النوع",
                 person: "شخص",
                 personType: "نوع الشخص",
+                militaryRank: "الرتبة العسكرية",
             },
         },
         enums: {

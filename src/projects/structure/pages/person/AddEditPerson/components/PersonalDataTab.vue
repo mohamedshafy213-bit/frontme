@@ -41,10 +41,12 @@
 
             <!-- National ID -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("sis.students.nationalId") }}
                 </label>
-                <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')" dir="ltr" disabled />
+                <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')"
+                    :invalid="!!errors.nationalId" dir="ltr" />
+                <small class="text-red-500">{{ errors.nationalId }}</small>
             </div>
 
             <!-- Birth Date -->
@@ -65,6 +67,17 @@
                 <Select v-model="genderId" :options="personStore.genders" optionLabel="name" optionValue="id"
                     :placeholder="$t('sis.students.gender')" :invalid="!!errors.genderId" />
                 <small class="text-red-500">{{ errors.genderId }}</small>
+            </div>
+
+            <!-- Military Rank -->
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("structure.person.militaryRank") || 'الرتبة العسكرية' }}
+                </label>
+                <Select v-model="militaryRankId" :options="personStore.militaryRanks" optionLabel="name"
+                    optionValue="id" :placeholder="$t('structure.person.militaryRank') || 'الرتبة العسكرية'"
+                    :invalid="!!errors.militaryRankId" />
+                <small class="text-red-500">{{ errors.militaryRankId }}</small>
             </div>
 
             <!-- Nationality -->
@@ -173,7 +186,9 @@ const schema = Yup.object({
     personTypeId: Yup.number().required("نوع الشخص مطلوب"),
     nameAr: Yup.string().required("الاسم بالعربية مطلوب").min(3, "الاسم يجب أن يكون على الأقل 3 أحرف"),
     nameEn: Yup.string().nullable(),
-    nationalId: Yup.string().nullable(),
+    nationalId: Yup.string()
+        .required("الرقم القومي مطلوب")
+        .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
     genderId: Yup.number().required("النوع مطلوب"),
     nationalityId: Yup.number().nullable(),
     birthDate: Yup.date().required("تاريخ الميلاد مطلوب").nullable(),
@@ -182,6 +197,7 @@ const schema = Yup.object({
         .matches(/^(010|011|012|015)[0-9]{8}$/, "رقم الهاتف غير صحيح"),
     email: Yup.string().required("البريد الإلكتروني مطلوب").email("البريد الإلكتروني غير صحيح"),
     address: Yup.string().required("العنوان مطلوب"),
+    militaryRankId: Yup.number().required("الرتبة العسكرية مطلوبة"),
 });
 
 const { handleSubmit, resetForm, errors, setValues, validate: formValidate } = useForm({
@@ -199,6 +215,7 @@ const { value: birthDate } = useField("birthDate");
 const { value: phone } = useField("phone");
 const { value: email } = useField("email");
 const { value: address } = useField("address");
+const { value: militaryRankId } = useField("militaryRankId");
 
 // Non-validated fields (disabled)
 const religionId = ref(null);
@@ -224,6 +241,7 @@ watch(() => props.student, (newStudent) => {
             nationalityId: newStudent.nationalityId,
             phone: newStudent.phone,
             email: newStudent.email,
+            militaryRankId: newStudent.militaryRankId,
         });
         birthDate.value = newStudent.birthDate ? new Date(newStudent.birthDate) : null;
         religionId.value = newStudent.religionId;
@@ -280,6 +298,7 @@ const getData = () => {
         email: email.value,
         governorateId: governorateId.value,
         governorateName: personStore.governorates.find(g => g.id === governorateId.value)?.name,
+        militaryRankId: militaryRankId.value,
         address: address.value,
         imageUrl: imageUrl.value,
     };
