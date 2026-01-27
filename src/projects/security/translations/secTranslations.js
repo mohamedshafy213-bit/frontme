@@ -1,6 +1,128 @@
 export default {
     en: {
-        auth: {
+        sec: {
+            personTypeOptions: {
+                employee: "Employee",
+                student: "Student",
+            },
+            genderOptions: {
+                male: "Male",
+                female: "Female",
+            },
+            // Common
+            common: {
+                save: "Save",
+                add: "Add",
+                edit: "Edit",
+                cancel: "Cancel",
+                delete: "Delete",
+                search: "Search",
+                name: "Name",
+                code: "Code",
+                url: "URL",
+                order: "Order",
+                color: "Color",
+                brand: "Brand",
+                actions: "Actions",
+                noData: "No Data",
+                loading: "Loading",
+                active: "Active",
+                inactive: "Inactive",
+                activation: "Activation",
+                for: "for",
+                inModule: "in module",
+                forModule: "for module",
+            },
+            // Groups
+            groups: {
+                addGroup: "Add Group",
+                editGroup: "Edit Group",
+                groupName: "Group Name:",
+                group: "Group",
+            },
+            // Modules
+            modules: {
+                module: "Module:",
+                modules: "Modules:",
+                selectModule: "Select Module",
+                applicationName: "Application Name",
+                addApplication: "Add Application",
+                editApplication: "Edit Application",
+                application: "Application",
+                subApplication: "Sub-Application",
+                subApplicationName: "Sub-Application Name",
+                addNewApplication: "Add New Application",
+                addNewSubApplication: "Add New Sub-Application for Application",
+                enterSubApplicationName: "Enter Sub-Application Name",
+                applicationNameRequired: "Application Name is Required",
+                applicationNameMinLength: "Application Name must be more than 3 characters",
+                failedToDeleteSubApplication: "Failed to delete sub-application. Try again.",
+                failedToAddSubApplication: "Failed to add sub-application. Try again.",
+                failedToAddApplication: "Failed to add application. Try again.",
+                failedToEditApplication: "Failed to edit application. Try again.",
+            },
+            // Employees & Jobs
+            employees: {
+                noEmployeesInGroup: "No employees in the group",
+                noJobsInGroup: "No jobs in the group",
+                jobName: "Job Name",
+                job: "Job",
+                employees: "Employees:",
+                jobs: "Jobs:",
+                selectEmployees: "Select Employees",
+                selectJobs: "Select Jobs",
+                employeeName: "Employee Name:",
+                department: "Department:",
+                addEmployees: "Add Employees",
+                addJobs: "Add Jobs",
+                selectEmployee: "Select Employee",
+            },
+            // Groups Manage
+            groupsManage: {
+                addEmployees: "Add Employees",
+                addJobs: "Add Jobs",
+            },
+            // Pages
+            pages: {
+                pageName: "Page Name:",
+                pageNameHeader: "Page Name",
+                parentPage: "Parent Page:",
+                parentLevel: "Parent Level",
+                addPage: "Add Page",
+                editPage: "Edit",
+                page: "Page",
+                noPagesInGroup: "No pages in this group",
+                pleaseSelectModuleAndGroup: "Please select a module and group!!",
+                addOrRemovePages: "Add or Remove Pages",
+                assignPage: "Assign Page",
+                selectPages: "Select Pages",
+                pageNameRequired: "Page Name is Required",
+                applicationRequired: "Application selection is required",
+                pageUrlRequired: "Page URL is Required",
+            },
+            // Permissions
+            permissions: {
+                addPermissionTo: "Add Permission to",
+                permissionName: "Permission Name",
+                permissionCode: "Permission Code:",
+                permissionNameLabel: "Permission Name:",
+            },
+            // Users
+            users: {
+                addUser: "Add User",
+                editUser: "Edit User",
+                username: "Username:",
+                usernameHeader: "Username",
+                password: "Password:",
+                signature: "Signature:",
+                signatureHeader: "Signature",
+                user: "User",
+                employeeName: "Employee Name",
+            },
+            // Assign Module Services
+            assignModuleServices: {
+                save: "Save",
+            },
             // Login page specific translations
             login: {
                 emailUsername: "Email / Username",
@@ -95,7 +217,129 @@ export default {
         },
     },
     ar: {
-        auth: {
+        sec: {
+            personTypeOptions: {
+                employee: "موظف",
+                student: "طالب",
+            },
+            genderOptions: {
+                male: "ذكر",
+                female: "أنثى",
+            },
+            // Common
+            common: {
+                save: "حفظ",
+                add: "إضافة",
+                edit: "تعديل",
+                cancel: "إلغاء",
+                delete: "حذف",
+                search: "بحث",
+                name: "الاسم",
+                code: "الكود",
+                url: "URL",
+                order: "الترتيب",
+                color: "اللون",
+                brand: "العلامة",
+                actions: "العمليات",
+                noData: "لا يوجد بيانات",
+                loading: "جاري التحميل",
+                active: "مفعل",
+                inactive: "غير مفعل",
+                activation: "التفعيل",
+                for: "ل",
+                inModule: "فى وحدة",
+                forModule: "لوحدة",
+            },
+            // Groups
+            groups: {
+                addGroup: "إضافة مجموعة",
+                editGroup: "تعديل المجموعة",
+                groupName: "اسم المجموعة:",
+                group: "مجموعة",
+            },
+            // Modules
+            modules: {
+                module: "الوحدة:",
+                modules: "الوحدات:",
+                selectModule: "اختر الوحدة",
+                applicationName: "اسم التطبيق",
+                addApplication: "إضافة تطبيق",
+                editApplication: "تعديل التطبيق",
+                application: "التطبيق",
+                subApplication: "التطبيق الفرعى",
+                subApplicationName: "اسم التطبيق الفرعى",
+                addNewApplication: "اضافة تطبيق جديد",
+                addNewSubApplication: "اضافة تطبيق فرعى جديد لتطبيق",
+                enterSubApplicationName: "ادخل اسم التطبيق الفرعى",
+                applicationNameRequired: "اسم التطبيق مطلوب",
+                applicationNameMinLength: "اسم التطبيق يجب ان يكون اكثر من 3 حروف",
+                failedToDeleteSubApplication: "فشل حذف التطبيق الفرعى. حاول مرة أخرى.",
+                failedToAddSubApplication: "فشل اضافة التطبيق الفرعى . حاول مرة أخرى.",
+                failedToAddApplication: "فشل إضافة التطبيق. حاول مرة أخرى.",
+                failedToEditApplication: "فشل تعديل التطبيق. حاول مرة أخرى.",
+            },
+            // Employees & Jobs
+            employees: {
+                noEmployeesInGroup: "لايوجد موظفين في المجموعة",
+                noJobsInGroup: "لايوجد وظائف في المجموعة",
+                jobName: "اسم الوظيفة",
+                job: "الوظيفة",
+                employees: "الموظفين:",
+                jobs: "الوظائف:",
+                selectEmployees: "اختر الموظفين",
+                selectJobs: "اختر الوظائف",
+                employeeName: "اسم الموظف:",
+                department: "القسم:",
+                addEmployees: "إضافة موظفين",
+                addJobs: "إضافة وظائف",
+                selectEmployee: "اختر موظف",
+            },
+            // Groups Manage
+            groupsManage: {
+                addEmployees: "إضافة موظفين",
+                addJobs: "إضافة وظائف",
+            },
+            // Pages
+            pages: {
+                pageName: "اسم الصفحة:",
+                pageNameHeader: "اسم الصفحة",
+                parentPage: "الصفحة الرئيسية:",
+                parentLevel: "المستوي الأعلي",
+                addPage: "إضافة صفحة",
+                editPage: "تعديل",
+                page: "صفحة",
+                noPagesInGroup: "لا يوجد صفحات فى هذة المجموعة",
+                pleaseSelectModuleAndGroup: "يرجي اختيار وحدة ومجموعة !!",
+                addOrRemovePages: "إضافة أو حذف الصفحات",
+                assignPage: "تعيين صفحة",
+                selectPages: "اختر الصفحات",
+                pageNameRequired: "اسم الصفحة مطلوب",
+                applicationRequired: "يجب اختيار التطبيق",
+                pageUrlRequired: "رابط الصفحة مطلوب",
+            },
+            // Permissions
+            permissions: {
+                addPermissionTo: "إضافة صلاحية الى",
+                permissionName: "إسم الصلاحية",
+                permissionCode: "كود الصلاحية:",
+                permissionNameLabel: "اسم الصلاحية:",
+            },
+            // Users
+            users: {
+                addUser: "إضافة مستخدم",
+                editUser: "تعديل المستخدم",
+                username: "اسم المستخدم:",
+                usernameHeader: "اسم المستخدم",
+                password: "كلمة المرور:",
+                signature: "التوقيع:",
+                signatureHeader: "التوقيع",
+                user: "مستخدم",
+                employeeName: "اسم الموظف",
+            },
+            // Assign Module Services
+            assignModuleServices: {
+                save: "حفظ",
+            },
             // Login page specific translations
             login: {
                 emailUsername: "البريد الإلكتروني / الاسم المستخدم",

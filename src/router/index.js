@@ -1,12 +1,11 @@
 import {
     createRouter,
     createWebHistory,
-    createWebHashHistory,
 } from "vue-router";
 import structureRoutes from "@/projects/structure/router";
-import authRoutes from "@/projects/authentication/router";
+import securityRoutes from "@/projects/security/router";
 import sisRoutes from "@/projects/sis/router";
-import { useBaseStore } from "@/stores/baseStore";
+//import { useBaseStore } from "@/stores/baseStore";
 
 const router = createRouter({
     mode: "hash",
@@ -23,9 +22,9 @@ const router = createRouter({
                     children: structureRoutes,
                 },
                 {
-                    path: "/auth",
-                    name: "Authentication",
-                    children: authRoutes,
+                    path: "/sec",
+                    name: "Security",
+                    children: securityRoutes,
                 },
                 {
                     path: "/sis",
@@ -37,14 +36,14 @@ const router = createRouter({
                     name: "User Settings",
                     component: () =>
                         import(
-                            "@/projects/authentication/pages/user/userSettings.vue"
+                            "@/projects/security/pages/user/userSettings.vue"
                         ),
                 },
                 {
                     path: "/no-access",
                     name: "No Access",
                     component: () =>
-                        import("../projects/authentication/pages/noAccess.vue"),
+                        import("@/projects/security/pages/noAccess.vue"),
                 },
             ],
         },
@@ -58,17 +57,17 @@ const router = createRouter({
                     name: "Login",
                     component: () =>
                         import(
-                            "@/projects/authentication/pages/login/loginPage.vue"
+                            "@/projects/security/pages/login/loginPage.vue"
                         ),
                 },
-                {
-                    path: "/login/two-factor",
-                    name: "Two Factor",
-                    component: () =>
-                        import(
-                            "@/projects/authentication/pages/login/totpPage.vue"
-                        ),
-                },
+                // {
+                //     path: "/login/two-factor",
+                //     name: "Two Factor",
+                //     component: () =>
+                //         import(
+                //             "@/projects/security/pages/login/totpPage.vue"
+                //         ),
+                // },
             ],
         },
     ],

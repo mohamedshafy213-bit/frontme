@@ -4,9 +4,10 @@
             :id="name"
             v-model="field.value"
             :placeholder="placeholder"
-            :options="options"
+            :options="safeOptions"
             :option-label="optionLabel"
             :option-value="optionValue"
+            :option-value-label="optionValueLabel"
             :disabled="disabled"
             class="w-full"
             @blur="field.handleBlur"
@@ -22,6 +23,8 @@
 </template>
 <script setup>
 import { useField } from "vee-validate";
+import { computed } from "vue";
+
 const props = defineProps({
     name: {
         type: String,
@@ -43,6 +46,10 @@ const props = defineProps({
         type: String,
         default: "id",
     },
+    optionValueLabel: {
+        type: String,
+        default: undefined,
+    },
     disabled: {
         type: Boolean,
         default: false,
@@ -54,4 +61,9 @@ const props = defineProps({
 });
 
 const field = useField(props.name);
+
+// Ensure options is always an array to prevent findIndex errors
+const safeOptions = computed(() => {
+    return Array.isArray(props.options) ? props.options : [];
+});
 </script>

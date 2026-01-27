@@ -125,20 +125,23 @@ const onSubmit = handleSubmit(
     }
 );
 
-watchEffect(() => {
-    if (visible.value && editData.value != null) {
+watch([visible, editData], ([newVisible, newEditData], [oldVisible, oldEditData]) => {
+    console.log('visible:', newVisible);
+    console.log('editData:', newEditData);
+    
+    if (newVisible && newEditData != null) {
         setValues({
-            title: editData.value.title,
-            universityId: editData.value.universityId,
-            academicYearId: editData.value.academicYearId,
-            gpScale: editData.value.gpScale,
-            description: editData.value.description,
-            isDefault: editData.value.isDefault,
-            isActive: editData.value.isActive,
+            title: newEditData.title,
+            universityId: newEditData.universityId,
+            academicYearId: newEditData.academicYearId,
+            gpScale: newEditData.gpScale,
+            description: newEditData.description,
+            isDefault: newEditData.isDefault,
+            isActive: newEditData.isActive,
         });
-    } else if (visible.value) {
+    } else if (newVisible && newEditData == null) {
         resetForm();
-    } else {
+    } else if (!newVisible) {
         editData.value = null;
     }
 });

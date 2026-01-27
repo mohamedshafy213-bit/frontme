@@ -10,8 +10,8 @@ export const useAcademicYearStore = defineStore("academicYear", {
         async getAcademicYears() {
             this.loading = true;
             try {
-                const response = await apiGet("/AcadmicYear");
-                this.academicYears = response.data.data || response.data || [];
+                const response = await apiGet("/api/AcadmicYear");
+                this.academicYears = response.data.objects  || [];
             } catch (error) {
                 console.error("Error fetching academic years:", error);
                 throw error;
@@ -30,7 +30,7 @@ export const useAcademicYearStore = defineStore("academicYear", {
         },
         async createAcademicYear(academicYear) {
             try {
-                const response = await apiPost("/AcadmicYear", academicYear);
+                const response = await apiPost("/api/AcadmicYear", academicYear);
                 await this.getAcademicYears();
                 return response.data;
             } catch (error) {
@@ -99,7 +99,7 @@ export const useAcademicYearStore = defineStore("academicYear", {
         async getUniversities() {
             try {
                 const response = await apiGet("/University");
-                this.universities = response.data.data || response.data || [];
+                this.universities = response.data.objects || [];
             } catch (error) {
                 console.error("Error fetching universities:", error);
             }

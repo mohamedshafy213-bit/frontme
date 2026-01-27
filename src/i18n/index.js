@@ -1,6 +1,6 @@
 import { createI18n } from "vue-i18n";
 import constants from "./constants";
-import authTranslations from "@/projects/authentication/translations/authTranslations";
+import securityTranslations from "@/projects/security/translations/secTranslations";
 import structureTranslations from "@/projects/structure/translations/structureTranslations";
 import sisTranslations from "@/projects/sis/translations/sisTranslations";
 
@@ -17,13 +17,13 @@ const i18n = createI18n({
     messages: {
         en: {
             ...constants.en,
-            ...authTranslations.en,
+            ...securityTranslations.en,
             ...structureTranslations.en,
             ...sisTranslations.en,
         },
         ar: {
             ...constants.ar,
-            ...authTranslations.ar,
+            ...securityTranslations.ar,
             ...structureTranslations.ar,
             ...sisTranslations.ar,
         },

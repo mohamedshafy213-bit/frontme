@@ -19,8 +19,9 @@
                 <SelectValid
                     name="universityId"
                     :options="academicYearStore.universities"
-                    optionLabel="name"
-                    optionValue="id"
+                    :option-label="universityNameField"
+                    option-value="id"
+                    :option-value-label="universityNameField"
                     :placeholder="t('sis.academicYear.selectUniversity')"
                 />
             </div>
@@ -82,15 +83,22 @@
     </Dialog>
 </template>
 <script setup>
+import { watchEffect , ref, computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { useForm } from "vee-validate";
 import { useAcademicYearStore } from "../../stores/academicYearStore";
 import * as yup from "yup";
 
 const academicYearStore = useAcademicYearStore();
-const { t } = useI18n();
-const visible = defineModel("visible");
+const { t, locale } = useI18n();
+
+// Dynamic option label based on current language
+const universityNameField = computed(() => {
+    return locale.value === 'ar' ? 'nameAr' : 'nameEn';
+});
+const visible = defineModel("addAcademicYearDialogVisible");
 const editData = defineModel("editData");
-const isEdit = computed(() => editData.value != null);
+const isEdit = ref(editData.value != null);
 
 const schema = yup.object().shape({
     universityId: yup.number().required(),
@@ -116,21 +124,33 @@ const { handleSubmit, setValues, resetForm } = useForm({
 
 const onSubmit = handleSubmit(
     (values) => {
-        const payload = {
+        // Helper function to convert Date to DateOnly format (YYYY-MM-DD)
+        const toDateOnly = (date) => {
+            if (!date) return null;
+            const d = new Date(date);
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        };
+
+        const createDto = {
             universityId: values.universityId,
             title: values.title,
             shortName: values.shortName,
             yearNumber: Number(values.yearNumber),
-            startDate: values.startDate,
-            endDate: values.endDate,
-            postStartDate: values.postStartDate || null,
-            postEndDate: values.postEndDate || null,
+            startDate: toDateOnly(values.startDate),
+            endDate: toDateOnly(values.endDate),
+            postStartDate: toDateOnly(values.postStartDate),
+            postEndDate: toDateOnly(values.postEndDate),
             isCurrent: values.isCurrent,
             sortOrder: Number(values.sortOrder),
         };
 
+        const payload = { createDto };
+
         if (editData.value != null) {
-            payload.id = editData.value.id;
+            payload.createDto.id = editData.value.id;
             academicYearStore.updateAcademicYear(payload);
         } else {
             academicYearStore.createAcademicYear(payload);
@@ -142,22 +162,29 @@ const onSubmit = handleSubmit(
     }
 );
 
-watchEffect(() => {
-    if (visible.value && editData.value != null) {
-        setValues({
-            universityId: editData.value.universityId,
-            title: editData.value.title,
-            shortName: editData.value.shortName,
-            yearNumber: editData.value.yearNumber,
-            startDate: editData.value.startDate ? new Date(editData.value.startDate) : null,
-            endDate: editData.value.endDate ? new Date(editData.value.endDate) : null,
-            postStartDate: editData.value.postStartDate ? new Date(editData.value.postStartDate) : null,
-            postEndDate: editData.value.postEndDate ? new Date(editData.value.postEndDate) : null,
-            isCurrent: editData.value.isCurrent,
-            sortOrder: editData.value.sortOrder,
-        });
-    } else if (visible.value) {
-        resetForm();
+onMounted(() => {
+    if (visible.value) {
+        // Ensure universities are loaded when dialog opens
+        if (academicYearStore.universities.length === 0) {
+            academicYearStore.getUniversities();
+        }
+        
+        if (editData.value != null) {
+            setValues({
+                universityId: editData.value.universityId,
+                title: editData.value.title,
+                shortName: editData.value.shortName,
+                yearNumber: editData.value.yearNumber,
+                startDate: editData.value.startDate ? new Date(editData.value.startDate) : null,
+                endDate: editData.value.endDate ? new Date(editData.value.endDate) : null,
+                postStartDate: editData.value.postStartDate ? new Date(editData.value.postStartDate) : null,
+                postEndDate: editData.value.postEndDate ? new Date(editData.value.postEndDate) : null,
+                isCurrent: editData.value.isCurrent,
+                sortOrder: editData.value.sortOrder,
+            });
+        } else {
+            resetForm();
+        }
     } else {
         editData.value = null;
     }
