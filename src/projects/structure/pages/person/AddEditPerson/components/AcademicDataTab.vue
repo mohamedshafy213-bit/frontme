@@ -6,13 +6,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.studentCode") }}
                 </label>
-                <InputText
-                    v-model="studentCode"
-                    :placeholder="$t('sis.students.studentCode')"
-                    dir="ltr"
-                    disabled
-                    class="bg-surface-100 dark:bg-surface-800"
-                />
+                <InputText v-model="studentCode" :placeholder="$t('sis.students.studentCode')" dir="ltr" disabled
+                    class="bg-surface-100 dark:bg-surface-800" />
                 <small class="text-surface-500">{{ $t("sis.students.studentCode") }} سيتم توليده تلقائياً</small>
             </div>
 
@@ -21,13 +16,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.enrollmentDate") }} <span class="text-red-500">*</span>
                 </label>
-                <DatePicker
-                    v-model="enrollmentDate"
-                    :placeholder="$t('sis.students.enrollmentDate')"
-                    dateFormat="yy/mm/dd"
-                    showIcon
-                    :invalid="!!errors.enrollmentDate"
-                />
+                <DatePicker v-model="enrollmentDate" :placeholder="$t('sis.students.enrollmentDate')"
+                    dateFormat="yy/mm/dd" showIcon :invalid="!!errors.enrollmentDate" />
                 <small class="text-red-500">{{ errors.enrollmentDate }}</small>
             </div>
 
@@ -36,15 +26,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.department") }} <span class="text-red-500">*</span>
                 </label>
-                <Select
-                    v-model="departmentId"
-                    :options="studentsStore.departments"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="$t('sis.students.department')"
-                    :invalid="!!errors.departmentId"
-                    filter
-                />
+                <Select v-model="departmentId" :options="personStore.departments" optionLabel="name" optionValue="id"
+                    :placeholder="$t('sis.students.department')" :invalid="!!errors.departmentId" filter />
                 <small class="text-red-500">{{ errors.departmentId }}</small>
             </div>
 
@@ -53,14 +36,9 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.academicLevel") }} <span class="text-red-500">*</span>
                 </label>
-                <Select
-                    v-model="academicLevelId"
-                    :options="studentsStore.academicLevels"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="$t('sis.students.academicLevel')"
-                    :invalid="!!errors.academicLevelId"
-                />
+                <Select v-model="academicLevelId" :options="personStore.academicLevels" optionLabel="name"
+                    optionValue="id" :placeholder="$t('sis.students.academicLevel')"
+                    :invalid="!!errors.academicLevelId" />
                 <small class="text-red-500">{{ errors.academicLevelId }}</small>
             </div>
 
@@ -69,15 +47,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.gpa") }}
                 </label>
-                <InputText
-                    v-model="gpa"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="4"
-                    :placeholder="$t('sis.students.gpa')"
-                    dir="ltr"
-                />
+                <InputText v-model="gpa" type="number" step="0.01" min="0" max="4" :placeholder="$t('sis.students.gpa')"
+                    dir="ltr" />
             </div>
 
             <!-- Academic Status -->
@@ -85,14 +56,9 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.academicStatus") }} <span class="text-red-500">*</span>
                 </label>
-                <Select
-                    v-model="academicStatusId"
-                    :options="studentsStore.academicStatuses"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="$t('sis.students.academicStatus')"
-                    :invalid="!!errors.academicStatusId"
-                />
+                <Select v-model="academicStatusId" :options="personStore.academicStatuses" optionLabel="name"
+                    optionValue="id" :placeholder="$t('sis.students.academicStatus')"
+                    :invalid="!!errors.academicStatusId" />
                 <small class="text-red-500">{{ errors.academicStatusId }}</small>
             </div>
         </div>
@@ -102,7 +68,7 @@
 <script setup>
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
-import { useStudentsStore } from "@/projects/sis/stores/studentsStore";
+import { usePersonStore } from "@/projects/structure/stores/personStore";
 
 const props = defineProps({
     student: {
@@ -112,7 +78,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["errors"]);
-const studentsStore = useStudentsStore();
+const personStore = usePersonStore();
 
 // Validation Schema
 const schema = Yup.object({
@@ -167,12 +133,12 @@ const getData = () => {
         studentCode: studentCode.value,
         enrollmentDate: enrollmentDate.value,
         departmentId: departmentId.value,
-        departmentName: studentsStore.departments.find(d => d.id === departmentId.value)?.name,
+        departmentName: personStore.departments.find(d => d.id === departmentId.value)?.name,
         academicLevelId: academicLevelId.value,
-        academicLevelName: studentsStore.academicLevels.find(l => l.id === academicLevelId.value)?.name,
+        academicLevelName: personStore.academicLevels.find(l => l.id === academicLevelId.value)?.name,
         gpa: gpa.value ? parseFloat(gpa.value) : null,
         academicStatusId: academicStatusId.value,
-        academicStatusName: studentsStore.academicStatuses.find(s => s.id === academicStatusId.value)?.name,
+        academicStatusName: personStore.academicStatuses.find(s => s.id === academicStatusId.value)?.name,
     };
 };
 

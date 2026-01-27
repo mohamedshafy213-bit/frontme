@@ -3,21 +3,21 @@
         <!-- Header -->
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <Button variant="text" class="p-2!" @click="router.push('/sis/students')" v-tooltip.top="$t('back')">
+                <Button variant="text" class="p-2!" @click="router.push('/hierarchy')" v-tooltip.top="$t('back')">
                     <ArrowRight class="w-5 h-5" />
                 </Button>
                 <h1 class="text-2xl font-bold dark:text-white">
-                    {{ isEditMode ? $t("sis.students.editStudent") : $t("sis.students.addStudent") }}
+                    {{ isEditMode ? $t("structure.person.editPerson") : $t("structure.person.addPerson") }}
                 </h1>
             </div>
             <div class="flex items-center gap-2">
                 <SecondaryButton v-if="!isEditMode" @click="saveAndAddNew">
                     <Plus class="w-4 h-4 me-2" />
-                    {{ $t("sis.students.saveAndAddNew") }}
+                    {{ $t("structure.person.saveAndAddNew") }}
                 </SecondaryButton>
-                <Button @click="saveStudent">
+                <Button @click="savePerson">
                     <Save class="w-4 h-4 me-2" />
-                    {{ $t("sis.students.saveStudent") }}
+                    {{ $t("structure.person.savePerson") }}
                 </Button>
             </div>
         </div>
@@ -28,27 +28,27 @@
                 <Tab value="personal" @click="activeTab = 'personal'">
                     <div class="flex items-center gap-2">
                         <User class="w-4 h-4" />
-                        <span>{{ $t("sis.students.personalData") }}</span>
+                        <span>{{ $t("structure.person.personalData") }}</span>
                         <span v-if="tabErrors.personal > 0"
                             class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
                             {{ tabErrors.personal }}
                         </span>
                     </div>
                 </Tab>
-                <Tab value="academic" @click="activeTab = 'academic'">
+                <Tab value="academic" @click="activeTab = 'academic'" v-if="isStudent">
                     <div class="flex items-center gap-2">
                         <GraduationCap class="w-4 h-4" />
-                        <span>{{ $t("sis.students.academicData") }}</span>
+                        <span>{{ $t("structure.person.academicData") }}</span>
                         <span v-if="tabErrors.academic > 0"
                             class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
                             {{ tabErrors.academic }}
                         </span>
                     </div>
                 </Tab>
-                <Tab value="guardian" @click="activeTab = 'guardian'">
+                <Tab value="guardian" @click="activeTab = 'guardian'" v-if="isStudent">
                     <div class="flex items-center gap-2">
                         <Users class="w-4 h-4" />
-                        <span>{{ $t("sis.students.guardianData") }}</span>
+                        <span>{{ $t("structure.person.guardianData") }}</span>
                         <span v-if="tabErrors.guardian > 0"
                             class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
                             {{ tabErrors.guardian }}
@@ -58,7 +58,7 @@
                 <Tab value="additional" @click="activeTab = 'additional'">
                     <div class="flex items-center gap-2">
                         <FileText class="w-4 h-4" />
-                        <span>{{ $t("sis.students.additionalData") }}</span>
+                        <span>{{ $t("structure.person.additionalData") }}</span>
                         <span v-if="tabErrors.additional > 0"
                             class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
                             {{ tabErrors.additional }}
@@ -68,19 +68,20 @@
             </TabList>
             <TabPanels class="mt-4">
                 <TabPanel value="personal">
-                    <PersonalDataTab ref="personalDataRef" :student="studentData"
-                        @errors="(count) => (tabErrors.personal = count)" />
+                    <PersonalDataTab ref="personalDataRef" :student="personData"
+                        @errors="(count) => (tabErrors.personal = count)"
+                        @type-change="(type) => (personData.personTypeId = type)" />
                 </TabPanel>
-                <TabPanel value="academic">
-                    <AcademicDataTab ref="academicDataRef" :student="studentData"
+                <TabPanel value="academic" v-if="isStudent">
+                    <AcademicDataTab ref="academicDataRef" :student="personData"
                         @errors="(count) => (tabErrors.academic = count)" />
                 </TabPanel>
-                <TabPanel value="guardian">
-                    <GuardianDataTab ref="guardianDataRef" :student="studentData"
+                <TabPanel value="guardian" v-if="isStudent">
+                    <GuardianDataTab ref="guardianDataRef" :student="personData"
                         @errors="(count) => (tabErrors.guardian = count)" />
                 </TabPanel>
                 <TabPanel value="additional">
-                    <AdditionalDataTab ref="additionalDataRef" :student="studentData"
+                    <AdditionalDataTab ref="additionalDataRef" :student="personData"
                         @errors="(count) => (tabErrors.additional = count)" />
                 </TabPanel>
             </TabPanels>
@@ -93,16 +94,37 @@ import PersonalDataTab from "./components/PersonalDataTab.vue";
 import AcademicDataTab from "./components/AcademicDataTab.vue";
 import GuardianDataTab from "./components/GuardianDataTab.vue";
 import AdditionalDataTab from "./components/AdditionalDataTab.vue";
-import { useStudentsStore } from "@/projects/sis/stores/studentsStore";
+import { usePersonStore } from "@/projects/structure/stores/personStore";
+import { PersonType } from "@/projects/structure/enums";
 
 const router = useRouter();
 const route = useRoute();
-const studentsStore = useStudentsStore();
+const personStore = usePersonStore();
 const toast = useToast();
 
 const activeTab = ref("personal");
-const studentData = ref({});
-const isEditMode = computed(() => !!route.params.studentId);
+const personData = ref({});
+const isEditMode = computed(() => !!route.params.personId);
+
+// Check if the person is a student to show academic/guardian tabs
+// In create mode, we need to know the type being created. 
+// Maybe we can infer from a route query param or default to hiding them, or assume user selects type in PersonalDataTab.
+// Actually, `PersonalDataTab` typically has the Type selection if it's new, or we show all tabs.
+// Let's assume PersonalDataTab has a `personTypeId` field.
+const isStudent = computed(() => {
+    // If we have data, check its type
+    if (personData.value.personTypeId === PersonType.Student) return true;
+    // If not, maybe we can resort to checking the PersonalDataTab's current form value if consistent?
+    // For now, let's keep it simple: if data says generic, show all? No, if Student, show.
+    // If creating, we might want to watch the type change in PersonalDataTab.
+    // However, simplest is to react to personData updates.
+    return personData.value.personTypeId === PersonType.Student;
+});
+
+// Watch for changes in child component data if we can
+// Alternatively, we can pass personData as v-model or rely on it being an object reference that gets updated (which is risky if one-way flow).
+// In the original, `:student="studentData"` was passed.
+// `PersonalDataTab` likely binds to `student.personTypeId`.
 
 const tabErrors = ref({
     personal: 0,
@@ -119,8 +141,8 @@ const additionalDataRef = ref(null);
 // Validate all tabs
 const validateAllTabs = async () => {
     const personalErrors = await personalDataRef.value?.validate() || 0;
-    const academicErrors = await academicDataRef.value?.validate() || 0;
-    const guardianErrors = await guardianDataRef.value?.validate() || 0;
+    const academicErrors = isStudent.value ? (await academicDataRef.value?.validate() || 0) : 0;
+    const guardianErrors = isStudent.value ? (await guardianDataRef.value?.validate() || 0) : 0;
     const additionalErrors = await additionalDataRef.value?.validate() || 0;
 
     tabErrors.value = {
@@ -135,8 +157,8 @@ const validateAllTabs = async () => {
     // Navigate to first tab with errors
     if (totalErrors > 0) {
         if (personalErrors > 0) activeTab.value = "personal";
-        else if (academicErrors > 0) activeTab.value = "academic";
-        else if (guardianErrors > 0) activeTab.value = "guardian";
+        else if (academicErrors > 0 && isStudent.value) activeTab.value = "academic";
+        else if (guardianErrors > 0 && isStudent.value) activeTab.value = "guardian";
         else if (additionalErrors > 0) activeTab.value = "additional";
     }
 
@@ -147,14 +169,14 @@ const validateAllTabs = async () => {
 const collectFormData = () => {
     return {
         ...personalDataRef.value?.getData(),
-        ...academicDataRef.value?.getData(),
-        ...guardianDataRef.value?.getData(),
+        ...(isStudent.value ? academicDataRef.value?.getData() : {}),
+        ...(isStudent.value ? guardianDataRef.value?.getData() : {}),
         ...additionalDataRef.value?.getData(),
     };
 };
 
-// Save student
-const saveStudent = async () => {
+// Save person
+const savePerson = async () => {
     const isValid = await validateAllTabs();
     if (!isValid) {
         toast.add({
@@ -170,26 +192,26 @@ const saveStudent = async () => {
 
     try {
         if (isEditMode.value) {
-            await studentsStore.updateStudent({
-                id: parseInt(route.params.studentId),
+            await personStore.updatePerson({
+                id: parseInt(route.params.personId),
                 ...formData,
             });
             toast.add({
                 severity: "success",
                 summary: "تم التحديث",
-                detail: "تم تحديث بيانات الطالب بنجاح",
+                detail: "تم تحديث بيانات الشخص بنجاح",
                 life: 3000,
             });
         } else {
-            await studentsStore.addStudent(formData);
+            await personStore.addPerson(formData);
             toast.add({
                 severity: "success",
                 summary: "تمت الإضافة",
-                detail: "تم إضافة الطالب بنجاح",
+                detail: "تم إضافة الشخص بنجاح",
                 life: 3000,
             });
         }
-        router.push("/sis/students");
+        router.push("/hierarchy");
     } catch (error) {
         toast.add({
             severity: "error",
@@ -200,7 +222,7 @@ const saveStudent = async () => {
     }
 };
 
-// Save and add new student
+// Save and add new person
 const saveAndAddNew = async () => {
     const isValid = await validateAllTabs();
     if (!isValid) {
@@ -216,11 +238,11 @@ const saveAndAddNew = async () => {
     const formData = collectFormData();
 
     try {
-        await studentsStore.addStudent(formData);
+        await personStore.addPerson(formData);
         toast.add({
             severity: "success",
             summary: "تمت الإضافة",
-            detail: "تم إضافة الطالب بنجاح",
+            detail: "تم إضافة الشخص بنجاح",
             life: 3000,
         });
         // Reset form
@@ -243,25 +265,40 @@ const resetForms = () => {
     guardianDataRef.value?.reset();
     additionalDataRef.value?.reset();
     tabErrors.value = { personal: 0, academic: 0, guardian: 0, additional: 0 };
+    personData.value = {}; // Reset data
 };
 
-// Load student data in edit mode
+// Load person data in edit mode
 onMounted(async () => {
-    await studentsStore.getStudents();
+    await personStore.getPeople();
 
     if (isEditMode.value) {
-        const student = await studentsStore.getStudentById(parseInt(route.params.studentId));
-        if (student) {
-            studentData.value = student;
+        const person = await personStore.getPersonById(parseInt(route.params.personId));
+        if (person) {
+            personData.value = { ...person };
         } else {
             toast.add({
                 severity: "error",
                 summary: "خطأ",
-                detail: "لم يتم العثور على الطالب",
+                detail: "لم يتم العثور على الشخص",
                 life: 3000,
             });
-            router.push("/sis/students");
+            router.push("/hierarchy");
         }
+    } else if (route.query.type) {
+        // Initialize with type from query param
+        personData.value = { personTypeId: parseInt(route.query.type) };
+    }
+});
+
+// Update person data when PersonalDataTab updates it (if we implement a proper event there)
+// But typically, we can react to changes in the subcomponent if we pass a reactive object.
+// The subcomponents `getData()` approach means they might hold their own state. 
+// If we want dynamic tabs, `PersonalDataTab` should emit changes to `personTypeId`.
+
+watch(() => personalDataRef.value?.getData()?.personTypeId, (newType) => {
+    if (newType) {
+        personData.value.personTypeId = newType;
     }
 });
 </script>
