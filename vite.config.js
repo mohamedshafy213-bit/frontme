@@ -6,7 +6,7 @@ import vueDevTools from "vite-plugin-vue-devtools";
 import AutoImport from "unplugin-auto-import/vite";
 import tailwindcss from "@tailwindcss/vite";
 import Components from "unplugin-vue-components/vite";
-import federation from "@originjs/vite-plugin-federation";
+//import federation from "@originjs/vite-plugin-federation";
 // https://vite.dev/config/
 export default defineConfig({
     base: process.env.VITE_BASE_PATH || "/", // Use relative paths for Electron
@@ -31,15 +31,15 @@ export default defineConfig({
             dts: true,
             dirs: ["src/components", "src/volt"],
         }),
-        federation({
-            name: "root",
-            filename: "remoteEntry.js",
-            exposes: {
-              "./exports": "./src/utilities/exports.js",
-              "./api":"./src/utilities/fetchApi.js"
-            },
-            shared: ["vue", "vue-router","pinia", "lucide-vue-next", "axios"],
-          }),
+        // federation({
+        //     name: "root",
+        //     filename: "remoteEntry.js",
+        //     exposes: {
+        //       "./exports": "./src/utilities/exports.js",
+        //       "./api":"./src/utilities/fetchApi.js"
+        //     },
+        //     shared: ["vue", "vue-router","pinia", "lucide-vue-next", "axios"],
+        //   }),
     ],
     resolve: {
         alias: {

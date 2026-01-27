@@ -28,7 +28,7 @@
                     </h2>
                     <div class="space-y-1">
                         <p class="text-gray-600 dark:text-gray-400">
-                            {{ $t("auth.login.loginSubtitle") }}
+                            {{ $t("sec.login.loginSubtitle") }}
                         </p>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                             for="email"
                             class="block text-sm font-medium text-gray-700 dark:text-gray-300 text-start"
                         >
-                            {{ $t("auth.login.emailUsername") }}
+                            {{ $t("sec.login.emailUsername") }}
                         </label>
                         <div class="relative">
                             <Mail
@@ -50,7 +50,7 @@
                             <InputText
                                 pt:root="ps-10"
                                 id="email"
-                                :placeholder="$t('auth.login.emailPlaceholder')"
+                                :placeholder="$t('sec.login.emailPlaceholder')"
                                 v-bind="username"
                                 aria-describedby="email-help"
                                 class="w-full"
@@ -85,7 +85,7 @@
                                 id="password"
                                 pt:root="ps-10"
                                 :placeholder="
-                                    $t('auth.login.passwordPlaceholder')
+                                    $t('sec.login.passwordPlaceholder')
                                 "
                                 :type="showPassword ? 'text' : 'password'"
                                 v-bind="password"
@@ -111,7 +111,7 @@
                     <Button
                         type="submit"
                         :loading="authStore.loading"
-                        :label="$t('auth.login.login')"
+                        :label="$t('sec.login.login')"
                         class="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-purple-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
                     >
                     </Button>

@@ -6,7 +6,6 @@
                 <Button
                     class="p-2! text-sm gap-2"
                     @click="addAcademicYearDialogVisible = true"
-                    aria-label="Add Academic Year"
                 >
                     <CalendarCog class="w-4 h-4" />
                     <span class="font-semibold">
@@ -105,7 +104,8 @@
             @page-change="onPageChange"
         />
         <AddAcademicYearDialog
-            v-model:visible="addAcademicYearDialogVisible"
+        v-if="addAcademicYearDialogVisible"
+            v-model:addAcademicYearDialogVisible="addAcademicYearDialogVisible"
             v-model:editData="editedAcademicYear"
         />
         <AcademicCalendarDialog

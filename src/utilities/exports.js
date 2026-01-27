@@ -1,5 +1,5 @@
 import MainLayout from "../layouts/mainLayout.vue";
-import LoginPage from "../projects/authentication/pages/login/loginPage.vue";
+import LoginPage from "../projects/security/pages/login/loginPage.vue";
 import loginLayout from "../layouts/loginLayout.vue";
 import Dialog from "../volt/Dialog.vue";
 import DeleteDialog from "../components/DeleteDialog.vue";
