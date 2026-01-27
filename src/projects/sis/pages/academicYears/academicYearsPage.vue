@@ -44,7 +44,6 @@
         <DataTable v-else class="w-full h-full" :value="academicYearsFiltered">
             <Column field="title" :header="$t('sis.academicYear.title')"></Column>
             <Column field="shortName" :header="$t('sis.academicYear.shortName')"></Column>
-            <Column field="universityName" :header="$t('sis.academicYear.university')"></Column>
             <Column field="yearNumber" :header="$t('sis.academicYear.yearNumber')"></Column>
             <Column field="startDate" :header="$t('sis.academicYear.startDate')">
                 <template #body="{ data }">
@@ -135,8 +134,7 @@ const academicYearsFiltered = computed(() => {
             const searchLower = search.value.toLowerCase();
             return (
                 academicYear.title?.toLowerCase().includes(searchLower) ||
-                academicYear.shortName?.toLowerCase().includes(searchLower) ||
-                academicYear.universityName?.toLowerCase().includes(searchLower)
+                academicYear.shortName?.toLowerCase().includes(searchLower)
             );
         })
         .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
@@ -158,7 +156,6 @@ const openCalendarDialog = (data) => {
 
 onMounted(() => {
     academicYearStore.getAcademicYears();
-    academicYearStore.getUniversities();
 });
 
 onUnmounted(() => {

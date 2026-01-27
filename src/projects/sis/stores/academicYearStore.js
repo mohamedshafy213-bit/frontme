@@ -3,7 +3,6 @@ import { defineStore } from "pinia";
 export const useAcademicYearStore = defineStore("academicYear", {
     state: () => ({
         academicYears: [],
-        universities: [],
         loading: false,
     }),
     actions: {
@@ -93,15 +92,6 @@ export const useAcademicYearStore = defineStore("academicYear", {
             } catch (error) {
                 console.error("Error deleting academic calendar:", error);
                 throw error;
-            }
-        },
-        // Fetch dropdown data
-        async getUniversities() {
-            try {
-                const response = await apiGet("/University");
-                this.universities = response.data.objects || [];
-            } catch (error) {
-                console.error("Error fetching universities:", error);
             }
         },
     },

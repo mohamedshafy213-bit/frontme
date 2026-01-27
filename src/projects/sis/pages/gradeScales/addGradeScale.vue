@@ -19,16 +19,6 @@
                 <InputTextValid name="title" />
             </div>
             <div class="flex flex-col gap-1 w-full">
-                <label for="universityId">{{ t("sis.gradeScale.university") }}</label>
-                <SelectValid
-                    name="universityId"
-                    :options="gradeScaleStore.universities"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="t('sis.gradeScale.selectUniversity')"
-                />
-            </div>
-            <div class="flex flex-col gap-1 w-full">
                 <label for="academicYearId">{{ t("sis.gradeScale.academicYear") }}</label>
                 <SelectValid
                     name="academicYearId"
@@ -83,7 +73,6 @@ const isEdit = computed(() => editData.value != null);
 
 const schema = yup.object().shape({
     title: yup.string().required().min(1).max(100),
-    universityId: yup.number().required(),
     academicYearId: yup.number().required(),
     gpScale: yup.number().required().min(0),
     description: yup.string().nullable(),
@@ -104,7 +93,7 @@ const onSubmit = handleSubmit(
     (values) => {
         const payload = {
             title: values.title,
-            universityId: values.universityId,
+            universityId: 1,
             academicYearId: values.academicYearId,
             gpScale: Number(values.gpScale),
             description: values.description || null,
@@ -132,7 +121,6 @@ watch([visible, editData], ([newVisible, newEditData], [oldVisible, oldEditData]
     if (newVisible && newEditData != null) {
         setValues({
             title: newEditData.title,
-            universityId: newEditData.universityId,
             academicYearId: newEditData.academicYearId,
             gpScale: newEditData.gpScale,
             description: newEditData.description,

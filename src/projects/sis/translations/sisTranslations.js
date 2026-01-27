@@ -120,6 +120,16 @@ export default {
                 hasComputer: "Has Computer",
                 isActive: "Is Active",
             },
+            enrollmentType: {
+                enrollmentTypes: "Enrollment Types",
+                enrollmentType: "Enrollment Type",
+                addEnrollmentType: "Add Enrollment Type",
+                addEnrollmentTypeSubtitle: "Add a new enrollment type to the system",
+                editEnrollmentType: "Edit Enrollment Type",
+                editEnrollmentTypeSubtitle: "Edit an existing enrollment type",
+                noEnrollmentTypes: "No Enrollment Types",
+                noEnrollmentTypesDescription: "There are no enrollment types in the system",
+            },
             section: {
                 sections: "Sections",
                 section: "Section",
@@ -318,6 +328,16 @@ export default {
                 hasProjector: "يوجد بروجكتور",
                 hasComputer: "يوجد حاسوب",
                 isActive: "نشط",
+            },
+            enrollmentType: {
+                enrollmentTypes: "أنواع القيد",
+                enrollmentType: "نوع القيد",
+                addEnrollmentType: "إضافة نوع قيد",
+                addEnrollmentTypeSubtitle: "إضافة نوع قيد جديد إلى النظام",
+                editEnrollmentType: "تعديل نوع القيد",
+                editEnrollmentTypeSubtitle: "تعديل نوع قيد موجود",
+                noEnrollmentTypes: "لا توجد أنواع قيد",
+                noEnrollmentTypesDescription: "لا توجد أنواع قيد في النظام",
             },
             section: {
                 sections: "الشُعب",

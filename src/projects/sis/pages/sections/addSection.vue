@@ -19,16 +19,6 @@
                 <InputTextValid name="name" />
             </div>
             <div class="flex flex-col gap-1 w-full">
-                <label for="universityId">{{ t("sis.section.university") }}</label>
-                <SelectValid
-                    name="universityId"
-                    :options="sectionStore.universities"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="t('sis.section.selectUniversity')"
-                />
-            </div>
-            <div class="flex flex-col gap-1 w-full">
                 <label for="academicYearId">{{ t("sis.section.academicYear") }}</label>
                 <SelectValid
                     name="academicYearId"
@@ -89,7 +79,6 @@ const isEdit = computed(() => editData.value != null);
 
 const schema = yup.object().shape({
     name: yup.string().required().min(1).max(50),
-    universityId: yup.number().required(),
     academicYearId: yup.number().required(),
     academicLevelId: yup.number().nullable(),
     capacity: yup.number().nullable().min(0),
@@ -109,7 +98,7 @@ const onSubmit = handleSubmit(
     (values) => {
         const payload = {
             name: values.name,
-            universityId: values.universityId,
+            universityId: 1,
             academicYearId: values.academicYearId,
             academicLevelId: values.academicLevelId || null,
             capacity: values.capacity ? Number(values.capacity) : null,
@@ -134,7 +123,6 @@ watchEffect(() => {
     if (visible.value && editData.value != null) {
         setValues({
             name: editData.value.name,
-            universityId: editData.value.universityId,
             academicYearId: editData.value.academicYearId,
             academicLevelId: editData.value.academicLevelId,
             capacity: editData.value.capacity,

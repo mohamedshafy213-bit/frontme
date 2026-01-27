@@ -20,6 +20,11 @@ const routes = [
         component: () => import("./pages/rooms/roomsPage.vue"),
     },
     {
+        path: "enrollment-types",
+        name: "Enrollment Types",
+        component: () => import("./pages/enrollmentTypes/enrollmentTypesPage.vue"),
+    },
+    {
         path: "sections",
         name: "Sections",
         component: () => import("./pages/sections/sectionsPage.vue"),

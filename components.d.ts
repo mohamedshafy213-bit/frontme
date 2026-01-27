@@ -33,6 +33,7 @@ declare module 'vue' {
     InputOtp: typeof import('./src/volt/InputOtp.vue')['default']
     InputText: typeof import('./src/volt/InputText.vue')['default']
     InputTextValid: typeof import('./src/components/validationFields/InputTextValid.vue')['default']
+    LoadingSection: typeof import('./src/components/loadingSection.vue')['default']
     LoadingSpinner: typeof import('./src/components/LoadingSpinner.vue')['default']
     MultiSelect: typeof import('./src/volt/MultiSelect.vue')['default']
     NotificationMenu: typeof import('./src/components/notificationMenu.vue')['default']
