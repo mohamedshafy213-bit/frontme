@@ -3,11 +3,18 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <!-- Photo Section -->
             <!-- Photo Section (Disabled) -->
-            <div class="col-span-1 flex flex-col items-center gap-4">
+            <!-- Photo Section -->
+            <div class="col-span-1 row-span-2 flex flex-col items-center justify-start pt-4">
                 <div
-                    class="relative w-32 h-32 rounded-full bg-surface-200 dark:bg-surface-700 flex items-center justify-center overflow-hidden opacity-60">
-                    <img v-if="imageUrl" :src="imageUrl" alt="Student Photo" class="w-full h-full object-cover" />
-                    <User v-else class="w-16 h-16 text-surface-400" />
+                    class="relative w-40 h-40 rounded-full border-2 border-surface-200 dark:border-surface-700 bg-surface-100 dark:bg-surface-800 flex items-center justify-center overflow-hidden group">
+                    <img :src="imageUrl || emptyUserImage" alt="Student Photo" class="w-full h-full object-cover" />
+
+                    <!-- Overlay for Edit -->
+                    <div @click="triggerFileInput"
+                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer z-10">
+                        <Pencil class="w-8 h-8 text-white" />
+                        <input type="file" ref="fileInput" class="hidden" @change="handleFileUpload" accept="image/*" />
+                    </div>
                 </div>
             </div>
 
@@ -162,6 +169,7 @@
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
+import emptyUserImage from "@/assets/images/emptyUser.jpg";
 
 const props = defineProps({
     student: {

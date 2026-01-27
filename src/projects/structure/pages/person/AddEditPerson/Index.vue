@@ -1,91 +1,100 @@
 <template>
-    <div class="flex flex-col gap-4 p-4 w-full h-full">
-        <!-- Header -->
-        <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <Button variant="text" class="p-2!" @click="router.push('/hierarchy')" v-tooltip.top="$t('back')">
-                    <ArrowRight class="w-5 h-5" />
-                </Button>
-                <h1 class="text-2xl font-bold dark:text-white">
-                    {{ isEditMode ? $t("structure.person.editPerson") : $t("structure.person.addPerson") }}
-                </h1>
+    <div class="flex flex-col w-full h-full p-2">
+        <div
+            class="card h-full w-full bg-surface-0 dark:bg-surface-900 shadow rounded-xl flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div
+                class="flex items-center justify-between p-4 border-b border-surface-200 dark:border-surface-700 shrink-0">
+                <div class="flex items-center gap-3">
+                    <Button variant="text" class="p-2!" @click="router.push('/hierarchy')" v-tooltip.top="$t('back')">
+                        <ArrowRight class="w-5 h-5" />
+                    </Button>
+                    <h1 class="text-2xl font-bold dark:text-white">
+                        {{ isEditMode ? $t("structure.person.editPerson") : $t("structure.person.addPerson") }}
+                    </h1>
+                </div>
+                <div class="flex items-center gap-2">
+                    <SecondaryButton v-if="!isEditMode" @click="saveAndAddNew">
+                        <Plus class="w-4 h-4 me-2" />
+                        {{ $t("structure.person.saveAndAddNew") }}
+                    </SecondaryButton>
+                    <Button @click="savePerson">
+                        <Save class="w-4 h-4 me-2" />
+                        {{ $t("structure.person.savePerson") }}
+                    </Button>
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                <SecondaryButton v-if="!isEditMode" @click="saveAndAddNew">
-                    <Plus class="w-4 h-4 me-2" />
-                    {{ $t("structure.person.saveAndAddNew") }}
-                </SecondaryButton>
-                <Button @click="savePerson">
-                    <Save class="w-4 h-4 me-2" />
-                    {{ $t("structure.person.savePerson") }}
-                </Button>
-            </div>
-        </div>
 
-        <!-- Tabs -->
-        <Tabs :value="activeTab">
-            <TabList>
-                <Tab value="personal" @click="activeTab = 'personal'">
-                    <div class="flex items-center gap-2">
-                        <User class="w-4 h-4" />
-                        <span>{{ $t("structure.person.personalData") }}</span>
-                        <span v-if="tabErrors.personal > 0"
-                            class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
-                            {{ tabErrors.personal }}
-                        </span>
-                    </div>
-                </Tab>
-                <Tab value="academic" @click="activeTab = 'academic'" v-if="isStudent">
-                    <div class="flex items-center gap-2">
-                        <GraduationCap class="w-4 h-4" />
-                        <span>{{ $t("structure.person.academicData") }}</span>
-                        <span v-if="tabErrors.academic > 0"
-                            class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
-                            {{ tabErrors.academic }}
-                        </span>
-                    </div>
-                </Tab>
-                <Tab value="guardian" @click="activeTab = 'guardian'" v-if="isStudent">
-                    <div class="flex items-center gap-2">
-                        <Users class="w-4 h-4" />
-                        <span>{{ $t("structure.person.guardianData") }}</span>
-                        <span v-if="tabErrors.guardian > 0"
-                            class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
-                            {{ tabErrors.guardian }}
-                        </span>
-                    </div>
-                </Tab>
-                <Tab value="additional" @click="activeTab = 'additional'">
-                    <div class="flex items-center gap-2">
-                        <FileText class="w-4 h-4" />
-                        <span>{{ $t("structure.person.additionalData") }}</span>
-                        <span v-if="tabErrors.additional > 0"
-                            class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
-                            {{ tabErrors.additional }}
-                        </span>
-                    </div>
-                </Tab>
-            </TabList>
-            <TabPanels class="mt-4">
-                <TabPanel value="personal">
-                    <PersonalDataTab ref="personalDataRef" :student="personData"
-                        @errors="(count) => (tabErrors.personal = count)"
-                        @type-change="(type) => (personData.personTypeId = type)" />
-                </TabPanel>
-                <TabPanel value="academic" v-if="isStudent">
-                    <AcademicDataTab ref="academicDataRef" :student="personData"
-                        @errors="(count) => (tabErrors.academic = count)" />
-                </TabPanel>
-                <TabPanel value="guardian" v-if="isStudent">
-                    <GuardianDataTab ref="guardianDataRef" :student="personData"
-                        @errors="(count) => (tabErrors.guardian = count)" />
-                </TabPanel>
-                <TabPanel value="additional">
-                    <AdditionalDataTab ref="additionalDataRef" :student="personData"
-                        @errors="(count) => (tabErrors.additional = count)" />
-                </TabPanel>
-            </TabPanels>
-        </Tabs>
+            <!-- Tabs -->
+            <Tabs :value="activeTab" class="flex flex-col flex-1 overflow-hidden">
+                <div class="px-4 pt-2 bg-surface-0 dark:bg-surface-900 shrink-0">
+                    <TabList>
+                        <Tab value="personal" @click="activeTab = 'personal'">
+                            <div class="flex items-center gap-2">
+                                <User class="w-4 h-4" />
+                                <span>{{ $t("structure.person.personalData") }}</span>
+                                <span v-if="tabErrors.personal > 0"
+                                    class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+                                    {{ tabErrors.personal }}
+                                </span>
+                            </div>
+                        </Tab>
+                        <Tab value="academic" @click="activeTab = 'academic'" v-if="isStudent">
+                            <div class="flex items-center gap-2">
+                                <GraduationCap class="w-4 h-4" />
+                                <span>{{ $t("structure.person.academicData") }}</span>
+                                <span v-if="tabErrors.academic > 0"
+                                    class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+                                    {{ tabErrors.academic }}
+                                </span>
+                            </div>
+                        </Tab>
+                        <Tab value="guardian" @click="activeTab = 'guardian'" v-if="isStudent">
+                            <div class="flex items-center gap-2">
+                                <Users class="w-4 h-4" />
+                                <span>{{ $t("structure.person.guardianData") }}</span>
+                                <span v-if="tabErrors.guardian > 0"
+                                    class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+                                    {{ tabErrors.guardian }}
+                                </span>
+                            </div>
+                        </Tab>
+                        <Tab value="additional" @click="activeTab = 'additional'">
+                            <div class="flex items-center gap-2">
+                                <FileText class="w-4 h-4" />
+                                <span>{{ $t("structure.person.additionalData") }}</span>
+                                <span v-if="tabErrors.additional > 0"
+                                    class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+                                    {{ tabErrors.additional }}
+                                </span>
+                            </div>
+                        </Tab>
+                    </TabList>
+                </div>
+
+                <div class="bg-surface-50 dark:bg-surface-950 flex-1 overflow-y-auto p-4">
+                    <TabPanels class="bg-transparent! p-0! h-full">
+                        <TabPanel value="personal" class="bg-transparent! p-0!">
+                            <PersonalDataTab ref="personalDataRef" :student="personData"
+                                @errors="(count) => (tabErrors.personal = count)"
+                                @type-change="(type) => (personData.personTypeId = type)" />
+                        </TabPanel>
+                        <TabPanel value="academic" v-if="isStudent" class="bg-transparent! p-0!">
+                            <AcademicDataTab ref="academicDataRef" :student="personData"
+                                @errors="(count) => (tabErrors.academic = count)" />
+                        </TabPanel>
+                        <TabPanel value="guardian" v-if="isStudent" class="bg-transparent! p-0!">
+                            <GuardianDataTab ref="guardianDataRef" :student="personData"
+                                @errors="(count) => (tabErrors.guardian = count)" />
+                        </TabPanel>
+                        <TabPanel value="additional" class="bg-transparent! p-0!">
+                            <AdditionalDataTab ref="additionalDataRef" :student="personData"
+                                @errors="(count) => (tabErrors.additional = count)" />
+                        </TabPanel>
+                    </TabPanels>
+                </div>
+            </Tabs>
+        </div>
     </div>
 </template>
 
