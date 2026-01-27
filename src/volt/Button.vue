@@ -1,11 +1,7 @@
 <template>
-    <Button
-        unstyled
-        :pt="theme"
-        :ptOptions="{
-            mergeProps: ptViewMerge
-        }"
-    >
+    <Button unstyled :pt="theme" :ptOptions="{
+        mergeProps: ptViewMerge
+    }">
         <template v-for="(_, slotName) in $slots" #[slotName]="slotProps">
             <slot :name="slotName" v-bind="slotProps ?? {}" />
         </template>
@@ -17,7 +13,7 @@ import Button, { type ButtonPassThroughOptions, type ButtonProps } from 'primevu
 import { ref } from 'vue';
 import { ptViewMerge } from './utils';
 
-interface Props extends /* @vue-ignore */ ButtonProps {}
+interface Props extends /* @vue-ignore */ ButtonProps { }
 defineProps<Props>();
 
 const theme = ref<ButtonPassThroughOptions>({

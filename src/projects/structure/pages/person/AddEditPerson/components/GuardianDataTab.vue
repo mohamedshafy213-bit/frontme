@@ -6,11 +6,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.guardianName") }} <span class="text-red-500">*</span>
                 </label>
-                <InputText
-                    v-model="guardianName"
-                    :placeholder="$t('sis.students.guardianName')"
-                    :invalid="!!errors.guardianName"
-                />
+                <InputText v-model="guardianName" :placeholder="$t('sis.students.guardianName')"
+                    :invalid="!!errors.guardianName" />
                 <small class="text-red-500">{{ errors.guardianName }}</small>
             </div>
 
@@ -19,14 +16,9 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.guardianRelationship") }} <span class="text-red-500">*</span>
                 </label>
-                <Select
-                    v-model="guardianRelationshipId"
-                    :options="studentsStore.relationships"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="$t('sis.students.guardianRelationship')"
-                    :invalid="!!errors.guardianRelationshipId"
-                />
+                <Select v-model="guardianRelationshipId" :options="personStore.relationships" optionLabel="name"
+                    optionValue="id" :placeholder="$t('sis.students.guardianRelationship')"
+                    :invalid="!!errors.guardianRelationshipId" />
                 <small class="text-red-500">{{ errors.guardianRelationshipId }}</small>
             </div>
 
@@ -35,12 +27,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.guardianPhone") }} <span class="text-red-500">*</span>
                 </label>
-                <InputText
-                    v-model="guardianPhone"
-                    :placeholder="$t('sis.students.guardianPhone')"
-                    :invalid="!!errors.guardianPhone"
-                    dir="ltr"
-                />
+                <InputText v-model="guardianPhone" :placeholder="$t('sis.students.guardianPhone')"
+                    :invalid="!!errors.guardianPhone" dir="ltr" />
                 <small class="text-red-500">{{ errors.guardianPhone }}</small>
             </div>
 
@@ -49,11 +37,8 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.guardianNationalId") }}
                 </label>
-                <InputText
-                    v-model="guardianNationalId"
-                    :placeholder="$t('sis.students.guardianNationalId')"
-                    dir="ltr"
-                />
+                <InputText v-model="guardianNationalId" :placeholder="$t('sis.students.guardianNationalId')"
+                    dir="ltr" />
             </div>
 
             <!-- Emergency Contact -->
@@ -61,11 +46,7 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.emergencyContact") }}
                 </label>
-                <InputText
-                    v-model="emergencyContact"
-                    :placeholder="$t('sis.students.emergencyContact')"
-                    dir="ltr"
-                />
+                <InputText v-model="emergencyContact" :placeholder="$t('sis.students.emergencyContact')" dir="ltr" />
             </div>
 
             <!-- Guardian Address -->
@@ -73,11 +54,7 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.guardianAddress") }}
                 </label>
-                <Textarea
-                    v-model="guardianAddress"
-                    :placeholder="$t('sis.students.guardianAddress')"
-                    rows="2"
-                />
+                <Textarea v-model="guardianAddress" :placeholder="$t('sis.students.guardianAddress')" rows="2" />
             </div>
         </div>
     </div>
@@ -86,7 +63,7 @@
 <script setup>
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
-import { useStudentsStore } from "@/projects/sis/stores/studentsStore";
+import { usePersonStore } from "@/projects/structure/stores/personStore";
 
 const props = defineProps({
     student: {
@@ -96,7 +73,7 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["errors"]);
-const studentsStore = useStudentsStore();
+const personStore = usePersonStore();
 
 // Validation Schema
 const schema = Yup.object({
@@ -151,7 +128,7 @@ const getData = () => {
     return {
         guardianName: guardianName.value,
         guardianRelationshipId: guardianRelationshipId.value,
-        guardianRelationshipName: studentsStore.relationships.find(r => r.id === guardianRelationshipId.value)?.name,
+        guardianRelationshipName: personStore.relationships.find(r => r.id === guardianRelationshipId.value)?.name,
         guardianPhone: guardianPhone.value,
         guardianNationalId: guardianNationalId.value,
         guardianAddress: guardianAddress.value,

@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 export const PersonType = {
     Employee: 1,
     Student: 2,
+    Instructor: 3,
 };
 
 

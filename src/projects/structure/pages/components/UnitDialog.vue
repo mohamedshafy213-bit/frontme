@@ -16,7 +16,7 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("hierarchy.nameAr") }}
                 </label>
-                <InputTextValid name="nameAr" disabled="true" />
+                <InputTextValid name="nameAr" />
             </div>
 
             <!-- English Name -->
