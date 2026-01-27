@@ -1,5 +1,5 @@
 <template>
-    <TreeSelect unstyled :pt="theme" :ptOptions="{
+    <TreeSelect v-bind="$props" unstyled :pt="theme" :ptOptions="{
         mergeProps: ptViewMerge,
     }">
         <template #dropdownicon>

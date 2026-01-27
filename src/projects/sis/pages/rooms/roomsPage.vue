@@ -3,11 +3,7 @@
         <div class="flex gap-2 items-center">
             <SearchField v-model="search" />
             <div class="flex gap-2 grow justify-end">
-                <Button
-                    class="p-2! text-sm gap-2"
-                    @click="addRoomDialogVisible = true"
-                    aria-label="Add Room"
-                >
+                <Button class="p-2! text-sm gap-2" @click="addRoomDialogVisible = true" aria-label="Add Room">
                     <DoorOpen class="w-4 h-4" />
                     <span class="font-semibold">
                         {{ $t("sis.room.addRoom") }}
@@ -15,23 +11,17 @@
                 </Button>
             </div>
         </div>
-        <div
-            v-if="roomStore.loading"
-            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
-        >
+        <div v-if="roomStore.loading"
+            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
             <div class="flex flex-col gap-4 items-center">
-                <div
-                    class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"
-                ></div>
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
                 <span class="ml-2 text-surface-600 dark:text-surface-400">{{
                     $t("loading")
-                }}</span>
+                    }}</span>
             </div>
         </div>
-        <div
-            v-else-if="roomsFiltered.length === 0"
-            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
-        >
+        <div v-else-if="roomsFiltered.length === 0"
+            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
             <div class="flex flex-col gap-4 items-center">
                 <OctagonX class="w-10 h-10 text-surface-500" />
                 <h1 class="text-2xl font-bold dark:text-white">
@@ -55,63 +45,35 @@
             </Column>
             <Column field="hasProjector" :header="$t('sis.room.hasProjector')">
                 <template #body="{ data }">
-                    <span
-                        v-if="data.hasProjector"
-                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                    >
+                    <span v-if="data.hasProjector" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
                         {{ $t("yes") }}
                     </span>
-                    <span
-                        v-else
-                        class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md"
-                    >
+                    <span v-else class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md">
                         {{ $t("no") }}
                     </span>
                 </template>
             </Column>
             <Column field="hasComputer" :header="$t('sis.room.hasComputer')">
                 <template #body="{ data }">
-                    <span
-                        v-if="data.hasComputer"
-                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                    >
+                    <span v-if="data.hasComputer" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
                         {{ $t("yes") }}
                     </span>
-                    <span
-                        v-else
-                        class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md"
-                    >
+                    <span v-else class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md">
                         {{ $t("no") }}
                     </span>
                 </template>
             </Column>
-            <Column
-                field="actions"
-                :header="$t('actions')"
-                headerClass="w-24"
-                bodyClass="w-24 !p-0 !px-3"
-            >
+            <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
                 <template #body="{ data }">
                     <EditButton @click="editRoom(data)" />
-                    <DeleteButtonPrompt
-                        :itemType="$t('sis.room.room')"
-                        :itemName="data.title || data.code"
-                        :confirm="() => roomStore.deleteRoom(data.id)"
-                    />
+                    <DeleteButtonPrompt :itemType="$t('sis.room.room')" :itemName="data.title || data.code"
+                        :confirm="() => roomStore.deleteRoom(data.id)" />
                 </template>
             </Column>
         </DataTable>
-        <Paginator
-            class="justify-self-end"
-            :currentPage="page"
-            :itemsPerPage="pageSize"
-            :totalItems="roomStore.rooms.length"
-            @page-change="onPageChange"
-        />
-        <AddRoomDialog
-            v-model:visible="addRoomDialogVisible"
-            v-model:editData="editedRoom"
-        />
+        <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
+            :totalItems="roomStore.rooms.length" @page-change="onPageChange" />
+        <AddRoomDialog v-model:visible="addRoomDialogVisible" v-model:editData="editedRoom" />
     </div>
 </template>
 <script setup>

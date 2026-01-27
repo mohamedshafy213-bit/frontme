@@ -10,6 +10,7 @@ import { importIcons } from "@/assets/icons/icons.js";
 import Tooltip from "primevue/tooltip";
 import Column from "primevue/column";
 import TreeSelect from "primevue/treeselect";
+import Aura from '@primeuix/themes/aura';
 import vueAwesomeSidebar from "vue-awesome-sidebar";
 import "vue-awesome-sidebar/dist/vue-awesome-sidebar.css";
 
@@ -26,6 +27,14 @@ importIcons(app);
 app.use(createPinia());
 app.use(router);
 app.use(PrimeVue, {
+    theme: {
+        preset: Aura,
+        options: {
+            prefix: 'p',
+            darkModeSelector: '.dark',
+            cssLayer: false
+        }
+    },
     unstyled: true,
 });
 app.use(ToastService);

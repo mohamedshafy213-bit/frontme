@@ -80,6 +80,8 @@ declare global {
   const toValue: typeof import('vue').toValue
   const triggerRef: typeof import('vue').triggerRef
   const unref: typeof import('vue').unref
+  const useABTest: typeof import('./src/utilities/useABTest.js').useABTest
+  const useABTestStore: typeof import('./src/stores/abTestStore.js').useABTestStore
   const useAttrs: typeof import('vue').useAttrs
   const useBaseStore: typeof import('./src/stores/baseStore.js').useBaseStore
   const useCssModule: typeof import('vue').useCssModule

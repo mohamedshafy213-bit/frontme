@@ -1,11 +1,7 @@
 <template>
-    <Tree
-        unstyled
-        :pt="theme"
-        :ptOptions="{
-            mergeProps: ptViewMerge
-        }"
-    >
+    <Tree v-bind="$props" unstyled :pt="theme" :ptOptions="{
+        mergeProps: ptViewMerge
+    }">
         <template #togglericon="{ expanded }">
             <ChevronDownIcon v-if="expanded" />
             <ChevronRightIcon v-else />
@@ -27,7 +23,7 @@ import Tree, { type TreePassThroughOptions, type TreeProps } from 'primevue/tree
 import { ref } from 'vue';
 import { ptViewMerge } from './utils';
 
-interface Props extends /* @vue-ignore */ TreeProps {}
+interface Props extends /* @vue-ignore */ TreeProps { }
 defineProps<Props>();
 
 const theme = ref<TreePassThroughOptions>({
