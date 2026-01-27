@@ -18,7 +18,7 @@
         <!-- Right Section -->
         <div class="right-section">
             <!-- Date Display -->
-            <div @click="navigateTo('/user/calendar')" class="date-display">
+            <div v-if="isFullScreen" @click="navigateTo('/user/calendar')" class="date-display">
                 <div class="icon-wrapper date-icon-wrapper">
                     <Calendar class="icon date-icon" />
                 </div>
@@ -26,7 +26,7 @@
             </div>
 
             <!-- Time Display -->
-            <div :class="[
+            <div v-if="isFullScreen" :class="[
                 'time-display',
                 currentLocale === 'ar' ? 'time-display-ar' : 'time-display-en',
             ]">
@@ -72,6 +72,7 @@ const breadcrumbs = [
 
 const currentDate = ref("");
 const currentTime = ref("");
+const isFullScreen = ref(false); // New state for full screen
 let timeInterval = null;
 
 // Get current locale for date/time formatting
@@ -80,17 +81,32 @@ const currentLocale = computed(() => getCurrentLocale());
 const updateDateTime = () => {
     const now = new Date();
     currentDate.value = formatDate(now, "dd MMM yyyy");
-    currentTime.value = formatTime(now, "hh:mm tt");
+    // Updated format to show hours, minutes, and seconds (24h)
+    currentTime.value = formatTime(now, "HH:mm:ss");
 };
+
+const checkFullScreen = () => {
+    isFullScreen.value = !!document.fullscreenElement || (window.innerWidth === screen.width && window.innerHeight === screen.height);
+};
+
 onMounted(() => {
     updateDateTime();
     timeInterval = setInterval(updateDateTime, 1000);
+
+    // Check initial state
+    checkFullScreen();
+    // Add event listener for full screen changes and window resizing (for F11)
+    document.addEventListener("fullscreenchange", checkFullScreen);
+    window.addEventListener("resize", checkFullScreen);
 });
 
 onUnmounted(() => {
     if (timeInterval) {
         clearInterval(timeInterval);
     }
+    // Clean up event listener
+    document.removeEventListener("fullscreenchange", checkFullScreen);
+    window.removeEventListener("resize", checkFullScreen);
 });
 </script>
 
