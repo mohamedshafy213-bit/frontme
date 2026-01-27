@@ -14,16 +14,6 @@
         icon="DoorOpen"
     >
         <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-1 w-full">
-                <label for="universityId">{{ t("sis.room.university") }}</label>
-                <SelectValid
-                    name="universityId"
-                    :options="roomStore.universities"
-                    optionLabel="name"
-                    optionValue="id"
-                    :placeholder="t('sis.room.selectUniversity')"
-                />
-            </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full">
                     <label for="code">{{ t("sis.room.code") }}</label>
@@ -107,7 +97,6 @@ const roomTypeOptions = computed(() => {
 });
 
 const schema = yup.object().shape({
-    universityId: yup.number().required(),
     code: yup.string().nullable().max(30),
     title: yup.string().nullable().max(100),
     building: yup.string().nullable().max(100),
@@ -132,7 +121,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
 const onSubmit = handleSubmit(
     (values) => {
         const payload = {
-            universityId: values.universityId,
+            universityId: 1,
             code: values.code || null,
             title: values.title || null,
             building: values.building || null,
@@ -157,10 +146,9 @@ const onSubmit = handleSubmit(
     }
 );
 
-watchEffect(() => {
-    if (visible.value && editData.value != null) {
+watch(visible, (newValue) => {
+    if (newValue && isEdit.value) {
         setValues({
-            universityId: editData.value.universityId,
             code: editData.value.code,
             title: editData.value.title,
             building: editData.value.building,
@@ -171,7 +159,7 @@ watchEffect(() => {
             hasComputer: editData.value.hasComputer,
             isActive: editData.value.isActive,
         });
-    } else if (visible.value) {
+    } else if (newValue) {
         resetForm();
     } else {
         editData.value = null;

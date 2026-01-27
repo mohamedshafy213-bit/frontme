@@ -14,17 +14,6 @@
         icon="CalendarCog"
     >
         <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-1 w-full">
-                <label for="universityId">{{ t("sis.academicYear.university") }}</label>
-                <SelectValid
-                    name="universityId"
-                    :options="academicYearStore.universities"
-                    :option-label="universityNameField"
-                    option-value="id"
-                    :option-value-label="universityNameField"
-                    :placeholder="t('sis.academicYear.selectUniversity')"
-                />
-            </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full">
                     <label for="title">{{ t("sis.academicYear.title") }}</label>
@@ -83,25 +72,20 @@
     </Dialog>
 </template>
 <script setup>
-import { watchEffect , ref, computed } from "vue";
+import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useForm } from "vee-validate";
 import { useAcademicYearStore } from "../../stores/academicYearStore";
 import * as yup from "yup";
 
 const academicYearStore = useAcademicYearStore();
-const { t, locale } = useI18n();
+const { t } = useI18n();
 
-// Dynamic option label based on current language
-const universityNameField = computed(() => {
-    return locale.value === 'ar' ? 'nameAr' : 'nameEn';
-});
 const visible = defineModel("addAcademicYearDialogVisible");
 const editData = defineModel("editData");
 const isEdit = ref(editData.value != null);
 
 const schema = yup.object().shape({
-    universityId: yup.number().required(),
     title: yup.string().required().min(1).max(100),
     shortName: yup.string().required().min(1).max(20),
     yearNumber: yup.number().required().min(0),
@@ -135,7 +119,7 @@ const onSubmit = handleSubmit(
         };
 
         const createDto = {
-            universityId: values.universityId,
+            universityId: 1,
             title: values.title,
             shortName: values.shortName,
             yearNumber: Number(values.yearNumber),
@@ -164,14 +148,8 @@ const onSubmit = handleSubmit(
 
 onMounted(() => {
     if (visible.value) {
-        // Ensure universities are loaded when dialog opens
-        if (academicYearStore.universities.length === 0) {
-            academicYearStore.getUniversities();
-        }
-        
         if (editData.value != null) {
             setValues({
-                universityId: editData.value.universityId,
                 title: editData.value.title,
                 shortName: editData.value.shortName,
                 yearNumber: editData.value.yearNumber,
