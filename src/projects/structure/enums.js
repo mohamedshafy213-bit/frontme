@@ -27,11 +27,15 @@ export const getPersonTypeOptions = () => {
     return [
         {
             value: PersonType.Employee,
-            label: t("structure.personTypeOptions.employee"),
+            label: t("enums.personType.employee"),
         },
         {
             value: PersonType.Student,
-            label: t("structure.personTypeOptions.student"),
+            label: t("enums.personType.student"),
+        },
+        {
+            value: PersonType.Instructor,
+            label: t("enums.personType.instructor"),
         },
     ];
 };

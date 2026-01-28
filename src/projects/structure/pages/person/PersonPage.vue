@@ -4,33 +4,43 @@
         <PersonTopSection v-model:search="search" v-model:viewType="viewType" v-model:personType="personTypeFilter"
             @add="navigateToAddPerson" />
 
-        <!-- Loading State -->
+        <!-- Loading State (Skeleton) -->
         <div v-if="personStore.loading"
-            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
-            <div class="flex flex-col gap-4 items-center">
-                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
-                <span class="ml-2 text-surface-600 dark:text-surface-400">{{
-                    $t("loading")
-                    }}</span>
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div v-for="i in 10" :key="i"
+                class="flex flex-col items-center p-5 bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm animate-pulse h-full">
+                <!-- Avatar Skeleton -->
+                <div class="w-24 h-24 rounded-full bg-surface-200 dark:bg-surface-700 mb-4"></div>
+                <!-- Name Skeleton -->
+                <div class="h-5 w-3/4 bg-surface-200 dark:bg-surface-700 rounded mb-2"></div>
+                <!-- Code Skeleton -->
+                <div class="h-4 w-1/2 bg-surface-200 dark:bg-surface-700 rounded mb-3"></div>
+                <!-- Badge Skeleton -->
+                <div class="h-6 w-1/3 bg-surface-200 dark:bg-surface-700 rounded mb-4"></div>
+                <!-- Phone Skeleton -->
+                <div class="mt-auto w-full pt-3 border-t border-surface-100 dark:border-surface-700">
+                    <div class="h-4 w-2/3 bg-surface-200 dark:bg-surface-700 rounded mx-auto"></div>
+                </div>
             </div>
         </div>
 
         <!-- Empty State -->
         <div v-else-if="peopleFiltered.length === 0"
-            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
-            <div class="flex flex-col gap-4 items-center">
-                <UserX class="w-10 h-10 text-surface-500" />
-                <h1 class="text-2xl font-bold dark:text-white">
-                    {{ $t("structure.person.noPeople") }}
-                </h1>
-                <p class="text-sm text-surface-500 dark:text-surface-400">
-                    {{ $t("structure.person.noPeopleDescription") }}
-                </p>
-                <Button class="mt-2" @click="navigateToAddPerson">
-                    <UserPlus class="w-4 h-4 me-2" />
-                    {{ $t("structure.person.addPerson") }}
-                </Button>
+            class="h-full grow flex flex-col items-center justify-center bg-surface-0 dark:bg-surface-900 rounded-2xl border border-dashed border-surface-300 dark:border-surface-700 p-12 text-center">
+            <div
+                class="w-20 h-20 bg-surface-100 dark:bg-surface-800 rounded-full flex items-center justify-center mb-4">
+                <UserX class="w-10 h-10 text-surface-400 dark:text-surface-500" />
             </div>
+            <h3 class="text-xl font-bold text-surface-900 dark:text-surface-100 mb-2">
+                {{ $t("structure.person.noPeople") }}
+            </h3>
+            <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-6">
+                {{ $t("structure.person.noPeopleDescription") }}
+            </p>
+            <Button @click="navigateToAddPerson" class="gap-2 shadow-sm">
+                <UserPlus class="w-4 h-4" />
+                {{ $t("structure.person.addPerson") }}
+            </Button>
         </div>
 
         <!-- Card View -->
@@ -45,20 +55,7 @@
             <Column field="code" :header="$t('structure.person.code')">
             </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
-            <Column field="personTypeName" :header="$t('structure.person.type')">
-                <template #body="{ data }">
-                    <span :class="[
-                        'px-2 py-1 rounded-md text-xs',
-                        data.personTypeId === 2 // Student
-                            ? 'text-blue-500 bg-blue-500/10'
-                            : data.personTypeId === 1 // Employee
-                                ? 'text-green-500 bg-green-500/10'
-                                : 'text-purple-500 bg-purple-500/10' // Instructor
-                    ]">
-                        {{ data.personTypeName }}
-                    </span>
-                </template>
-            </Column>
+
             <Column field="phone" :header="$t('structure.person.phone')"></Column>
             <Column field="genderName" :header="$t('structure.person.gender')"></Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
@@ -120,9 +117,8 @@ const peopleFiltered = computed(() => {
                 person.nationalId?.includes(searchLower)
             );
 
-            const matchesType = personTypeFilter.value ? person.personTypeId === personTypeFilter.value : true;
-
-            return matchesSearch && matchesType;
+            // const matchesType = personTypeFilter.value ? person.personTypeId === personTypeFilter.value : true;
+            return matchesSearch;
         })
         .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
 });
