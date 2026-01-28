@@ -23,11 +23,11 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("structure.person.personType") }}
                 </label>
-                <Select v-model="personTypeId" :options="personTypeOptions"
+                <Select v-model="personType" :options="personTypeOptions"
                     :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'" optionValue="value"
-                    :placeholder="$t('structure.person.personType')" :invalid="!!errors.personTypeId"
+                    :placeholder="$t('structure.person.personType')" :invalid="!!errors.personType"
                     @change="onTypeChange" />
-                <small class="text-red-500">{{ errors.personTypeId }}</small>
+                <small class="text-red-500">{{ errors.personType }}</small>
             </div>
 
             <!-- First Name -->
@@ -68,7 +68,7 @@
                 <div class="relative">
                     <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')"
                         :invalid="!!errors.nationalId || (isIdValid === false && nationalId && nationalId.length === 14)"
-                        dir="ltr" class="w-full" />
+                        dir="ltr" class="w-full" :disabled="isEdit" />
 
                     <!-- <div class="absolute inset-y-0 right-0 flex items-center pe-3 pointer-events-none z-10">
                         <i v-if="isCheckingId" class="pi pi-spin pi-spinner text-primary-500"></i>
@@ -124,9 +124,9 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("sis.students.phone") }}
                 </label>
-                <InputText v-model="phone" :placeholder="$t('sis.students.phone')" :invalid="!!errors.phone"
+                <InputText v-model="mobile" :placeholder="$t('sis.students.phone')" :invalid="!!errors.mobile"
                     dir="ltr" />
-                <small class="text-red-500">{{ errors.phone }}</small>
+                <small class="text-red-500">{{ errors.mobile }}</small>
             </div>
 
             <!-- Email -->
@@ -169,6 +169,10 @@ const props = defineProps({
         type: Object,
         default: () => ({}),
     },
+    isEdit: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const emit = defineEmits(["errors", "type-change"]);
@@ -189,7 +193,7 @@ const personTypeOptions = [
 
 // Validation Schema
 const schema = Yup.object({
-    personTypeId: Yup.number().required("نوع الشخص مطلوب"),
+    personType: Yup.number().required("نوع الشخص مطلوب"),
     firstName: Yup.string().required("الاسم الأول مطلوب").min(2, "الاسم يجب أن يكون على الأقل حرفين"),
     middleName: Yup.string().required("الاسم الأوسط مطلوب"),
     lastName: Yup.string().required("الاسم الأخير مطلوب"),
@@ -199,7 +203,7 @@ const schema = Yup.object({
     genderId: Yup.number().required("النوع مطلوب"),
     nationalityId: Yup.number().nullable(),
     birthDate: Yup.date().required("تاريخ الميلاد مطلوب").nullable(),
-    phone: Yup.string()
+    mobile: Yup.string()
         .required("رقم الهاتف مطلوب")
         .matches(/^(010|011|012|015)[0-9]{8}$/, "رقم الهاتف غير صحيح"),
     email: Yup.string().required("البريد الإلكتروني مطلوب").email("البريد الإلكتروني غير صحيح"),
@@ -212,17 +216,18 @@ const { handleSubmit, resetForm, errors, setValues, validate: formValidate } = u
 });
 
 // Form fields
-const { value: personTypeId } = useField("personTypeId");
+const { value: personType } = useField("personType");
 const { value: firstName } = useField("firstName");
 const { value: middleName } = useField("middleName");
 const { value: lastName } = useField("lastName");
 const { value: nationalId } = useField("nationalId");
 const { value: genderId } = useField("genderId");
 const { value: birthDate } = useField("birthDate");
-const { value: phone } = useField("phone");
+const { value: mobile } = useField("mobile");
 const { value: email } = useField("email");
 const { value: address } = useField("address");
 const { value: militaryRankId } = useField("militaryRankId");
+const { value: nationalityId } = useField("nationalityId");
 
 // National ID Check
 const isCheckingId = ref(false);
@@ -233,7 +238,7 @@ watch(nationalId, (newVal) => {
     isIdValid.value = null; // Reset validity
     if (debounceTimer) clearTimeout(debounceTimer);
 
-    if (!newVal || newVal.length !== 14) return;
+    if (!newVal || newVal.length !== 14 || props.isEdit) return;
 
     debounceTimer = setTimeout(async () => {
         isCheckingId.value = true;
@@ -268,18 +273,19 @@ watch(errors, () => {
 watch(() => props.student, (newStudent) => {
     if (newStudent && Object.keys(newStudent).length > 0) {
         setValues({
-            personTypeId: newStudent.personTypeId,
+            personType: newStudent.personType,
             firstName: newStudent.firstName,
             middleName: newStudent.middleName,
             lastName: newStudent.lastName,
             nationalId: newStudent.nationalId,
-            genderId: newStudent.genderId,
+            genderId: newStudent.gender || newStudent.genderId,
             nationalityId: newStudent.nationalityId,
-            phone: newStudent.phone,
+            mobile: newStudent.mobile,
             email: newStudent.email,
             militaryRankId: newStudent.militaryRankId,
         });
-        birthDate.value = newStudent.birthDate ? new Date(newStudent.birthDate) : null;
+        const bDate = newStudent.birthdate || newStudent.birthDate;
+        birthDate.value = bDate ? new Date(bDate) : null;
         religionId.value = newStudent.religionId;
         bloodTypeId.value = newStudent.bloodTypeId;
         maritalStatusId.value = newStudent.maritalStatusId;
@@ -290,7 +296,7 @@ watch(() => props.student, (newStudent) => {
 }, { immediate: true, deep: true });
 
 const onTypeChange = () => {
-    emit("type-change", personTypeId.value);
+    emit("type-change", personType.value);
 };
 
 // File upload
@@ -318,7 +324,7 @@ const validate = async () => {
 // Get form data
 const getData = () => {
     return {
-        personTypeId: personTypeId.value,
+        personType: personType.value,
         firstName: firstName.value,
         middleName: middleName.value,
         lastName: lastName.value,
@@ -334,7 +340,7 @@ const getData = () => {
         religionId: religionId.value,
         bloodTypeId: bloodTypeId.value,
         maritalStatusId: maritalStatusId.value,
-        phone: phone.value,
+        mobile: mobile.value,
         email: email.value,
         governorateId: governorateId.value,
         governorateName: personStore.governorates.find(g => g.id === governorateId.value)?.name,

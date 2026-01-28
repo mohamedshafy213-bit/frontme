@@ -156,17 +156,9 @@ export const usePersonStore = defineStore("person", {
         async getPersonById(id) {
             this.loading = true;
             try {
-                // Should be apiGet(`/Person/${id}`) but Swagger only shows DELETE /Person/{id} ? 
-                // Wait, typically GET /Person/{id} exists. 
-                // The implementation plan note said: "Confirmed /Person/{id} only supports DELETE. Will implement client-side lookup".
-                // So we stick to finding in `people` list or fetching all.
-                
-                let person = this.people.find(p => p.id === id);
-                if (!person) {
-                     await this.getPeople();
-                     person = this.people.find(p => p.id === id);
-                }
-                this.person = person;
+                // Correctly call the API to get person by ID
+                const response = await apiGet(`/Person/${id}`);
+                this.person = response.data.singleObject; // Assuming response.data contains the person object directly or wrapped
                 return this.person;
             } catch (error) {
                 console.error("Error fetching person:", error);
@@ -180,7 +172,6 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 // Map to PersonCreateDto
-                // Require: firstName, middleName, lastName (split nameAr?), gender, personType, universityId
                 // Require: firstName, middleName, lastName, gender, personType, universityId
                 const payload = {
                     ...personData,
@@ -196,8 +187,9 @@ export const usePersonStore = defineStore("person", {
                 // Using generic apiPost
                 const response = await apiPost("/Person", payload);
                 if(response) {
-                     // Update local state
-                     this.people.push(response); 
+                     // Update local state is complex with pagination, better to refresh invalidating cache or similar.
+                     // But strictly speaking:
+                     this.people.push(response.data || response); 
                      this.totalCount++;
                 }
                 return response;

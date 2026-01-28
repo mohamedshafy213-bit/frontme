@@ -77,9 +77,9 @@
                 <div class="bg-surface-50 dark:bg-surface-950 flex-1 overflow-y-auto p-4">
                     <TabPanels class="bg-transparent! p-0! h-full">
                         <TabPanel value="personal" class="bg-transparent! p-0!">
-                            <PersonalDataTab ref="personalDataRef" :student="personData"
+                            <PersonalDataTab ref="personalDataRef" :student="personData" :isEdit="isEditMode"
                                 @errors="(count) => (tabErrors.personal = count)"
-                                @type-change="(type) => (personData.personTypeId = type)" />
+                                @type-change="(type) => (personData.personType = type)" />
                         </TabPanel>
                         <TabPanel value="academic" v-if="isStudent" class="bg-transparent! p-0!">
                             <AcademicDataTab ref="academicDataRef" :student="personData"
@@ -122,21 +122,21 @@ const isEditMode = computed(() => !!route.params.personId);
 // In create mode, we need to know the type being created. 
 // Maybe we can infer from a route query param or default to hiding them, or assume user selects type in PersonalDataTab.
 // Actually, `PersonalDataTab` typically has the Type selection if it's new, or we show all tabs.
-// Let's assume PersonalDataTab has a `personTypeId` field.
+// Let's assume PersonalDataTab has a `personType` field.
 const isStudent = computed(() => {
     // If we have data, check its type
-    if (personData.value.personTypeId === PersonType.Student) return true;
+    if (personData.value.personType === PersonType.Student) return true;
     // If not, maybe we can resort to checking the PersonalDataTab's current form value if consistent?
     // For now, let's keep it simple: if data says generic, show all? No, if Student, show.
     // If creating, we might want to watch the type change in PersonalDataTab.
     // However, simplest is to react to personData updates.
-    return personData.value.personTypeId === PersonType.Student;
+    return personData.value.personType === PersonType.Student;
 });
 
 // Watch for changes in child component data if we can
 // Alternatively, we can pass personData as v-model or rely on it being an object reference that gets updated (which is risky if one-way flow).
 // In the original, `:student="studentData"` was passed.
-// `PersonalDataTab` likely binds to `student.personTypeId`.
+// `PersonalDataTab` likely binds to `student.personType`.
 
 const tabErrors = ref({
     personal: 0,
@@ -223,7 +223,7 @@ const savePerson = async () => {
                 life: 3000,
             });
         }
-        router.push("/hierarchy");
+        router.push("/hierarchy/person");
     } catch (error) {
         toast.add({
             severity: "error",
@@ -299,18 +299,18 @@ onMounted(async () => {
         }
     } else if (route.query.type) {
         // Initialize with type from query param
-        personData.value = { personTypeId: parseInt(route.query.type) };
+        personData.value = { personType: parseInt(route.query.type) };
     }
 });
 
 // Update person data when PersonalDataTab updates it (if we implement a proper event there)
 // But typically, we can react to changes in the subcomponent if we pass a reactive object.
 // The subcomponents `getData()` approach means they might hold their own state. 
-// If we want dynamic tabs, `PersonalDataTab` should emit changes to `personTypeId`.
+// If we want dynamic tabs, `PersonalDataTab` should emit changes to `personType`.
 
-watch(() => personalDataRef.value?.getData()?.personTypeId, (newType) => {
+watch(() => personalDataRef.value?.getData()?.personType, (newType) => {
     if (newType) {
-        personData.value.personTypeId = newType;
+        personData.value.personType = newType;
     }
 });
 </script>
