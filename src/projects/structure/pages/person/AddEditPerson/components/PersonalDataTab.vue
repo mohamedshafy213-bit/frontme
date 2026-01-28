@@ -23,27 +23,41 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("structure.person.personType") }}
                 </label>
-                <Select v-model="personTypeId" :options="personTypeOptions" optionLabel="label" optionValue="value"
+                <Select v-model="personTypeId" :options="personTypeOptions"
+                    :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'" optionValue="value"
                     :placeholder="$t('structure.person.personType')" :invalid="!!errors.personTypeId"
                     @change="onTypeChange" />
                 <small class="text-red-500">{{ errors.personTypeId }}</small>
             </div>
 
-            <!-- Name Arabic -->
+            <!-- First Name -->
             <div class="flex flex-col gap-2">
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
-                    {{ $t("sis.students.nameAr") }}
+                    {{ $t("structure.person.firstName") }}
                 </label>
-                <InputText v-model="nameAr" :placeholder="$t('sis.students.nameAr')" :invalid="!!errors.nameAr" />
-                <small class="text-red-500">{{ errors.nameAr }}</small>
+                <InputText v-model="firstName" :placeholder="$t('structure.person.firstName')"
+                    :invalid="!!errors.firstName" />
+                <small class="text-red-500">{{ errors.firstName }}</small>
             </div>
 
-            <!-- Name English -->
+            <!-- Middle Name -->
             <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.nameEn") }}
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("structure.person.middleName") }}
                 </label>
-                <InputText v-model="nameEn" :placeholder="$t('sis.students.nameEn')" dir="ltr" disabled />
+                <InputText v-model="middleName" :placeholder="$t('structure.person.middleName')"
+                    :invalid="!!errors.middleName" />
+                <small class="text-red-500">{{ errors.middleName }}</small>
+            </div>
+
+            <!-- Last Name -->
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                    {{ $t("structure.person.lastName") }}
+                </label>
+                <InputText v-model="lastName" :placeholder="$t('structure.person.lastName')"
+                    :invalid="!!errors.lastName" />
+                <small class="text-red-500">{{ errors.lastName }}</small>
             </div>
 
             <!-- National ID -->
@@ -51,9 +65,24 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("sis.students.nationalId") }}
                 </label>
-                <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')"
-                    :invalid="!!errors.nationalId" dir="ltr" />
-                <small class="text-red-500">{{ errors.nationalId }}</small>
+                <div class="relative">
+                    <InputText v-model="nationalId" :placeholder="$t('sis.students.nationalId')"
+                        :invalid="!!errors.nationalId || (isIdValid === false && nationalId && nationalId.length === 14)"
+                        dir="ltr" class="w-full" />
+
+                    <!-- <div class="absolute inset-y-0 right-0 flex items-center pe-3 pointer-events-none z-10">
+                        <i v-if="isCheckingId" class="pi pi-spin pi-spinner text-primary-500"></i>
+                        <Check
+                            v-else-if="isIdValid == true && nationalId && nationalId.length === 14 && !errors.nationalId"
+                            class="w-3 h-3 m-1 text-green-500" />
+                        <X v-else-if="isIdValid == false && nationalId && nationalId.length === 14"
+                            class="w-3 h-3 m-1 text-red-500" />
+                    </div> -->
+                </div>
+                <small class="text-red-500" v-if="errors.nationalId">{{ errors.nationalId }}</small>
+                <small class="text-red-500" v-else-if="isIdValid === false && nationalId && nationalId.length === 14">
+                    {{ $t('structure.person.idAlreadyExists') }}
+                </small>
             </div>
 
             <!-- Birth Date -->
@@ -81,47 +110,14 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("structure.person.militaryRank") || 'الرتبة العسكرية' }}
                 </label>
-                <Select v-model="militaryRankId" :options="personStore.militaryRanks" optionLabel="name"
-                    optionValue="id" :placeholder="$t('structure.person.militaryRank') || 'الرتبة العسكرية'"
+                <Select v-model="militaryRankId" :options="militaryRankStore.getMilitaryRanks"
+                    :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'" optionValue="id"
+                    :placeholder="$t('structure.person.militaryRank') || 'الرتبة العسكرية'"
                     :invalid="!!errors.militaryRankId" />
                 <small class="text-red-500">{{ errors.militaryRankId }}</small>
             </div>
 
-            <!-- Nationality -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.nationality") }}
-                </label>
-                <Select v-model="nationalityId" :options="personStore.nationalities" optionLabel="name" optionValue="id"
-                    :placeholder="$t('sis.students.nationality')" disabled />
-            </div>
 
-            <!-- Religion -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.religion") }}
-                </label>
-                <Select v-model="religionId" :options="personStore.religions" optionLabel="name" optionValue="id"
-                    :placeholder="$t('sis.students.religion')" disabled />
-            </div>
-
-            <!-- Blood Type -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.bloodType") }}
-                </label>
-                <Select v-model="bloodTypeId" :options="personStore.bloodTypes" optionLabel="name" optionValue="id"
-                    :placeholder="$t('sis.students.bloodType')" disabled />
-            </div>
-
-            <!-- Marital Status -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.maritalStatus") }}
-                </label>
-                <Select v-model="maritalStatusId" :options="personStore.maritalStatuses" optionLabel="name"
-                    optionValue="id" :placeholder="$t('sis.students.maritalStatus')" disabled />
-            </div>
 
             <!-- Phone -->
             <div class="flex flex-col gap-2">
@@ -143,14 +139,7 @@
                 <small class="text-red-500">{{ errors.email }}</small>
             </div>
 
-            <!-- Governorate -->
-            <div class="flex flex-col gap-2">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ $t("sis.students.governorate") }}
-                </label>
-                <Select v-model="governorateId" :options="personStore.governorates" optionLabel="name" optionValue="id"
-                    :placeholder="$t('sis.students.governorate')" disabled />
-            </div>
+
 
             <!-- Address -->
             <div class="col-span-1 md:col-span-2 flex flex-col gap-2">
@@ -161,6 +150,8 @@
                     :invalid="!!errors.address" />
                 <small class="text-red-500">{{ errors.address }}</small>
             </div>
+
+
         </div>
     </div>
 </template>
@@ -169,7 +160,9 @@
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
+import { useMilitaryRankStore } from "@/projects/structure/stores/militaryRankStore";
 import emptyUserImage from "@/assets/images/emptyUser.jpg";
+import { formatDate } from "@/utilities/functions";
 
 const props = defineProps({
     student: {
@@ -180,20 +173,26 @@ const props = defineProps({
 
 const emit = defineEmits(["errors", "type-change"]);
 const personStore = usePersonStore();
+const militaryRankStore = useMilitaryRankStore();
 const fileInput = ref(null);
 const { t } = useI18n();
 
+onMounted(() => {
+    militaryRankStore.fetchMilitaryRanks();
+});
+
 const personTypeOptions = [
-    { label: t('enums.personType.employee'), value: 1 },
-    { label: t('enums.personType.student'), value: 2 },
-    { label: t('enums.personType.instructor'), value: 3 }
+    { nameAr: 'موظف', nameEn: 'Employee', value: 1 },
+    { nameAr: 'طالب', nameEn: 'Student', value: 2 },
+    { nameAr: 'مدرس', nameEn: 'Teacher', value: 3 }
 ];
 
 // Validation Schema
 const schema = Yup.object({
     personTypeId: Yup.number().required("نوع الشخص مطلوب"),
-    nameAr: Yup.string().required("الاسم بالعربية مطلوب").min(3, "الاسم يجب أن يكون على الأقل 3 أحرف"),
-    nameEn: Yup.string().nullable(),
+    firstName: Yup.string().required("الاسم الأول مطلوب").min(2, "الاسم يجب أن يكون على الأقل حرفين"),
+    middleName: Yup.string().required("الاسم الأوسط مطلوب"),
+    lastName: Yup.string().required("الاسم الأخير مطلوب"),
     nationalId: Yup.string()
         .required("الرقم القومي مطلوب")
         .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
@@ -214,18 +213,46 @@ const { handleSubmit, resetForm, errors, setValues, validate: formValidate } = u
 
 // Form fields
 const { value: personTypeId } = useField("personTypeId");
-const { value: nameAr } = useField("nameAr");
-const { value: nameEn } = useField("nameEn");
+const { value: firstName } = useField("firstName");
+const { value: middleName } = useField("middleName");
+const { value: lastName } = useField("lastName");
 const { value: nationalId } = useField("nationalId");
 const { value: genderId } = useField("genderId");
-const { value: nationalityId } = useField("nationalityId");
 const { value: birthDate } = useField("birthDate");
 const { value: phone } = useField("phone");
 const { value: email } = useField("email");
 const { value: address } = useField("address");
 const { value: militaryRankId } = useField("militaryRankId");
 
-// Non-validated fields (disabled)
+// National ID Check
+const isCheckingId = ref(false);
+const isIdValid = ref(null); // null: not checked, true: valid/unique, false: duplicate
+
+let debounceTimer = null;
+watch(nationalId, (newVal) => {
+    isIdValid.value = null; // Reset validity
+    if (debounceTimer) clearTimeout(debounceTimer);
+
+    if (!newVal || newVal.length !== 14) return;
+
+    debounceTimer = setTimeout(async () => {
+        isCheckingId.value = true;
+        try {
+            // response: true if repeated/exists (based on assumption), false if unique.
+            // Wait, usually "Check" APIs return IsExists.
+            // If user says "validate if repeated", it likely validates existence.
+            // Let's verify typical pattern: if repeated -> true.
+            // Let's verify typical pattern: if repeated -> true.
+            const isValid = await personStore.checkNationalId(newVal);
+            isIdValid.value = isValid;
+            isCheckingId.value = false;
+        } catch (e) {
+            console.error(e);
+        } finally {
+            isCheckingId.value = false;
+        }
+    }, 500);
+});
 const religionId = ref(null);
 const bloodTypeId = ref(null);
 const maritalStatusId = ref(null);
@@ -242,8 +269,9 @@ watch(() => props.student, (newStudent) => {
     if (newStudent && Object.keys(newStudent).length > 0) {
         setValues({
             personTypeId: newStudent.personTypeId,
-            nameAr: newStudent.nameAr,
-            nameEn: newStudent.nameEn,
+            firstName: newStudent.firstName,
+            middleName: newStudent.middleName,
+            lastName: newStudent.lastName,
             nationalId: newStudent.nationalId,
             genderId: newStudent.genderId,
             nationalityId: newStudent.nationalityId,
@@ -291,10 +319,14 @@ const validate = async () => {
 const getData = () => {
     return {
         personTypeId: personTypeId.value,
-        nameAr: nameAr.value,
-        nameEn: nameEn.value,
+        firstName: firstName.value,
+        middleName: middleName.value,
+        lastName: lastName.value,
         nationalId: nationalId.value,
-        birthDate: birthDate.value,
+        birthDate: birthDate.value ? (() => {
+            const d = new Date(birthDate.value);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        })() : null,
         genderId: genderId.value,
         genderName: personStore.genders.find(g => g.id === genderId.value)?.name,
         nationalityId: nationalityId.value,

@@ -1,40 +1,42 @@
 <template>
-    <div class="flex flex-wrap gap-3 items-center justify-between">
+    <div
+        class="flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-between bg-surface-0 dark:bg-surface-900 p-4 rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm">
         <!-- Search Field -->
-        <div class="flex-1 min-w-64 max-w-md">
-            <SearchField v-model="searchModel" :placeholder="$t('structure.person.searchPlaceholder')" />
+        <div class="w-full sm:flex-1 sm:max-w-md">
+            <SearchField v-model="searchModel" :placeholder="$t('structure.person.searchPlaceholder')" class="w-full" />
         </div>
 
-        <!-- Type Filter -->
-        <div class="w-48">
-            <Select v-model="personTypeModel" :options="personTypeOptions" optionLabel="label" optionValue="value"
-                :placeholder="$t('structure.person.filterByType')" showClear />
-        </div>
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <!-- Type Filter -->
+            <div class="w-full sm:w-48">
+                <Select v-model="personTypeModel" :options="personTypeOptions" optionLabel="label" optionValue="value"
+                    :placeholder="$t('structure.person.filterByType')" showClear class="w-full" />
+            </div>
 
-        <!-- Actions -->
-        <div class="flex items-center gap-2">
             <!-- View Toggle -->
-            <div class="flex items-center bg-surface-100 dark:bg-surface-800 rounded-lg p-1">
+            <div
+                class="flex items-center bg-surface-100 dark:bg-surface-800 rounded-lg p-1 border border-surface-200 dark:border-surface-700">
                 <Button variant="text" :class="[
-                    'p-2!',
+                    'p-2! h-9 w-9 rounded-md transition-all',
                     viewType === 'card'
-                        ? 'bg-surface-0 dark:bg-surface-700 shadow-sm'
-                        : '',
+                        ? 'bg-white dark:bg-surface-600 shadow-sm text-primary-600 dark:text-primary-400'
+                        : 'text-surface-500 hover:text-surface-700 dark:hover:text-surface-300',
                 ]" @click="$emit('update:viewType', 'card')" v-tooltip.top="$t('structure.person.cardView')">
                     <LayoutGrid class="w-4 h-4" />
                 </Button>
                 <Button variant="text" :class="[
-                    'p-2!',
+                    'p-2! h-9 w-9 rounded-md transition-all',
                     viewType === 'grid'
-                        ? 'bg-surface-0 dark:bg-surface-700 shadow-sm'
-                        : '',
+                        ? 'bg-white dark:bg-surface-600 shadow-sm text-primary-600 dark:text-primary-400'
+                        : 'text-surface-500 hover:text-surface-700 dark:hover:text-surface-300',
                 ]" @click="$emit('update:viewType', 'grid')" v-tooltip.top="$t('structure.person.gridView')">
                     <List class="w-4 h-4" />
                 </Button>
             </div>
 
             <!-- Add Button -->
-            <Button class="p-2! text-sm gap-2" @click="$emit('add')" aria-label="Add Person">
+            <Button class="p-2! px-4! h-10 gap-2 shadow-sm whitespace-nowrap" @click="$emit('add')"
+                aria-label="Add Person">
                 <UserPlus class="w-4 h-4" />
                 <span class="font-semibold hidden sm:inline">
                     {{ $t("structure.person.addPerson") }}

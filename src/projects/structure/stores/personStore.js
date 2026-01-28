@@ -112,20 +112,36 @@ export const usePersonStore = defineStore("person", {
             this.pageSize = pageSize;
             try {
                 // Construct query parameters
-                // Note: The Swagger definition for GET /Person doesn't show pagination params explicitly in the summary view, 
-                // but standard pattern implies them or text filtering. 
-                // Assuming standard filters for now based on typical backend patterns or as provided in context
-                // If Swagger GET /Person is simple list, we get all and filter client side or backend needs params.
-                // Re-checking swagger: GET /Person response 200 OK. No params shown in summary. 
-                // But usually there are. Let's try standard query.
-                
+                // Using standard query params if applicable, or adapt as needed
                 const response = await apiGet("/Person"); 
-                // Assuming response is the list or paged result. 
-                // If generic API structure is used, it might be response.data or response.items.
-                
-                if (response) {
-                     this.people = response.data.objects; // Adjust based on actual API response structure
-                     this.totalCount = response.data.objects.count; // Or response.totalCount
+                if (response.data.objects) {
+                     // Map the API objects to the structure expected by the UI
+                     const mappedPeople = response.data.objects.map(p => {
+                        // Construct full name
+                        const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
+                        
+                        // Map gender
+                        const genderObj = this.genders.find(g => g.id === p.gender);
+                        const genderName = genderObj ? genderObj.name : (p.gender === 1 ? "ذكر" : "أنثى");
+
+                        return {
+                            ...p,
+                            nameAr: fullName, // Use constructed name for nameAr
+                            nameEn: fullName, // Fallback for English name
+                            phone: p.mobile,
+                            genderName: genderName,
+                            code: p.nationalId, // Map nationalId to code for compatibility or use nationalId directly
+                            // Infer personType if possible, or leave null
+                            personTypeName: "", // Missing from API
+                            departmentName: "", // Missing from API
+                        };
+                     });
+
+                     this.people = mappedPeople;
+                     this.totalCount = mappedPeople.length; // Or response.totalCount if available separately
+                } else {
+                    this.people = [];
+                    this.totalCount = 0;
                 }
                 
                 return this.people;
@@ -165,13 +181,13 @@ export const usePersonStore = defineStore("person", {
             try {
                 // Map to PersonCreateDto
                 // Require: firstName, middleName, lastName (split nameAr?), gender, personType, universityId
-                const nameParts = personData.nameAr ? personData.nameAr.split(" ") : ["", "", ""];
+                // Require: firstName, middleName, lastName, gender, personType, universityId
                 const payload = {
                     ...personData,
                     universityId: 2,
-                     firstName: nameParts[0] || "",
-                     middleName: nameParts.slice(1, -1).join(" ") || "",
-                     lastName: nameParts[nameParts.length - 1] || "",
+                     firstName: personData.firstName || "",
+                     middleName: personData.middleName || "",
+                     lastName: personData.lastName || "",
                      // Ensure int32 for IDs
                      personType: personData.personTypeId,
                      gender: personData.genderId, // Schema says Gender ref enum, likely int
@@ -196,15 +212,13 @@ export const usePersonStore = defineStore("person", {
         async updatePerson(personData) {
             this.loading = true;
             try {
-                 const nameParts = personData.nameAr ? personData.nameAr.split(" ") : ["", "", ""];
-                 
                  const payload = {
                     id: personData.id,
                     universityId: 2, // Included just in case, though UpdateDto might not need it if not updatable
                     ...personData,
-                    firstName: nameParts[0] || "",
-                    middleName: nameParts.slice(1, -1).join(" ") || "",
-                    lastName: nameParts[nameParts.length - 1] || "",
+                    firstName: personData.firstName || "",
+                    middleName: personData.middleName || "",
+                    lastName: personData.lastName || "",
                     gender: personData.genderId,
                  };
                  
@@ -239,6 +253,20 @@ export const usePersonStore = defineStore("person", {
         // Set view type
         setViewType(type) {
             this.viewType = type;
+        },
+
+        // Check National ID
+        async checkNationalId(nationalId) {
+             try {
+                const response = await apiGet(`/Person/CheckNationalId/${nationalId}`);
+                if ( response.data.singleObject) {
+                    return false;
+                }
+                return true; 
+             } catch (error) {
+                console.error("Error checking national ID", error);
+                return false; 
+             }
         },
     },
 });

@@ -4,29 +4,31 @@
             class="card h-full w-full bg-surface-0 dark:bg-surface-900 shadow rounded-xl flex flex-col overflow-hidden">
             <!-- Header -->
             <div
-                class="flex items-center justify-between p-4 border-b border-surface-200 dark:border-surface-700 shrink-0">
+                class="flex items-center justify-between p-3 border-b border-surface-200 dark:border-surface-700 shrink-0">
                 <div class="flex items-center gap-3">
-                    <Button variant="text" class="p-2!" @click="router.push('/hierarchy')" v-tooltip.top="$t('back')">
-                        <ArrowRight class="w-5 h-5" />
+                    <Button variant="text" class="p-2!" @click="router.push('/hierarchy/person')"
+                        v-tooltip.top="$t('structure.person.back')">
+                        <ArrowRight v-if="locale === 'ar'" class="w-5 h-5" />
+                        <ArrowLeft v-else class="w-5 h-5" />
                     </Button>
-                    <h1 class="text-2xl font-bold dark:text-white">
+                    <h1 class="text-lg font-bold dark:text-white">
                         {{ isEditMode ? $t("structure.person.editPerson") : $t("structure.person.addPerson") }}
                     </h1>
                 </div>
                 <div class="flex items-center gap-2">
                     <SecondaryButton v-if="!isEditMode" @click="saveAndAddNew">
-                        <Plus class="w-4 h-4 me-2" />
+                        <Plus class="w-4 h-4 me-1" />
                         {{ $t("structure.person.saveAndAddNew") }}
                     </SecondaryButton>
                     <Button @click="savePerson">
-                        <Save class="w-4 h-4 me-2" />
+                        <Save class="w-4 h-4 me-1" />
                         {{ $t("structure.person.savePerson") }}
                     </Button>
                 </div>
             </div>
 
             <!-- Tabs -->
-            <Tabs :value="activeTab" class="flex flex-col flex-1 overflow-hidden">
+            <Tabs :value="activeTab" class="flex flex-col flex-1 overflow-hidden" scrollable="false">
                 <div class="px-4 pt-2 bg-surface-0 dark:bg-surface-900 shrink-0">
                     <TabList>
                         <Tab value="personal" @click="activeTab = 'personal'">
@@ -105,6 +107,7 @@ import GuardianDataTab from "./components/GuardianDataTab.vue";
 import AdditionalDataTab from "./components/AdditionalDataTab.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
+const { locale } = useI18n();
 
 const router = useRouter();
 const route = useRoute();
