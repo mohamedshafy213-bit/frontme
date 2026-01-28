@@ -97,8 +97,8 @@
 
 
 
-//import { useBaseStore } from "../stores/baseStore";
-//const baseStore = useBaseStore();
+import { useBaseStore } from "../stores/baseStore";
+const baseStore = useBaseStore();
 const monthNamesAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthShortEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -120,12 +120,12 @@ const getEffectiveLocale = () => {
     return numberLocale;
 };
 
-export const formatDate = (date, formatStringInput = null) => {
+export const formatDate = (date, formatStringInput = null, localeInput = null) => {
     if (!date) return '';
     const d = new Date(date);
-    const locale = getEffectiveLocale();
-    let formatString = "dd/MM/yyyy";
-    //let formatString = formatStringInput || baseStore.entityConfiguration?.dateFormat || "dd/MM/yyyy";
+    const locale = localeInput || getEffectiveLocale();
+    //let formatString = "dd/MM/yyyy";
+    let formatString = formatStringInput || baseStore.entityConfiguration?.dateFormat || "dd/MM/yyyy";
 
     if(locale === "ar" && !formatString.includes(' ')) {
         formatString = formatString.split('').reverse().join('');
@@ -153,6 +153,7 @@ export const formatDate = (date, formatStringInput = null) => {
         result = toArabicNumerals(result);
         result = result.replace(/,/g, '،'); 
     }   
+    console.log("formatDate result", result);
     return result;
 };
 export const formatTime = (date, formatStringInput = null) => {
@@ -160,8 +161,8 @@ export const formatTime = (date, formatStringInput = null) => {
     
     const d = new Date(date);
     const locale = getEffectiveLocale();
-    const formatString = "HH:mm:ss";
-   // const formatString = formatStringInput || baseStore.entityConfiguration?.timeFormat || "HH:mm:ss";
+    //const formatString = "HH:mm:ss";
+    const formatString = formatStringInput || baseStore.entityConfiguration?.timeFormat || "HH:mm:ss";
 
     const hours24 = d.getHours();
     const hours12 = hours24 % 12 || 12;

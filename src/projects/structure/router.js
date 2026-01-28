@@ -19,5 +19,6 @@ const routes = [
         name: "person-edit",
         component: () => import("./pages/person/AddEditPerson/Index.vue"),
     },
+
 ];
 export default routes;

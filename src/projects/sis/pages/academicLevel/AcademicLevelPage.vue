@@ -1,0 +1,163 @@
+<template>
+    <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
+        <div class="flex gap-2 items-center">
+            <SearchField v-model="search" />
+        </div>
+        <div class="flex gap-4 h-full">
+            <!-- Academic Levels Tree -->
+            <Tree
+                v-model:expandedKeys="expandedKeys"
+                v-model:selectionKeys="selectionKeys"
+                :value="filteredLevels"
+                @node-select="onNodeSelect"
+                @node-unselect="onNodeUnselect"
+                selectionMode="single"
+                class="min-w-80 h-full"
+                :loading="academicLevelStore.loading"
+            >
+                <template #default="slotProps">
+                    <div class="flex items-center gap-2">
+                        <GraduationCap class="w-5 h-5" />
+                        <span class="font-semibold">
+                            {{ slotProps.node.label }}
+                        </span>
+                    </div>
+                </template>
+            </Tree>
+
+            <!-- Iterations Table Section -->
+            <div
+                v-if="academicLevelStore.selectedLevel"
+                class="flex flex-col gap-4 h-full w-full"
+            >
+                <!-- Level Header -->
+                <div
+                    class="flex gap-2 items-center justify-between w-full rounded-2xl bg-surface-0 dark:bg-surface-900 py-2 px-4"
+                >
+                    <div class="flex flex-col">
+                        <div class="flex gap-2 items-center">
+                            <GraduationCap class="w-6 h-6 text-black dark:text-white" />
+                            <span class="text-2xl font-bold dark:text-white">
+                                {{ academicLevelStore.selectedLevel.label }}
+                            </span>
+                        </div>
+                        <span
+                            v-if="academicLevelStore.selectedLevel.data?.description"
+                            class="text-sm text-surface-400 dark:text-surface-400"
+                        >
+                            {{ academicLevelStore.selectedLevel.data?.description }}
+                        </span>
+                    </div>
+
+                    <div class="flex gap-2 items-center">
+                        <div
+                            class="flex items-center gap-2 bg-surface-100 dark:bg-surface-800 rounded-lg p-2 text-surface-800 dark:text-surface-200"
+                        >
+                            <Layers class="w-5 h-5" />
+                            <span class="font-semibold">
+                                {{ academicLevelStore.iterations.length }}
+                                {{ $t("sis.academicLevel.iterations") }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iterations Table Component -->
+                <IterationsTable
+                    :iterations="academicLevelStore.iterations"
+                    :loading="academicLevelStore.iterationsLoading"
+                    @view-details="openIterationDetails"
+                />
+            </div>
+
+            <!-- No Selection State -->
+            <div
+                v-else
+                class="h-full flex-grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
+            >
+                <div class="flex flex-col gap-4 items-center">
+                    <OctagonX class="w-10 h-10 text-surface-500" />
+                    <h1 class="text-2xl font-bold dark:text-white">
+                        {{ $t("sis.academicLevel.noLevelSelected") }}
+                    </h1>
+                    <p class="text-sm text-surface-500 dark:text-surface-400">
+                        {{ $t("sis.academicLevel.pleaseSelectLevel") }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Iteration Details Dialog -->
+        <IterationDetailsDialog
+            v-model:visible="iterationDetailsDialogVisible"
+            :iteration="selectedIteration"
+        />
+    </div>
+</template>
+
+<script setup>
+import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
+import IterationsTable from "./IterationsTable.vue";
+import IterationDetailsDialog from "./IterationDetailsDialog.vue";
+
+const academicLevelStore = useAcademicLevelStore();
+
+const search = ref("");
+const selectionKeys = ref(null);
+const expandedKeys = ref(null);
+const iterationDetailsDialogVisible = ref(false);
+const selectedIteration = ref(null);
+
+// Filter levels based on search
+const filteredLevels = computed(() => {
+    const searchTerm = search.value.toLowerCase().trim();
+    if (!searchTerm) {
+        return academicLevelStore.academicLevels;
+    }
+
+    const filterNodes = (nodes) => {
+        return nodes
+            .map((node) => {
+                const matchesSearch = node.label.toLowerCase().includes(searchTerm);
+                const filteredChildren = node.children ? filterNodes(node.children) : [];
+
+                if (matchesSearch || filteredChildren.length > 0) {
+                    return {
+                        ...node,
+                        children: filteredChildren,
+                    };
+                }
+                return null;
+            })
+            .filter(Boolean);
+    };
+
+    return filterNodes(academicLevelStore.academicLevels);
+});
+
+const onNodeSelect = (event) => {
+    academicLevelStore.selectLevel(event);
+    expandedKeys.value = {
+        ...expandedKeys.value,
+        [event.key]: true,
+    };
+};
+
+const onNodeUnselect = () => {
+    academicLevelStore.clearSelection();
+};
+
+const openIterationDetails = (iteration) => {
+    selectedIteration.value = iteration;
+    iterationDetailsDialogVisible.value = true;
+};
+
+onMounted(() => {
+    academicLevelStore.getAcademicLevels();
+});
+
+onUnmounted(() => {
+    academicLevelStore.$dispose();
+});
+</script>
+

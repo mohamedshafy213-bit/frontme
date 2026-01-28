@@ -44,15 +44,14 @@
         <DataTable v-else class="w-full h-full" :value="academicYearsFiltered">
             <Column field="title" :header="$t('sis.academicYear.title')"></Column>
             <Column field="shortName" :header="$t('sis.academicYear.shortName')"></Column>
-            <Column field="yearNumber" :header="$t('sis.academicYear.yearNumber')"></Column>
             <Column field="startDate" :header="$t('sis.academicYear.startDate')">
                 <template #body="{ data }">
-                    {{ formatDate(data.startDate) }}
+                    {{ data.startDate }}
                 </template>
             </Column>
             <Column field="endDate" :header="$t('sis.academicYear.endDate')">
                 <template #body="{ data }">
-                    {{ formatDate(data.endDate) }}
+                    {{ data.endDate }}
                 </template>
             </Column>
             <Column field="isCurrent" :header="$t('sis.academicYear.isCurrent')">
@@ -74,18 +73,16 @@
             <Column
                 field="actions"
                 :header="$t('actions')"
-                headerClass="w-32"
-                bodyClass="w-32 !p-0 !px-3"
+                headerClass="w-36"
+                bodyClass="w-36 !p-0 !px-3"
             >
                 <template #body="{ data }">
                     <Button
-                        variant="text"
-                        class="p-1! text-surface-600 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400"
-                        @click="openCalendarDialog(data)"
-                        v-tooltip.top="$t('sis.academicCalendar.configureCalendar')"
-                    >
-                        <Calendar class="w-4 h-4" />
-                    </Button>
+                    @click="openCalendarDialog(data)"
+        class="bg-transparent rounded-full! w-9 h-9 p-1! border-none hover:bg-orange-500/10! hover:dark:bg-orange-500/20!"
+    >
+        <Calendar class="w-4 h-4 text-orange-500!" />
+    </Button>
                     <EditButton @click="editAcademicYear(data)" />
                     <DeleteButtonPrompt
                         :itemType="$t('sis.academicYear.academicYear')"

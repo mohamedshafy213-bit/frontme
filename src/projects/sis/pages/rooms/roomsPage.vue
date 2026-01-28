@@ -30,28 +30,13 @@
             <Column field="building" :header="$t('sis.room.building')"></Column>
             <Column field="floor" :header="$t('sis.room.floor')"></Column>
             <Column field="capacity" :header="$t('sis.room.capacity')"></Column>
-            <Column field="roomType" :header="$t('sis.room.roomType')">
+            <Column field="isActive" :header="$t('sis.room.isActive')">
                 <template #body="{ data }">
-                    {{ roomStore.getRoomTypeName(data.roomType, locale) }}
-                </template>
-            </Column>
-            <Column field="hasProjector" :header="$t('sis.room.hasProjector')">
-                <template #body="{ data }">
-                    <span v-if="data.hasProjector" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
-                        {{ $t("yes") }}
+                    <span v-if="data.isActive" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
+                        {{ $t("active") }}
                     </span>
                     <span v-else class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md">
-                        {{ $t("no") }}
-                    </span>
-                </template>
-            </Column>
-            <Column field="hasComputer" :header="$t('sis.room.hasComputer')">
-                <template #body="{ data }">
-                    <span v-if="data.hasComputer" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
-                        {{ $t("yes") }}
-                    </span>
-                    <span v-else class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md">
-                        {{ $t("no") }}
+                        {{ $t("inactive") }}
                     </span>
                 </template>
             </Column>
@@ -69,11 +54,9 @@
     </div>
 </template>
 <script setup>
-import { useI18n } from "vue-i18n";
 import AddRoomDialog from "./addRoom.vue";
 import { useRoomStore } from "@/projects/sis/stores/roomStore";
 
-const { locale } = useI18n();
 const roomStore = useRoomStore();
 const addRoomDialogVisible = ref(false);
 
@@ -106,7 +89,6 @@ const editRoom = (data) => {
 
 onMounted(() => {
     roomStore.getRooms();
-    roomStore.getUniversities();
 });
 
 onUnmounted(() => {

@@ -30,6 +30,8 @@ declare module 'vue' {
     FileUploadValid: typeof import('./src/components/validationFields/FileUploadValid.vue')['default']
     Footer: typeof import('./src/components/Footer.vue')['default']
     I18nSwitch: typeof import('./src/components/I18nSwitch.vue')['default']
+    InputNumber: typeof import('./src/volt/InputNumber.vue')['default']
+    InputNumberValid: typeof import('./src/components/validationFields/InputNumberValid.vue')['default']
     InputOtp: typeof import('./src/volt/InputOtp.vue')['default']
     InputText: typeof import('./src/volt/InputText.vue')['default']
     InputTextValid: typeof import('./src/components/validationFields/InputTextValid.vue')['default']

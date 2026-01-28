@@ -3,7 +3,6 @@ import { defineStore } from "pinia";
 export const useGradeScaleStore = defineStore("gradeScale", {
     state: () => ({
         gradeScales: [],
-        universities: [],
         academicYears: [],
         loading: false,
     }),
@@ -11,8 +10,8 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         async getGradeScales() {
             this.loading = true;
             try {
-                const response = await apiGet("/GradeScale");
-                this.gradeScales = response.data.data || response.data || [];
+                const response = await apiGet("/sis_api/GradeScale");
+                this.gradeScales = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching grade scales:", error);
                 throw error;
@@ -22,7 +21,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async getGradeScale(id) {
             try {
-                const response = await apiGet(`/GradeScale/${id}`);
+                const response = await apiGet(`/sis_api/GradeScale/${id}`);
                 return response.data;
             } catch (error) {
                 console.error("Error fetching grade scale:", error);
@@ -31,7 +30,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async createGradeScale(gradeScale) {
             try {
-                const response = await apiPost("/GradeScale", gradeScale);
+                const response = await apiPost("/sis_api/GradeScale", gradeScale);
                 await this.getGradeScales();
                 return response.data;
             } catch (error) {
@@ -41,7 +40,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async updateGradeScale(gradeScale) {
             try {
-                const response = await apiPut("/GradeScale", gradeScale);
+                const response = await apiPut("/sis_api/GradeScale", gradeScale);
                 await this.getGradeScales();
                 return response.data;
             } catch (error) {
@@ -51,7 +50,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async deleteGradeScale(id, softDelete = true) {
             try {
-                const response = await apiDelete(`/GradeScale/${id}?softDelete=${softDelete}`);
+                const response = await apiDelete(`/sis_api/GradeScale/${id}`);
                 await this.getGradeScales();
                 return response.data;
             } catch (error) {
@@ -62,7 +61,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         // GradeScaleItem CRUD operations
         async getGradeScaleItems(gradeScaleId) {
             try {
-                const response = await apiGet(`/GradeScaleItem/ByGradeScale/${gradeScaleId}`);
+                const response = await apiGet(`/sis_api/GradeScaleItem/ByGradeScale/${gradeScaleId}`);
                 return response.data.data || response.data || [];
             } catch (error) {
                 console.error("Error fetching grade scale items:", error);
@@ -71,7 +70,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async createGradeScaleItem(gradeScaleItem) {
             try {
-                const response = await apiPost("/GradeScaleItem", gradeScaleItem);
+                const response = await apiPost("/sis_api/GradeScaleItem", gradeScaleItem);
                 return response.data;
             } catch (error) {
                 console.error("Error creating grade scale item:", error);
@@ -80,7 +79,7 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async updateGradeScaleItem(gradeScaleItem) {
             try {
-                const response = await apiPut("/GradeScaleItem", gradeScaleItem);
+                const response = await apiPut("/sis_api/GradeScaleItem", gradeScaleItem);
                 return response.data;
             } catch (error) {
                 console.error("Error updating grade scale item:", error);
@@ -89,33 +88,23 @@ export const useGradeScaleStore = defineStore("gradeScale", {
         },
         async deleteGradeScaleItem(id, softDelete = true) {
             try {
-                const response = await apiDelete(`/GradeScaleItem/${id}?softDelete=${softDelete}`);
+                const response = await apiDelete(`/sis_api/GradeScaleItem/${id}`);
                 return response.data;
             } catch (error) {
                 console.error("Error deleting grade scale item:", error);
                 throw error;
             }
         },
-        // Fetch dropdown data
-        async getUniversities() {
-            try {
-                const response = await apiGet("/University");
-                this.universities = response.data.data || response.data || [];
-            } catch (error) {
-                console.error("Error fetching universities:", error);
-            }
-        },
         async getAcademicYears() {
             try {
-                const response = await apiGet("/AcadmicYear");
-                this.academicYears = response.data.data || response.data || [];
+                const response = await apiGet("/sis_api/AcademicYear");
+                this.academicYears = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching academic years:", error);
             }
         },
         async fetchDropdownData() {
             await Promise.all([
-                this.getUniversities(),
                 this.getAcademicYears(),
             ]);
         },

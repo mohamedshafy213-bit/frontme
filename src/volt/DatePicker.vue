@@ -225,7 +225,7 @@ const theme = ref({
         focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary
         hover:bg-surface-100 hover:text-surface-800 dark:hover:bg-surface-800 dark:hover:text-surface-0
         p-selected:bg-primary p-selected:text-primary-contrast`,
-  timePicker: `flex items-center justify-center border-t border-surface-200 dark:border-surface-700 p-0 gap-2
+  timePicker: `flex rtl:flex-row-reverse items-center justify-center border-t border-surface-200 dark:border-surface-700 p-0 gap-2
         not-p-time-only:pt-2 not-p-time-only:pb-0 not-p-time-only:px-0`,
   hourPicker: `flex items-center flex-col gap-1`,
   hour: `text-base`,

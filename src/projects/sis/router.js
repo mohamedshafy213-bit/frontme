@@ -10,6 +10,11 @@ const routes = [
         component: () => import("./pages/academicYears/academicYearsPage.vue"),
     },
     {
+        path: "academic-levels",
+        name: "Academic Levels",
+        component: () => import("./pages/academicLevel/AcademicLevelPage.vue"),
+    },
+    {
         path: "grade-scales",
         name: "Grade Scales",
         component: () => import("./pages/gradeScales/gradeScalesPage.vue"),
@@ -30,20 +35,30 @@ const routes = [
         component: () => import("./pages/sections/sectionsPage.vue"),
     },
     {
-        path: "students",
-        name: "Students",
-        component: () => import("./pages/students/studentsPage.vue"),
+        path: "periods",
+        name: "Periods",
+        component: () => import("./pages/periods/periodsPage.vue"),
     },
     {
-        path: "students/add",
-        name: "Add Student",
-        component: () => import("./pages/students/AddEditStudent/Index.vue"),
+        path: "course-categories",
+        name: "Course Categories",
+        component: () => import("./pages/courseCategories/courseCategoriesPage.vue"),
     },
-    {
-        path: "students/edit/:studentId",
-        name: "Edit Student",
-        component: () => import("./pages/students/AddEditStudent/Index.vue"),
-    },
+    // {
+    //     path: "students",
+    //     name: "Students",
+    //     component: () => import("./pages/students/studentsPage.vue"),
+    // },
+    // {
+    //     path: "students/add",
+    //     name: "Add Student",
+    //     component: () => import("./pages/students/AddEditStudent/Index.vue"),
+    // },
+    // {
+    //     path: "students/edit/:studentId",
+    //     name: "Edit Student",
+    //     component: () => import("./pages/students/AddEditStudent/Index.vue"),
+    // },
     // Add more SIS routes here
 ];
 
