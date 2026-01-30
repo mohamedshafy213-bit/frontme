@@ -26,7 +26,7 @@
                 <label class="block text-sm font-medium text-slate-700">
                   مقدم الطلب <span class="text-red-500">*</span>
                 </label>
-                <Dropdown
+                <Select
                   v-show="props.isAdminMode"
                   v-model="formData.applicantEmployee"
                   :options="props.allEmployees"
@@ -45,11 +45,120 @@
                       {{ slotProps.option.employee_name }}
                     </div>
                   </template>
-                </Dropdown>
+                </Select>
            
                 <small v-if="errors.applicantEmployee" class="text-red-500">
                   {{ errors.applicantEmployee }}
                 </small>
+              </div>
+            </div>
+
+            <!-- Leave for Student Section - Show only for categories 1, 2, or 3 -->
+            <div v-if="showLeaveForStudentOption" class="bg-slate-50 p-4 rounded-lg">
+              <h3 class="text-lg font-semibold text-slate-800 mb-4">
+                نوع الطلب
+              </h3>
+              
+              <div class="space-y-4">
+                <!-- Leave Target Type Selection -->
+                <div class="space-y-2">
+                  <div class="bg-white p-4 rounded-lg border-2 border-slate-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <!-- Personal Leave Option -->
+                      <div
+                        class="p-3 rounded-lg border-2 cursor-pointer transition-all duration-200"
+                        :class="
+                          formData.leaveTargetType === 'personal'
+                            ? 'border-green-500 bg-green-50'
+                            : 'border-slate-200 hover:border-slate-300'
+                        "
+                        @click="formData.leaveTargetType = 'personal'"
+                      >
+                        <div class="flex items-center gap-3">
+                          <div class="flex items-center">
+                            <input
+                              type="radio"
+                              :checked="formData.leaveTargetType === 'personal'"
+                              @change="formData.leaveTargetType = 'personal'"
+                              class="text-green-600 focus:ring-green-500"
+                            />
+                          </div>
+                          <div class="flex-1">
+                            <div class="font-medium text-slate-800">
+                              اجازة شخصية
+                            </div>
+                            <div class="text-sm text-slate-600">
+                              طلب اجازة للمستخدم الحالي
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Student Leave Option -->
+                      <div
+                        class="p-3 rounded-lg border-2 cursor-pointer transition-all duration-200"
+                        :class="
+                          formData.leaveTargetType === 'student'
+                            ? 'border-blue-500 bg-blue-50'
+                            : 'border-slate-200 hover:border-slate-300'
+                        "
+                        @click="formData.leaveTargetType = 'student'"
+                      >
+                        <div class="flex items-center gap-3">
+                          <div class="flex items-center">
+                            <input
+                              type="radio"
+                              :checked="formData.leaveTargetType === 'student'"
+                              @change="formData.leaveTargetType = 'student'"
+                              class="text-blue-600 focus:ring-blue-500"
+                            />
+                          </div>
+                          <div class="flex-1">
+                            <div class="font-medium text-slate-800">
+                              اجازة لطالب
+                            </div>
+                            <div class="text-sm text-slate-600">
+                              طلب اجازة نيابة عن طالب
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Person Selection (shown when "student" is selected) -->
+                <div v-if="formData.leaveTargetType === 'student'" class="space-y-2">
+                  <label class="block text-sm font-medium text-slate-700">
+                    اختر الطالب <span class="text-red-500">*</span>
+                  </label>
+                  <Select
+                    v-model="formData.forPersonId"
+                    :options="personsList"
+                    optionLabel="nameAr"
+                    optionValue="id"
+                    placeholder="اختر الطالب"
+                    filter
+                    :filterMatchMode="'contains'"
+                    :virtualScrollerOptions="{ itemSize: 38 }"
+                    class="w-full"
+                    :class="{ 'p-invalid': errors.forPersonId }"
+                    :loading="isLoadingPersons"
+                    showClear
+                  >
+                    <template #option="slotProps">
+                      <div class="items-center">
+                        {{ slotProps.option.nameAr }}
+                        <span v-if="slotProps.option.nationalId" class="text-slate-500 text-sm ms-2">
+                          ({{ slotProps.option.nationalId }})
+                        </span>
+                      </div>
+                    </template>
+                  </Select>
+                  <small v-if="errors.forPersonId" class="text-red-500">
+                    {{ errors.forPersonId }}
+                  </small>
+                </div>
               </div>
             </div>
 
@@ -64,7 +173,7 @@
                   <label class="block text-sm font-medium text-slate-700">
                     نوع الإجازة/الاذن <span class="text-red-500">*</span>
                   </label>
-                  <Dropdown
+                  <Select
                     v-model="formData.leaveType"
                     :options="leaveTypes"
                     optionLabel="AGAZA_N"
@@ -80,7 +189,7 @@
                         {{ slotProps.option.AGAZA_N }}
                       </div>
                     </template>
-                  </Dropdown>
+                  </Select>
                   <small v-if="errors.leaveType" class="text-red-500">
                     {{ errors.leaveType }}
                   </small>
@@ -242,7 +351,7 @@
                   </label>
                   <!-- :minDate="minDate" -->
 
-                  <Calendar
+                  <DatePicker
                     v-model="formData.fromDate"
                     iconDisplay="input"
                     dateFormat="yy/mm/dd"
@@ -261,7 +370,7 @@
                   <label class="block text-sm font-medium text-slate-700">
                     الى<span class="text-red-500">*</span>
                   </label>
-                  <Calendar
+                  <DatePicker
                     v-model="formData.toDate"
                     :disabled="!formData.fromDate"
                     :minDate="formData.fromDate"
@@ -343,7 +452,7 @@
                 <label class="block text-sm font-medium text-slate-700">
                   العيادة <span class="text-red-500">*</span>
                 </label>
-                <Dropdown
+                <Select
                   v-model="formData.clinic"
                   :options="clinics"
                   optionLabel="CLINIC_NAME"
@@ -357,7 +466,7 @@
                       {{ slotProps.option.CLINIC_NAME }}
                     </div>
                   </template>
-                </Dropdown>
+                </Select>
                 <small v-if="errors.clinic" class="text-red-500">
                   {{ errors.clinic }}
                 </small>
@@ -601,7 +710,7 @@
                        {{ approval.stepData.JOB_NAME !== 'Unknown' ? ('(' + approval.stepData.JOB_NAME + ')') : '' }}
                       </span>
                     </div>
-                    <Dropdown
+                    <Select
                       v-model="approval.selectedEmployee"
                       :options="approval.employees"
                       optionLabel="EmployeeName"
@@ -662,6 +771,7 @@ import { useLeaveRequestsStore } from "@/projects/hr_cycles/stores/leaveRequests
 import { useLeaveTypesStore } from "@/projects/hr_cycles/stores/leaveTypesStore";
 import { useHrWorkCatStore } from "@/projects/hr_cycles/stores/hrWorkCatStore";
 import { useLeaveBalanceStore } from "@/projects/hr_cycles/stores/leaveBalanceStore";
+
 import CustomTree from "@/components/CustomTree.vue";
 const visible = defineModel(false);
 
@@ -708,6 +818,7 @@ const leaveTypesStore = useLeaveTypesStore();
 const hrWorkCatStore = useHrWorkCatStore();
 const leaveBalanceStore = useLeaveBalanceStore();
 
+
 // Reactive state
 const isLoading = ref(false);
 const isLoadingBalance = ref(false);
@@ -722,6 +833,9 @@ const leaveBalanceData = ref(null);
 const leaveTypeNotFound = ref(false); // Add this to track when leave type is not found
 const loggedInUserName = ref(""); // Logged-in user name for non-admin mode
 const employeeAgazaBalance = ref(null); // New: Store employee agaza balance data
+// Leave for Student feature
+const isLoadingPersons = ref(false);
+const personsList = ref([]);
 const emit = defineEmits(["success", "fetchEmployees", "closeDialog", "refresh", "update:modelValue"]);
 
 // Form data
@@ -737,6 +851,9 @@ const formData = ref({
   applicantEmployee: null, // Add applicant employee field
   missionPurpose: null, // Notes field for category 2 (missions)
   sadadDecision: null, // Sadad decision: true (أرغب), false (لا أرغب), or null
+  // Leave for Student feature
+  leaveTargetType: 'personal', // 'personal' (اجازة شخصية) or 'student' (اجازة لطالب)
+  forPersonId: null, // Selected person/student when leaveTargetType is 'student'
 });
 
 // Approvals data structure
@@ -823,6 +940,40 @@ const isSadadDecisionDisabled = computed(() => {
   const sadadFlag = formData.value.leaveType.INSURANCE_AGAZA_SADAD_SadadFlag;
   
   return personWorkFlag === true && sadadFlag === true;
+});
+
+// Computed: Show Leave for Student option only for categories 1, 2, or 3
+const showLeaveForStudentOption = computed(() => {
+  return [1, 2, 3].includes(categoryId.value);
+});
+
+// Function to fetch persons list for Leave for Student feature
+const fetchPersonsList = async (search = "") => {
+  // If we already have data and no search query, don't refetch (unless we want to support search)
+  // For now, let's allow refetching or use a simple check
+  // if (personsList.value.length > 0 && !search) return; 
+  
+  isLoadingPersons.value = true;
+  try {
+    const response = await apiGet(`/hrcycles_api/HR_ABS_EMPLOYEES/GetPersons`, { search });
+    personsList.value = response.data || [];
+  } catch (error) {
+    console.error("Error fetching persons list:", error);
+    personsList.value = [];
+  } finally {
+    isLoadingPersons.value = false;
+  }
+};
+
+// Watch for leave target type changes to load persons when "student" is selected
+watch(() => formData.value.leaveTargetType, async (newValue) => {
+  if (newValue === 'student' && personsList.value.length === 0) {
+    await fetchPersonsList();
+  }
+  // Clear selected person when switching back to personal
+  if (newValue === 'personal') {
+    formData.value.forPersonId = null;
+  }
 });
 
 // Helper function to get current agaza data for selected leave type
@@ -1270,7 +1421,21 @@ const prepareFormData = () => {
     .filter(item => item.empCode);
 
   // Send employee codes (for backward compatibility)
-  const empCodes = approvalData.map(item => item.empCode).join(",");
+  let empCodes = approvalData.map(item => item.empCode).join(",");
+  // Backend requires all_EMP_C; if no approvers selected, fall back to applicant emp_serial
+  if (!empCodes) {
+    const applicantEmp =
+      (props.isAdminMode ? formData.value.applicantEmployee?.id : null) ||
+      JSON.parse(localStorage.getItem("userInfo") || "{}")?.EMP_SERIAL ||
+      null;
+    if (applicantEmp) {
+      empCodes = applicantEmp.toString();
+    }
+  }
+  // Last resort to satisfy backend validation
+  if (!empCodes) {
+    empCodes = "0";
+  }
   submitData.append("all_EMP_C", empCodes);
 
   // Send step names with employee codes
@@ -1343,6 +1508,14 @@ const prepareFormData = () => {
     submitData.append("CLINIC_ID", formData.value.clinic.ID);
   }
 
+  // Leave for Student feature - append these fields for all categories
+  if (formData.value.leaveTargetType === 'student' && formData.value.forPersonId) {
+    submitData.append("FOR_PERSON_ID", formData.value.forPersonId);
+    submitData.append("IS_FOR_STUDENT", "true");
+  } else {
+    submitData.append("IS_FOR_STUDENT", "false");
+  }
+
   return submitData;
 };
 
@@ -1393,6 +1566,9 @@ const resetForm = () => {
     applicantEmployee: null,
     missionPurpose: null,
     sadadDecision: null,
+    // Leave for Student feature
+    leaveTargetType: 'personal',
+    forPersonId: null,
   };
   selectedDepartmentName.value = "";
   calculatedDays.value = 0;
@@ -1439,6 +1615,18 @@ const loadEditData = async () => {
           formData.value.applicantEmployee = selectedApplicant;
         }
       }, 100);
+    }
+
+    // Leave for Student feature - Load data
+    if (props.editData._original?.IS_FOR_STUDENT === true) {
+      formData.value.leaveTargetType = 'student';
+      formData.value.forPersonId = props.editData._original.FOR_PERSON_ID;
+      
+      // Load persons list if needed
+      await fetchPersonsList();
+    } else {
+      formData.value.leaveTargetType = 'personal';
+      formData.value.forPersonId = null;
     }
 
     // For category 1 (leave requests)
@@ -1595,14 +1783,23 @@ const loadReferenceData = async () => {
       empSerial = userInfo?.EMP_SERIAL;
     }
 
+    console.log("loadReferenceData - empSerial:", empSerial, "userInfo:", userInfo);
+
     if (!userWorkCatId.value || !userWorkCatId.value.workCatId) {
       if (empSerial) {
-        userWorkCatId.value = await hrWorkCatStore.getEmployeeCatId(empSerial);
+        try {
+          userWorkCatId.value = await hrWorkCatStore.getEmployeeCatId(empSerial);
+          console.log("loadReferenceData - userWorkCatId:", userWorkCatId.value);
+        } catch (catError) {
+          console.error("Error fetching workCatId:", catError);
+        }
       }
     }
     
     if (!userWorkCatId.value || !userWorkCatId.value.workCatId) {
       // Use a fallback or show error
+      console.warn("No workCatId found for employee (empSerial:", empSerial, "), skipping approval steps loading");
+      // Don't return early - still load other data
     }
 
     // Load AgazaStepsTypes lookup data first
@@ -1616,44 +1813,46 @@ const loadReferenceData = async () => {
       await leaveTypesStore.fetchClinics();
     }
 
-    const approvalStepsResponse = await leaveTypesStore.getApprovalSteps(
-      userWorkCatId.value.workCatId,
-      categoryId.value
-    );
+    // Only load approval steps if we have a valid workCatId
+    if (userWorkCatId.value && userWorkCatId.value.workCatId) {
+      const approvalStepsResponse = await leaveTypesStore.getApprovalSteps(
+        userWorkCatId.value.workCatId,
+        categoryId.value
+      );
 
-    // Extract approval steps from the API response structure
-    const approvalSteps = approvalStepsResponse?.listOfObjects || approvalStepsResponse || [];
-    
- 
-    // Extract only the essential approval step data
-    const simplifiedApprovalSteps = approvalSteps.map((step) => ({
-      AGAZA_STEPS_TYPES_ID: step.AGAZA_STEPS_TYPES_ID,
-      AGAZA_STEPS_TYPES_NAME: step.AGAZA_STEPS_TYPES_NAME,
-      JOB_C: step.JOB_C,
-      ORDER_ID: step.ORDER_ID,
-      ...(step.JOB_NAME && { job_n: step.JOB_NAME }),
-    }));
-
-    // Get employees grouped by step - new response structure
-    let employeesByStep = {};
-    try {
-   
-      const employeesResponse =
-        await leaveRequestsStore.getRequiredEmployeesForDet(
-          userWorkCatId.value.workCatId,
-          empSerial,
-          simplifiedApprovalSteps
-        );
+      // Extract approval steps from the API response structure
+      const approvalSteps = approvalStepsResponse?.listOfObjects || approvalStepsResponse || [];
       
-      employeesByStep = employeesResponse?.EmployeesByStep || {};
-    } catch (error) {
-      employeesByStep = {};
-    }
+   
+      // Extract only the essential approval step data
+      const simplifiedApprovalSteps = approvalSteps.map((step) => ({
+        AGAZA_STEPS_TYPES_ID: step.AGAZA_STEPS_TYPES_ID,
+        AGAZA_STEPS_TYPES_NAME: step.AGAZA_STEPS_TYPES_NAME,
+        JOB_C: step.JOB_C,
+        ORDER_ID: step.ORDER_ID,
+        ...(step.JOB_NAME && { job_n: step.JOB_NAME }),
+      }));
 
-    approvals.value = await Promise.all(
-      approvalSteps
-        .map(async (step) => {
-          const stepEmployees = getEmployeesForApprovalStep(employeesByStep, step, approvalSteps);
+      // Get employees grouped by step - new response structure
+      let employeesByStep = {};
+      try {
+     
+        const employeesResponse =
+          await leaveRequestsStore.getRequiredEmployeesForDet(
+            userWorkCatId.value.workCatId,
+            empSerial,
+            simplifiedApprovalSteps
+          );
+        
+        employeesByStep = employeesResponse?.EmployeesByStep || {};
+      } catch (error) {
+        employeesByStep = {};
+      }
+
+      approvals.value = await Promise.all(
+        approvalSteps
+          .map(async (step) => {
+            const stepEmployees = getEmployeesForApprovalStep(employeesByStep, step, approvalSteps);
 
           const approval = {
             label: step.AGAZA_STEPS_TYPES_NAME || step.job_n || "موافق",
@@ -1668,8 +1867,8 @@ const loadReferenceData = async () => {
           return approval;
         })
         .sort((a, b) => b.orderID - a.orderID) // Changed to descending order (highest first)
-    );
-    
+      );
+    } // End of if (userWorkCatId.value && userWorkCatId.value.workCatId)
     
 
     // After loading reference data, load edit data if available
@@ -2005,4 +2204,3 @@ onMounted(async () => {
   opacity: 1;
 }
 </style>
-

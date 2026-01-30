@@ -108,7 +108,7 @@
         v-model="showdeleteDialog"
         :itemType="$t('sec.pages.page')"
         :itemName="itemName"
-        @confirm="confirmDelete"
+        :confirm="confirmDelete"
     >
     </DeleteDialog>
 

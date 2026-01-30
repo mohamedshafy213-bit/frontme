@@ -288,6 +288,24 @@ export const useHrWorkCatStore = defineStore("hrWorkCatStore", {
             }
         },
 
+        async getEmployeeCatId(empSerial) {
+            this.loading = true;
+            this.error = null;
+            
+            try {
+                const response = await apiGet(
+                    `${BASE_URL}/HrWorkCycleEmployee/GetWorkCatByEmp/${empSerial}`
+                );
+                return response.data;
+            } catch (error) {
+                this.error = error.message || "Error getting work category ID";
+                console.error("Error getting work category ID:", error);
+                throw error;
+            } finally {
+                this.loading = false;
+            }
+        },
+
         async GetAllWorkCatEmps() {
             this.loading = true;
             this.error = null;

@@ -170,7 +170,7 @@
     v-model="deleteDialogVisible"
     :message="'هل تريد الحذف؟'" 
     :itemName="deletePersonName || 'غير محدد'"
-    @confirm="confirmDelete"
+    :confirm="confirmDelete"
     @closeDialog="deleteDialogVisible = false"
   />
 

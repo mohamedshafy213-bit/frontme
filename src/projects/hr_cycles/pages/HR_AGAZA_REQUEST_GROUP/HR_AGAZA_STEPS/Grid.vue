@@ -341,7 +341,7 @@
   <DeleteDialog
     v-model="deleteDialogVisible"
     v-if="deleteDialogVisible"
-    @confirm="confirmDelete"
+    :confirm="confirmDelete"
     :itemName="getDeleteItemName()"
     :itemType="'خطوة التصديق'"
     @closeDialog="deleteDialogVisible = false"

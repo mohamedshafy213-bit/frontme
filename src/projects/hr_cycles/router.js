@@ -63,5 +63,15 @@ const routes = [
             title: "أرصدة الإجازات",
         },
     },
+    // Punish Data (Discipline Management)
+    {
+        path: "punish-data",
+        name: "punish-data",
+        component: () => import("./pages/punishData/grid.vue"),
+        meta: {
+            title: "بيانات العقوبات",
+        },
+    },
+
 ];
 export default routes;

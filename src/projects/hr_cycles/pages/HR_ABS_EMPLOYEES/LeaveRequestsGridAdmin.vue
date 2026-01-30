@@ -224,6 +224,48 @@
                 </div>
               </template>
             </Column>
+
+            <!-- Request Type (Personal / Student) -->
+            <Column
+              field="isForStudent"
+              header="النوع"
+              :sortable="true"
+              class="min-w-[120px]"
+            >
+              <template #body="slotProps">
+                <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-1 rounded bg-purple-100 text-purple-700 text-xs font-medium">
+                    <i class="pi pi-user mr-1 text-xs"></i>
+                    طالب
+                  </span>
+                </div>
+                <div v-else class="flex items-center gap-2 text-xs text-slate-500">
+                  <span class="inline-flex items-center px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs font-medium">
+                    شخصي
+                  </span>
+                </div>
+              </template>
+            </Column>
+
+            <!-- Student Name Column -->
+            <Column
+              field="studentName"
+              header="اسم الطالب"
+              :sortable="true"
+              class="min-w-[150px]"
+            >
+              <template #body="slotProps">
+                <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
+                  <i class="pi pi-user text-blue-500"></i>
+                  <span class="text-slate-700 font-medium">
+                    {{ slotProps.data.studentName || '---' }}
+                  </span>
+                </div>
+                <div v-else class="text-slate-400 text-sm">
+                  -
+                </div>
+              </template>
+            </Column>
    <!-- Clinic Column (only for categoryId == 3) -->
    <Column
               v-if="categoryId == 3"
@@ -436,7 +478,7 @@
   <DeleteDialog
     v-model="isDeleteDialogVisible"
     v-if="isDeleteDialogVisible"
-    @confirm="confirmDelete"
+    :confirm="confirmDelete"
     :itemName="itemToDelete?.leaveTypeName || 'غير محدد'"
     :itemType="getRequestType()"
     @closeDialog="closeDeleteDialog"
@@ -623,6 +665,10 @@ const normalizedData = computed(() => {
       employeeName: employeeName, // Look up from allEmployees array
       isSpecial: item.IS_SPECIAL || false,
       timeNow: item.TIME_NOW, // Use server's TIME_NOW directly from backend
+      // Leave for Student feature
+      isForStudent: item.IS_FOR_STUDENT,
+      forPersonId: item.FOR_PERSON_ID,
+      studentName: item.StudentName,
       // Keep original data for compatibility
       _original: item
     };

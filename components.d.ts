@@ -11,6 +11,10 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Accordion: typeof import('primevue/accordion')['default']
+    AccordionTab: typeof import('primevue/accordiontab')['default']
+    AutoComplete: typeof import('primevue/autocomplete')['default']
+    Badge: typeof import('primevue/badge')['default']
     BlockingRecordsDialog: typeof import('./src/components/BlockingRecordsDialog.vue')['default']
     Button: typeof import('./src/volt/Button.vue')['default']
     Calendar: typeof import('primevue/calendar')['default']
@@ -35,6 +39,7 @@ declare module 'vue' {
     FileUpload: typeof import('./src/volt/FileUpload.vue')['default']
     FileUploadValid: typeof import('./src/components/validationFields/FileUploadValid.vue')['default']
     I18nSwitch: typeof import('./src/components/I18nSwitch.vue')['default']
+    IconField: typeof import('primevue/iconfield')['default']
     InputNumber: typeof import('./src/volt/InputNumber.vue')['default']
     InputNumberValid: typeof import('./src/components/validationFields/InputNumberValid.vue')['default']
     InputOtp: typeof import('./src/volt/InputOtp.vue')['default']
@@ -64,6 +69,7 @@ declare module 'vue' {
     TabPanel: typeof import('./src/volt/TabPanel.vue')['default']
     TabPanels: typeof import('./src/volt/TabPanels.vue')['default']
     Tabs: typeof import('./src/volt/Tabs.vue')['default']
+    Tag: typeof import('primevue/tag')['default']
     Textarea: typeof import('./src/volt/Textarea.vue')['default']
     TextareaValid: typeof import('./src/components/validationFields/TextareaValid.vue')['default']
     ThemeSwitch: typeof import('./src/components/themeSwitch.vue')['default']
