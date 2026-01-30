@@ -7,6 +7,10 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         iterations: [],
         loading: false,
         iterationsLoading: false,
+        sections: [],
+        semesters: [],
+        sectionsLoading: false,
+        semestersLoading: false,
     }),
     actions: {
         async getAcademicLevels() {
@@ -36,7 +40,10 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         async getIterations(levelId) {
             this.iterationsLoading = true;
             try {
-                const response = await apiGet(`/sis_api/AcademicLevelIteration/ByAcademicLevel/${levelId}`);
+                const response = await apiPost("/sis_api/AcademicLevelIteration/ByAcademicLevel", {
+                    academicLevelId: parseInt(levelId, 10),
+                    universityId: 1,
+                }, false);
                 this.iterations = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching iterations:", error);
@@ -116,6 +123,71 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         clearSelection() {
             this.selectedLevel = null;
             this.iterations = [];
+        },
+        async createIteration(iteration) {
+            try {
+                const response = await apiPost("/sis_api/AcademicLevelIteration", {
+                    startDate: iteration.startDate,
+                    endDate: iteration.endDate,
+                    sortOrder: iteration.sortOrder || 0,
+                    academicLevelId: iteration.academicLevelId,
+                    academicYearId: iteration.academicYearId,
+                });
+                // Refresh iterations for the current level
+                if (this.selectedLevel) {
+                    await this.getIterations(this.selectedLevel.key);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error creating iteration:", error);
+                throw error;
+            }
+        },
+        async getSections(academicLevelIterationId) {
+            this.sectionsLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/AcademicLevelIteration/${academicLevelIterationId}/Sections`);
+                this.sections = response.data.objects || response.data || [];
+                return this.sections;
+            } catch (error) {
+                console.error("Error fetching sections:", error);
+                this.sections = [];
+                throw error;
+            } finally {
+                this.sectionsLoading = false;
+            }
+        },
+        async getSemesters(academicLevelIterationId) {
+            this.semestersLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/AcademicLevelIteration/${academicLevelIterationId}/Semesters`);
+                this.semesters = response.data.objects || response.data || [];
+                return this.semesters;
+            } catch (error) {
+                console.error("Error fetching semesters:", error);
+                this.semesters = [];
+                throw error;
+            } finally {
+                this.semestersLoading = false;
+            }
+        },
+        async updatePreviousNextLevel(payload) {
+            try {
+                const response = await apiPut("/sis_api/AcademicLevel/UpdatePreviousNextLevel", payload);
+                await this.getAcademicLevels();
+                // Update selected level's data if it exists
+                if (this.selectedLevel) {
+                    this.selectedLevel.data = {
+                        ...this.selectedLevel.data,
+                        previousLevelId: payload.previousLevelId,
+                        nextLevelId: payload.nextLevelId,
+                    };
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error updating previous/next level:", error);
+                throw error;
+            }
         }
     },
 });

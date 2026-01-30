@@ -144,8 +144,8 @@ watch(visible, (newValue) => {
     if (newValue && isEdit.value) {
         // Edit mode - populate form with existing data
         setValues({
-            title: editData.value.label || editData.value.data?.title,
-            shortName: editData.value.data?.shortName || '',
+            title: editData.value.label || '',
+            shortName: editData.value.code || '',
             sortOrder: editData.value.data?.sortOrder || 0,
             isActive: editData.value.data?.isActive ?? true,
         });

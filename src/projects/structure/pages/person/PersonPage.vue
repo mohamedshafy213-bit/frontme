@@ -129,15 +129,15 @@ const onPageChange = (newPage) => {
 
 const navigateToAddPerson = () => {
     const query = personTypeFilter.value ? { type: personTypeFilter.value } : {};
-    router.push({ path: "/hierarchy/person/add", query });
+    router.push({ path: "person/add", query });
 };
 
 const viewPerson = (person) => {
-    router.push(`/hierarchy/person/edit/${person.id}`);
+    router.push(`person/edit/${person.id}`);
 };
 
 const editPerson = (person) => {
-    router.push(`/hierarchy/person/edit/${person.id}`);
+    router.push(`person/edit/${person.id}`);
 };
 
 const confirmDeletePerson = (person) => {

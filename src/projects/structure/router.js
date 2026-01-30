@@ -1,21 +1,21 @@
 const routes = [
     {
-        path: "/hierarchy",
+        path: "hierarchy",
         name: "hierarchy",
         component: () => import("./pages/HierarchyPage.vue"),
     },
     {
-        path: "/hierarchy/person",
+        path: "person",
         name: "person-list",
         component: () => import("./pages/person/PersonPage.vue"),
     },
     {
-        path: "/hierarchy/person/add",
+        path: "person/add",
         name: "person-add",
         component: () => import("./pages/person/AddEditPerson/Index.vue"),
     },
     {
-        path: "/hierarchy/person/edit/:personId",
+        path: "person/edit/:personId",
         name: "person-edit",
         component: () => import("./pages/person/AddEditPerson/Index.vue"),
     },

@@ -29,6 +29,170 @@ export const useBaseStore = defineStore("base", {
         router: useRouter(),
         currentPathPermissions: [],
         entityConfiguration: null,
+        // SIS Menu Model - Using actual routes and Lucide icons with bilingual support
+        menuModel: [
+            {
+                nameEn: "SIS",
+                nameAr: "نظام معلومات الطلاب",
+                icon: "GraduationCap",
+                items: [
+                    {
+                        nameEn: "Dashboard",
+                        nameAr: "لوحة التحكم",
+                        icon: "LayoutGrid",
+                        to: "/sis/dashboard",
+                    },
+                    {
+                        nameEn: "Academic Years",
+                        nameAr: "السنوات الأكاديمية",
+                        icon: "CalendarDays",
+                        to: "/sis/academic-years",
+                    },
+                    {
+                        nameEn: "Academic Levels",
+                        nameAr: "المستويات الأكاديمية",
+                        icon: "Layers2",
+                        to: "/sis/academic-levels",
+                    },
+                    {
+                        nameEn: "Grade Scales",
+                        nameAr: "مقاييس الدرجات",
+                        icon: "Scale",
+                        to: "/sis/grade-scales",
+                    },
+                    {
+                        nameEn: "Rooms",
+                        nameAr: "القاعات",
+                        icon: "DoorOpen",
+                        to: "/sis/rooms",
+                    },
+                    {
+                        nameEn: "Enrollment Types",
+                        nameAr: "أنواع التسجيل",
+                        icon: "ClipboardList",
+                        to: "/sis/enrollment-types",
+                    },
+                    {
+                        nameEn: "Sections",
+                        nameAr: "الأقسام",
+                        icon: "LayoutGrid",
+                        to: "/sis/sections",
+                    },
+                    {
+                        nameEn: "Periods",
+                        nameAr: "الفترات",
+                        icon: "Clock",
+                        to: "/sis/periods",
+                    },
+                    {
+                        nameEn: "Course Categories",
+                        nameAr: "فئات المقررات",
+                        icon: "BookUser",
+                        to: "/sis/course-categories",
+                    },
+                    {
+                        nameEn: "Courses",
+                        nameAr: "المقررات",
+                        icon: "GraduationCap",
+                        to: "/sis/courses",
+                    },
+                ],
+            },
+            {
+                nameEn: "Structure",
+                nameAr: "الهيكل",
+                icon: "Building2",
+                items: [
+                    {
+                        nameEn: "Hierarchy",
+                        nameAr: "التسلسل الهرمي",
+                        icon: "Building",
+                        to: "/structure/hierarchy",
+                    },
+                    {
+                        nameEn: "Personnel",
+                        nameAr: "الموظفين",
+                        icon: "Users",
+                        items: [
+                            {
+                                nameEn: "Person List",
+                                nameAr: "قائمة الأشخاص",
+                                icon: "List",
+                                to: "/structure/person",
+                            },
+                            {
+                                nameEn: "Add Person",
+                                nameAr: "إضافة شخص",
+                                icon: "UserPlus",
+                                to: "/structure/person/add",
+                            },
+                        ],
+                    },
+                ],
+            },
+            {
+                nameEn: "Security",
+                nameAr: "الأمان",
+                icon: "Shield",
+                items: [
+                    {
+                        nameEn: "Users",
+                        nameAr: "المستخدمون",
+                        icon: "Users",
+                        to: "/sec/users",
+                    },
+                    {
+                        nameEn: "Groups",
+                        nameAr: "المجموعات",
+                        icon: "ShieldUser",
+                        to: "/sec/groups",
+                    },
+                    {
+                        nameEn: "Groups Management",
+                        nameAr: "إدارة المجموعات",
+                        icon: "UserCog",
+                        to: "/sec/groups-manage",
+                    },
+                    {
+                        nameEn: "Modules",
+                        nameAr: "الوحدات",
+                        icon: "LayoutGrid",
+                        to: "/sec/modules",
+                    },
+                    {
+                        nameEn: "Pages",
+                        nameAr: "الصفحات",
+                        icon: "FileText",
+                        to: "/sec/Pages",
+                    },
+                    {
+                        nameEn: "Page Permissions",
+                        nameAr: "صلاحيات الصفحات",
+                        icon: "FileLock",
+                        to: "/sec/PagesPermissions",
+                    },
+                    {
+                        nameEn: "Assign Services",
+                        nameAr: "تعيين الخدمات",
+                        icon: "FileCog",
+                        to: "/sec/assignServices",
+                    },
+                ],
+            },
+            {
+                nameEn: "Settings",
+                nameAr: "الإعدادات",
+                icon: "Settings",
+                items: [
+                    {
+                        nameEn: "User Settings",
+                        nameAr: "إعدادات المستخدم",
+                        icon: "UserCog",
+                        to: "/user/settings",
+                    },
+                ],
+            },
+        ],
     }),
     actions: {
         flattenPageList(title, pageList) {
@@ -113,5 +277,75 @@ export const useBaseStore = defineStore("base", {
 
             return false;
         },
+
+        // Generate breadcrumbs from menu model based on current route
+        getBreadcrumbs(currentPath, locale = "en") {
+            const breadcrumbs = [];
+            
+            // Normalize path (remove trailing slash, handle hash mode)
+            const normalizedPath = currentPath.replace(/\/$/, "").replace(/^#/, "");
+            
+            // Helper function to find item by path
+            const findItemByPath = (items, path, parentPath = []) => {
+                for (const item of items) {
+                    const currentPathChain = [...parentPath, item];
+                    
+                    // Normalize item path
+                    const itemPath = item.to ? item.to.replace(/\/$/, "") : null;
+                    
+                    // Exact match - highest priority
+                    if (itemPath === path) {
+                        return currentPathChain;
+                    }
+                    
+                    // Check children first (for nested routes)
+                    if (item.items) {
+                        const childResult = findItemByPath(item.items, path, currentPathChain);
+                        if (childResult) {
+                            return childResult;
+                        }
+                    }
+                    
+                    // Check if path starts with this item's path (for dynamic/nested routes)
+                    // Only if this item has a path and the current path is longer
+                    if (itemPath && path.startsWith(itemPath + "/")) {
+                        // Try to find a more specific match in children
+                        if (item.items) {
+                            const childResult = findItemByPath(item.items, path, currentPathChain);
+                            if (childResult && childResult.length > currentPathChain.length) {
+                                return childResult;
+                            }
+                        }
+                        // If no more specific child match, use this item
+                        return currentPathChain;
+                    }
+                }
+                return null;
+            };
+            
+            // Search through menu model
+            for (const rootItem of this.menuModel) {
+                if (rootItem.items) {
+                    const result = findItemByPath(rootItem.items, normalizedPath, [rootItem]);
+                    if (result) {
+                        // Build breadcrumbs from the path
+                        result.forEach((item) => {
+                            const name = locale === "ar" && item.nameAr ? item.nameAr : (item.nameEn || item.label || "");
+                            breadcrumbs.push({
+                                name,
+                                path: item.to || null,
+                            });
+                        });
+                        break;
+                    }
+                }
+            }
+            
+            return breadcrumbs;
+        },
+    },
+    getters: {
+        // Get menu model (can be used as getter)
+        getMenuModel: (state) => state.menuModel,
     },
 });

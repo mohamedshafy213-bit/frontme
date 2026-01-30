@@ -1,8 +1,9 @@
 <script setup>
 import { useDark } from "@vueuse/core";
 import { getCurrentLocale, setLocale } from "@/i18n";
-import { computed, reactive, ref } from "vue";
 import AppSubMenuSimple from "./AppSubMenuSimple.vue";
+import { useBaseStore } from "@/stores/baseStore";
+import { useSidebar } from "./useSidebar";
 
 // Use project's existing dark mode system
 const isDark = useDark();
@@ -10,6 +11,13 @@ const isDark = useDark();
 // Use project's existing locale/RTL system
 const currentLocale = ref(getCurrentLocale());
 const isRTL = computed(() => currentLocale.value === "ar");
+
+// Get menu model from store
+const baseStore = useBaseStore();
+const model = computed(() => baseStore.getMenuModel);
+
+// Mobile sidebar state
+const { sidebarState: mobileSidebarState, closeMobile } = useSidebar();
 
 // Local sidebar state
 const sidebarState = reactive({
@@ -19,8 +27,13 @@ const sidebarState = reactive({
 
 let timeout = null;
 
+// Check if we're on mobile - make it reactive
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1920);
+const isMobile = computed(() => windowWidth.value <= 991);
+
 function onMouseEnter() {
-    if (!sidebarState.anchored) {
+    // Only expand on hover if not mobile and not anchored
+    if (!isMobile.value && !sidebarState.anchored) {
         if (timeout) {
             clearTimeout(timeout);
             timeout = null;
@@ -30,7 +43,8 @@ function onMouseEnter() {
 }
 
 function onMouseLeave() {
-    if (!sidebarState.anchored) {
+    // Only collapse on mouse leave if not mobile and not anchored
+    if (!isMobile.value && !sidebarState.anchored) {
         if (!timeout) {
             timeout = setTimeout(() => (sidebarState.sidebarActive = false), 300);
         }
@@ -42,174 +56,50 @@ function onAnchorToggle() {
 }
 // Computed for sidebar classes
 const sidebarClass = computed(() => {
+    const isExpanded = isMobile.value 
+        ? mobileSidebarState.mobileOpen 
+        : sidebarState.sidebarActive || sidebarState.anchored;
+    
     return {
-        "sidebar-expanded": sidebarState.sidebarActive || sidebarState.anchored,
+        "sidebar-expanded": isExpanded,
         "sidebar-anchored": sidebarState.anchored,
+        "mobile-open": isMobile.value && mobileSidebarState.mobileOpen,
     };
 });
 
-// SIS Menu Model - Using actual routes and Lucide icons with bilingual support
-const model = ref([
-    {
-        nameEn: "SIS",
-        nameAr: "نظام معلومات الطلاب",
-        icon: "GraduationCap",
-        items: [
-            {
-                nameEn: "Dashboard",
-                nameAr: "لوحة التحكم",
-                icon: "LayoutGrid",
-                to: "/sis/dashboard",
-            },
-            {
-                nameEn: "Academic Years",
-                nameAr: "السنوات الأكاديمية",
-                icon: "CalendarDays",
-                to: "/sis/academic-years",
-            },
-            {
-                nameEn: "Academic Levels",
-                nameAr: "المستويات الأكاديمية",
-                icon: "Layers2",
-                to: "/sis/academic-levels",
-            },
-            {
-                nameEn: "Grade Scales",
-                nameAr: "مقاييس الدرجات",
-                icon: "Scale",
-                to: "/sis/grade-scales",
-            },
-            {
-                nameEn: "Rooms",
-                nameAr: "القاعات",
-                icon: "DoorOpen",
-                to: "/sis/rooms",
-            },
-            {
-                nameEn: "Enrollment Types",
-                nameAr: "أنواع التسجيل",
-                icon: "ClipboardList",
-                to: "/sis/enrollment-types",
-            },
-            {
-                nameEn: "Sections",
-                nameAr: "الأقسام",
-                icon: "LayoutGrid",
-                to: "/sis/sections",
-            },
-            {
-                nameEn: "Periods",
-                nameAr: "الفترات",
-                icon: "Clock",
-                to: "/sis/periods",
-            },
-            {
-                nameEn: "Course Categories",
-                nameAr: "فئات المقررات",
-                icon: "BookUser",
-                to: "/sis/course-categories",
-            },
-        ],
-    },
-    {
-        nameEn: "Structure",
-        nameAr: "الهيكل",
-        icon: "Building2",
-        items: [
-            {
-                nameEn: "Hierarchy",
-                nameAr: "التسلسل الهرمي",
-                icon: "Building",
-                to: "/structure/hierarchy",
-            },
-            {
-                nameEn: "Personnel",
-                nameAr: "الموظفين",
-                icon: "Users",
-                items: [
-                    {
-                        nameEn: "Person List",
-                        nameAr: "قائمة الأشخاص",
-                        icon: "List",
-                        to: "/structure/hierarchy/person",
-                    },
-                    {
-                        nameEn: "Add Person",
-                        nameAr: "إضافة شخص",
-                        icon: "UserPlus",
-                        to: "/structure/hierarchy/person/add",
-                    },
-                ],
-            },
-        ],
-    },
-    {
-        nameEn: "Security",
-        nameAr: "الأمان",
-        icon: "Shield",
-        items: [
-            {
-                nameEn: "Users",
-                nameAr: "المستخدمون",
-                icon: "Users",
-                to: "/sec/users",
-            },
-            {
-                nameEn: "Groups",
-                nameAr: "المجموعات",
-                icon: "ShieldUser",
-                to: "/sec/groups",
-            },
-            {
-                nameEn: "Groups Management",
-                nameAr: "إدارة المجموعات",
-                icon: "UserCog",
-                to: "/sec/groups-manage",
-            },
-            {
-                nameEn: "Modules",
-                nameAr: "الوحدات",
-                icon: "LayoutGrid",
-                to: "/sec/modules",
-            },
-            {
-                nameEn: "Pages",
-                nameAr: "الصفحات",
-                icon: "FileText",
-                to: "/sec/Pages",
-            },
-            {
-                nameEn: "Page Permissions",
-                nameAr: "صلاحيات الصفحات",
-                icon: "FileLock",
-                to: "/sec/PagesPermissions",
-            },
-            {
-                nameEn: "Assign Services",
-                nameAr: "تعيين الخدمات",
-                icon: "FileCog",
-                to: "/sec/assignServices",
-            },
-        ],
-    },
-    {
-        nameEn: "Settings",
-        nameAr: "الإعدادات",
-        icon: "Settings",
-        items: [
-            {
-                nameEn: "User Settings",
-                nameAr: "إعدادات المستخدم",
-                icon: "UserCog",
-                to: "/user/settings",
-            },
-        ],
-    },
-]);
+// Watch for window resize to handle mobile/desktop transitions
+const handleResize = () => {
+    if (typeof window !== 'undefined') {
+        windowWidth.value = window.innerWidth;
+        if (window.innerWidth > 991 && mobileSidebarState.mobileOpen) {
+            closeMobile();
+        }
+    }
+};
+
+onMounted(() => {
+    if (typeof window !== 'undefined') {
+        windowWidth.value = window.innerWidth;
+        window.addEventListener('resize', handleResize);
+    }
+});
+
+onUnmounted(() => {
+    if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+    }
+});
 </script>
 
 <template>
-    <div class="app-sidebar-container">
+    <!-- Mobile Mask/Backdrop -->
+    <div
+        v-if="isMobile && mobileSidebarState.mobileOpen"
+        class="sidebar-mask"
+        @click="closeMobile"
+    ></div>
+    
+    <div class="app-sidebar-container" :class="{ 'mobile-open': isMobile && mobileSidebarState.mobileOpen }">
         <div
             class="app-sidebar"
             :class="sidebarClass"
@@ -225,8 +115,20 @@ const model = ref([
                     <span class="app-logo-small">MSDC</span>
                 </router-link>
 
-                <!-- Anchor/Pin button -->
+                <!-- Mobile Close Button -->
                 <button
+                    v-if="isMobile"
+                    class="mobile-close-btn"
+                    type="button"
+                    @click="closeMobile"
+                    :title="'Close sidebar'"
+                >
+                    <X :size="20" />
+                </button>
+
+                <!-- Anchor/Pin button (desktop only) -->
+                <button
+                    v-if="!isMobile"
                     class="layout-sidebar-anchor"
                     type="button"
                     @click="onAnchorToggle"

@@ -110,7 +110,9 @@ export default {
             // Users
             users: {
                 addUser: "Add User",
+                addUserSubtitle: "Add a new user to the system",
                 editUser: "Edit User",
+                editUserSubtitle: "Edit a user in the system",
                 username: "Username:",
                 usernameHeader: "Username",
                 password: "Password:",
@@ -118,6 +120,8 @@ export default {
                 signatureHeader: "Signature",
                 user: "User",
                 employeeName: "Employee Name",
+                noUsers: "No Users",
+                noUsersDescription: "No users found. Add a new user to get started.",
             },
             // Assign Module Services
             assignModuleServices: {
@@ -327,7 +331,9 @@ export default {
             // Users
             users: {
                 addUser: "إضافة مستخدم",
+                addUserSubtitle: "إضافة مستخدم جديد إلى النظام",
                 editUser: "تعديل المستخدم",
+                editUserSubtitle: "تعديل مستخدم في النظام",
                 username: "اسم المستخدم:",
                 usernameHeader: "اسم المستخدم",
                 password: "كلمة المرور:",
@@ -335,6 +341,8 @@ export default {
                 signatureHeader: "التوقيع",
                 user: "مستخدم",
                 employeeName: "اسم الموظف",
+                noUsers: "لا يوجد مستخدمين",
+                noUsersDescription: "لم يتم العثور على مستخدمين. أضف مستخدمًا جديدًا للبدء.",
             },
             // Assign Module Services
             assignModuleServices: {

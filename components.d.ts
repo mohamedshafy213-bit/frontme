@@ -13,6 +13,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AttendeeSelectionDialog: typeof import('./src/components/AttendeeSelectionDialog.vue')['default']
     AttendeeSelector: typeof import('./src/components/AttendeeSelector.vue')['default']
+    Breadcrumb: typeof import('./src/components/Breadcrumb.vue')['default']
     Button: typeof import('./src/volt/Button.vue')['default']
     Checkbox: typeof import('./src/volt/Checkbox.vue')['default']
     CheckboxValid: typeof import('./src/components/validationFields/CheckboxValid.vue')['default']

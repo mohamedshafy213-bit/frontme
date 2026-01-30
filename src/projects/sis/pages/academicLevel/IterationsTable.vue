@@ -28,6 +28,15 @@
                 <p class="text-sm text-surface-500 dark:text-surface-400">
                     {{ $t("sis.academicLevel.noIterationsDescription") }}
                 </p>
+                <Button
+                    class="p-2! text-sm gap-2"
+                    @click="$emit('add-iteration')"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addIteration") }}
+                    </span>
+                </Button>
             </div>
         </div>
 
@@ -110,6 +119,6 @@ defineProps({
     },
 });
 
-defineEmits(["viewDetails"]);
+defineEmits(["viewDetails", "add-iteration"]);
 </script>
 
