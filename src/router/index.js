@@ -15,7 +15,7 @@ const router = createRouter({
         {
             path: "/",
             name: "main",
-            component: () => import("../layouts/mainLayout.vue"),
+            component: () => import("../layouts/mainLayoutWithSidebar.vue"),
             children: [
                 {
                     path: "/structure",

@@ -153,7 +153,6 @@ export const formatDate = (date, formatStringInput = null, localeInput = null) =
         result = toArabicNumerals(result);
         result = result.replace(/,/g, '،'); 
     }   
-    console.log("formatDate result", result);
     return result;
 };
 export const formatTime = (date, formatStringInput = null) => {

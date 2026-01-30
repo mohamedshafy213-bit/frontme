@@ -2,6 +2,17 @@
     <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
         <div class="flex gap-2 items-center">
             <SearchField v-model="search" />
+            <div class="flex gap-2 grow justify-end">
+                <Button
+                    class="p-2! text-sm gap-2"
+                    @click="addMainLevel"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addMainLevel") }}
+                    </span>
+                </Button>
+            </div>
         </div>
         <div class="flex gap-4 h-full">
             <!-- Academic Levels Tree -->
@@ -42,10 +53,10 @@
                             </span>
                         </div>
                         <span
-                            v-if="academicLevelStore.selectedLevel.data?.description"
+                            v-if="academicLevelStore.selectedLevel.data?.shortName"
                             class="text-sm text-surface-400 dark:text-surface-400"
                         >
-                            {{ academicLevelStore.selectedLevel.data?.description }}
+                            {{ academicLevelStore.selectedLevel.data?.shortName }}
                         </span>
                     </div>
 
@@ -59,6 +70,40 @@
                                 {{ $t("sis.academicLevel.iterations") }}
                             </span>
                         </div>
+                        <Button class="p-2! text-sm" @click="toggleMenu">
+                            <EllipsisVertical class="w-5 h-5" />
+                        </Button>
+                        <Popover ref="menu">
+                            <div
+                                v-for="item in menuItems"
+                                :key="item.label"
+                                @click="item.command"
+                                class="cursor-pointer rounded-lg"
+                                :class="
+                                    item.color
+                                        ? `hover:!bg-${item.color}-500/10 hover:dark:!bg-${item.color}-500/20`
+                                        : ''
+                                "
+                            >
+                                <div
+                                    v-if="!item.disabled"
+                                    class="flex items-center gap-2 p-1.5 cursor-pointer"
+                                >
+                                    <component
+                                        :is="item.icon"
+                                        class="w-5 h-5"
+                                        :class="
+                                            item.color
+                                                ? `!text-${item.color}-500`
+                                                : ''
+                                        "
+                                    />
+                                    <span class="font-semibold">{{
+                                        item.label
+                                    }}</span>
+                                </div>
+                            </div>
+                        </Popover>
                     </div>
                 </div>
 
@@ -73,7 +118,7 @@
             <!-- No Selection State -->
             <div
                 v-else
-                class="h-full flex-grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
+                class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
             >
                 <div class="flex flex-col gap-4 items-center">
                     <OctagonX class="w-10 h-10 text-surface-500" />
@@ -92,6 +137,23 @@
             v-model:visible="iterationDetailsDialogVisible"
             :iteration="selectedIteration"
         />
+
+        <!-- Add/Edit Academic Level Dialog -->
+        <AddAcademicLevel
+            v-model:visible="addAcademicLevelDialogVisible"
+            v-model:editData="editAcademicLevelData"
+            v-model:selectedTreeNode="selectedTreeNodeForDialog"
+        />
+
+        <!-- Delete/Deactivate/Activate Confirmation Dialog -->
+        <DeleteDialog
+            v-model="deleteDialogVisible"
+            :itemType="$t('sis.academicLevel.academicLevel')"
+            :itemName="academicLevelStore.selectedLevel?.label"
+            :isDeactivate="isDeactivateMode"
+            :isActivate="isActivateMode"
+            :confirm="confirmAction"
+        />
     </div>
 </template>
 
@@ -99,14 +161,87 @@
 import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
 import IterationsTable from "./IterationsTable.vue";
 import IterationDetailsDialog from "./IterationDetailsDialog.vue";
+import AddAcademicLevel from "./AddAcademicLevel.vue";
 
 const academicLevelStore = useAcademicLevelStore();
+const { t } = useI18n();
 
 const search = ref("");
 const selectionKeys = ref(null);
 const expandedKeys = ref(null);
 const iterationDetailsDialogVisible = ref(false);
 const selectedIteration = ref(null);
+const addAcademicLevelDialogVisible = ref(false);
+const editAcademicLevelData = ref(null);
+const selectedTreeNodeForDialog = ref(null);
+const deleteDialogVisible = ref(false);
+const isDeactivateMode = ref(false);
+const isActivateMode = ref(false);
+const menu = ref();
+
+// Check if selected level is active
+const isSelectedLevelActive = computed(() => {
+    return academicLevelStore.selectedLevel?.data?.isActive ?? true;
+});
+
+// Popover menu items
+const menuItems = computed(() => [
+    {
+        label: t("sis.academicLevel.addSubLevel"),
+        command: () => {
+            menu.value.hide();
+            addSubLevel();
+        },
+        icon: "GraduationCap",
+        disabled: false,
+        color: "green",
+    },
+    {
+        label: isSelectedLevelActive.value
+            ? t("sis.academicLevel.deactivateLevel")
+            : t("sis.academicLevel.activateLevel"),
+        icon: isSelectedLevelActive.value ? "CircleOff" : "CheckCircle",
+        command: () => {
+            menu.value.hide();
+            if (isSelectedLevelActive.value) {
+                isDeactivateMode.value = true;
+                isActivateMode.value = false;
+            } else {
+                isDeactivateMode.value = false;
+                isActivateMode.value = true;
+            }
+            deleteDialogVisible.value = true;
+        },
+        disabled: false,
+        color: isSelectedLevelActive.value ? "orange" : "green",
+    },
+    {
+        label: t("sis.academicLevel.editLevel"),
+        icon: "Pen",
+        command: () => {
+            menu.value.hide();
+            editLevel();
+        },
+        disabled: false,
+        color: "blue",
+    },
+    {
+        label: t("sis.academicLevel.deleteLevel"),
+        icon: "Trash",
+        command: () => {
+            menu.value.hide();
+            isDeactivateMode.value = false;
+            isActivateMode.value = false;
+            deleteDialogVisible.value = true;
+        },
+        disabled: false,
+        color: "red",
+    },
+]);
+
+const toggleMenu = (event) => {
+    menu.value.toggle(event);
+};
 
 // Filter levels based on search
 const filteredLevels = computed(() => {
@@ -150,6 +285,43 @@ const onNodeUnselect = () => {
 const openIterationDetails = (iteration) => {
     selectedIteration.value = iteration;
     iterationDetailsDialogVisible.value = true;
+};
+
+// Add main level (no parent)
+const addMainLevel = () => {
+    selectedTreeNodeForDialog.value = null;
+    editAcademicLevelData.value = null;
+    addAcademicLevelDialogVisible.value = true;
+};
+
+// Add sub-level (child of selected)
+const addSubLevel = () => {
+    selectedTreeNodeForDialog.value = academicLevelStore.selectedLevel.key;
+    editAcademicLevelData.value = null;
+    addAcademicLevelDialogVisible.value = true;
+};
+
+// Edit selected level
+const editLevel = () => {
+    selectedTreeNodeForDialog.value = null;
+    editAcademicLevelData.value = academicLevelStore.selectedLevel;
+    addAcademicLevelDialogVisible.value = true;
+};
+
+// Confirm action (delete, deactivate, or activate)
+const confirmAction = async () => {
+        if (isDeactivateMode.value || isActivateMode.value) {
+            // Toggle active status
+            await academicLevelStore.toggleAcademicLevelStatus(
+                academicLevelStore.selectedLevel.key,
+                !isSelectedLevelActive.value
+            );
+        } else {
+            // Delete
+            await academicLevelStore.deleteAcademicLevel(academicLevelStore.selectedLevel.key);
+            selectionKeys.value = null;
+        }
+    
 };
 
 onMounted(() => {

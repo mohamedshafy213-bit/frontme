@@ -1,5 +1,5 @@
 <template>
-    <div class="topbar-container">
+    <div class="topbar-container rounded-e-md border-s-1 border-surface-200 dark:border-surface-700 ps-0.5">
         <!-- Breadcrumb Section -->
         <nav class="breadcrumb-nav">
             <template v-for="(crumb, index) in breadcrumbs" :key="index">
@@ -113,7 +113,7 @@ onUnmounted(() => {
 <style scoped>
 .topbar-container {
     background-color: var(--p-surface-0);
-    border-radius: 0.375rem;
+    
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     padding: 0.5rem;
     display: flex;
