@@ -6,6 +6,9 @@ const apiClient = axios.create({
     baseURL: import.meta.env.VITE_ROOT_URL,
     headers: {
         Accept: "application/json",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        "Pragma": "no-cache",
+        "Expires": "0",
     },
 });
 
@@ -50,35 +53,33 @@ apiClient.interceptors.response.use(
     },
     async (error) => {
         const toastStore = useToastStore();
-        const status = error.status ? error.status : null;
+        const status = error?.response?.status ?? error.status ?? null;
+
+        // Treat API's 300 (validation/business error) as handled: don't spam console/toasts
+        if (status === 300) {
+            return Promise.reject(error);
+        }
+
         if (status === 401) {
-            // Handle unauthorized access
             if (localStorage.getItem("rememberMe") == "false") {
                 toastStore.redirectToLogin();
-                toastStore.addErrorToast(
-                    "You must be logged in to perform this action"
-                );
+                toastStore.addErrorToast("You must be logged in to perform this action");
             }
             localStorage.removeItem("accessToken");
             localStorage.removeItem("useTotp");
             localStorage.removeItem("user");
-            console.log("Unauthorized access");
+            console.warn("Unauthorized access");
         } else if (status === 403) {
-            // Handle forbidden errors
-            toastStore.addErrorToast(
-                "You are not authorized to perform this action"
-            );
-            console.log("Forbidden access");
+            toastStore.addErrorToast("You are not authorized to perform this action");
+            console.warn("Forbidden access");
         } else if (status === 404) {
-            // Handle not found errors
-            toastStore.addErrorToast(
-                "The request you are looking for could not be found"
-            );
-            console.log("Post not found");
+            toastStore.addErrorToast("The request you are looking for could not be found");
+            console.warn("Not found");
         } else {
-            // Handle other errors
-            console.error("An error occurred:", error);
-            toastStore.addErrorToast(error.response.data.detail);
+            console.warn("An error occurred:", error?.response?.data ?? error.message);
+            if (error?.response?.data?.detail) {
+                toastStore.addErrorToast(error.response.data.detail);
+            }
         }
         return Promise.reject(error);
     }

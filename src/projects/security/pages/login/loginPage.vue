@@ -122,18 +122,23 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount } from "vue";
+import { ref, onBeforeMount, onBeforeUnmount } from "vue";
 import { useForm } from "vee-validate";
 import * as Yup from "yup";
 import { useAuthStore } from "../../stores/authStore.js";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { useBaseStore } from "@/stores/baseStore";
+import { useToast } from "primevue/usetoast";
+
 const router = useRouter();
 const authStore = useAuthStore();
 const baseStore = useBaseStore();
+const toast = useToast();
 const { t } = useI18n();
 const showPassword = ref(false);
+const loginError = ref(null);
+
 const schema = Yup.object({
     username: Yup.string().required(t("validation.emailRequired")).label(""),
     password: Yup.string()
@@ -148,13 +153,43 @@ const username = defineComponentBinds("username");
 const password = defineComponentBinds("password");
 
 const Login = handleSubmit(async (values) => {
-    await authStore.login(values);
+    loginError.value = null;
+    try {
+        await authStore.login(values);
+    } catch (error) {
+        console.error('Login error:', error);
+        // Handle Keycloak specific errors
+        if (error.response) {
+            const errorData = error.response.data;
+            if (errorData.error_description?.includes('Account is not fully set up')) {
+                loginError.value = t('sec.login.accountNotSetup') || 'Account needs setup in Keycloak.';
+            } else if (errorData.error === 'invalid_grant') {
+                loginError.value = t('sec.login.invalidCredentials') || 'Invalid username or password';
+            } else if (errorData.error_description) {
+                loginError.value = errorData.error_description;
+            } else {
+                loginError.value = t('sec.login.loginFailed') || 'Login failed. Please try again.';
+            }
+        } else {
+            loginError.value = t('sec.login.connectionError') || 'Connection error. Please check your network.';
+        }
+        
+        toast.add({
+            severity: 'error',
+            summary: t('error') || 'Error',
+            detail: loginError.value,
+            life: 5000
+        });
+    }
 });
 
 onBeforeMount(() => {
     baseStore.$reset();
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     localStorage.removeItem("useTotp");
+    localStorage.removeItem("userInfo");
     localStorage.removeItem("sections");
 });
 onBeforeUnmount(() => {

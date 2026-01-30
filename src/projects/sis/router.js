@@ -5,6 +5,26 @@ const routes = [
         component: () => import("./pages/dashboard/dashboardPage.vue"),
     },
     {
+        path: "admin-dashboard",
+        name: "Admin Dashboard",
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard",
+        name: "Teacher Dashboard",
+        component: () => import("./pages/dashboard/TeacherDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard2",
+        name: "Teacher Dashboard 2",
+        component: () => import("./pages/dashboard/TeacherDashboard2.vue"),
+    },
+    {
+        path: "student-dashboard",
+        name: "Student Dashboard",
+        component: () => import("./pages/dashboard/StudentDashboard.vue"),
+    },
+    {
         path: "academic-years",
         name: "Academic Years",
         component: () => import("./pages/academicYears/academicYearsPage.vue"),

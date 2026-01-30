@@ -145,6 +145,11 @@ export default {
                 loginSubtitle: "Enter your credentials to access the system",
                 emailPlaceholder: "Enter your email / username",
                 passwordPlaceholder: "Enter your password",
+                invalidCredentials: "Invalid username or password",
+                loginFailed: "Login failed. Please try again.",
+                connectionError: "Connection error. Please check your network.",
+                accountNotSetup:
+                    "Your account needs to be set up in Keycloak. Complete the required actions then try again.",
                 companyCopyright: "© 2025 Penta Digital Solutions Company",
                 totp: "Two-Factor Authentication",
                 totpDescription: "Scan the QR code with your authenticator app",
@@ -366,6 +371,11 @@ export default {
                 loginSubtitle: "أدخل بياناتك للوصول إلى النظام",
                 emailPlaceholder: "أدخل بريدك الإلكتروني / الاسم المستخدم",
                 passwordPlaceholder: "أدخل كلمة المرور",
+                invalidCredentials: "بيانات الدخول غير صحيحة",
+                loginFailed: "فشل تسجيل الدخول، يرجى المحاولة مرة أخرى",
+                connectionError: "خطأ في الاتصال، تحقق من الشبكة",
+                accountNotSetup:
+                    "يجب إكمال إعداد الحساب في Keycloak ثم المحاولة مجددًا.",
                 companyCopyright: "© 2025 شركه بينتا للحلول الرقمية",
                 totp: "التحقق من المصادقة الثنائية",
                 totpDescription:
