@@ -92,6 +92,20 @@ import {
     Pencil,
     UserX,
     Layers2,
+    AlertCircle,
+    ChevronDown,
+    MapPin,
+    AlertOctagon,
+    Stethoscope,
+    Thermometer,
+    Bus,
+    Book,
+    MessageSquare,
+    Utensils,
+    Home,
+    UserCheck,
+    MoreHorizontal,
+    Trophy,
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -188,4 +202,18 @@ export const importIcons = (app) => {
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
     app.component("Layers2", Layers2);
+    app.component("AlertCircle", AlertCircle);
+    app.component("ChevronDown", ChevronDown);
+    app.component("MapPin", MapPin);
+    app.component("AlertOctagon", AlertOctagon);
+    app.component("Stethoscope", Stethoscope);
+    app.component("Thermometer", Thermometer);
+    app.component("Bus", Bus);
+    app.component("Book", Book);
+    app.component("MessageSquare", MessageSquare);
+    app.component("Utensils", Utensils);
+    app.component("Home", Home);
+    app.component("UserCheck", UserCheck);
+    app.component("MoreHorizontal", MoreHorizontal);
+    app.component("Trophy", Trophy);
 };

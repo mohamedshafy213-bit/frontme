@@ -3,7 +3,7 @@
     <DataTable :value="paginatedgroups" scrollable scrollHeight="500px" class="w-full  m-2">
       <template #empty >
         <div class="flex flex-col items-center justify-center w-full h-full">
-          <img src="@/assets/emptyBox.png" alt="empty" class="w-60 h-60" />
+          <!-- <img src="@/assets/emptyBox.png" alt="empty" class="w-60 h-60" /> -->
           <p class="text-2xl">{{ $t('sec.common.noData') }}</p>
         </div>
       </template>

@@ -5,6 +5,7 @@ import App from "./App.vue";
 import PrimeVue from "primevue/config";
 import router from "./router";
 import "./assets/main.css";
+import "primeicons/primeicons.css";
 import ToastService from "primevue/toastservice";
 import { importIcons } from "@/assets/icons/icons.js";
 import Tooltip from "primevue/tooltip";

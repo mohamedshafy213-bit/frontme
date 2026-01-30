@@ -2,9 +2,9 @@
     <div>
         <Dialog style="min-width:30vw;" modal v-model:visible="displayAddEditDialog">
             <template #header>
-                <img v-if="props.editFlag == false" class="ms-3 text-2xl font-[700]"
-                    src="@/assets/icons/Vector.svg"></img>
-                <img v-else class="ms-3 text-2xl font-[700]" src="@/assets/icons/editSvg.svg"></img>
+                <!-- <img v-if="props.editFlag == false" class="ms-3 text-2xl font-[700]"
+                    src="@/assets/icons/Vector.svg"></img> -->
+                <!-- <img v-else class="ms-3 text-2xl font-[700]" src="@/assets/icons/editSvg.svg"></img> -->
                 <span class="text-2xl font-[700]">{{ props.editFlag ? $t('sec.groups.editGroup') : $t('sec.groups.addGroup') }}
                     <span class="text-[#EEB715]" v-if="props.selectedGroup != null"> {{ props.selectedGroup.groupName
                         }}</span>

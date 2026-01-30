@@ -10,7 +10,7 @@
         </div>
         <Button severity="info" class="rounded-xl h-[49px]" @click="addGroup()">
           <p class="text-2xl font-[700]">{{ $t('sec.groups.addGroup') }}</p>
-          <img class="ms-3 text-2xl font-[700]" src="@/assets/icons/Vector.svg"></img>
+          <!-- <img class="ms-3 text-2xl font-[700]" src="@/assets/icons/Vector.svg"></img> -->
         </Button>
       </div>
     </template>
@@ -48,7 +48,7 @@
 </template>
 
 <script setup>
-import AddEditDialog from "@/pages/Groups/components/AddEditDialog.vue";
+import AddEditDialog from "./AddEditDialog.vue";
 import { UseGroupsStore } from "@/projects/security/stores/GroupsStore";
 const groupsStore = UseGroupsStore();
 const displayDeleteDialog = ref(false);
