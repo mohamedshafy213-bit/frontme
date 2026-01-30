@@ -24,10 +24,10 @@ interface Props extends /* @vue-ignore */ SelectButtonProps {}
 defineProps<Props>();
 
 const theme = ref<SelectButtonPassThroughOptions>({
-    root: `inline-flex select-none rounded-lg h-9
+    root: `inline-flex select-none rounded-lg h-10
         p-invalid:outline p-invalid:outline-offset-0 p-invalid:outline-red-400 dark:p-invalid:outline-red-300`,
     pcToggleButton: {
-        root: `inline-flex items-center justify-center overflow-hidden relative cursor-pointer select-none grow
+        root: `inline-flex items-center rounded-lg justify-center overflow-hidden relative cursor-pointer select-none grow
             border border-surface-0 dark:border-surface-900
             rounded-none first:rounded-s-lg last:rounded-e-lg
             bg-surface-0 dark:bg-surface-900
@@ -44,8 +44,8 @@ const theme = ref<SelectButtonPassThroughOptions>({
             p-1 p-small:text-sm p-large:text-lg
         `,
         content: `relative flex-auto inline-flex items-center justify-center gap-2 py-1 px-3
-            rounded-lg transition-colors duration-200 h-7
-            p-checked:bg-surface-900 dark:p-checked:bg-surface-0 p-checked:text-surface-0 dark:p-checked:text-surface-900 p-checked:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.02),0px_1px_2px_0px_rgba(0,0,0,0.04)]`,
+            rounded-lg transition-colors duration-200 h-8
+            p-checked:bg-primary-700 dark:p-checked:bg-surface-0 p-checked:text-primary-contrast dark:p-checked:text-surface-900 p-checked:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.02),0px_1px_2px_0px_rgba(0,0,0,0.04)]`,
         icon: ``,
         label: ``,
     },

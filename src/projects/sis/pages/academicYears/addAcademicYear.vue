@@ -34,9 +34,23 @@
                     <DatePickerValid name="endDate" />
                 </div>
             </div>
-            <div class="flex flex-row gap-2 w-full items-center">
+
+            <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
                 <CheckboxValid name="isCurrent" />
-                <label for="isCurrent">{{ t("sis.academicYear.isCurrent") }}</label>
+                <div class="flex flex-col">
+                    <label for="isCurrent" class="font-medium">{{ t("sis.academicYear.isCurrent") }}</label>
+                    <span class="text-xs text-surface-500">{{ t("sis.academicYear.isCurrentHint") }}</span>
+                </div>
+            </div>
+            <!-- Warning message when isCurrent is checked -->
+            <div
+                v-if="isCurrentValue"
+                class="flex items-start max-w-md gap-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-lg"
+            >
+                <TriangleAlert class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+                <span class="text-sm text-amber-700 dark:text-amber-300">
+                    {{ t("sis.academicYear.isCurrentWarning") }}
+                </span>
             </div>
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
@@ -53,7 +67,7 @@
 </template>
 <script setup>
 import { useI18n } from "vue-i18n";
-import { useForm } from "vee-validate";
+import { useForm, useFieldValue } from "vee-validate";
 import { useAcademicYearStore } from "../../stores/academicYearStore";
 import * as yup from "yup";
 
@@ -78,6 +92,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
         isCurrent: false,
     },
 });
+const isCurrentValue = useFieldValue("isCurrent");
 
 const onSubmit = handleSubmit(
     (values) => {

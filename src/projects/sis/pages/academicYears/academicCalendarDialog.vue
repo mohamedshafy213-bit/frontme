@@ -4,7 +4,7 @@
         :title="t('sis.academicCalendar.configureCalendar')"
         :subtitle="t('sis.academicCalendar.configureCalendarSubtitle')"
         icon="CalendarCog"
-    class="w-3xl"
+    
     >
         <div v-if="loading" class="flex items-center justify-center py-8">
             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
@@ -65,22 +65,18 @@
                         <div
                             v-for="holiday in regularHolidays"
                             :key="holiday.id"
-                            class="flex items-center justify-between p-3 bg-white dark:bg-surface-700 rounded-lg border border-surface-200 dark:border-surface-600"
+                            class="flex items-center justify-between p-3 bg-white dark:bg-surface-700 rounded-lg border border-surface-200 dark:border-surface-600 hover:border-surface-300 dark:hover:border-surface-500 transition-colors"
                         >
-                            <div class="flex flex-col gap-1">
-                                <span class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                                    {{ formatDate(holiday.academicDate) }}
+                            <div class="flex flex-col gap-0.5">
+                                <span class="text-sm font-semibold text-surface-800 dark:text-surface-200">
+                                    {{ holiday.notes || t("sis.academicCalendar.holiday") }}
                                 </span>
-                                <span v-if="holiday.notes" class="text-xs text-surface-500">
-                                    {{ holiday.notes }}
-                                </span>
+                                <div class="flex items-center gap-1.5 text-xs text-surface-500 dark:text-surface-400">
+                                    <Calendar class="w-3.5 h-3.5" />
+                                    <span>{{ formatDate(holiday.academicDate) }}</span>
+                                </div>
                             </div>
-                            <button
-                                @click="deleteCalendarDetail(holiday.id)"
-                                class="text-red-500 hover:text-red-600 transition-colors p-1"
-                            >
-                                <Trash class="w-4 h-4" />
-                            </button>
+                            <deleteButton @click="deleteCalendarDetail(holiday.id)" />
                         </div>
                     </div>
                 </div>
@@ -117,6 +113,8 @@
                     v-model="holidayForm.academicDate"
                     :placeholder="t('sis.academicCalendar.selectDate')"
                     class="w-full"
+                    :maxDate="new Date(academicCalendar?.endDate)"
+                    :minDate="new Date(academicCalendar?.startDate)"
                 />
             </div>
             <div class="flex flex-col gap-1 w-full">

@@ -81,6 +81,7 @@ import {
     Contact,
     CalendarPlus,
     CalendarX,
+    CalendarOff,
     ExternalLink,
     PhoneCall,
     Scale,
@@ -92,6 +93,7 @@ import {
     Pencil,
     UserX,
     Layers2,
+    TriangleAlert,
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -177,6 +179,7 @@ export const importIcons = (app) => {
     app.component("Contact", Contact);
     app.component("CalendarPlus", CalendarPlus);
     app.component("CalendarX", CalendarX);
+    app.component("CalendarOff", CalendarOff);
     app.component("ExternalLink", ExternalLink);
     app.component("PhoneCall", PhoneCall);
     app.component("Scale", Scale);
@@ -188,4 +191,5 @@ export const importIcons = (app) => {
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
     app.component("Layers2", Layers2);
+    app.component("TriangleAlert", TriangleAlert);
 };
