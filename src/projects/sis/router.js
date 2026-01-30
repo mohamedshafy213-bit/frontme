@@ -2,7 +2,7 @@ const routes = [
     {
         path: "dashboard",
         name: "SIS Dashboard",
-        component: () => import("./pages/dashboard/dashboardPage.vue"),
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
     },
     {
         path: "admin-dashboard",

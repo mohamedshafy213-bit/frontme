@@ -1,7 +1,7 @@
 <template>
-    <div class="space-y-6">
+    <div class="space-y-6 p-4">
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0">
                     Welcome Back, Admin
@@ -13,7 +13,7 @@
             <div class="flex gap-2">
                 <Button :label="t('sis.adminDashboard.addNew')" icon="Plus" />
             </div>
-        </div>
+        </div> -->
 
         <!-- Stats Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
