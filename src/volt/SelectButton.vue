@@ -45,7 +45,7 @@ const theme = ref<SelectButtonPassThroughOptions>({
         `,
         content: `relative flex-auto inline-flex items-center justify-center gap-2 py-1 px-3
             rounded-lg transition-colors duration-200 h-8
-            p-checked:bg-primary-700 dark:p-checked:bg-surface-0 p-checked:text-primary-contrast dark:p-checked:text-surface-900 p-checked:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.02),0px_1px_2px_0px_rgba(0,0,0,0.04)]`,
+            p-checked:bg-primary-700 dark:p-checked:bg-primary-900 p-checked:text-primary-contrast dark:p-checked:text-white p-checked:shadow-[0px_1px_2px_0px_rgba(0,0,0,0.02),0px_1px_2px_0px_rgba(0,0,0,0.04)]`,
         icon: ``,
         label: ``,
     },

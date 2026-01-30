@@ -132,6 +132,41 @@ html.dark {
     transform: scale(1.1);
 }
 
+/* Mobile Close Button */
+.app-sidebar .mobile-close-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--sidebar-surface-border);
+    background-color: transparent;
+    color: var(--sidebar-menuitem-icon-color);
+    cursor: pointer;
+    transition: all var(--sidebar-layout-transition);
+}
+
+.app-sidebar .mobile-close-btn:hover {
+    background-color: var(--sidebar-menuitem-hover-bg-color);
+    transform: scale(1.1);
+}
+
+.app-sidebar .mobile-close-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+@media screen and (max-width: 991px) {
+    .app-sidebar .mobile-close-btn {
+        display: flex;
+    }
+    
+    .app-sidebar .layout-sidebar-anchor {
+        display: none !important;
+    }
+}
+
 /* ============================================
    SIDEBAR CONTROLS (Dark mode / RTL toggles)
    ============================================ */
@@ -485,13 +520,18 @@ html.dark {
         transform: translateX(100%);
     }
     
-    .app-sidebar-container.mobile-active {
+    .app-sidebar-container.mobile-open {
         transform: translateX(0);
     }
     
     .app-sidebar {
         border-radius: 0;
         height: 100vh;
+        width: 18rem;
+    }
+    
+    .app-sidebar.sidebar-expanded {
+        width: 18rem;
     }
     
     .app-sidebar .sidebar-controls {
@@ -499,8 +539,55 @@ html.dark {
         opacity: 1;
     }
     
-    .sidebar-mask {
+    /* Always show expanded state on mobile when open */
+    .app-sidebar-container.mobile-open .app-sidebar {
+        width: 18rem;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-menu-container {
+        overflow: auto;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .sidebar-header {
+        padding: 1rem 2rem;
+        justify-content: space-between;
+        flex-direction: row;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .app-logo-normal {
+        display: inline;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .app-logo-small {
         display: none;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-sidebar-anchor {
+        display: block;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text {
+        opacity: 1;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text > span {
+        display: inline;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a {
+        width: auto;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a .layout-submenu-toggler {
+        display: block;
+    }
+    
+    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a span,
+    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a .layout-menuitem-text {
+        opacity: 1;
+    }
+    
+    .sidebar-mask {
         position: fixed;
         top: 0;
         left: 0;
@@ -508,11 +595,6 @@ html.dark {
         width: 100%;
         height: 100%;
         background-color: var(--sidebar-maskbg);
-    }
-    
-    .app-sidebar-container.mobile-active + .sidebar-mask,
-    .mobile-active .sidebar-mask {
-        display: block;
         animation: sidebar-fadein var(--sidebar-layout-transition);
     }
 }

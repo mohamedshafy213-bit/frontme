@@ -37,6 +37,18 @@ import AppSidebar from "./sidebar/AppSidebar.vue";
     padding: 0;
 }
 
+@media screen and (max-width: 991px) {
+    .sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        width: 0;
+        height: 0;
+        overflow: visible;
+    }
+}
+
 .content-area {
     display: flex;
     flex-direction: column;

@@ -2,7 +2,7 @@ const routes = [
     {
         path: "dashboard",
         name: "SIS Dashboard",
-        component: () => import("./pages/dashboard/dashboardPage.vue"),
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
     },
     {
         path: "admin-dashboard",
@@ -63,6 +63,11 @@ const routes = [
         path: "course-categories",
         name: "Course Categories",
         component: () => import("./pages/courseCategories/courseCategoriesPage.vue"),
+    },
+    {
+        path: "courses",
+        name: "Courses",
+        component: () => import("./pages/courses/coursesPage.vue"),
     },
 ];
 

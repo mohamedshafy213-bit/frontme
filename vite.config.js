@@ -6,7 +6,7 @@ import vueDevTools from "vite-plugin-vue-devtools";
 import AutoImport from "unplugin-auto-import/vite";
 import tailwindcss from "@tailwindcss/vite";
 import Components from "unplugin-vue-components/vite";
-import { PrimeVueResolver } from "unplugin-vue-components/resolvers";
+//import { PrimeVueResolver } from "unplugin-vue-components/resolvers";
 //import federation from "@originjs/vite-plugin-federation";
 // https://vite.dev/config/
 export default defineConfig({
@@ -31,7 +31,7 @@ export default defineConfig({
         Components({
             dts: true,
             dirs: ["src/components", "src/volt"],
-            resolvers: [PrimeVueResolver()],
+            //resolvers: [PrimeVueResolver()],
         }),
         // federation({
         //     name: "root",

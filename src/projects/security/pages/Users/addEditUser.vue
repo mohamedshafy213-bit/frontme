@@ -1,84 +1,142 @@
 <template>
-    <div>
-        <Dialog style="min-width:30vw;" modal v-model:visible="displayAddEditDialog">
-            <template #header>
-
-                <span class="text-2xl font-[700]">{{ props.editFlag ? $t('sec.users.editUser') : $t('sec.users.addUser') }}
-                    <span class="text-[#EEB715]" v-if="props.selectedGroup != null"> {{ props.selectedGroup.groupName
-                        }}</span>
-                </span>
-            </template>
-                <div class="flex flex-col items-center justify-start gap-3 pt-6 ">
-                <div class="grid grid-cols-3 gap-4 p-2 w-full" style="direction: rtl;">
-                    <label v-if="!editFlag" for="name" class="text-lg font-bold col-span-1">{{ $t('sec.employees.employeeName') }} </label>
-                    <Dropdown v-if="!editFlag" class="bg-surface-100 col-span-2 " v-model="currentUser.empSerial" :options="groupManageStore.allEmployees" optionLabel="employeeName" optionValue="id"
-                    :virtualScrollerOptions="{ itemSize: 38 }" :placeholder="$t('sec.employees.selectEmployee')" filter  />
-                    <label for="name" class="text-lg font-bold col-span-1">{{ $t('sec.users.username') }} </label>
-                    <inputText class="bg-surface-100 col-span-2 " id="name" v-model="currentUser.userName" />
-                    <label v-if="!editFlag" for="name" class="text-lg font-bold col-span-1"> {{ $t('sec.users.password') }} </label>
-                    <inputText v-if="!editFlag" class="bg-surface-100 col-span-2 " id="name" v-model="currentUser.userPassword" />
-                    <label for="name" class="text-lg font-bold col-span-1"> {{ $t('sec.users.signature') }} </label>
-                    <inputText class="bg-surface-100 col-span-2 " id="name" v-model="currentUser.sign" />
-                    <label for="name" class="text-lg font-bold col-span-1"> {{ $t('sec.common.active') }}: </label>
-                    <Checkbox class="border border-blue-800 rounded-lg " id="name" v-model="currentUser.userActivation" binary="true" />
-                </div>
-                <div class="flex flex-row items-center justify-center gap-10 w-full">
-                    <Button v-if="props.editFlag == false" class="w-40 h-10" @click="addUser()">{{ $t('sec.common.add') }}</Button>
-                    <Button v-else class="w-40 h-10" @click="editUser()">{{ $t('sec.common.edit') }}</Button>
-                    <Button @click="displayAddEditDialog = false" class="w-40 h-10 focus:outline-none focus:outline-offset-0 focus:!ring-[#b8b8b826] 
-                        hover:!bg-[#B8B8B8] !border-[#B8B8B8] !bg-[#B8B8B8] !text-black">{{ $t('sec.common.cancel') }}</Button>
+    <Dialog
+        v-model:visible="visible"
+        :title="
+            isEdit
+                ? t('sec.users.editUser')
+                : t('sec.users.addUser')
+        "
+        :subtitle="
+            isEdit
+                ? t('sec.users.editUserSubtitle')
+                : t('sec.users.addUserSubtitle')
+        "
+        icon="User"
+    >
+        <div class="flex flex-col gap-4">
+            <div v-if="!isEdit" class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1 w-full">
+                    <label for="empSerial" class="required">{{ t("sec.employees.employeeName") }}</label>
+                    <SelectValid 
+                        name="empSerial" 
+                        :options="groupManageStore.allEmployees" 
+                        optionLabel="employeeName" 
+                        optionValue="id"
+                        :placeholder="t('sec.employees.selectEmployee')"
+                        :filter="true"
+                    />
                 </div>
             </div>
-        </Dialog>
-    </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1 w-full">
+                    <label for="userName" class="required">{{ t("sec.users.username") }}</label>
+                    <InputTextValid name="userName" />
+                </div>
+                <div v-if="!isEdit" class="flex flex-col gap-1 w-full">
+                    <label for="userPassword" class="required">{{ t("sec.users.password") }}</label>
+                    <InputTextValid name="userPassword" type="password" />
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1 w-full">
+                    <label for="sign">{{ t("sec.users.signature") }}</label>
+                    <InputTextValid name="sign" />
+                </div>
+                <div v-if="isEdit" class="flex flex-row gap-2 w-full items-center pt-6">
+                    <CheckboxValid name="userActivation" />
+                    <label for="userActivation">{{ t("sec.common.active") }}</label>
+                </div>
+            </div>
+            <div class="flex flex-row items-center justify-center gap-3 w-full">
+                <Button @click="onSubmit()" class="w-full max-w-40">{{
+                    isEdit ? t("edit") : t("add")
+                }}</Button>
+                <SecondaryButton
+                    @click="visible = false"
+                    class="w-full max-w-40"
+                    >{{ t("cancel") }}</SecondaryButton
+                >
+            </div>
+        </div>
+    </Dialog>
 </template>
 <script setup>
-import { sha256 } from 'js-sha256';
+import { useI18n } from "vue-i18n";
 import { UseUsersStore } from "@/projects/security/stores/UsersStore";
 import { UseGroupsManageStore } from "@/projects/security/stores/GroupsManageStore";
+import { sha256 } from 'js-sha256';
+import * as yup from "yup";
+
 const userStore = UseUsersStore();
 const groupManageStore = UseGroupsManageStore();
-const displayAddEditDialog = defineModel();
-const currentUser = ref({ id: "", userName: "", userPassword: "", empSerial:0, userActivation:0 , sign: "" });
-const props = defineProps({
-    selectedGroup: Object,
-    editFlag: Boolean,
+const { t } = useI18n();
+const visible = defineModel("visible");
+const editData = defineModel("editData");
+const isEdit = computed(() => editData.value != null);
+
+const schema = yup.object().shape({
+    empSerial: yup.number().nullable(),
+    userName: yup.string().required().max(100),
+    userPassword: yup.string().nullable(),
+    sign: yup.string().nullable().max(100),
+    userActivation: yup.boolean().nullable(),
 });
-onMounted(() => {
-    if (props.editFlag) {
-        currentUser.value = props.selectedGroup;
-        if (currentUser.value.userActivation == 1) {
-            currentUser.value.userActivation = true;
+
+const { handleSubmit, setValues, resetForm } = useForm({
+    validationSchema: schema,
+    initialValues: {
+        empSerial: null,
+        userName: "",
+        userPassword: "",
+        sign: "",
+        userActivation: true,
+    },
+});
+
+const onSubmit = handleSubmit(
+    (values) => {
+        if (editData.value != null) {
+            const payload = {
+                id: editData.value.id,
+                userName: values.userName,
+                userActivation: values.userActivation ? 1 : 0,
+                sign: values.sign || "",
+            };
+            userStore.editUser(payload);
         } else {
-            currentUser.value.userActivation = false;
+            if (!values.empSerial) {
+                return;
+            }
+            if (!values.userPassword) {
+                return;
+            }
+            const payload = {
+                userName: values.userName,
+                userPassword: sha256(values.userPassword),
+                empSerial: values.empSerial,
+                userActivation: values.userActivation ? 1 : 0,
+                sign: values.sign || "",
+            };
+            userStore.addUser(payload);
         }
-    } else {
-        currentUser.value = { userName: "", userPassword: "",empSerial:null , userActivation:null , sign: "" };
+        visible.value = false;
+    },
+    (errors) => {
+        console.log(errors);
     }
+);
 
+watch(visible, (newValue) => {
+    if (newValue && isEdit.value) {
+        setValues({
+            userName: editData.value.userName,
+            sign: editData.value.sign || "",
+            userActivation: editData.value.userActivation === 1 || editData.value.userActivation === true,
+        });
+    } else if (newValue) {
+        resetForm();
+    } else {
+        editData.value = null;
+    }
 });
-const addUser = async () => {
-    
-    currentUser.value.userPassword = sha256(currentUser.value.userPassword);
-    let data = {
-        userName: currentUser.value.userName,
-        userPassword: currentUser.value.userPassword,
-        empSerial: currentUser.value.empSerial,
-        userActivation: currentUser.value.userActivation ? 1 : 0,
-        sign: currentUser.value.sign
-    };
-    await userStore.addUser(data);
-    displayAddEditDialog.value = false;
-
-};
-const editUser = async () => {
-    let data = {
-        id: currentUser.value.id,
-        userName: currentUser.value.userName,
-        userActivation: currentUser.value.userActivation ? 1 : 0,
-        sign: currentUser.value.sign
-    };
-    await userStore.editUser(data);
-    displayAddEditDialog.value = false;
-};
 </script>

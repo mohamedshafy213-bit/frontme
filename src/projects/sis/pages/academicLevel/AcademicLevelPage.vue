@@ -16,7 +16,9 @@
         </div>
         <div class="flex gap-4 h-full">
             <!-- Academic Levels Tree -->
+            <LoadingSection class="min-w-80 h-full" v-if="academicLevelStore.loading" />
             <Tree
+                v-else
                 v-model:expandedKeys="expandedKeys"
                 v-model:selectionKeys="selectionKeys"
                 :value="filteredLevels"
@@ -24,7 +26,6 @@
                 @node-unselect="onNodeUnselect"
                 selectionMode="single"
                 class="min-w-80 h-full"
-                :loading="academicLevelStore.loading"
             >
                 <template #default="slotProps">
                     <div class="flex items-center gap-2">
@@ -64,12 +65,32 @@
                         <div
                             class="flex items-center gap-2 bg-surface-100 dark:bg-surface-800 rounded-lg p-2 text-surface-800 dark:text-surface-200"
                         >
-                            <Layers class="w-5 h-5" />
+                            <GraduationCap class="w-5 h-5" />
                             <span class="font-semibold">
                                 {{ academicLevelStore.iterations.length }}
                                 {{ $t("sis.academicLevel.iterations") }}
                             </span>
                         </div>
+                        
+                        <!-- Iterations Dropdown or Warning -->
+                        <div v-if="academicLevelStore.iterations.length === 0" 
+                             class="flex items-center gap-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg p-2 text-orange-700 dark:text-orange-400">
+                            <TriangleAlert class="w-5 h-5" />
+                            <span class="font-semibold text-sm">
+                                {{ $t("sis.academicLevel.noIterationsWarning") }}
+                            </span>
+                        </div>
+                        <Select
+                        
+                            v-model="selectedIterationId"
+                            :options="academicLevelStore.iterations"
+                            optionLabel="id"
+                            :showClear="false"
+                            optionValue="id"
+                            :placeholder="$t('sis.academicLevel.selectIteration')"
+                            class="min-w-48"
+                        />
+                        
                         <Button class="p-2! text-sm" @click="toggleMenu">
                             <EllipsisVertical class="w-5 h-5" />
                         </Button>
@@ -81,7 +102,7 @@
                                 class="cursor-pointer rounded-lg"
                                 :class="
                                     item.color
-                                        ? `hover:!bg-${item.color}-500/10 hover:dark:!bg-${item.color}-500/20`
+                                        ? `hover:bg-${item.color}-500/10! hover:dark:bg-${item.color}-500/20!`
                                         : ''
                                 "
                             >
@@ -107,12 +128,104 @@
                     </div>
                 </div>
 
-                <!-- Iterations Table Component -->
-                <IterationsTable
-                    :iterations="academicLevelStore.iterations"
-                    :loading="academicLevelStore.iterationsLoading"
-                    @view-details="openIterationDetails"
-                />
+                <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
+                <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
+                    <SelectButton
+                        v-model="activeTab"
+                        :options="tabOptions"
+                        optionLabel="label"
+                        optionValue="value"
+                        class="w-fit h-10"
+                    />
+
+                    <!-- Semester Content -->
+                    <div v-if="activeTab === 'semester'" class="flex-1 overflow-y-auto h-full">
+                        <LoadingSection v-if="academicLevelStore.semestersLoading" />
+                        <div v-else-if="academicLevelStore.semesters.length === 0" class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
+                            <div class="flex flex-col gap-4 items-center">
+                                <Calendar class="w-10 h-10 text-surface-500" />
+                                <h1 class="text-2xl font-bold dark:text-white">
+                                    {{ $t("sis.academicLevel.noSemesters") }}
+                                </h1>
+                                <p class="text-sm text-surface-500 dark:text-surface-400">
+                                    {{ $t("sis.academicLevel.noSemestersDescription") }}
+                                </p>
+                            </div>
+                        </div>
+                        <DataTable v-else class="w-full h-full" :value="academicLevelStore.semesters">
+                            <Column field="title" :header="$t('name')"></Column>
+                            <Column field="startDate" :header="$t('sis.academicLevel.startDate')">
+                                <template #body="{ data }">
+                                    {{ data.startDate ? data.startDate : '-' }}
+                                </template>
+                            </Column>
+                            <Column field="endDate" :header="$t('sis.academicLevel.endDate')">
+                                <template #body="{ data }">
+                                    {{ data.endDate ? data.endDate : '-' }}
+                                </template>
+                            </Column>
+                        </DataTable>
+                    </div>
+
+                    <!-- Sections Content -->
+                    <div v-if="activeTab === 'sections'" class="flex-1 overflow-y-auto h-full">
+                        <LoadingSection v-if="academicLevelStore.sectionsLoading" />
+                        <div v-else-if="academicLevelStore.sections.length === 0" class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
+                            <div class="flex flex-col gap-4 items-center">
+                                <Users class="w-10 h-10 text-surface-500" />
+                                <h1 class="text-2xl font-bold dark:text-white">
+                                    {{ $t("sis.academicLevel.noSections") }}
+                                </h1>
+                                <p class="text-sm text-surface-500 dark:text-surface-400">
+                                    {{ $t("sis.academicLevel.noSectionsDescription") }}
+                                </p>
+                            </div>
+                        </div>
+                        <DataTable v-else class="w-full h-full" :value="academicLevelStore.sections">
+                            <Column field="name" :header="$t('name')"></Column>
+                            <Column field="capacity" :header="$t('sis.section.capacity')"></Column>
+                            <Column field="isActive" :header="$t('sis.academicLevel.status')">
+                                <template #body="{ data }">
+                                    <span
+                                        v-if="data.isActive"
+                                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
+                                    >
+                                        {{ $t("active") }}
+                                    </span>
+                                    <span
+                                        v-else
+                                        class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
+                                    >
+                                        {{ $t("inactive") }}
+                                    </span>
+                                </template>
+                            </Column>
+                        </DataTable>
+                    </div>
+                </div>
+                <div
+            v-else-if="academicLevelStore.iterations.length === 0"
+            class="h-full grow flex items-center justify-center bg-surface-0 dark:bg-surface-900 rounded-2xl"
+        >
+            <div class="flex flex-col gap-4 items-center">
+                <OctagonX class="w-10 h-10 text-surface-500" />
+                <h1 class="text-2xl font-bold dark:text-white">
+                    {{ $t("sis.academicLevel.noIterations") }}
+                </h1>
+                <p class="text-sm text-surface-500 dark:text-surface-400">
+                    {{ $t("sis.academicLevel.noIterationsDescription") }}
+                </p>
+                <Button
+                    class="p-2! text-sm gap-2"
+                    @click="addIterationDialogVisible = true"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addIteration") }}
+                    </span>
+                </Button>
+            </div>
+        </div>
             </div>
 
             <!-- No Selection State -->
@@ -154,14 +267,21 @@
             :isActivate="isActivateMode"
             :confirm="confirmAction"
         />
+
+        <!-- Add Iteration Dialog -->
+        <AddIteration v-model:visible="addIterationDialogVisible" />
+
+        <!-- Configure Level Dialog -->
+        <ConfigureLevelDialog v-model:visible="configureLevelDialogVisible" />
     </div>
 </template>
 
 <script setup>
 import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
-import IterationsTable from "./IterationsTable.vue";
 import IterationDetailsDialog from "./IterationDetailsDialog.vue";
 import AddAcademicLevel from "./AddAcademicLevel.vue";
+import AddIteration from "./AddIteration.vue";
+import ConfigureLevelDialog from "./ConfigureLevelDialog.vue";
 
 const academicLevelStore = useAcademicLevelStore();
 const { t } = useI18n();
@@ -178,6 +298,24 @@ const deleteDialogVisible = ref(false);
 const isDeactivateMode = ref(false);
 const isActivateMode = ref(false);
 const menu = ref();
+const addIterationDialogVisible = ref(false);
+const selectedIterationId = ref(null);
+const activeTab = ref("semester");
+const configureLevelDialogVisible = ref(false);
+
+// Tab options for SelectButton
+const tabOptions = computed(() => [
+    {
+        label: t("sis.academicLevel.semesters"),
+        value: "semester",
+        icon: "Calendar",
+    },
+    {
+        label: t("sis.academicLevel.sections"),
+        value: "sections",
+        icon: "Users",
+    },
+]);
 
 // Check if selected level is active
 const isSelectedLevelActive = computed(() => {
@@ -191,6 +329,16 @@ const menuItems = computed(() => [
         command: () => {
             menu.value.hide();
             addSubLevel();
+        },
+        icon: "Layers2",
+        disabled: false,
+        color: "green",
+    },
+    {
+        label: t("sis.academicLevel.addIteration"),
+        command: () => {
+            menu.value.hide();
+            addIterationDialogVisible.value = true;
         },
         icon: "GraduationCap",
         disabled: false,
@@ -224,6 +372,16 @@ const menuItems = computed(() => [
         },
         disabled: false,
         color: "blue",
+    },
+    {
+        label: t("sis.academicLevel.configureLevel"),
+        icon: "Settings",
+        command: () => {
+            menu.value.hide();
+            configureLevelDialogVisible.value = true;
+        },
+        disabled: false,
+        color: "gray",
     },
     {
         label: t("sis.academicLevel.deleteLevel"),
@@ -276,7 +434,52 @@ const onNodeSelect = (event) => {
         ...expandedKeys.value,
         [event.key]: true,
     };
+    // Reset selected iteration and active tab when level changes
+    selectedIterationId.value = null;
+    activeTab.value = "semester";
 };
+
+// Watch for iterations changes and select first one
+watch(() => academicLevelStore.iterations, (newIterations) => {
+    if (newIterations && newIterations.length > 0) {
+        // Only auto-select if no iteration is currently selected
+        if (!selectedIterationId.value) {
+            selectedIterationId.value = newIterations[0].id;
+            activeTab.value = "semester";
+        }
+    } else {
+        // Clear selection if iterations become empty
+        selectedIterationId.value = null;
+        activeTab.value = "semester";
+    }
+});
+
+// Watch for selected iteration ID changes and fetch sections/semesters
+watch(selectedIterationId, (newId) => {
+    if (newId) {
+        // Fetch data based on active tab
+        if (activeTab.value === "sections") {
+            academicLevelStore.getSections(newId);
+        } else if (activeTab.value === "semester") {
+            academicLevelStore.getSemesters(newId);
+        }
+    } else {
+        // Clear data when no iteration is selected
+        academicLevelStore.sections = [];
+        academicLevelStore.semesters = [];
+    }
+});
+
+// Watch for active tab changes and fetch data accordingly
+watch(activeTab, (newTab) => {
+    if (selectedIterationId.value) {
+        if (newTab === "sections") {
+            academicLevelStore.getSections(selectedIterationId.value);
+        } else if (newTab === "semester") {
+            academicLevelStore.getSemesters(selectedIterationId.value);
+        }
+    }
+});
 
 const onNodeUnselect = () => {
     academicLevelStore.clearSelection();
