@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { useAcademicYearStore } from "./academicYearStore";
 
 export const useAcademicLevelStore = defineStore("academicLevel", {
     state: () => ({
@@ -11,6 +12,7 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         semesters: [],
         sectionsLoading: false,
         semestersLoading: false,
+        currentAcademicYear: null,
     }),
     actions: {
         async getAcademicLevels() {
@@ -127,6 +129,7 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         async createIteration(iteration) {
             try {
                 const response = await apiPost("/sis_api/AcademicLevelIteration", {
+                    name: iteration.name,
                     startDate: iteration.startDate,
                     endDate: iteration.endDate,
                     sortOrder: iteration.sortOrder || 0,
@@ -140,6 +143,27 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 return response.data;
             } catch (error) {
                 console.error("Error creating iteration:", error);
+                throw error;
+            }
+        },
+        async updateIteration(iteration) {
+            try {
+                const response = await apiPut("/sis_api/AcademicLevelIteration", {
+                    id: iteration.id,
+                    name: iteration.name,
+                    startDate: iteration.startDate,
+                    endDate: iteration.endDate,
+                    sortOrder: iteration.sortOrder || 0,
+                    academicLevelId: iteration.academicLevelId,
+                    academicYearId: iteration.academicYearId,
+                });
+                // Refresh iterations for the current level
+                if (this.selectedLevel) {
+                    await this.getIterations(this.selectedLevel.key);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error updating iteration:", error);
                 throw error;
             }
         },
@@ -160,8 +184,15 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         async getSemesters(academicLevelIterationId) {
             this.semestersLoading = true;
             try {
-                const response = await apiGet(`/sis_api/AcademicLevelIteration/${academicLevelIterationId}/Semesters`);
-                this.semesters = response.data.objects || response.data || [];
+                const response = await apiGet(`/sis_api/Semester`);
+                // Filter semesters by academicLevelIterationId if provided
+                let semesters = response.data.objects || response.data || [];
+                if (academicLevelIterationId) {
+                    semesters = semesters.filter(
+                        (s) => s.academicLevelIterationId === parseInt(academicLevelIterationId, 10)
+                    );
+                }
+                this.semesters = semesters;
                 return this.semesters;
             } catch (error) {
                 console.error("Error fetching semesters:", error);
@@ -169,6 +200,108 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 throw error;
             } finally {
                 this.semestersLoading = false;
+            }
+        },
+        async createSemester(semester) {
+            try {
+                const response = await apiPost(`/sis_api/Semester`, {
+                    title: semester.title,
+                    startDate: semester.startDate,
+                    endDate: semester.endDate,
+                    sortOrder: semester.sortOrder || 0,
+                    academicYearId: semester.academicYearId,
+                    academicLevelId: semester.academicLevelId,
+                    academicLevelIterationId: semester.academicLevelIterationId,
+                });
+                // Refresh semesters for the current iteration
+                await this.getSemesters(semester.academicLevelIterationId);
+                return response.data;
+            } catch (error) {
+                console.error("Error creating semester:", error);
+                throw error;
+            }
+        },
+        async updateSemester(semester) {
+            try {
+                const response = await apiPut(`/sis_api/Semester`, {
+                    id: semester.id,
+                    title: semester.title,
+                    startDate: semester.startDate,
+                    endDate: semester.endDate,
+                    sortOrder: semester.sortOrder || 0,
+                    academicYearId: semester.academicYearId,
+                    academicLevelId: semester.academicLevelId,
+                    academicLevelIterationId: semester.academicLevelIterationId,
+                });
+                // Refresh semesters for the current iteration
+                await this.getSemesters(semester.academicLevelIterationId);
+                return response.data;
+            } catch (error) {
+                console.error("Error updating semester:", error);
+                throw error;
+            }
+        },
+        async deleteSemester(id, academicLevelIterationId) {
+            try {
+                const response = await apiDelete(`/sis_api/Semester/${id}`);
+                // Refresh semesters for the current iteration if provided
+                if (academicLevelIterationId) {
+                    await this.getSemesters(academicLevelIterationId);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error deleting semester:", error);
+                throw error;
+            }
+        },
+        async createSection(section) {
+            try {
+                const response = await apiPost("/sis_api/Section", {
+                    name: section.name,
+                    capacity: section.capacity,
+                    sortOrder: section.sortOrder || 0,
+                    universityId: section.universityId,
+                    academicYearId: section.academicYearId,
+                    academicLevelId: section.academicLevelId,
+                    academicLevelIterationId: section.academicLevelIterationId,
+                });
+                // Refresh sections for the current iteration
+                await this.getSections(section.academicLevelIterationId);
+                return response.data;
+            } catch (error) {
+                console.error("Error creating section:", error);
+                throw error;
+            }
+        },
+        async updateSection(section) {
+            try {
+                const response = await apiPut("/sis_api/Section", {
+                    id: section.id,
+                    name: section.name,
+                    capacity: section.capacity,
+                    sortOrder: section.sortOrder || 0,
+                    universityId: section.universityId,
+                    academicYearId: section.academicYearId,
+                    academicLevelId: section.academicLevelId,
+                    academicLevelIterationId: section.academicLevelIterationId,
+                });
+                // Refresh sections for the current iteration
+                await this.getSections(section.academicLevelIterationId);
+                return response.data;
+            } catch (error) {
+                console.error("Error updating section:", error);
+                throw error;
+            }
+        },
+        async deleteSection(id, academicLevelIterationId) {
+            try {
+                const response = await apiDelete(`/sis_api/Section/${id}?softDelete=true`);
+                // Refresh sections for the current iteration
+                await this.getSections(academicLevelIterationId);
+                return response.data;
+            } catch (error) {
+                console.error("Error deleting section:", error);
+                throw error;
             }
         },
         async updatePreviousNextLevel(payload) {
@@ -186,6 +319,18 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 return response.data;
             } catch (error) {
                 console.error("Error updating previous/next level:", error);
+                throw error;
+            }
+        },
+        async fetchCurrentAcademicYear(universityId = 1) {
+            try {
+                const academicYearStore = useAcademicYearStore();
+                const currentAcademicYear = await academicYearStore.getCurrentAcademicYear(universityId);
+                this.currentAcademicYear = currentAcademicYear;
+                return currentAcademicYear;
+            } catch (error) {
+                console.error("Error fetching current academic year:", error);
+                this.currentAcademicYear = null;
                 throw error;
             }
         }

@@ -14,11 +14,11 @@
                 </Button>
             </div>
         </div>
-        <div class="flex gap-4 h-full">
+        <LoadingSection class="min-w-80 h-full" v-if="academicLevelStore.loading" />
+
+        <div v-else class="flex gap-4 h-full">
             <!-- Academic Levels Tree -->
-            <LoadingSection class="min-w-80 h-full" v-if="academicLevelStore.loading" />
             <Tree
-                v-else
                 v-model:expandedKeys="expandedKeys"
                 v-model:selectionKeys="selectionKeys"
                 :value="filteredLevels"
@@ -65,16 +65,14 @@
                         <div
                             class="flex items-center gap-2 bg-surface-100 dark:bg-surface-800 rounded-lg p-2 text-surface-800 dark:text-surface-200"
                         >
-                            <GraduationCap class="w-5 h-5" />
                             <span class="font-semibold">
-                                {{ academicLevelStore.iterations.length }}
-                                {{ $t("sis.academicLevel.iterations") }}
+                                {{ $t("sis.academicLevel.iterations") }}: {{ academicLevelStore.iterations.length }}
                             </span>
                         </div>
                         
                         <!-- Iterations Dropdown or Warning -->
                         <div v-if="academicLevelStore.iterations.length === 0" 
-                             class="flex items-center gap-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg p-2 text-orange-700 dark:text-orange-400">
+                            class="flex items-center gap-2 bg-orange-100 dark:bg-orange-900/20 rounded-lg p-2 text-orange-700 dark:text-orange-400">
                             <TriangleAlert class="w-5 h-5" />
                             <span class="font-semibold text-sm">
                                 {{ $t("sis.academicLevel.noIterationsWarning") }}
@@ -84,8 +82,7 @@
                         
                             v-model="selectedIterationId"
                             :options="academicLevelStore.iterations"
-                            optionLabel="id"
-                            :showClear="false"
+                            optionLabel="name"
                             optionValue="id"
                             :placeholder="$t('sis.academicLevel.selectIteration')"
                             class="min-w-48"
@@ -130,78 +127,86 @@
 
                 <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
                 <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
-                    <SelectButton
-                        v-model="activeTab"
-                        :options="tabOptions"
-                        optionLabel="label"
-                        optionValue="value"
-                        class="w-fit h-10"
-                    />
+                    <div class="flex justify-between items-center gap-2">
+                        <SelectButton
+                            v-model="activeTab"
+                            :options="tabOptions"
+                            optionLabel="label"
+                            optionValue="value"
+                            class="w-fit h-10"
+                        />
+                        <div class="flex items-center gap-2">                            
+                            <!-- Add Semester Button (when semester tab is active) -->
+                            <Button
+                                v-if="activeTab === 'semester'"
+                                class="p-2! text-sm"
+                                @click="addSemesterDialogVisible = true"
+                            >
+                                <Calendar class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSemester") }}
+                                </span>
+                            </Button>
+                            
+                            <!-- Add Section Button (when sections tab is active) -->
+                            <Button
+                                v-if="activeTab === 'sections'"
+                                class="p-2! text-sm"
+                                @click="addSectionDialogVisible = true"
+                            >
+                                <Users class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSection") }}
+                                </span>
+                            </Button>
+                            <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
+                            <!-- Iteration Info -->
+                            <div
+                                
+                                class="flex items-center gap-2"
+                            >
+                                <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
+                                <div class="flex items-center gap-2 text-sm">
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("sis.academicLevel.from") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ currentIteration.startDate || "-" }}
+                                    </span>
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("sis.academicLevel.to") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ currentIteration.endDate || "-" }}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Edit and Delete Iteration Buttons -->
+                            <EditButton @click="editIteration" />
+                            <DeleteButtonPrompt
+                                :itemType="$t('sis.academicLevel.iteration')"
+                                :itemName="currentIteration.name"
+                                :confirm="() => academicLevelStore.deleteIteration(currentIteration.id)"
+                            />
+                            </div>
+                        </div>
+                    </div>
+
 
                     <!-- Semester Content -->
-                    <div v-if="activeTab === 'semester'" class="flex-1 overflow-y-auto h-full">
-                        <LoadingSection v-if="academicLevelStore.semestersLoading" />
-                        <div v-else-if="academicLevelStore.semesters.length === 0" class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
-                            <div class="flex flex-col gap-4 items-center">
-                                <Calendar class="w-10 h-10 text-surface-500" />
-                                <h1 class="text-2xl font-bold dark:text-white">
-                                    {{ $t("sis.academicLevel.noSemesters") }}
-                                </h1>
-                                <p class="text-sm text-surface-500 dark:text-surface-400">
-                                    {{ $t("sis.academicLevel.noSemestersDescription") }}
-                                </p>
-                            </div>
-                        </div>
-                        <DataTable v-else class="w-full h-full" :value="academicLevelStore.semesters">
-                            <Column field="title" :header="$t('name')"></Column>
-                            <Column field="startDate" :header="$t('sis.academicLevel.startDate')">
-                                <template #body="{ data }">
-                                    {{ data.startDate ? data.startDate : '-' }}
-                                </template>
-                            </Column>
-                            <Column field="endDate" :header="$t('sis.academicLevel.endDate')">
-                                <template #body="{ data }">
-                                    {{ data.endDate ? data.endDate : '-' }}
-                                </template>
-                            </Column>
-                        </DataTable>
-                    </div>
+                    <Semesters
+                        v-if="activeTab === 'semester'"
+                        :iteration-id="selectedIterationId"
+                        v-model:visible="addSemesterDialogVisible"
+                    />
 
                     <!-- Sections Content -->
-                    <div v-if="activeTab === 'sections'" class="flex-1 overflow-y-auto h-full">
-                        <LoadingSection v-if="academicLevelStore.sectionsLoading" />
-                        <div v-else-if="academicLevelStore.sections.length === 0" class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
-                            <div class="flex flex-col gap-4 items-center">
-                                <Users class="w-10 h-10 text-surface-500" />
-                                <h1 class="text-2xl font-bold dark:text-white">
-                                    {{ $t("sis.academicLevel.noSections") }}
-                                </h1>
-                                <p class="text-sm text-surface-500 dark:text-surface-400">
-                                    {{ $t("sis.academicLevel.noSectionsDescription") }}
-                                </p>
-                            </div>
-                        </div>
-                        <DataTable v-else class="w-full h-full" :value="academicLevelStore.sections">
-                            <Column field="name" :header="$t('name')"></Column>
-                            <Column field="capacity" :header="$t('sis.section.capacity')"></Column>
-                            <Column field="isActive" :header="$t('sis.academicLevel.status')">
-                                <template #body="{ data }">
-                                    <span
-                                        v-if="data.isActive"
-                                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                                    >
-                                        {{ $t("active") }}
-                                    </span>
-                                    <span
-                                        v-else
-                                        class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
-                                    >
-                                        {{ $t("inactive") }}
-                                    </span>
-                                </template>
-                            </Column>
-                        </DataTable>
-                    </div>
+                    <Sections
+                        v-if="activeTab === 'sections'"
+                        :iteration-id="selectedIterationId"
+                        v-model:visible="addSectionDialogVisible"
+                    />
                 </div>
                 <div
             v-else-if="academicLevelStore.iterations.length === 0"
@@ -271,6 +276,12 @@
         <!-- Add Iteration Dialog -->
         <AddIteration v-model:visible="addIterationDialogVisible" />
 
+        <!-- Edit Iteration Dialog -->
+        <AddIteration
+            v-model:visible="editIterationDialogVisible"
+            v-model:editData="editIterationData"
+        />
+
         <!-- Configure Level Dialog -->
         <ConfigureLevelDialog v-model:visible="configureLevelDialogVisible" />
     </div>
@@ -282,6 +293,8 @@ import IterationDetailsDialog from "./IterationDetailsDialog.vue";
 import AddAcademicLevel from "./AddAcademicLevel.vue";
 import AddIteration from "./AddIteration.vue";
 import ConfigureLevelDialog from "./ConfigureLevelDialog.vue";
+import Semesters from "./Semesters.vue";
+import Sections from "./Sections.vue";
 
 const academicLevelStore = useAcademicLevelStore();
 const { t } = useI18n();
@@ -299,9 +312,13 @@ const isDeactivateMode = ref(false);
 const isActivateMode = ref(false);
 const menu = ref();
 const addIterationDialogVisible = ref(false);
+const editIterationDialogVisible = ref(false);
+const addSemesterDialogVisible = ref(false);
+const addSectionDialogVisible = ref(false);
 const selectedIterationId = ref(null);
 const activeTab = ref("semester");
 const configureLevelDialogVisible = ref(false);
+const editIterationData = ref(null);
 
 // Tab options for SelectButton
 const tabOptions = computed(() => [
@@ -320,6 +337,16 @@ const tabOptions = computed(() => [
 // Check if selected level is active
 const isSelectedLevelActive = computed(() => {
     return academicLevelStore.selectedLevel?.data?.isActive ?? true;
+});
+
+// Get current iteration object
+const currentIteration = computed(() => {
+    if (!selectedIterationId.value || !academicLevelStore.iterations.length) {
+        return null;
+    }
+    return academicLevelStore.iterations.find(
+        (iter) => iter.id === selectedIterationId.value
+    );
 });
 
 // Popover menu items
@@ -454,40 +481,9 @@ watch(() => academicLevelStore.iterations, (newIterations) => {
     }
 });
 
-// Watch for selected iteration ID changes and fetch sections/semesters
-watch(selectedIterationId, (newId) => {
-    if (newId) {
-        // Fetch data based on active tab
-        if (activeTab.value === "sections") {
-            academicLevelStore.getSections(newId);
-        } else if (activeTab.value === "semester") {
-            academicLevelStore.getSemesters(newId);
-        }
-    } else {
-        // Clear data when no iteration is selected
-        academicLevelStore.sections = [];
-        academicLevelStore.semesters = [];
-    }
-});
-
-// Watch for active tab changes and fetch data accordingly
-watch(activeTab, (newTab) => {
-    if (selectedIterationId.value) {
-        if (newTab === "sections") {
-            academicLevelStore.getSections(selectedIterationId.value);
-        } else if (newTab === "semester") {
-            academicLevelStore.getSemesters(selectedIterationId.value);
-        }
-    }
-});
 
 const onNodeUnselect = () => {
     academicLevelStore.clearSelection();
-};
-
-const openIterationDetails = (iteration) => {
-    selectedIteration.value = iteration;
-    iterationDetailsDialogVisible.value = true;
 };
 
 // Add main level (no parent)
@@ -511,6 +507,14 @@ const editLevel = () => {
     addAcademicLevelDialogVisible.value = true;
 };
 
+// Edit iteration
+const editIteration = () => {
+    if (currentIteration.value) {
+        editIterationData.value = currentIteration.value;
+        editIterationDialogVisible.value = true;
+    }
+};
+
 // Confirm action (delete, deactivate, or activate)
 const confirmAction = async () => {
         if (isDeactivateMode.value || isActivateMode.value) {
@@ -527,8 +531,11 @@ const confirmAction = async () => {
     
 };
 
-onMounted(() => {
-    academicLevelStore.getAcademicLevels();
+onMounted(async () => {
+    await Promise.all([
+        academicLevelStore.getAcademicLevels(),
+        academicLevelStore.fetchCurrentAcademicYear(1),
+    ]);
 });
 
 onUnmounted(() => {

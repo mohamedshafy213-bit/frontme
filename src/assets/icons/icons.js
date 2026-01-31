@@ -101,6 +101,7 @@ import {
     Thermometer,
     Bus,
     Book,
+    BookOpen,
     MessageSquare,
     Utensils,
     Home,
@@ -220,4 +221,5 @@ export const importIcons = (app) => {
     app.component("MoreHorizontal", MoreHorizontal);
     app.component("Trophy", Trophy);
     app.component("TriangleAlert", TriangleAlert);
+    app.component("BookOpen", BookOpen);
 };
