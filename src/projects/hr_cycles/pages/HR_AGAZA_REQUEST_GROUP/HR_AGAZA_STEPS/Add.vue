@@ -17,7 +17,7 @@
         <div
           class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6"
         >
-          <i class="pi pi-sitemap text-3xl text-green-600"></i>
+          <Layers2 class="w-12 h-12 text-green-600" />
         </div>
         <h3 class="text-xl font-semibold text-slate-700 mb-3">
           لا توجد خطوات بعد
@@ -28,7 +28,6 @@
         </p>
         <Button
           label="إضافة أول خطوة"
-          icon="pi pi-plus"
           class="bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors flex items-center gap-2 px-6 py-3"
           @click="
             push({
@@ -37,7 +36,11 @@
             }),
               (flag = false)
           "
-        />
+        >
+          <template #icon>
+            <Plus class="w-4 h-4" />
+          </template>
+        </Button>
       </div>
 
       <!-- Steps Form -->
@@ -61,14 +64,17 @@
               >
               <div class="flex-1"></div>
               <Button
-                icon="pi pi-trash"
                 severity="danger"
                 text
                 rounded
                 size="small"
                 @click="Remove(idx)"
                 class="h-7 w-7"
-              />
+              >
+                <template #icon>
+                  <Trash class="w-4 h-4" />
+                </template>
+              </Button>
             </div>
 
             <!-- Form Fields Row -->
@@ -78,7 +84,7 @@
                 <label class="text-xs font-medium text-slate-600 mb-1 block"
                   >نوع التصديق</label
                 >
-                <Dropdown
+                <Select
                   filter
                   show-clear
                   v-model="field.value.ID"
@@ -125,7 +131,7 @@
                 <label class="text-xs font-medium text-slate-600 mb-1 block"
                   >الوظيفة</label
                 >
-                <Dropdown
+                <Select
                   show-clear
                   filter
                   @change="pushValue(field.value.JOBS, 1, field.value.ORDER_ID)"
@@ -159,7 +165,7 @@
                 <label class="text-xs font-medium text-slate-600 mb-1 block"
                   >مسئول التصديق</label
                 >
-                <Dropdown
+                <Select
                   show-clear
                   filter
                   v-model="field.value.WORK_CAT_APPROVAL_EMP_ID"
@@ -199,7 +205,6 @@
             <Button
               :disabled="sortedsteps.length != 0 && flag == true"
               label="إضافة خطوة أخرى"
-              icon="pi pi-plus"
               outlined
               class="border-2 border-dashed border-green-300 text-green-600 hover:bg-green-50 rounded-lg transition-colors px-6 py-3"
               @click="

@@ -11,8 +11,8 @@
       <div class="text-center">
         <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
              :class="ResponseType === 1 ? 'bg-green-100' : 'bg-red-100'">
-          <i :class="ResponseType === 1 ? 'pi pi-check-circle text-green-600' : 'pi pi-times-circle text-red-600'"
-             class="text-2xl"></i>
+          <CheckCircle v-if="ResponseType === 1" class="w-8 h-8 text-green-600" />
+          <XCircle v-else class="w-8 h-8 text-red-600" />
         </div>
         
         <h3 class="text-xl font-bold text-slate-800 mb-2">

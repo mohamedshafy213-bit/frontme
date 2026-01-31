@@ -8,7 +8,7 @@
             <!-- Logo Section -->
             <div class="flex items-center gap-3">
               <div class="w-10 h-6 bg-red-100 rounded-lg flex items-center justify-center">
-                <i class="pi pi-calendar-times text-red-600 text-lg"></i>
+                <CalendarX class="w-5 h-5 text-red-600" />
               </div>
               <div>
                 <h1 class="text-base font-bold text-slate-800">
@@ -32,7 +32,7 @@
               <label class="text-sm font-semibold text-slate-800 mb-2">
                 نوع الإدارة
               </label>
-              <Dropdown
+              <Select
                 v-model="selectedDepartmentType"
                 :options="leaveBalanceStore.departmentTypes"
                 optionLabel="Name"
@@ -51,7 +51,7 @@
               <label class="text-sm font-semibold text-slate-800 mb-2">
                 الإدارة
               </label>
-              <Dropdown
+              <Select
                 v-model="selectedDepartment"
                 :options="filteredDepartments"
                 optionLabel="Name"
@@ -116,7 +116,7 @@
             <template #empty>
               <div class="text-center py-16">
                 <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i class="pi pi-calendar-times text-3xl text-slate-400"></i>
+                  <CalendarX class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
                   لا يوجد موظفين في إجازة
@@ -136,7 +136,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center">
-                  <i class="pi pi-user text-slate-500 ml-2"></i>
+                  <User class="w-4 h-4 text-slate-500 ml-2" />
                   <span class="font-medium text-slate-800">
                     {{ slotProps.data.employeeName }}
                   </span>
@@ -238,7 +238,6 @@
               <template #body="slotProps">
                 <Button
                   @click="openInterruptTimeline(slotProps.data)"
-                  icon="pi pi-clock"
                   size="small"
                   outlined
                   severity="info"
@@ -312,7 +311,6 @@
                 <Button
                   v-if="slotProps.data.notes"
                   @click="showNotesDialog(slotProps.data)"
-                  icon="pi pi-question"
                   outlined
                   size="small"
                   v-tooltip.top="'عرض الملاحظات'"
@@ -335,7 +333,7 @@
                     class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
                     v-tooltip.top="'قطع الإجازة'"
                   >
-                    <i class="pi pi-times text-sm"></i>
+                    <X class="w-4 h-4" />
                     <span>قطع الإجازة</span>
                   </Button>
                   
@@ -350,7 +348,7 @@
                       class="bg-green-600! hover:bg-green-700! text-green-600! "
                       v-tooltip.top="'موافق'"
                     >
-                      <i class="pi pi-check text-sm"></i>
+                      <CheckCircle class="w-4 h-4" />
                       <span>موافق</span>
                     </Button>
                     <Button
@@ -362,7 +360,7 @@
                       class="bg-red-600! hover:bg-red-700! text-red-600! flex items-center gap-2"
                       v-tooltip.top="'رفض'"
                     >
-                      <i class="pi pi-times text-sm"></i>
+                      <X class="w-4 h-4" />
                       <span>رفض</span>
                     </Button>
                   </template>
@@ -377,7 +375,7 @@
                     v-tooltip.top="'تقرير استلام العمل'"
                     class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors"
                   >
-                    <i class="pi pi-file text-lg"></i>
+                    <File class="w-5 h-5" />
                   </Button>
                 </div>
               </template>
@@ -917,7 +915,7 @@ const openInterruptTimeline = async (request) => {
           title: `إنشاء طلب قطع الإجازة ${sortedRequests.length > 1 ? `#${index + 1}` : ''}`,
           description: `تم إنشاء طلب قطع الإجازة من قبل ${request.employeeName}`,
           notes: interruptRequest.NOTES || null,
-          icon: "pi pi-file-plus",
+          icon: "FilePlus",
           color: "#3B82F6",
           statusClass: "bg-blue-100 text-blue-800"
         });
@@ -931,7 +929,7 @@ const openInterruptTimeline = async (request) => {
               ? "تم قبول طلب قطع الإجازة" 
               : "تم رفض طلب قطع الإجازة",
             notes: interruptRequest.NOTES || null,
-            icon: interruptRequest.IS_ACCEPTED ? "pi pi-check-circle" : "pi pi-times-circle",
+            icon: interruptRequest.IS_ACCEPTED ? "CheckCircle" : "XCircle",
             color: interruptRequest.IS_ACCEPTED ? "#10B981" : "#EF4444",
             statusClass: interruptRequest.IS_ACCEPTED 
               ? "bg-green-100 text-green-800" 
@@ -943,7 +941,7 @@ const openInterruptTimeline = async (request) => {
             title: "في انتظار القرار",
             description: "الطلب في انتظار اتخاذ القرار",
             notes: interruptRequest.NOTES || null,
-            icon: "pi pi-clock",
+            icon: "Clock",
             color: "#F59E0B",
             statusClass: "bg-yellow-100 text-yellow-800"
           });

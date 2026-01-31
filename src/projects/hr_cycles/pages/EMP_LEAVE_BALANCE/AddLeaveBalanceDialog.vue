@@ -14,7 +14,7 @@
         <div
           class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
         >
-          <i class="pi pi-spin pi-spinner text-2xl text-blue-600"></i>
+          <Clock class="w-8 h-8 text-blue-600 animate-spin" />
         </div>
         <p class="text-slate-600">جاري تحميل البيانات...</p>
       </div>
@@ -29,7 +29,7 @@
               <div
                 class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center"
               >
-                <i class="pi pi-calendar text-blue-600 text-sm"></i>
+                <Calendar class="w-4 h-4 text-blue-600" />
               </div>
               <span class="font-semibold text-slate-800 text-sm"
                 >معلومات السنة المالية</span
@@ -70,7 +70,7 @@
             <div
               class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center"
             >
-              <i class="pi pi-spin pi-spinner text-gray-600 text-sm"></i>
+              <Clock class="w-4 h-4 text-gray-600 animate-spin" />
             </div>
             <p class="text-slate-600 text-sm">
               جاري تحميل معلومات السنة المالية...
@@ -87,7 +87,7 @@
             <div
               class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center"
             >
-              <i class="pi pi-exclamation-triangle text-red-600 text-sm"></i>
+              <TriangleAlert class="w-4 h-4 text-red-600" />
             </div>
             <p class="text-red-600 text-sm">
               خطأ في تحميل معلومات السنة المالية
@@ -100,11 +100,11 @@
           <!-- Department Type Selection -->
           <div>
             <label class="block text-sm font-semibold text-slate-800 mb-2">
-              <i class="pi pi-sitemap text-purple-600 ml-2"></i>
+              <Layers2 class="w-4 h-4 text-purple-600 ml-2" />
               اختيار نوع الإدارة *
             </label>
 
-            <Dropdown
+            <Select
               v-model="selectedDepartmentType"
               :options="leaveBalanceStore.departmentTypes"
               optionLabel="Name"
@@ -125,10 +125,10 @@
           <!-- Department Selection -->
           <div>
             <label class="block text-sm font-semibold text-slate-800 mb-2">
-              <i class="pi pi-building text-blue-600 ml-2"></i>
+              <Building class="w-4 h-4 text-blue-600 ml-2" />
               اختيار الإدارة *
             </label>
-            <Dropdown
+            <Select
               v-model="selectedDepartment"
               :options="filteredDepartments"
               optionLabel="Name"
@@ -157,10 +157,10 @@
         <!-- Employee Selection - Full Width -->
         <div class="mb-4">
           <label class="block text-sm font-semibold text-slate-800 mb-2">
-            <i class="pi pi-user text-green-600 ml-2"></i>
+            <User class="w-4 h-4 text-green-600 ml-2" />
             اختيار الموظف *
           </label>
-          <Dropdown
+          <Select
             v-model="selectedEmployee"
             :options="availableEmployees"
             optionLabel="employee_name"
@@ -179,7 +179,7 @@
                 <div
                   class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0"
                 >
-                  <i class="pi pi-user text-blue-600 text-xs"></i>
+                  <User class="w-3 h-3 text-blue-600" />
                 </div>
                 <span class="font-medium text-slate-800">{{
                   slotProps.value.employee_name
@@ -187,7 +187,7 @@
               </div>
               <span v-else class="text-slate-500">اختر الموظف...</span>
             </template>
-          </Dropdown>
+          </Select>
 
           <small v-if="employeeError" class="p-error mt-1 block">
             {{ employeeError }}
@@ -205,7 +205,7 @@
           <div
             class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3"
           >
-            <i class="pi pi-spin pi-spinner text-xl text-blue-600"></i>
+            <Clock class="w-6 h-6 text-blue-600 animate-spin" />
           </div>
           <p class="text-slate-600">جاري إضافة السجل...</p>
         </div>
@@ -217,20 +217,26 @@
     
       <Button
         label="إضافة"
-        icon="pi pi-plus"
         @click="addRecord"
         class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors"
         :disabled="!canAdd || isLoading"
         :loading="isLoading"
-      />
+      >
+        <template #icon>
+          <Plus class="w-4 h-4" />
+        </template>
+      </Button>
       <Button
         label="إلغاء"
-        icon="pi pi-times"
         @click="closeDialog"
         class="p-button-text p-button-secondary px-6 py-2"
         :disabled="isLoading"
         severity="secondary"
-      />
+      >
+        <template #icon>
+          <X class="w-4 h-4" />
+        </template>
+      </Button>
     </div>
   </Dialog>
 </template>

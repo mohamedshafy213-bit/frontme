@@ -12,9 +12,12 @@
           <span class="text-xl font-bold">الشروط المضافة</span>
           <Button 
             label="اضافة شرط" 
-            icon="pi pi-plus" 
             @click="showAddRequirement = true"
-          />
+          >
+            <template #icon>
+              <Plus class="w-4 h-4" />
+            </template>
+          </Button>
         </div>
         <DataTable :value="jobRequirementsStore.jobRequirements" responsiveLayout="scroll">
           <Column
@@ -53,7 +56,7 @@
             class="text-right font-bold"
           >
             <template #body="{ data }">
-              <i v-if="data.isMandatory" class="pi pi-check-circle text-green-600" />
+              <CheckCircle v-if="data.isMandatory" class="w-5 h-5 text-green-600" />
             </template>
           </Column>
           <Column
@@ -66,7 +69,7 @@
                 @click="deleteRequirement(data)"
                 class="border border-red-500 w-10 h-10 flex justify-center items-center rounded-lg hover:bg-red-200 duration-300 bg-white"
               >
-                <i class="pi pi-trash"></i>
+                <Trash class="w-5 h-5 text-red-500" />
               </button>
             </template>
           </Column>
@@ -81,7 +84,7 @@
         <div class="flex flex-col gap-3">
           <div class="flex flex-col gap-1 w-full">
             <label for="requirmentId">الشرط</label>
-            <Dropdown
+            <Select
               :options="jobRequirementsStore.requirements"
               optionLabel="requirmentName"
               optionValue="id"
@@ -91,7 +94,7 @@
           </div>
           <div class="flex flex-col gap-1 w-full">
             <label for="operator">المعامل</label>
-            <Dropdown
+            <Select
               :options="operators"
               optionLabel="label"
               optionValue="value"
@@ -129,9 +132,7 @@
 import { UseJobRequirementsStore } from "@/projects/hr_cycles/stores/jobRequirementsStore.js";
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
-import DataTable from "primevue/datatable";
 import Column from "primevue/column";
-import Dropdown from "primevue/dropdown";
 import InputNumber from "primevue/inputnumber";
 import Checkbox from "primevue/checkbox";
 

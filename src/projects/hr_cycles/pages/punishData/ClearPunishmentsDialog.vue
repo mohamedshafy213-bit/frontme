@@ -50,7 +50,7 @@
             for="printExcel" 
             class="text-sm font-medium text-gray-700 cursor-pointer select-none flex items-center gap-2"
           >
-            <i class="pi pi-file-excel text-green-600"></i>
+            <FileText class="w-5 h-5 text-green-600" />
             طباعة كملف إكسل
           </label>
         </div>
@@ -63,19 +63,26 @@
       <div class="flex justify-center gap-4 mt-6">
         <Button
           label="تأكيد المحو"
-          icon="pi pi-trash"
           severity="danger"
           @click="handleClearExpired"
           :loading="clearing"
           class="px-6 gap-2"
-        />
+        >
+            <template #icon>
+                <Trash class="w-4 h-4" />
+            </template>
+        </Button>
         <Button
           label="طباعة التقرير"
-          :icon="printAsExcel ? 'pi pi-file-excel' : 'pi pi-print'"
           @click="handlePrint"
           :loading="printing"
           class="px-6 gap-2"
-        />
+        >
+            <template #icon>
+                <FileText v-if="printAsExcel" class="w-4 h-4" />
+                <Download v-else class="w-4 h-4" />
+            </template>
+        </Button>
       </div>
     </div>
   </Dialog>

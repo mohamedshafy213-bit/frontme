@@ -1,11 +1,15 @@
 <template>
   <div class="flex flex-col gap-2 w-full">
     <div class="flex w-full justify-between items-center p-4">
-      <IconField iconPosition="left">
-        <InputIcon class="pi pi-search"> </InputIcon>
-        <InputText v-model="searchQuery" placeholder="بحث" class="text-xl" />
-      </IconField>
-      <Button @click="addJob()" label="اضافة وظيفة" icon="pi pi-plus">
+      <div class="relative flex-1">
+        <Search class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+        <InputText v-model="searchQuery" placeholder="بحث" class="text-xl pl-10" />
+      </div>
+      <Button @click="addJob()" label="اضافة وظيفة">
+        <template #icon>
+          <Plus class="w-4 h-4" />
+        </template>
+      </Button>
       </Button>
     </div>
     <div class="text-center px-4 font-bold text-xl ease-in-out">
@@ -42,7 +46,7 @@
           style="width: 15%"
         >
           <template #body="{ data }">
-            <i v-if="data.isManager" class="pi pi-check-circle text-green-600" />
+            <CheckCircle v-if="data.isManager" class="w-5 h-5 text-green-600" />
           </template>
         </Column>
         <Column
@@ -89,13 +93,13 @@
                 class="border border-blue-500 w-8 h-8 flex justify-center items-center rounded-lg hover:bg-blue-200 duration-300"
                 @click="editJobDialog(job)"
               >
-                <editIcon class="w-4 h-4" />
+                <Pencil class="w-4 h-4 text-blue-500" />
               </button>
               <button
                 @click="deleteJob(job)" 
                 class="border border-red-500 w-8 h-8 flex justify-center items-center rounded-lg hover:bg-red-200 duration-300"
               >
-                <deleteIcon class="w-4 h-4" />
+                <Trash class="w-4 h-4 text-red-500" />
               </button>
             </div>
           </div>
@@ -108,8 +112,8 @@
 
             <div class="flex items-center gap-2">
               <span class="font-semibold">مدير:</span>
-              <i v-if="job.isManager" class="pi pi-check-circle text-green-600" />
-              <i v-else class="pi pi-times-circle text-red-600" />
+              <CheckCircle v-if="job.isManager" class="w-5 h-5 text-green-600" />
+              <XCircle v-else class="w-5 h-5 text-red-600" />
             </div>
 
             <Button 
@@ -143,10 +147,6 @@
 
 <script setup>
 import addDialog from "./components/addDialog.vue";
-import deleteIcon from "@/components/icons/deleteIcon.vue";
-import editIcon from "@/components/icons/editIcon.vue";
-import IconField from "primevue/iconfield";
-import InputIcon from "primevue/inputicon";
 import InputText from "primevue/inputtext";
 import Button from "primevue/button";
 import Paginator from "@/components/paginator.vue";

@@ -420,7 +420,6 @@
                     <Button
                       type="button"
                       @click="customTreeRef.dialogVisible = true"
-                      icon="pi pi-search"
                       class="bg-blue-600 hover:bg-blue-700"
                     />
                   </div>
@@ -537,7 +536,7 @@
                   <!-- Informational warning when limit is exceeded -->
                   <div v-if="calculatedRemainingDays < 0" class="mt-3 p-2 bg-orange-100 rounded border border-orange-300">
                     <div class="flex items-center gap-2">
-                      <i class="pi pi-info-circle text-orange-600"></i>
+                      <AlertCircle class="w-4 h-4 text-orange-600" />
                       <span class="text-orange-800 font-medium text-sm">
                         ملاحظة: عدد الأيام المطلوبة ({{ calculatedDays }}) يتجاوز الحد الأقصى المسموح ({{ formatDaysToYMD(getCurrentAgazaData()?.MAX_LIMIT || editData?._original?.MAXLIMIT || editData?.MAXLIMIT) }})
                       </span>
@@ -647,7 +646,7 @@
                     class="p-3 bg-orange-100 rounded-lg border-2 border-orange-300"
                   >
                     <div class="flex items-center gap-2">
-                      <i class="pi pi-info-circle text-orange-600"></i>
+                      <AlertCircle class="w-4 h-4 text-orange-600" />
                       <span class="text-orange-800 font-bold text-sm">
                         ملاحظة: عدد أيام الإجازة/الاذن المطلوبة ({{
                           calculatedDays
@@ -662,7 +661,7 @@
                     class="p-3 bg-green-50 rounded-lg border border-green-200"
                   >
                     <div class="flex items-center gap-2">
-                      <i class="pi pi-check-circle text-green-600"></i>
+                      <CheckCircle class="w-4 h-4 text-green-600" />
                       <span class="text-green-800 font-medium text-sm">
                         يمكن استخدام {{ calculatedDays }} أيام من الرصيد المتاح
                         ({{ remainingBalance }})
@@ -676,7 +675,7 @@
                   v-else-if="!isLoadingBalance"
                   class="text-center p-3 bg-slate-50 rounded-lg"
                 >
-                  <i class="pi pi-info-circle text-slate-400 text-lg mb-1"></i>
+                  <AlertCircle class="w-5 h-5 text-slate-400 mb-1" />
                   <p class="text-slate-600 text-sm">
                     {{
                       leaveTypeNotFound

@@ -12,7 +12,7 @@
               <div
                 class="w-10 h-6 bg-green-100 rounded-lg flex items-center justify-center"
               >
-                <i class="pi pi-calendar text-green-600 text-lg"></i>
+                <Calendar class="w-5 h-5 text-green-600" />
               </div>
               <div>
                 <h1 class="text-base font-bold text-slate-800">
@@ -45,14 +45,8 @@
                 }"
                 class="px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
               >
-                <i
-                  :class="{
-                    'pi pi-refresh text-sm':
-                      !leaveBalanceStore.isLoading && !isSyncing,
-                    'pi pi-spin pi-spinner text-sm':
-                      leaveBalanceStore.isLoading || isSyncing,
-                  }"
-                ></i>
+                <Clock v-if="!leaveBalanceStore.isLoading && !isSyncing" class="w-4 h-4" />
+                <Clock v-else class="w-4 h-4 animate-spin" />
                 <span>
                   {{
                     leaveBalanceStore.isLoading || isSyncing
@@ -67,7 +61,7 @@
                 @click="visible = true"
                 class="bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors flex items-center gap-2"
               >
-                <i class="pi pi-plus text-sm"></i>
+                <Plus class="w-4 h-4" />
                 <span>إضافة سجل جديد</span>
               </Button>
             </div>
@@ -83,7 +77,7 @@
                 <div
                   class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
                 >
-                  <i class="pi pi-spin pi-spinner text-2xl text-blue-600"></i>
+                  <Clock class="w-8 h-8 text-blue-600 animate-spin" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-800 mb-2">
                   جاري مزامنة الموظفين
@@ -113,7 +107,7 @@
     <label class="text-sm font-semibold text-slate-800 mb-2">
       نوع الإدارة
     </label>
-    <Dropdown
+    <Select
       v-model="selectedDepartmentType"
       :options="leaveBalanceStore.departmentTypes"
       optionLabel="Name"
@@ -131,7 +125,7 @@
     <label class="text-sm font-semibold text-slate-800 mb-2">
       اختيار الإدارة
     </label>
-    <Dropdown
+    <Select
       v-model="selectedDepartment"
       :options="filteredDepartments"
       optionLabel="Name"
@@ -186,7 +180,7 @@
                       <div
                         class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"
                       >
-                        <i class="pi pi-user text-blue-600 text-sm"></i>
+                        <User class="w-4 h-4 text-blue-600" />
                       </div>
                       <div class="flex-1 min-w-0">
                         <div class="font-bold text-slate-800 text-sm truncate">
@@ -202,7 +196,7 @@
                         </div>
                       </div>
                       <div class="text-slate-400 flex-shrink-0">
-                        <i class="pi pi-chevron-left text-xs"></i>
+                        <ChevronLeft class="w-3 h-3" />
                       </div>
                     </div>
                   </template>
@@ -210,7 +204,7 @@
                 <div
                   class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"
                 >
-                  <i class="pi pi-search"></i>
+                  <Search class="w-4 h-4" />
                 </div>
               </div>
             </div>
@@ -242,7 +236,7 @@
             <div
               class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6"
             >
-              <i class="pi pi-spin pi-spinner text-3xl text-blue-600"></i>
+              <Clock class="w-12 h-12 text-blue-600 animate-spin" />
             </div>
             <h3 class="text-xl font-semibold text-slate-800 mb-3">
               جاري تحميل أرصدة الإجازات...
@@ -265,7 +259,7 @@
                 <div
                   class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
                 >
-                  <i class="pi pi-calendar text-3xl text-slate-400"></i>
+                  <Calendar class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
                   لا توجد أرصدة إجازات
@@ -348,7 +342,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center gap-2">
-                  <i class="pi pi-gift text-pink-600 text-sm"></i>
+                  <Trophy class="w-4 h-4 text-pink-600" />
                   <span class="text-slate-700 text-sm">{{
                     slotProps.data.birth_date
                   }}</span>
@@ -366,7 +360,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center gap-2">
-                  <i class="pi pi-calendar text-emerald-600 text-sm"></i>
+                  <Calendar class="w-4 h-4 text-emerald-600" />
                   <span class="text-slate-700 text-sm">
                     {{
                       slotProps.data.join_date == ""
@@ -388,7 +382,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center gap-2">
-                  <i class="pi pi-briefcase text-violet-600 text-sm"></i>
+                  <BriefcaseBusiness class="w-4 h-4 text-violet-600" />
                   <span class="text-slate-700 text-sm">{{
                     slotProps.data.appointment_date == ""
                       ? "غير معين"
@@ -577,7 +571,7 @@
                     v-tooltip.top="'تعديل'"
                     class="bg-blue-600 hover:bg-blue-100 text-blue px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
                   >
-                    <i class="pi pi-pencil text-lg"></i>
+                      <Pencil class="w-5 h-5" />
                   </Button>
 
                   <div v-else class="flex gap-1">
@@ -588,7 +582,7 @@
                       v-tooltip.top="'حفظ'"
                       class="bg-blue-600 hover:bg-blue-100 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
                     >
-                      <i class="pi pi-save text-lg"></i>
+                      <Save class="w-5 h-5" />
                     </Button>
 
                     <Button
@@ -598,7 +592,7 @@
                       v-tooltip.top="'الغاء'"
                       class="!bg-white-600 !border !border-red-700 hover:bg-red-100 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
                     >
-                      <i class="pi pi-ban text-lg !text-red-600"></i>
+                      <XCircle class="w-5 h-5 text-red-600" />
                     </Button>
                   </div>
                 </div>
@@ -629,7 +623,7 @@
         <div
           class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
         >
-          <i class="pi pi-calendar text-3xl text-green-600"></i>
+          <Calendar class="w-12 h-12 text-green-600" />
         </div>
 
         <template v-if="isTransferredView">

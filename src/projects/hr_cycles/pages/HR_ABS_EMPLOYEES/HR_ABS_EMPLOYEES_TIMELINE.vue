@@ -17,7 +17,7 @@
         <template #opposite="slotProps">
           <div class="timeline-date">
             <div class="date-card">
-              <i class="pi pi-calendar date-icon"></i>
+              <Calendar class="date-icon w-4 h-4" />
               <span class="date-text">{{
                 slotProps.item.DECTION_DATE.split(" ")[0]
               }}</span>
@@ -50,7 +50,7 @@
               </div>
               <div v-if="slotProps.item.NOTES" class="notes-section">
                 <p class="notes-text">
-                  <i class="pi pi-comment"></i> {{ slotProps.item.NOTES }}
+                  <MessageSquare class="w-4 h-4" /> {{ slotProps.item.NOTES }}
                 </p>
               </div>
             </div>
@@ -63,7 +63,7 @@
             :style="{ backgroundColor: slotProps.item.color || '#6366f1' }"
           >
             <i
-              :class="slotProps.item.icon || 'pi pi-check'"
+              :class="slotProps.item.icon || 'CheckCircle'"
               class="marker-icon"
             ></i>
           </div>
@@ -74,7 +74,6 @@
     <div class="dialog-footer">
       <Button
         label="إغلاق"
-        icon="pi pi-times"
         @click="CloseDialoge"
         class="close-button"
         severity="secondary"

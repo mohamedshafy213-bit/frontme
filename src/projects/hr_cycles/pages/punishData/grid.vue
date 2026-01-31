@@ -8,7 +8,7 @@
             <!-- Logo and Title Section -->
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                <i class="pi pi-exclamation-triangle text-red-600 text-lg"></i>
+                <TriangleAlert class="w-5 h-5 text-red-600" />
               </div>
               <div>
                 <h1 class="text-lg font-bold text-slate-800">مخالفات الموظفين</h1>
@@ -25,13 +25,13 @@
                 outlined
                 severity="warning"
               >
-                <i class="pi pi-trash pl-2 text-sm"></i>
+                <Trash class="w-4 h-4 mr-2" />
                 <span>محو الجزائات</span>
               </Button>
               <Button
                 @click="openCreateDialog"
                 >
-                <i class="pi pi-plus pl-2 text-sm"></i>
+                <Plus class="w-4 h-4 mr-2" />
                 <span>إضافة</span>
               </Button>
             </div>
@@ -172,7 +172,7 @@
             <template #empty>
               <div class="text-center py-16">
                 <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i class="pi pi-exclamation-triangle text-3xl text-slate-400"></i>
+                  <TriangleAlert class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
                   لا توجد بيانات مخالفات الموظفين
@@ -232,13 +232,9 @@
                     getStatusClass(slotProps.data)
                   ]"
                 >
-                  <i 
-                    :class="[
-                      'ml-2 text-sm',
-                      slotProps.data.isCanceled ? 'pi pi-times-circle' : 
-                      slotProps.data.isSettled ? 'pi pi-check-circle' : 'pi pi-clock'
-                    ]"
-                  ></i>
+                  <XCircle v-if="slotProps.data.isCanceled" class="w-4 h-4 mr-2" />
+                  <CheckCircle v-else-if="slotProps.data.isSettled" class="w-4 h-4 mr-2" />
+                  <Clock v-else class="w-4 h-4 mr-2" />
                   {{ slotProps.data.status }}
                 </span>
               </template>
@@ -253,7 +249,7 @@
                     v-tooltip.top="'عرض التفاصيل'"
                     outlined
                   >
-                    <i class="pi pi-eye"></i>
+                    <Eye class="w-5 h-5" />
                   </Button>
                   <Button
                     @click="viewPunishmentDetails(slotProps.data)"
@@ -261,7 +257,7 @@
                     v-tooltip.top="'عرض تفاصيل العقوبة'"
                     outlined
                   >
-                    <i class="pi pi-list"></i>
+                    <List class="w-5 h-5" />
                   </Button>
                   <Button
                     @click="editItem(slotProps.data)"
@@ -269,7 +265,7 @@
                     v-tooltip.top="'تعديل'"
                     outlined
                   >
-                    <i class="pi pi-pen-to-square"></i>
+                    <Pencil class="w-5 h-5" />
                   </Button>
                   <Button
                     v-if="hasDeleteAuthority"
@@ -278,7 +274,7 @@
                     v-tooltip.top="'حذف'"
                     outlined
                   >
-                    <i class="pi pi-trash"></i>
+                    <Trash class="w-5 h-5" />
                   </Button>
                 </div>
               </template>
