@@ -66,7 +66,7 @@
                     {{ $t("sis.students.birthDate") }}
                 </label>
                 <DatePicker v-model="birthDate" :placeholder="$t('sis.students.birthDate')" dateFormat="yy/mm/dd"
-                    showIcon :invalid="!!errors.birthDate" />
+                    showIcon :invalid="!!errors.birthDate" :disabled="isBirthDateDerived || isEdit" />
                 <small class="text-red-500">{{ errors.birthDate }}</small>
             </div>
 
@@ -76,7 +76,8 @@
                     {{ $t("sis.students.gender") }}
                 </label>
                 <Select v-model="genderId" :options="personStore.genders" optionLabel="name" optionValue="id"
-                    :placeholder="$t('sis.students.gender')" :invalid="!!errors.genderId" />
+                    :placeholder="$t('sis.students.gender')" :invalid="!!errors.genderId"
+                    :disabled="isGenderDerived || isEdit" />
                 <small class="text-red-500">{{ errors.genderId }}</small>
             </div>
 
@@ -130,6 +131,7 @@ import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { useMilitaryRankStore } from "@/projects/structure/stores/militaryRankStore";
+import { extractBirthDateFromNationalId, extractGenderFromNationalId } from "@/utilities/functions";
 import emptyUserImage from "@/assets/images/emptyUser.jpg";
 
 const props = defineProps({
@@ -195,13 +197,33 @@ const { value: nationalityId } = useField("nationalityId");
 // National ID Check
 const isCheckingId = ref(false);
 const isIdValid = ref(null);
+const isBirthDateDerived = ref(false);
+const isGenderDerived = ref(false);
 
 let debounceTimer = null;
 watch(nationalId, (newVal) => {
     isIdValid.value = null;
     if (debounceTimer) clearTimeout(debounceTimer);
 
-    if (!newVal || newVal.length !== 14 || props.isEdit) return;
+    if (!newVal || newVal.length !== 14 || props.isEdit) {
+        isBirthDateDerived.value = false;
+        isGenderDerived.value = false;
+        return;
+    }
+
+    // Extract Birth Date
+    const derivedDate = extractBirthDateFromNationalId(newVal);
+    if (derivedDate) {
+        birthDate.value = derivedDate;
+        isBirthDateDerived.value = true;
+    }
+
+    // Extract Gender
+    const derivedGenderId = extractGenderFromNationalId(newVal);
+    if (derivedGenderId) {
+        genderId.value = derivedGenderId;
+        isGenderDerived.value = true;
+    }
 
     debounceTimer = setTimeout(async () => {
         isCheckingId.value = true;
@@ -307,6 +329,9 @@ const getData = () => {
 const reset = () => {
     resetForm();
     birthDate.value = null;
+    birthDate.value = null;
+    isBirthDateDerived.value = false;
+    isGenderDerived.value = false;
     religionId.value = null;
     bloodTypeId.value = null;
     maritalStatusId.value = null;

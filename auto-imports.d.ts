@@ -24,6 +24,8 @@ declare global {
   const defineComponent: typeof import('vue').defineComponent
   const defineRule: typeof import('vee-validate').defineRule
   const effectScope: typeof import('vue').effectScope
+  const extractBirthDateFromNationalId: typeof import('./src/utilities/functions.js').extractBirthDateFromNationalId
+  const extractGenderFromNationalId: typeof import('./src/utilities/functions.js').extractGenderFromNationalId
   const formatDate: typeof import('./src/utilities/functions.js').formatDate
   const formatFileSize: typeof import('./src/utilities/fileProcessor.js').formatFileSize
   const formatNumber: typeof import('./src/utilities/functions.js').formatNumber
