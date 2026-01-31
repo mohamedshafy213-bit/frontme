@@ -22,7 +22,7 @@
 <script setup>
 import HierarchyTree from "./components/HierarchyTree.vue";
 import UnitDetails from "./components/UnitDetails.vue";
-import { useHierarchyStore } from "../stores/hierarchyStore.js";
+import { useHierarchyStore } from "../../stores/hierarchyStore.js";
 
 const hierarchyStore = useHierarchyStore();
 

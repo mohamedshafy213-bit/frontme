@@ -51,7 +51,7 @@
 <script setup>
 import * as yup from "yup";
 import TreeSelect from "@/volt/TreeSelect.vue";
-import { useHierarchyStore } from "../../stores/hierarchyStore.js";
+import { useHierarchyStore } from "../../../stores/hierarchyStore.js";
 import { validateName, validateCode } from "@/utilities/validations.js";
 
 const visible = defineModel({ type: Boolean, default: false });

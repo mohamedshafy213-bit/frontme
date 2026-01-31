@@ -6,10 +6,7 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.previousEducation") }}
                 </label>
-                <InputText
-                    v-model="previousEducation"
-                    :placeholder="$t('sis.students.previousEducation')"
-                />
+                <InputText v-model="previousEducation" :placeholder="$t('sis.students.previousEducation')" />
             </div>
 
             <!-- Special Needs -->
@@ -30,11 +27,7 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.students.notes") }}
                 </label>
-                <Textarea
-                    v-model="notes"
-                    :placeholder="$t('sis.students.notes')"
-                    rows="4"
-                />
+                <Textarea v-model="notes" :placeholder="$t('sis.students.notes')" rows="4" />
             </div>
         </div>
     </div>
@@ -42,7 +35,7 @@
 
 <script setup>
 const props = defineProps({
-    student: {
+    person: {
         type: Object,
         default: () => ({}),
     },
@@ -55,12 +48,12 @@ const previousEducation = ref("");
 const specialNeeds = ref(false);
 const notes = ref("");
 
-// Watch for student prop changes
-watch(() => props.student, (newStudent) => {
-    if (newStudent && Object.keys(newStudent).length > 0) {
-        previousEducation.value = newStudent.previousEducation || "";
-        specialNeeds.value = newStudent.specialNeeds || false;
-        notes.value = newStudent.notes || "";
+// Watch for person prop changes
+watch(() => props.person, (newPerson) => {
+    if (newPerson && Object.keys(newPerson).length > 0) {
+        previousEducation.value = newPerson.previousEducation || "";
+        specialNeeds.value = newPerson.specialNeeds || false;
+        notes.value = newPerson.notes || "";
     }
 }, { immediate: true, deep: true });
 

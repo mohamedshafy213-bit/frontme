@@ -7,8 +7,8 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-            <!-- Type Filter -->
-            <div class="w-full sm:w-48">
+            <!-- Type Filter (conditional) -->
+            <div v-if="showTypeFilter" class="w-full sm:w-48">
                 <Select v-model="personTypeModel" :options="personTypeOptions" optionLabel="label" optionValue="value"
                     :placeholder="$t('structure.person.filterByType')" showClear class="w-full" />
             </div>
@@ -39,7 +39,7 @@
                 aria-label="Add Person">
                 <UserPlus class="w-4 h-4" />
                 <span class="font-semibold hidden sm:inline">
-                    {{ $t("structure.person.addPerson") }}
+                    {{ addLabel || $t("structure.person.addPerson") }}
                 </span>
             </Button>
         </div>
@@ -61,7 +61,15 @@ const props = defineProps({
     personType: {
         type: [Number, String],
         default: null
-    }
+    },
+    addLabel: {
+        type: String,
+        default: "",
+    },
+    showTypeFilter: {
+        type: Boolean,
+        default: true,
+    },
 });
 
 const emit = defineEmits(["update:search", "update:viewType", "update:personType", "add"]);

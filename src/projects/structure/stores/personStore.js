@@ -4,6 +4,22 @@ import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 
 export const usePersonStore = defineStore("person", {
     state: () => ({
+        // Separate arrays for each person type
+        employees: [],
+        students: [],
+        instructors: [],
+        
+        // Separate loading states
+        employeesLoading: false,
+        studentsLoading: false,
+        instructorsLoading: false,
+        
+        // Separate total counts
+        employeesTotalCount: 0,
+        studentsTotalCount: 0,
+        instructorsTotalCount: 0,
+        
+        // Keep existing properties for backward compatibility
         people: [],
         person: null,
         loading: false,
@@ -82,7 +98,6 @@ export const usePersonStore = defineStore("person", {
             { id: PersonType.Employee, name: "موظف", nameEn: "Employee" },
             { id: PersonType.Student, name: "طالب", nameEn: "Student" },
             { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
-            { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
         ],
         militaryRanks: [
             { id: 1, name: "جندي", nameEn: "Soldier" },
@@ -152,6 +167,99 @@ export const usePersonStore = defineStore("person", {
                 this.loading = false;
             }
         },
+        
+        // Get people by person type using new API
+        async getPeopleByType(personType, page = 1, pageSize = 10) {
+            const loadingKey = this.getLoadingKey(personType);
+            const dataKey = this.getDataKey(personType);
+            const countKey = this.getCountKey(personType);
+            
+            this[loadingKey] = true;
+            try {
+                const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
+                    universityId: 2,
+                    personType: personType
+                });
+                
+                if (response.data.objects) {
+                    // Map the API objects to the structure expected by the UI
+                    const mappedPeople = response.data.objects.map(p => {
+                        // Construct full name
+                        const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
+                        
+                        // Map gender
+                        const genderObj = this.genders.find(g => g.id === p.gender);
+                        const genderName = genderObj ? genderObj.name : (p.gender === 1 ? "ذكر" : "أنثى");
+
+                        return {
+                            ...p,
+                            nameAr: fullName,
+                            nameEn: fullName,
+                            phone: p.mobile,
+                            genderName: genderName,
+                            code: p.nationalId,
+                            personTypeName: "",
+                            departmentName: "",
+                        };
+                    });
+
+                    this[dataKey] = mappedPeople;
+                    this[countKey] = mappedPeople.length;
+                    
+                    return mappedPeople;
+                } else {
+                    this[dataKey] = [];
+                    this[countKey] = 0;
+                    return [];
+                }
+            } catch (error) {
+                console.error(`Error fetching ${personType} people:`, error);
+                throw error;
+            } finally {
+                this[loadingKey] = false;
+            }
+        },
+        
+        // Helper methods to map person type to state keys
+        getLoadingKey(personType) {
+            const map = {
+                [PersonType.Employee]: 'employeesLoading',
+                [PersonType.Student]: 'studentsLoading',
+                [PersonType.Instructor]: 'instructorsLoading',
+            };
+            return map[personType];
+        },
+        
+        getDataKey(personType) {
+            const map = {
+                [PersonType.Employee]: 'employees',
+                [PersonType.Student]: 'students',
+                [PersonType.Instructor]: 'instructors',
+            };
+            return map[personType];
+        },
+        
+        getCountKey(personType) {
+            const map = {
+                [PersonType.Employee]: 'employeesTotalCount',
+                [PersonType.Student]: 'studentsTotalCount',
+                [PersonType.Instructor]: 'instructorsTotalCount',
+            };
+            return map[personType];
+        },
+        
+        // Convenience methods for each person type
+        async getEmployees(page = 1, pageSize = 10) {
+            return this.getPeopleByType(PersonType.Employee, page, pageSize);
+        },
+        
+        async getStudents(page = 1, pageSize = 10) {
+            return this.getPeopleByType(PersonType.Student, page, pageSize);
+        },
+        
+        async getInstructors(page = 1, pageSize = 10) {
+            return this.getPeopleByType(PersonType.Instructor, page, pageSize);
+        },
         // Get single person by ID
         async getPersonById(id) {
             this.loading = true;
@@ -171,7 +279,8 @@ export const usePersonStore = defineStore("person", {
         async addPerson(personData) {
             this.loading = true;
             try {
-                // Map to PersonCreateDto
+                // Map to 
+                // PersonCreateDto
                 // Require: firstName, middleName, lastName, gender, personType, universityId
                 const payload = {
                     ...personData,
@@ -180,7 +289,7 @@ export const usePersonStore = defineStore("person", {
                      middleName: personData.middleName || "",
                      lastName: personData.lastName || "",
                      // Ensure int32 for IDs
-                     personType: personData.personTypeId,
+                     personType: personData.personType,
                      gender: personData.genderId, // Schema says Gender ref enum, likely int
                 };
                 

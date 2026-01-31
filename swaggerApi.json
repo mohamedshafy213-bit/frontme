@@ -292,6 +292,37 @@
                 }
             }
         },
+        "/AcademicLevel/UpdatePreviousNextLevel": {
+            "put": {
+                "tags": [
+                    "AcademicLevel"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePreviousNextLevelDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePreviousNextLevelDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdatePreviousNextLevelDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/AcademicLevel": {
             "get": {
                 "tags": [
@@ -393,6 +424,83 @@
                 }
             }
         },
+        "/AcademicLevelIteration/ByAcademicLevel": {
+            "post": {
+                "tags": [
+                    "AcademicLevelIteration"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GetIterationsByAcademicLevelRequest"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GetIterationsByAcademicLevelRequest"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GetIterationsByAcademicLevelRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/AcademicLevelIteration/{academicLevelIterationId}/Sections": {
+            "get": {
+                "tags": [
+                    "AcademicLevelIteration"
+                ],
+                "parameters": [
+                    {
+                        "name": "academicLevelIterationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/AcademicLevelIteration/{academicLevelIterationId}/Semesters": {
+            "get": {
+                "tags": [
+                    "AcademicLevelIteration"
+                ],
+                "parameters": [
+                    {
+                        "name": "academicLevelIterationId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/AcademicLevelIteration": {
             "get": {
                 "tags": [
@@ -484,6 +592,29 @@
                         "schema": {
                             "type": "boolean",
                             "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/AcademicYear/Current/{universityId}": {
+            "get": {
+                "tags": [
+                    "AcademicYear"
+                ],
+                "parameters": [
+                    {
+                        "name": "universityId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
                         }
                     }
                 ],
@@ -1100,6 +1231,107 @@
                 }
             }
         },
+        "/Job": {
+            "get": {
+                "tags": [
+                    "Job"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Job"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobCreateDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobCreateDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobCreateDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Job"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobUpdateDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobUpdateDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JobUpdateDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/Job/{id}": {
+            "delete": {
+                "tags": [
+                    "Job"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "softDelete",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/LookupEnrollmentCode": {
             "get": {
                 "tags": [
@@ -1302,6 +1534,107 @@
                 }
             }
         },
+        "/Period": {
+            "get": {
+                "tags": [
+                    "Period"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Period"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodCreateDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodCreateDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodCreateDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Period"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodUpdateDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodUpdateDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PeriodUpdateDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/Period/{id}": {
+            "delete": {
+                "tags": [
+                    "Period"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "softDelete",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
         "/Person/{id}": {
             "get": {
                 "tags": [
@@ -1369,6 +1702,37 @@
                         }
                     }
                 ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/Person/FindByUniversityAndPersonType": {
+            "post": {
+                "tags": [
+                    "Person"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+                            }
+                        },
+                        "text/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+                            }
+                        },
+                        "application/*+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+                            }
+                        }
+                    }
+                },
                 "responses": {
                     "200": {
                         "description": "OK"
@@ -1547,10 +1911,10 @@
                 }
             }
         },
-        "/StudentEnrollment": {
+        "/Semester": {
             "get": {
                 "tags": [
-                    "StudentEnrollment"
+                    "Semester"
                 ],
                 "responses": {
                     "200": {
@@ -1560,23 +1924,23 @@
             },
             "post": {
                 "tags": [
-                    "StudentEnrollment"
+                    "Semester"
                 ],
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentCreateDto"
+                                "$ref": "#/components/schemas/SemesterCreateDto"
                             }
                         },
                         "text/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentCreateDto"
+                                "$ref": "#/components/schemas/SemesterCreateDto"
                             }
                         },
                         "application/*+json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentCreateDto"
+                                "$ref": "#/components/schemas/SemesterCreateDto"
                             }
                         }
                     }
@@ -1589,23 +1953,23 @@
             },
             "put": {
                 "tags": [
-                    "StudentEnrollment"
+                    "Semester"
                 ],
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentUpdateDto"
+                                "$ref": "#/components/schemas/SemesterUpdateDto"
                             }
                         },
                         "text/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentUpdateDto"
+                                "$ref": "#/components/schemas/SemesterUpdateDto"
                             }
                         },
                         "application/*+json": {
                             "schema": {
-                                "$ref": "#/components/schemas/StudentEnrollmentUpdateDto"
+                                "$ref": "#/components/schemas/SemesterUpdateDto"
                             }
                         }
                     }
@@ -1617,10 +1981,10 @@
                 }
             }
         },
-        "/StudentEnrollment/{id}": {
+        "/Semester/{id}": {
             "delete": {
                 "tags": [
-                    "StudentEnrollment"
+                    "Semester"
                 ],
                 "parameters": [
                     {
@@ -1896,16 +2260,6 @@
                         "format": "int32",
                         "nullable": true
                     },
-                    "previousLevelId": {
-                        "type": "integer",
-                        "format": "int32",
-                        "nullable": true
-                    },
-                    "nextLevelId": {
-                        "type": "integer",
-                        "format": "int32",
-                        "nullable": true
-                    },
                     "universityId": {
                         "type": "integer",
                         "format": "int32"
@@ -1916,9 +2270,25 @@
             "AcademicLevelIterationCreateDto": {
                 "type": "object",
                 "properties": {
-                    "name": {
+                    "startDate": {
                         "type": "string",
-                        "nullable": true
+                        "format": "date"
+                    },
+                    "endDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicYearId": {
+                        "type": "integer",
+                        "format": "int32"
                     }
                 },
                 "additionalProperties": false
@@ -1933,9 +2303,25 @@
                         "type": "integer",
                         "format": "int32"
                     },
-                    "name": {
+                    "startDate": {
                         "type": "string",
-                        "nullable": true
+                        "format": "date"
+                    },
+                    "endDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicYearId": {
+                        "type": "integer",
+                        "format": "int32"
                     }
                 },
                 "additionalProperties": false
@@ -1966,16 +2352,6 @@
                         "type": "boolean"
                     },
                     "parentId": {
-                        "type": "integer",
-                        "format": "int32",
-                        "nullable": true
-                    },
-                    "previousLevelId": {
-                        "type": "integer",
-                        "format": "int32",
-                        "nullable": true
-                    },
-                    "nextLevelId": {
                         "type": "integer",
                         "format": "int32",
                         "nullable": true
@@ -2194,6 +2570,23 @@
                 "type": "integer",
                 "format": "int32"
             },
+            "FindByUniversityAndPersonTypeDto": {
+                "required": [
+                    "personType"
+                ],
+                "type": "object",
+                "properties": {
+                    "universityId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "nullable": true
+                    },
+                    "personType": {
+                        "$ref": "#/components/schemas/PersonType"
+                    }
+                },
+                "additionalProperties": false
+            },
             "Gender": {
                 "enum": [
                     1,
@@ -2201,6 +2594,21 @@
                 ],
                 "type": "integer",
                 "format": "int32"
+            },
+            "GetIterationsByAcademicLevelRequest": {
+                "type": "object",
+                "properties": {
+                    "academicLevelId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "universityId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
             },
             "GradeScaleCreateDto": {
                 "type": "object",
@@ -2340,6 +2748,33 @@
                 "type": "integer",
                 "format": "int32"
             },
+            "JobCreateDto": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
+            "JobUpdateDto": {
+                "required": [
+                    "id"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "name": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
             "LookupEnrollmentCodeCreateDto": {
                 "type": "object",
                 "properties": {
@@ -2437,6 +2872,81 @@
                     "sortOrder": {
                         "type": "integer",
                         "format": "int32"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "PeriodCreateDto": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "startTime": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "endTime": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "lengthMinutes": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "isAttendanceRequired": {
+                        "type": "boolean"
+                    },
+                    "universityId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "isActive": {
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "PeriodUpdateDto": {
+                "required": [
+                    "id"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "title": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "startTime": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "endTime": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "lengthMinutes": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "isAttendanceRequired": {
+                        "type": "boolean"
                     },
                     "isActive": {
                         "type": "boolean"
@@ -2658,17 +3168,41 @@
                 },
                 "additionalProperties": false
             },
-            "StudentEnrollmentCreateDto": {
+            "SemesterCreateDto": {
                 "type": "object",
                 "properties": {
-                    "name": {
+                    "title": {
                         "type": "string",
                         "nullable": true
+                    },
+                    "startDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "endDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicYearId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelIterationId": {
+                        "type": "integer",
+                        "format": "int32"
                     }
                 },
                 "additionalProperties": false
             },
-            "StudentEnrollmentUpdateDto": {
+            "SemesterUpdateDto": {
                 "required": [
                     "id"
                 ],
@@ -2678,9 +3212,33 @@
                         "type": "integer",
                         "format": "int32"
                     },
-                    "name": {
+                    "title": {
                         "type": "string",
                         "nullable": true
+                    },
+                    "startDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "endDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicYearId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelId": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "academicLevelIterationId": {
+                        "type": "integer",
+                        "format": "int32"
                     }
                 },
                 "additionalProperties": false
@@ -2753,6 +3311,29 @@
                         "nullable": true
                     },
                     "level": {
+                        "type": "integer",
+                        "format": "int32",
+                        "nullable": true
+                    }
+                },
+                "additionalProperties": false
+            },
+            "UpdatePreviousNextLevelDto": {
+                "required": [
+                    "id"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "previousLevelId": {
+                        "type": "integer",
+                        "format": "int32",
+                        "nullable": true
+                    },
+                    "nextLevelId": {
                         "type": "integer",
                         "format": "int32",
                         "nullable": true
