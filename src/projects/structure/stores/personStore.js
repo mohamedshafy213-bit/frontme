@@ -179,7 +179,7 @@ export const usePersonStore = defineStore("person", {
                 const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
                     universityId: 2,
                     personType: personType
-                });
+                },false);
                 
                 if (response.data.objects) {
                     // Map the API objects to the structure expected by the UI
@@ -265,7 +265,7 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 // Correctly call the API to get person by ID
-                const response = await apiGet(`sis_api/Person/${id}`);
+                const response = await apiGet(`sis_api/Person/${id}`,{},false);
                 this.person = response.data.singleObject; // Assuming response.data contains the person object directly or wrapped
                 return this.person;
             } catch (error) {
