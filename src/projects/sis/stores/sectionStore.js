@@ -12,7 +12,7 @@ export const useSectionStore = defineStore("section", {
         async getSections() {
             this.loading = true;
             try {
-                const response = await apiGet("/Section");
+                const response = await apiGet("sis_api/Section");
                 this.sections = response.data.data || response.data || [];
             } catch (error) {
                 console.error("Error fetching sections:", error);
@@ -32,7 +32,7 @@ export const useSectionStore = defineStore("section", {
         },
         async createSection(section) {
             try {
-                const response = await apiPost("/Section", section);
+                const response = await apiPost("sis_api/Section", section);
                 await this.getSections();
                 return response.data;
             } catch (error) {
@@ -42,7 +42,7 @@ export const useSectionStore = defineStore("section", {
         },
         async updateSection(section) {
             try {
-                const response = await apiPut("/Section", section);
+                const response = await apiPut("sis_api/Section", section);
                 await this.getSections();
                 return response.data;
             } catch (error) {
@@ -52,7 +52,7 @@ export const useSectionStore = defineStore("section", {
         },
         async deleteSection(id, softDelete = true) {
             try {
-                const response = await apiDelete(`/Section/${id}?softDelete=${softDelete}`);
+                const response = await apiDelete(`sis_api/Section/${id}?softDelete=${softDelete}`);
                 await this.getSections();
                 return response.data;
             } catch (error) {
@@ -63,7 +63,7 @@ export const useSectionStore = defineStore("section", {
         // Fetch dropdown data
         async getUniversities() {
             try {
-                const response = await apiGet("/University");
+                const response = await apiGet("sis_api/University");
                 this.universities = response.data.data || response.data || [];
             } catch (error) {
                 console.error("Error fetching universities:", error);
@@ -71,7 +71,7 @@ export const useSectionStore = defineStore("section", {
         },
         async getAcademicYears() {
             try {
-                const response = await apiGet("/AcadmicYear");
+                const response = await apiGet("sis_api/AcadmicYear");
                 this.academicYears = response.data.data || response.data || [];
             } catch (error) {
                 console.error("Error fetching academic years:", error);
@@ -79,7 +79,7 @@ export const useSectionStore = defineStore("section", {
         },
         async getAcademicLevels() {
             try {
-                const response = await apiGet("/AcademicLevel");
+                const response = await apiGet("sis_api/AcademicLevel");
                 this.academicLevels = response.data.data || response.data || [];
             } catch (error) {
                 console.error("Error fetching academic levels:", error);

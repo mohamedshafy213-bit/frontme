@@ -84,6 +84,17 @@ export default {
                 saveInstructor: "Save Instructor",
                 instructor: "Instructor",
             },
+            job: {
+                title: "Job Management",
+                searchPlaceholder: "Search by Name",
+                noJobs: "No Jobs Found",
+                noJobsDescription: "There are no jobs matching your criteria.",
+                addJob: "Add Job",
+                editJob: "Edit Job",
+                saveJob: "Save Job",
+                job: "Job",
+                name: "Job Name",
+            },
         },
         hierarchy: {
             title: "Organization Hierarchy",
@@ -123,7 +134,9 @@ export default {
                 male: "Male",
                 female: "Female",
             },
+
         }
+
     },
     ar: {
         structure: {
@@ -210,6 +223,17 @@ export default {
                 saveInstructor: "حفظ محاضر",
                 instructor: "محاضر",
             },
+            job: {
+                title: "إدارة الوظائف",
+                searchPlaceholder: "بحث عن وظيفة بالاسم",
+                noJobs: "لا يوجد وظائف",
+                noJobsDescription: "لا يوجد وظائف مطابقة لبحثك.",
+                addJob: "إضافة وظيفة",
+                editJob: "تعديل وظيفة",
+                saveJob: "حفظ وظيفة",
+                job: "وظيفة",
+                name: "اسم الوظيفة",
+            },
         },
         enums: {
             personType: {
@@ -218,6 +242,7 @@ export default {
                 instructor: "محاضر",
             }
         },
+
         hierarchy: {
             title: "الهيكل التنظيمي",
             search: "بحث...",

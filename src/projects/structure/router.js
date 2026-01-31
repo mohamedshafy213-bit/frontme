@@ -65,5 +65,10 @@ const routes = [
         component: () => import("./pages/person/AddEditPerson/Index.vue"),
     },
 
+    {
+        path: "jobs",
+        name: "jobs-list",
+        component: () => import("./pages/jobs/JobsPage.vue"),
+    },
 ];
 export default routes;
