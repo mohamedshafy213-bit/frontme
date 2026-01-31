@@ -9,7 +9,7 @@
       <div class="flex flex-row items-center justify-between w-full gap-2">
         <span> معدل التكرار كل </span>
 
-        <Dropdown
+        <Select
           v-on:change="CalcEndDate"
           :disabled="PeriodValue == null"
           v-model="PeriodType"
@@ -17,7 +17,7 @@
           option-label="TypeName"
           class="w-2/3"
           date-format="yy/mm/dd"
-        ></Dropdown>
+        ></Select>
       </div>
       <div class="flex flex-row items-center justify-between w-full gap-2">
         <span> تاريخ البداية </span>

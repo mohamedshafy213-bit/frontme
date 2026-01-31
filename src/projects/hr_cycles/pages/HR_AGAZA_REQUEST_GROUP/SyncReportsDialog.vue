@@ -12,7 +12,7 @@
     <template #header>
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-          <i class="pi pi-sync text-blue-600"></i>
+          <Clock class="w-5 h-5 text-blue-600" />
         </div>
         <h2 class="text-xl font-bold text-white">مزامنة تقارير الكفاية</h2>
       </div>

@@ -8,7 +8,7 @@
             <!-- Logo Section -->
             <div class="flex items-center gap-3">
               <div class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center">
-                <i class="pi pi-calendar text-blue-600 text-lg"></i>
+                <Calendar class="w-5 h-5 text-blue-600" />
               </div>
               <div>
                 <h1 class="text-base font-bold text-slate-800">
@@ -25,7 +25,7 @@
              @click="openAddDialog"
                 class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2"
               >
-                <i class="pi pi-plus text-sm"></i>
+                <Plus class="w-4 h-4" />
                 <span>{{ addButtonText }}</span>
               </Button>
             </div>
@@ -179,7 +179,7 @@
             <template #empty>
               <div class="text-center py-16">
                 <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <i class="pi pi-calendar text-3xl text-slate-400"></i>
+                  <Calendar class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
                   لا توجد طلبات إجازات/اذونات
@@ -199,7 +199,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center">
-                  <i class="pi pi-user text-slate-500 ml-2"></i>
+                  <User class="w-4 h-4 text-slate-500 ml-2" />
                   <span class="font-medium text-slate-800">
                     {{ slotProps.data.employeeName }}
                   </span>
@@ -235,7 +235,7 @@
               <template #body="slotProps">
                 <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
                   <span class="inline-flex items-center px-2 py-1 rounded bg-purple-100 text-purple-700 text-xs font-medium">
-                    <i class="pi pi-user mr-1 text-xs"></i>
+                    <User class="w-3 h-3 mr-1" />
                     طالب
                   </span>
                 </div>
@@ -256,7 +256,7 @@
             >
               <template #body="slotProps">
                 <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
-                  <i class="pi pi-user text-blue-500"></i>
+                  <User class="w-4 h-4 text-blue-500" />
                   <span class="text-slate-700 font-medium">
                     {{ slotProps.data.studentName || '---' }}
                   </span>
@@ -275,7 +275,7 @@
             >
               <template #body="slotProps">
                 <div class="flex items-center">
-                  <i class="pi pi-building text-blue-500 ml-2"></i>
+                  <Building class="w-4 h-4 text-blue-500 ml-2" />
                   <span class="text-slate-700">{{ slotProps.data.clinicName }}</span>
                 </div>
               </template>
@@ -377,7 +377,7 @@
                     :class="`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${getStatusClass(slotProps.data)}`"
                     @click="openTimeline(slotProps.data)"
                   >
-                    <i class="pi pi-check mr-1"></i>
+                    <CheckCircle class="w-4 h-4 mr-1" />
                     موافق
                   </span>
                   <Button
@@ -386,7 +386,7 @@
                     @click="openTimeline(slotProps.data)"
                     size="small"
                   >
-                    <i class="pi pi-question"></i>
+                    <AlertCircle class="w-4 h-4" />
                   </Button>
                 </div>
               </template>
@@ -404,7 +404,7 @@
                     v-tooltip.top="'طباعة'"
                     class="bg-green-50 hover:bg-green-100 text-green-700 px-3 py-1 rounded-lg transition-colors"
                   >
-                    <i class="pi pi-print text-lg"></i>
+                    <Download class="w-5 h-5" />
                   </Button>
 
                   <Button
@@ -415,7 +415,7 @@
                     v-tooltip.top="'تعديل'"
                     class="bg-blue-600 hover:bg-blue-100 text-blue px-3 py-1 rounded-lg transition-colors"
                   >
-                    <i class="pi pi-pencil text-lg"></i>
+                    <Pencil class="w-5 h-5" />
                   </Button>
 
                   <Button
@@ -426,7 +426,7 @@
                     v-tooltip.top="'حذف'"
                     class="!bg-red-50 !border !border-red-300 hover:bg-red-100 px-3 py-1 rounded-lg transition-colors"
                   >
-                    <i class="pi pi-trash text-lg !text-red-600"></i>
+                    <Trash class="w-5 h-5 text-red-600" />
                   </Button>
                 </div>
               </template>

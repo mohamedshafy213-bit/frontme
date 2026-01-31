@@ -21,11 +21,14 @@
           <div class="flex justify-end items-center">
             <Button
               label="إضافة عقوبة جديدة"
-              icon="pi pi-plus"
               @click="handleAddNew"
               v-if="canAddNew"
               class="p-button-success p-button-sm"
-            />
+            >
+                <template #icon>
+                    <Plus class="w-4 h-4" />
+                </template>
+            </Button>
           </div>
         </div>
       </div>
@@ -77,16 +80,16 @@
                     :label="
                       punishment.showHistory ? 'إخفاء السير' : 'عرض السير'
                     "
-                    :icon="
-                      punishment.showHistory
-                        ? 'pi pi-eye-slash'
-                        : 'pi pi-history'
-                    "
                     @click="toggleHistory(punishment.id, index)"
                     class="p-button-info p-button-sm"
                     :class="{ 'p-button-outlined': !punishment.showHistory }"
                     size="small"
-                  />
+                  >
+                    <template #icon>
+                      <Eye v-if="punishment.showHistory" class="w-4 h-4" />
+                      <Clock v-else class="w-4 h-4" />
+                    </template>
+                  </Button>
                   <!-- Expiry date display -->
                   <div
                     v-if="getExpirationDate(punishment) || punishment.isExpired"
@@ -98,14 +101,8 @@
                         punishment.isExpired ? 'bg-red-100' : 'bg-orange-100'
                       "
                     >
-                      <i
-                        class="text-xs"
-                        :class="
-                          punishment.isExpired
-                            ? 'pi pi-times text-red-600'
-                            : 'pi pi-calendar text-orange-600'
-                        "
-                      ></i>
+                      <X v-if="punishment.isExpired" class="w-3 h-3 text-red-600" />
+                      <Calendar v-else class="w-3 h-3 text-orange-600" />
                     </div>
                     <span
                       class="text-sm font-semibold"
@@ -127,32 +124,40 @@
               <div class="flex gap-2">
                 <template v-if="editingIndex === index && canEdit">
                   <Button
-                    icon="pi pi-check"
                     @click="handleSave(index)"
                     class="p-button-success p-button-sm"
                     :loading="saving"
                     v-tooltip="'حفظ التغييرات'"
-                  />
+                  >
+                    <template #icon>
+                      <CheckCircle class="w-4 h-4" />
+                    </template>
+                  </Button>
                   <Button
-                    icon="pi pi-times"
                     severity="secondary"
                     @click="handleCancel(index)"
                     class="p-button-secondary p-button-sm"
                     v-tooltip="'إلغاء التعديل'"
-                  />
+                  >
+                    <template #icon>
+                      <X class="w-4 h-4" />
+                    </template>
+                  </Button>
                 </template>
                 <template v-else-if="canEdit && !punishment.isExpired">
                   <Button
-                    icon="pi pi-pencil"
                     outlined
                     @click="handleEdit(index)"
                     class="p-button-warning p-button-sm"
                     :disabled="isEditing"
                     v-tooltip="'تعديل العقوبة'"
                     v-if="record.status != 'مرفوع'"
-                  />
+                  >
+                    <template #icon>
+                      <Pencil class="w-4 h-4" />
+                    </template>
+                  </Button>
                   <Button
-                    icon="pi pi-trash"
                     outlined
                     severity="danger"
                     v-if="record.status != 'مرفوع'"
@@ -160,7 +165,11 @@
                     class="p-button-danger p-button-sm"
                     :disabled="isEditing"
                     v-tooltip="'حذف العقوبة'"
-                  />
+                  >
+                    <template #icon>
+                      <Trash class="w-4 h-4" />
+                    </template>
+                  </Button>
                 </template>
               </div>
             </div>
@@ -285,7 +294,7 @@
             >
               <div class="p-3">
                 <h5 class="text-sm font-bold mb-3 text-orange-800 flex items-center gap-2">
-                  <i class="pi pi-history text-sm"></i>
+                  <Clock class="w-4 h-4" />
                   السير السابق ({{ filteredHistory(punishment).length }} إصدار)
                 </h5>
                 <div class="space-y-2">
@@ -331,7 +340,7 @@
               class="border-t bg-gray-50 p-2"
             >
               <p class="text-base text-gray-600 text-center flex items-center justify-center gap-2">
-                <i class="pi pi-info-circle text-base"></i>
+                <AlertCircle class="w-4 h-4" />
                 لا يوجد سير سابق لهذه العقوبة
               </p>
             </div>
@@ -341,7 +350,7 @@
         <!-- No Records State -->
         <div v-else class="text-center py-6">
           <div class="mb-3">
-            <i class="pi pi-info-circle text-3xl text-gray-400 mb-3"></i>
+            <AlertCircle class="w-12 h-12 text-gray-400 mb-3" />
             <p class="text-gray-600">لا توجد عقوبات مسجلة</p>
           </div>
         </div>
@@ -351,11 +360,14 @@
       <div class="flex-shrink-0 p-2 border-t border-gray-200 flex justify-end">
         <Button
           label="إغلاق"
-          icon="pi pi-times"
           severity="secondary"
           @click="handleClose"
           class="p-button-secondary p-button-sm"
-        />
+        >
+            <template #icon>
+                <X class="w-4 h-4" />
+            </template>
+        </Button>
       </div>
     </div>
   </Dialog>

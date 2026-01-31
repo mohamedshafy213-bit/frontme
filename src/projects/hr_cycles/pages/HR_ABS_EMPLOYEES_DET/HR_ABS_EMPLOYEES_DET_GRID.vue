@@ -12,7 +12,7 @@
               <div
                 class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center"
               >
-                <i class="pi pi-users text-blue-600 text-lg"></i>
+                <Users class="w-5 h-5 text-blue-600" />
               </div>
               <div>
                 <h1 class="text-base font-bold text-slate-800">
@@ -30,7 +30,7 @@
                 :loading="hrAbsEmployeesDetStore.isLoading"
                 class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2"
               >
-                <i class="pi pi-refresh text-sm"></i>
+                <Clock class="w-4 h-4" />
                 <span>تحديث البيانات</span>
               </Button>
             </div>
@@ -59,7 +59,7 @@
                 <div
                   class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"
                 >
-                  <i class="pi pi-search"></i>
+                  <Search class="w-4 h-4" />
                 </div>
               </div>
             </div>
@@ -87,7 +87,7 @@
             <div
               class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6"
             >
-              <i class="pi pi-spin pi-spinner text-3xl text-blue-600"></i>
+              <Clock class="w-12 h-12 text-blue-600 animate-spin" />
             </div>
             <h3 class="text-xl font-semibold text-slate-800 mb-3">
               جاري تحميل البيانات...
@@ -99,7 +99,7 @@
             <div
               class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6"
             >
-              <i class="pi pi-exclamation-triangle text-3xl text-red-600"></i>
+              <TriangleAlert class="w-12 h-12 text-red-600" />
             </div>
             <h3 class="text-xl font-semibold text-slate-800 mb-3">
               حدث خطأ في تحميل البيانات
@@ -132,7 +132,7 @@
                 <div
                   class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
                 >
-                  <i class="pi pi-users text-3xl text-slate-400"></i>
+                  <Users class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
                   لا توجد طلبات
@@ -263,7 +263,7 @@
                     class="bg-green-600 !border-green-600 hover:bg-green-100 !text-green-600 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
                     :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]"
                   >
-                    <i class="pi pi-check text-lg"></i>
+                    <CheckCircle class="w-5 h-5" />
                     <span>تصديق</span>
                   </Button>
 
@@ -275,7 +275,7 @@
                     class="bg-red-600 hover:bg-red-100 !text-red-600 !border-red-600 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
                     :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]"
                   >
-                    <i class="pi pi-times text-lg"></i>
+                    <X class="w-5 h-5" />
                     <span>رفض</span>
                   </Button>
 
@@ -288,7 +288,7 @@
                     v-tooltip.top="'طباعة'"
                     class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors"
                   >
-                    <i class="pi pi-print text-lg"></i>
+                    <Download class="w-5 h-5" />
                   </Button>
                 </div>
               </template>

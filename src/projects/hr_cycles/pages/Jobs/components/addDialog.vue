@@ -16,7 +16,7 @@
         <div class="flex flex-row gap-3 items-center w-full">
           <div class="flex flex-col gap-1 w-full">
             <label for="jobType">نوع الوظيفة</label>
-            <Dropdown
+            <Select
               :options="jobsStore.jobTypes"
               optionLabel="name"
               optionValue="id"
@@ -49,7 +49,6 @@ import CheckboxValid from "@/components/validationFields/CheckboxValid.vue";
 import TextareaValid from "@/components/validationFields/TextareaValid.vue";
 import InputTextValid from "@/components/validationFields/InputTextValid.vue";
 import Dialog from "primevue/dialog";
-import Dropdown from "primevue/dropdown";
 import Button from "primevue/button";
 import { validateName, validateNumber, validateBoolean } from "@/utils/validations";
 import { UseJobsStore } from "@/projects/hr_cycles/stores/jobsStore.js";
