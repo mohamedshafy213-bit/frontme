@@ -52,7 +52,7 @@
 
         <!-- Grid/Table View -->
         <DataTable v-else class="w-full h-full" :value="peopleFiltered">
-            <Column field="code" :header="$t('structure.person.code')">
+            <Column field="code" :header="$t('structure.person.nationalId')">
             </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
 

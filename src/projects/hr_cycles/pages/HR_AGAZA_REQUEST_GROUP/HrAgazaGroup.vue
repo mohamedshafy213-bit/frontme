@@ -8,96 +8,81 @@
             <!-- Logo Section -->
             <div class="flex items-center gap-3">
               <div class="w-10 h-6 bg-green-100 rounded-lg flex items-center justify-center">
-                <i class="pi pi-list text-green-600 text-lg"></i>
+                <List class="w-5 h-5 text-green-600" />
               </div>
-              <div>
-                <h1 class="text-base font-bold text-slate-800">
-                  {{ pageTitle }}
-                </h1>
-                <p class="text-slate-600 text-xs">
-                  {{ pageDescription }}
-                </p>
-              </div>
-            </div>
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2">
-              <Button
-                v-if="catId == 4"
-                @click="openSyncDialog"
-                class="rounded-lg transition-colors flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
-              >
-                <i class="pi pi-sync text-sm"></i>
-                <span>مزامنة تقارير الكفاية لجميع الموظفين</span>
-              </Button>
+              <div></div>
+              <h1 class="text-base font-bold text-slate-800">
+                {{ pageTitle }}
+              </h1>
+              <p class="text-slate-600 text-xs">
+                {{ pageDescription }}
+              </p>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Main Content Body -->
-      <div class="flex-1">
-        <!-- Special layout for category 4 (تقرير الكفاية) -->
-        <div v-if="catId === 4" class="flex gap-3 h-full">
-          <!-- Groups Section -->
-          <div class="flex-1">
-            <HrAgazaGroups></HrAgazaGroups>
-          </div>
-          
-          <!-- Steps Section -->
-          <div class="flex-1">
-            <HrAgazaStebs 
-              :showEvaluationItemsButton="catId == 4"
-              :hasSelectedGroup="hasSelectedGroup"
-              @openGroupItemsDialog="openGroupItemsDialog"
-            ></HrAgazaStebs>
-          </div>
-        </div>
-
-        <!-- Default layout for other categories -->
-        <div v-else class="flex relative flex-row gap-3 pr-5 w-full p-4">
-          <div class="flex w-full pt-2 transition-all duration-300" style="height: 70%;" :style="{width: groupwidth() + '%' }">
-            <HrAgazaGroups></HrAgazaGroups>
-          </div>
-
-          <div class="flex w-full pt-2 transition-all duration-300" :style="{ width: curwidth() + '%' }">
-            <HrAgazaStebs></HrAgazaStebs>
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2">
+            <Button v-if="catId == 4" @click="openSyncDialog"
+              class="rounded-lg transition-colors flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+              <Clock class="w-4 h-4" />
+              <span>مزامنة تقارير الكفاية لجميع الموظفين</span>
+            </Button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Group Items Dialog -->
-    <Dialog
-      v-model:visible="groupItemsDialogVisible"
-      :header="'عناصر التقييم'"
-      :modal="true"
-      :closable="true"
-      :dismissableMask="true"
-      :style="{ width: '80vw' }"
-      class="group-items-dialog"
-    >
-      <template #header>
-        <div class="flex items-center justify-between w-full">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-              <i class="pi pi-list text-blue-600"></i>
-            </div>
-            <h2 class="text-xl font-bold text-white">عناصر التقييم</h2>
-          </div>
-      
+    <!-- Main Content Body -->
+    <div class="flex-1">
+      <!-- Special layout for category 4 (تقرير الكفاية) -->
+      <div v-if="catId === 4" class="flex gap-3 h-full">
+        <!-- Groups Section -->
+        <div class="flex-1">
+          <HrAgazaGroups></HrAgazaGroups>
         </div>
-      </template>
-      <div class="h-full flex flex-col">
-        <HrAgazaGroupItem @closeDialog="groupItemsDialogVisible = false"></HrAgazaGroupItem>
-      </div>
-    </Dialog>
 
-    <!-- Sync Reports Dialog -->
-    <SyncReportsDialog 
-      v-model:visible="syncDialogVisible"
-      @close="syncDialogVisible = false"
-    />
+        <!-- Steps Section -->
+        <div class="flex-1">
+          <HrAgazaStebs :showEvaluationItemsButton="catId == 4" :hasSelectedGroup="hasSelectedGroup"
+            @openGroupItemsDialog="openGroupItemsDialog"></HrAgazaStebs>
+        </div>
+      </div>
+
+      <!-- Default layout for other categories -->
+      <div v-else class="flex relative flex-row gap-3 pr-5 w-full p-4">
+        <div class="flex w-full pt-2 transition-all duration-300" style="height: 70%;"
+          :style="{ width: groupwidth() + '%' }">
+          <HrAgazaGroups></HrAgazaGroups>
+        </div>
+
+        <div class="flex w-full pt-2 transition-all duration-300" :style="{ width: curwidth() + '%' }">
+          <HrAgazaStebs></HrAgazaStebs>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Group Items Dialog -->
+  <Dialog v-model:visible="groupItemsDialogVisible" :header="'عناصر التقييم'" :modal="true" :closable="true"
+    :dismissableMask="true" :style="{ width: '80vw' }" class="group-items-dialog">
+    <template #header>
+      <div class="flex items-center justify-between w-full">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+            <List class="w-5 h-5 text-blue-600" />
+          </div>
+          <h2 class="text-xl font-bold text-white">عناصر التقييم</h2>
+        </div>
+
+      </div>
+    </template>
+    <div class="h-full flex flex-col">
+      <HrAgazaGroupItem @closeDialog="groupItemsDialogVisible = false"></HrAgazaGroupItem>
+    </div>
+  </Dialog>
+
+  <!-- Sync Reports Dialog -->
+  <SyncReportsDialog v-model:visible="syncDialogVisible" @close="syncDialogVisible = false" />
+
 </template>
 
 <script setup>
@@ -129,8 +114,8 @@ const openSyncDialog = () => {
 }
 
 const hasSelectedGroup = computed(() => {
-  return hrAgazaGroupStore.getAgazaRequestGroupSelected() && 
-         Object.keys(hrAgazaGroupStore.getAgazaRequestGroupSelected()).length > 0
+  return hrAgazaGroupStore.getAgazaRequestGroupSelected() &&
+    Object.keys(hrAgazaGroupStore.getAgazaRequestGroupSelected()).length > 0
 })
 
 const curwidth = () => {
@@ -188,10 +173,10 @@ onMounted(async () => {
     userInfo = JSON.parse(localStorage.getItem("user") || '{}');
   }
   hrAgazaGroupStore.emp_serial = userInfo?.EMP_SERIAL || userInfo?.emp_serial || null;
-  
+
   console.log("emp_serial set to:", hrAgazaGroupStore.emp_serial);
   console.log("userInfo:", userInfo);
- 
+
   // Load lookup data once for both child components
   try {
     await hrAgazaGroupStore.GetLookupData();
@@ -202,10 +187,13 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.fade-enter-active, .fade-leave-active {
+.fade-enter-active,
+.fade-leave-active {
   transition: opacity 0.5s ease-in-out;
 }
-.fade-enter, .fade-leave-to {
+
+.fade-enter,
+.fade-leave-to {
   opacity: 0;
 }
 
@@ -257,5 +245,3 @@ onMounted(async () => {
   flex-direction: column;
 }
 </style>
-
-

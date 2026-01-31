@@ -110,6 +110,12 @@ export const useBaseStore = defineStore("base", {
                         to: "/structure/hierarchy",
                     },
                     {
+                        nameEn: "Jobs",
+                        nameAr: "الوظائف",
+                        icon: "BriefcaseBusiness",
+                        to: "/structure/jobs",
+                    },
+                    {
                         nameEn: "Personnel",
                         nameAr: "الموظفين",
                         icon: "Users",
@@ -121,13 +127,26 @@ export const useBaseStore = defineStore("base", {
                                 to: "/structure/person",
                             },
                             {
-                                nameEn: "Add Person",
-                                nameAr: "إضافة شخص",
-                                icon: "UserPlus",
-                                to: "/structure/person/add",
+                                nameEn: "Employees",
+                                nameAr: "الموظفين",
+                                icon: "UserCheck",
+                                to: "/structure/employees",
                             },
+                            {
+                                nameEn: "Students",
+                                nameAr: "الطلاب",
+                                icon: "GraduationCap",
+                                to: "/structure/students",
+                            },
+                            {
+                                nameEn: "Instructors",
+                                nameAr: "المحاضرين",
+                                icon: "BookUser",
+                                to: "/structure/instructors",
+                            }
                         ],
                     },
+
                 ],
             },
             {

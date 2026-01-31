@@ -8,7 +8,7 @@
           <div
             class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center"
           >
-            <i class="pi pi-sitemap text-green-600"></i>
+            <Layers2 class="w-5 h-5 text-green-600" />
           </div>
           <div v-if="hasValidSelectedGroup()">
             <h1 class="text-lg font-bold text-slate-800">
@@ -40,7 +40,7 @@
             ]"
             @click="openGroupItemsDialog"
           >
-            <i class="pi pi-list text-sm"></i>
+            <List class="w-4 h-4" />
             <span>عناصر التقييم</span>
           </Button>
 
@@ -53,7 +53,7 @@
             severity="danger"
             class="px-4 py-2 flex items-center gap-2"
           >
-            <i class="pi pi-trash text-sm"></i>
+            <Trash class="w-4 h-4" />
             <span>حذف الكل</span>
           </Button>
 
@@ -61,7 +61,7 @@
             @click="openAddDialog"
             class="bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
           >
-            <i class="pi pi-plus text-sm"></i>
+            <Plus class="w-4 h-4" />
             <span>إضافة خطوة</span>
           </Button>
         </div>
@@ -83,7 +83,7 @@
           <div
             class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"
           >
-            <i class="pi pi-search"></i>
+            <Search class="w-4 h-4" />
           </div>
         </div>
         <div class="text-sm text-slate-600 mr-4">
@@ -99,7 +99,7 @@
         <div
           class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
         >
-          <i class="pi pi-arrow-right text-4xl text-slate-400"></i>
+          <ArrowRight class="w-12 h-12 text-slate-400" />
         </div>
         <h3 class="text-xl font-semibold text-slate-700 mb-3">
           اختر مجموعة للبدء
@@ -115,7 +115,7 @@
         <div
           class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
         >
-          <i class="pi pi-plus-circle text-4xl text-green-600"></i>
+          <Plus class="w-12 h-12 text-green-600" />
         </div>
         <h3 class="text-xl font-semibold text-slate-700 mb-3">
           لا توجد خطوات بعد
@@ -129,7 +129,7 @@
           @click="openAddDialog"
           class="bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors flex items-center gap-2 px-6 py-3 mx-auto"
         >
-          <i class="pi pi-plus text-sm"></i>
+          <Plus class="w-4 h-4" />
           <span>إضافة أول خطوة</span>
         </Button>
       </div>
@@ -202,7 +202,7 @@
                     v-if="selectedStep.AGAZA_STEPS_TYPES && selectedStep.AGAZA_STEPS_TYPES.ID == 2"
                     class="items-center gap-1"
                   >
-                    <Dropdown
+                    <Select
                       v-model="selectedStep.JOBS"
                       :options="filteredJobs"
                       optionLabel="Name"
@@ -226,8 +226,11 @@
                       @click="increament"
                       severity="warning"
                       raised
-                      icon="pi pi-plus"
-                    />
+                    >
+                      <template #icon>
+                        <Plus class="w-4 h-4" />
+                      </template>
+                    </Button>
                     <div
                       class="border border-slate-300 rounded-lg px-3 py-1 w-16 flex justify-center items-center text-lg h-9 bg-white"
                     >
@@ -238,8 +241,9 @@
                       @click="decreament"
                       severity="warning"
                       raised
-                      icon="pi pi-minus"
-                    />
+                    >
+                      <span class="text-lg font-bold">-</span>
+                    </Button>
 
                     <Button
                       @click="
@@ -252,9 +256,12 @@
                       text
                       rounded
                       severity="secondary"
-                      icon="pi pi-times"
                       v-tooltip.top="'إلغاء'"
-                    />
+                    >
+                      <template #icon>
+                        <X class="w-4 h-4" />
+                      </template>
+                    </Button>
                     <Button
                       @click="
                         () => {
@@ -268,9 +275,12 @@
                       text
                       rounded
                       :severity="hasChanges(Data) ? 'success' : 'secondary'"
-                      icon="pi pi-check"
                       v-tooltip.top="hasChanges(Data) ? 'حفظ' : 'لم يتم تغيير أي قيمة'"
-                    />
+                    >
+                      <template #icon>
+                        <CheckCircle class="w-4 h-4" />
+                      </template>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -313,9 +323,12 @@
                     text
                     rounded
                     severity="info"
-                    icon="pi pi-pencil"
                     v-tooltip.top="'تعديل'"
-                  />
+                  >
+                    <template #icon>
+                      <Pencil class="w-4 h-4" />
+                    </template>
+                  </Button>
                   <Button
                     v-if="ButtonsShow"
                     @click="
@@ -325,9 +338,12 @@
                     text
                     rounded
                     severity="danger"
-                    icon="pi pi-trash"
                     v-tooltip.top="'حذف'"
-                  />
+                  >
+                    <template #icon>
+                      <Trash class="w-4 h-4" />
+                    </template>
+                  </Button>
                 </div>
               </div>
             </div>

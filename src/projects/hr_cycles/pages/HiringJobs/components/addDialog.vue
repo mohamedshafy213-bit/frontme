@@ -16,7 +16,7 @@
         <div class="flex flex-row gap-3 items-center w-full">
           <div class="flex flex-col gap-1 w-full">
             <label for="jobId">الوظيفة</label>
-            <Dropdown
+            <Select
               :options="hiringJobsStore.jobs"
               optionLabel="name"
               optionValue="id"
@@ -27,7 +27,7 @@
           </div>
           <div class="flex flex-col gap-1 w-full">
             <label for="deptId">القسم</label>
-            <Dropdown
+            <Select
               :options="departments"
               optionLabel="name"
               optionValue="id"
@@ -50,7 +50,7 @@
         </div>
         <div class="flex flex-col gap-1 w-full">
           <label for="priority">الأولوية</label>
-          <Dropdown
+          <Select
             :options="priorityOptions"
             optionLabel="label"
             optionValue="value"
@@ -77,7 +77,6 @@
 import * as yup from "yup";
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
-import Dropdown from "primevue/dropdown";
 import Calendar from "primevue/calendar";
 import TextareaValid from "@/components/validationFields/TextareaValid.vue";
 import InputTextValid from "@/components/validationFields/InputTextValid.vue";

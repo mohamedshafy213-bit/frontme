@@ -20,7 +20,7 @@
         @click="handleCancelClick" 
         class="text-white hover:text-blue-200 transition-colors bg-transparent border-none cursor-pointer"
       >
-        <i class="pi pi-times text-lg"></i>
+        <X class="w-5 h-5" />
       </button>
     </div>
 
@@ -138,7 +138,7 @@
           <div
             class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center"
           >
-            <i class="pi pi-exclamation-triangle text-red-600 text-lg"></i>
+            <TriangleAlert class="w-5 h-5 text-red-600" />
           </div>
           <div>
             <h3 class="text-white m-0">تغيير المجموعة الأساسية</h3>
@@ -153,7 +153,7 @@
             <div
               class="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
             >
-              <i class="pi pi-info-circle text-amber-600 text-sm"></i>
+              <AlertCircle class="w-4 h-4 text-amber-600" />
             </div>
             <div class="text-slate-700 leading-relaxed">
               <p class="mb-2 font-medium">المجموعة الأساسية الحالية:</p>

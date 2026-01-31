@@ -6,7 +6,7 @@
         @click="openAddDialog"
         class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
       >
-        <i class="pi pi-plus text-sm"></i>
+        <Plus class="w-4 h-4" />
         <span>إضافة عنصر</span>
       </Button>
     </div>
@@ -41,7 +41,7 @@
             <div
               class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4"
             >
-              <i class="pi pi-list text-2xl text-slate-400"></i>
+              <List class="w-8 h-8 text-slate-400" />
             </div>
             <h3 class="text-lg font-semibold text-slate-700 mb-2">
               لا توجد عناصر تقييم
@@ -54,7 +54,7 @@
 
         <template #loading>
           <div class="text-center py-8">
-            <i class="pi pi-spinner pi-spin text-2xl text-blue-600"></i>
+            <Clock class="w-8 h-8 text-blue-600 animate-spin" />
             <p class="text-slate-600 mt-2">جاري تحميل البيانات...</p>
           </div>
         </template>
@@ -161,7 +161,7 @@
           <template #empty>
             <div class="text-center py-16">
               <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="pi pi-list text-2xl text-slate-400"></i>
+                <List class="w-8 h-8 text-slate-400" />
               </div>
               <h3 class="text-lg font-semibold text-slate-700 mb-2">
                 لا توجد عناصر متاحة
@@ -174,7 +174,7 @@
           
           <template #loading>
             <div class="text-center py-8">
-              <i class="pi pi-spinner pi-spin text-2xl text-blue-600"></i>
+              <Clock class="w-8 h-8 text-blue-600 animate-spin" />
               <p class="text-slate-600 mt-2">جاري تحميل البيانات...</p>
             </div>
           </template>

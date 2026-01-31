@@ -91,10 +91,13 @@
         <div class="flex justify-end">
             <Button
                 label="إغلاق"
-                icon="pi pi-times"
                 @click="handleClose"
                 severity="secondary"
-            />
+            >
+                <template #icon>
+                    <X class="w-4 h-4" />
+                </template>
+            </Button>
         </div>
     </Dialog>
 </template>

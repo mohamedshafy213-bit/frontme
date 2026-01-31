@@ -1,10 +1,10 @@
 <template>
   <div class="flex flex-col gap-2 w-full">
     <div class="flex w-full justify-between items-center p-4">
-      <IconField iconPosition="left">
-        <InputIcon class="pi pi-search"> </InputIcon>
-        <InputText v-model="searchQuery" placeholder="بحث" class="text-xl" />
-      </IconField>
+      <div class="relative flex-1">
+        <Search class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+        <InputText v-model="searchQuery" placeholder="بحث" class="text-xl pl-10" />
+      </div>
     </div>
     <div class="text-center px-4 font-bold text-xl ease-in-out">
       <DataTable :value="filteredProps" responsiveLayout="scroll">
@@ -33,7 +33,7 @@
                 class="border border-blue-500 gap-2 px-2 h-10 flex justify-center items-center rounded-lg hover:bg-blue-200 duration-300 bg-white"
                 @click="manageRequirements(data)"
               >
-                <i class="pi pi-list"></i>
+                <List class="w-5 h-5" />
                 <span>الشروط</span>
               </button>
             </div>
@@ -59,10 +59,7 @@
 
 <script setup>
 import requirementsDialog from "./components/requirementsDialog.vue";
-import IconField from "primevue/iconfield";
-import InputIcon from "primevue/inputicon";
 import InputText from "primevue/inputtext";
-import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Button from "primevue/button";
 import Paginator from "@/components/paginator.vue";

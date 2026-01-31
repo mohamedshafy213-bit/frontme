@@ -6,7 +6,7 @@
         <!-- Title Section -->
         <div class="flex items-center gap-3">
           <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-            <i class="pi pi-users text-blue-600"></i>
+            <Users class="w-5 h-5 text-blue-600" />
           </div>
           <div>
             <h1 class="text-lg font-bold text-slate-800">
@@ -22,7 +22,7 @@
           @click="openAddDialog"
           class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
         >
-          <i class="pi pi-plus text-sm"></i>
+          <Plus class="w-4 h-4" />
           <span>إضافة مجموعة</span>
         </Button>
       </div>
@@ -38,7 +38,7 @@
             class="w-full h-10 text-sm px-4 pr-10 bg-white border-2 border-slate-300 focus:border-blue-500 rounded-xl transition-all duration-200"
           />
           <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">
-            <i class="pi pi-search"></i>
+            <Search class="w-4 h-4" />
           </div>
         </div>
         <div class="text-sm text-slate-600 mr-4">
@@ -64,7 +64,7 @@
         <template #empty>
           <div class="text-center py-16">
             <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <i class="pi pi-users text-2xl text-slate-400"></i>
+              <Users class="w-8 h-8 text-slate-400" />
             </div>
             <h3 class="text-lg font-semibold text-slate-700 mb-2">
               لا توجد مجموعات
@@ -99,13 +99,8 @@
               }"
               class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
             >
-              <i
-                :class="{
-                  'pi pi-check': slotProps.data.ACTIV_F,
-                  'pi pi-times': !slotProps.data.ACTIV_F
-                }"
-                class="text-sm"
-              ></i>
+              <CheckCircle v-if="slotProps.data.ACTIV_F" class="w-4 h-4" />
+              <X v-else class="w-4 h-4" />
             </span>
           </template>
         </Column>
@@ -116,7 +111,7 @@
               v-if="slotProps.data.IS_DEFUALT"
               class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800"
             >
-              <i class="pi pi-check text-sm"></i>
+              <CheckCircle class="w-4 h-4" />
             </span>
           </template>
         </Column>
@@ -128,11 +123,14 @@
               raised 
               rounded 
               severity="warning" 
-              icon="pi pi-star" 
               @click="toggleConfigDialog(slotProps.data)"
               class="h-9 w-9"
               v-tooltip.top="'إعدادات الكفاءة'"
-            />
+            >
+              <template #icon>
+                <Trophy class="w-4 h-4" />
+              </template>
+            </Button>
           </template>
         </Column>
         
@@ -145,20 +143,26 @@
                 raised 
                 rounded 
                 severity="info" 
-                icon="pi pi-pencil" 
                 @click="openEditDialog(slotProps.data)"
                 v-tooltip.top="'تعديل'"
-              />
+              >
+                <template #icon>
+                  <Pencil class="w-4 h-4" />
+                </template>
+              </Button>
               <Button 
                 class="h-9 w-9" 
                 text 
                 raised 
                 rounded 
                 severity="danger" 
-                icon="pi pi-trash" 
                 @click="openDeleteDialog(slotProps.data)"
                 v-tooltip.top="'حذف'"
-              />
+              >
+                <template #icon>
+                  <Trash class="w-4 h-4" />
+                </template>
+              </Button>
             </div>
           </template>
         </Column>
@@ -214,7 +218,6 @@ import { useHrKfaiaItemStore } from '@/projects/hr_cycles/stores/hrKfaiaItemStor
 import { useHrWorkCatStore } from '@/projects/hr_cycles/stores/hrWorkCatStore.js'
 import BlockingRecordsDialog from '@/components/BlockingRecordsDialog.vue'
 import DeleteDialog from '@/components/DeleteDialog.vue'
-import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 import InputText from 'primevue/inputtext'
 import Button from 'primevue/button'

@@ -96,7 +96,7 @@
 
 <script setup>
 import UnitDialog from "./UnitDialog.vue";
-import { useHierarchyStore } from "../../stores/hierarchyStore.js";
+import { useHierarchyStore } from "../../../stores/hierarchyStore.js";
 
 const hierarchyStore = useHierarchyStore();
 const { locale } = useI18n();
