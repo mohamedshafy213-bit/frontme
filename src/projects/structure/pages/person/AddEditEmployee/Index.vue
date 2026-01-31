@@ -215,7 +215,7 @@ const resetForms = () => {
     employeeData.value = { personType: PersonType.Employee };
 };
 
-// Load employee data in edit mode
+// Load employee data in edit mode or pre-fill nationalId from query
 onMounted(async () => {
     await personStore.getPeople();
 
@@ -232,6 +232,12 @@ onMounted(async () => {
             });
             router.push("/structure/employees");
         }
+    } else if (route.query.nationalId) {
+        // Pre-fill nationalId from query parameter (from check dialog)
+        employeeData.value = {
+            ...employeeData.value,
+            nationalId: route.query.nationalId,
+        };
     }
 });
 </script>

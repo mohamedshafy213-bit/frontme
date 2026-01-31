@@ -108,6 +108,7 @@ import {
     MoreHorizontal,
     Trophy,
     TriangleAlert,
+    RotateCcw,
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -220,4 +221,5 @@ export const importIcons = (app) => {
     app.component("MoreHorizontal", MoreHorizontal);
     app.component("Trophy", Trophy);
     app.component("TriangleAlert", TriangleAlert);
+    app.component("RotateCcw", RotateCcw);
 };

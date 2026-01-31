@@ -52,7 +52,7 @@
 
         <!-- Grid/Table View -->
         <DataTable v-else class="w-full h-full" :value="instructorsFiltered">
-            <Column field="code" :header="$t('structure.person.code')">
+            <Column field="code" :header="$t('structure.person.nationalId')">
             </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
 
@@ -86,13 +86,19 @@
                 </Button>
             </template>
         </Dialog>
+
+        <!-- Check National ID Dialog -->
+        <CheckNationalIdDialog v-model:visible="checkNationalIdDialogVisible" :personType="PersonType.Instructor"
+            addRoute="/structure/instructors/add" @person-created="onPersonCreated" />
     </div>
 </template>
 
 <script setup>
 import PersonTopSection from "./components/PersonTopSection.vue";
 import PersonCard from "./components/PersonCard.vue";
+import CheckNationalIdDialog from "./components/CheckNationalIdDialog.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
+import { PersonType } from "@/projects/structure/enums";
 
 const router = useRouter();
 const personStore = usePersonStore();
@@ -103,6 +109,7 @@ const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
 const instructorToDelete = ref(null);
+const checkNationalIdDialogVisible = ref(false);
 
 const instructorsFiltered = computed(() => {
     return personStore.instructors
@@ -126,7 +133,7 @@ const onPageChange = (newPage) => {
 };
 
 const navigateToAddInstructor = () => {
-    router.push("/structure/instructors/add");
+    checkNationalIdDialogVisible.value = true;
 };
 
 const viewInstructor = (instructor) => {
@@ -140,6 +147,10 @@ const editInstructor = (instructor) => {
 const confirmDeleteInstructor = (instructor) => {
     instructorToDelete.value = instructor;
     deleteDialogVisible.value = true;
+};
+
+const onPersonCreated = async () => {
+    await personStore.getInstructors(page.value, pageSize.value);
 };
 
 const deleteInstructor = async (id) => {

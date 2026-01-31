@@ -216,7 +216,7 @@ const resetForms = () => {
     instructorData.value = { personType: PersonType.Instructor };
 };
 
-// Load instructor data in edit mode
+// Load instructor data in edit mode or pre-fill nationalId from query
 onMounted(async () => {
     await personStore.getPeople();
 
@@ -233,6 +233,12 @@ onMounted(async () => {
             });
             router.push("/structure/instructors");
         }
+    } else if (route.query.nationalId) {
+        // Pre-fill nationalId from query parameter (from check dialog)
+        instructorData.value = {
+            ...instructorData.value,
+            nationalId: route.query.nationalId,
+        };
     }
 });
 </script>

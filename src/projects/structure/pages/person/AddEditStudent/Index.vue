@@ -259,7 +259,7 @@ const resetForms = () => {
     studentData.value = { personType: PersonType.Student };
 };
 
-// Load student data in edit mode
+// Load student data in edit mode or pre-fill nationalId from query
 onMounted(async () => {
     await personStore.getPeople();
 
@@ -276,6 +276,12 @@ onMounted(async () => {
             });
             router.push("/structure/students");
         }
+    } else if (route.query.nationalId) {
+        // Pre-fill nationalId from query parameter (from check dialog)
+        studentData.value = {
+            ...studentData.value,
+            nationalId: route.query.nationalId,
+        };
     }
 });
 </script>

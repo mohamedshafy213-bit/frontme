@@ -86,13 +86,19 @@
                 </Button>
             </template>
         </Dialog>
+
+        <!-- Check National ID Dialog -->
+        <CheckNationalIdDialog v-model:visible="checkNationalIdDialogVisible" :personType="PersonType.Student"
+            addRoute="/structure/students/add" @person-created="onPersonCreated" />
     </div>
 </template>
 
 <script setup>
 import PersonTopSection from "./components/PersonTopSection.vue";
 import PersonCard from "./components/PersonCard.vue";
+import CheckNationalIdDialog from "./components/CheckNationalIdDialog.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
+import { PersonType } from "@/projects/structure/enums";
 
 const router = useRouter();
 const personStore = usePersonStore();
@@ -103,6 +109,7 @@ const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
 const studentToDelete = ref(null);
+const checkNationalIdDialogVisible = ref(false);
 
 const studentsFiltered = computed(() => {
     return personStore.students
@@ -126,7 +133,7 @@ const onPageChange = (newPage) => {
 };
 
 const navigateToAddStudent = () => {
-    router.push("/structure/students/add");
+    checkNationalIdDialogVisible.value = true;
 };
 
 const viewStudent = (student) => {
@@ -140,6 +147,10 @@ const editStudent = (student) => {
 const confirmDeleteStudent = (student) => {
     studentToDelete.value = student;
     deleteDialogVisible.value = true;
+};
+
+const onPersonCreated = async () => {
+    await personStore.getStudents(page.value, pageSize.value);
 };
 
 const deleteStudent = async (id) => {

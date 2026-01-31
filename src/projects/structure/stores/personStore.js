@@ -356,18 +356,68 @@ export const usePersonStore = defineStore("person", {
             this.viewType = type;
         },
 
-        // Check National ID
+        // Check National ID - returns full person data if found
         async checkNationalId(nationalId) {
-             try {
-                const response = await apiGet(`sis_api/Person/CheckNationalId/${nationalId}`);
-                if ( response.data.singleObject) {
-                    return false;
+            try {
+                const response = await apiGet(`sis_api/Person/CheckNationalId/${nationalId}`, {}, false);
+                if (response.data.singleObject) {
+                    // Person exists
+                    return {
+                        found: true,
+                        person: response.data.singleObject,
+                        message: response.data.returnMessage
+                    };
                 }
-                return true; 
-             } catch (error) {
+                // Person not found
+                return {
+                    found: false,
+                    person: null,
+                    message: response.data.returnMessage
+                };
+            } catch (error) {
                 console.error("Error checking national ID", error);
-                return false; 
-             }
+                return {
+                    found: false,
+                    person: null,
+                    message: "Error checking national ID"
+                };
+            }
+        },
+
+        // Create person with new type (register existing person as new type)
+        async createPersonWithType(personId, personType) {
+            this.loading = true;
+            try {
+                // First get the existing person data
+                const existingPerson = await this.getPersonById(personId);
+                if (!existingPerson) {
+                    throw new Error("Person not found");
+                }
+
+                // Create new person record with the new type
+                const payload = {
+                    nationalId: existingPerson.nationalId,
+                    firstName: existingPerson.firstName,
+                    middleName: existingPerson.middleName,
+                    lastName: existingPerson.lastName,
+                    gender: existingPerson.gender,
+                    birthdate: existingPerson.birthdate,
+                    email: existingPerson.email,
+                    mobile: existingPerson.mobile,
+                    address: existingPerson.address,
+                    militaryRankId: existingPerson.militaryRankId,
+                    personType: personType,
+                    universityId: 2,
+                };
+
+                const response = await apiPost("sis_api/Person", payload);
+                return response;
+            } catch (error) {
+                console.error("Error creating person with type:", error);
+                throw error;
+            } finally {
+                this.loading = false;
+            }
         },
     },
 });
