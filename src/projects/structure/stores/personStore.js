@@ -113,7 +113,7 @@ export const usePersonStore = defineStore("person", {
             try {
                 // Construct query parameters
                 // Using standard query params if applicable, or adapt as needed
-                const response = await apiGet("/Person"); 
+                const response = await apiGet("sis_api/Person"); 
                 if (response.data.objects) {
                      // Map the API objects to the structure expected by the UI
                      const mappedPeople = response.data.objects.map(p => {
@@ -157,7 +157,7 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 // Correctly call the API to get person by ID
-                const response = await apiGet(`/Person/${id}`);
+                const response = await apiGet(`sis_api/Person/${id}`);
                 this.person = response.data.singleObject; // Assuming response.data contains the person object directly or wrapped
                 return this.person;
             } catch (error) {
@@ -185,7 +185,7 @@ export const usePersonStore = defineStore("person", {
                 };
                 
                 // Using generic apiPost
-                const response = await apiPost("/Person", payload);
+                const response = await apiPost("sis_api/Person", payload);
                 if(response) {
                      // Update local state is complex with pagination, better to refresh invalidating cache or similar.
                      // But strictly speaking:
@@ -214,7 +214,7 @@ export const usePersonStore = defineStore("person", {
                     gender: personData.genderId,
                  };
                  
-                const response = await apiPut("/Person", payload);
+                const response = await apiPut("sis_api/Person", payload);
                  // Update local
                 const index = this.people.findIndex(p => p.id === personData.id);
                 if (index !== -1) {
@@ -232,7 +232,7 @@ export const usePersonStore = defineStore("person", {
         async deletePerson(id) {
             this.loading = true;
             try {
-                await apiDelete(`/Person/${id}`);
+                await apiDelete(`sis_api/Person/${id}`);
                 this.people = this.people.filter(p => p.id !== id);
                 this.totalCount--;
             } catch (error) {
@@ -250,7 +250,7 @@ export const usePersonStore = defineStore("person", {
         // Check National ID
         async checkNationalId(nationalId) {
              try {
-                const response = await apiGet(`/Person/CheckNationalId/${nationalId}`);
+                const response = await apiGet(`sis_api/Person/CheckNationalId/${nationalId}`);
                 if ( response.data.singleObject) {
                     return false;
                 }

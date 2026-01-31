@@ -191,7 +191,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
         async getHierarchy() {
             this.loading = true;
             try {
-                const response = await apiGet("/University");
+                const response = await apiGet("sis_api/University");
                 
                 if (response && response.data && response.data.objects) {
                     this.hierarchyTree = this.transformApiToTree(response.data.objects);
@@ -234,7 +234,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
                     icon: data.icon || null,
                     parentId: data.parentId ? parseInt(data.parentId) : null,
                 };
-                await apiPost("/University", payload);
+                await apiPost("sis_api/University", payload);
                 // Refresh the tree after adding
                 await this.getHierarchy();
             } catch (error) {
@@ -256,7 +256,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
                     icon: data.icon || null,
                     parentId: data.parentId ? parseInt(data.parentId) : null,
                 };
-                await apiPut("/University", payload);
+                await apiPut("sis_api/University", payload);
                 // Refresh the tree after editing
                 await this.getHierarchy();
                 this.selectedNode = null;
@@ -272,7 +272,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
             this.loading = true;
             try {
                 const id = parseInt(key);
-                await apiDelete(`/University/${id}`);
+                await apiDelete(`sis_api/University/${id}`);
                 // Refresh the tree after deleting
                 await this.getHierarchy();
                 this.selectedNode = null;
