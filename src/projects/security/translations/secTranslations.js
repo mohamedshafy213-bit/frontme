@@ -110,7 +110,9 @@ export default {
             // Users
             users: {
                 addUser: "Add User",
+                addUserSubtitle: "Add a new user to the system",
                 editUser: "Edit User",
+                editUserSubtitle: "Edit a user in the system",
                 username: "Username:",
                 usernameHeader: "Username",
                 password: "Password:",
@@ -118,6 +120,8 @@ export default {
                 signatureHeader: "Signature",
                 user: "User",
                 employeeName: "Employee Name",
+                noUsers: "No Users",
+                noUsersDescription: "No users found. Add a new user to get started.",
             },
             // Assign Module Services
             assignModuleServices: {
@@ -141,6 +145,11 @@ export default {
                 loginSubtitle: "Enter your credentials to access the system",
                 emailPlaceholder: "Enter your email / username",
                 passwordPlaceholder: "Enter your password",
+                invalidCredentials: "Invalid username or password",
+                loginFailed: "Login failed. Please try again.",
+                connectionError: "Connection error. Please check your network.",
+                accountNotSetup:
+                    "Your account needs to be set up in Keycloak. Complete the required actions then try again.",
                 companyCopyright: "© 2025 Penta Digital Solutions Company",
                 totp: "Two-Factor Authentication",
                 totpDescription: "Scan the QR code with your authenticator app",
@@ -327,7 +336,9 @@ export default {
             // Users
             users: {
                 addUser: "إضافة مستخدم",
+                addUserSubtitle: "إضافة مستخدم جديد إلى النظام",
                 editUser: "تعديل المستخدم",
+                editUserSubtitle: "تعديل مستخدم في النظام",
                 username: "اسم المستخدم:",
                 usernameHeader: "اسم المستخدم",
                 password: "كلمة المرور:",
@@ -335,6 +346,8 @@ export default {
                 signatureHeader: "التوقيع",
                 user: "مستخدم",
                 employeeName: "اسم الموظف",
+                noUsers: "لا يوجد مستخدمين",
+                noUsersDescription: "لم يتم العثور على مستخدمين. أضف مستخدمًا جديدًا للبدء.",
             },
             // Assign Module Services
             assignModuleServices: {
@@ -358,6 +371,11 @@ export default {
                 loginSubtitle: "أدخل بياناتك للوصول إلى النظام",
                 emailPlaceholder: "أدخل بريدك الإلكتروني / الاسم المستخدم",
                 passwordPlaceholder: "أدخل كلمة المرور",
+                invalidCredentials: "بيانات الدخول غير صحيحة",
+                loginFailed: "فشل تسجيل الدخول، يرجى المحاولة مرة أخرى",
+                connectionError: "خطأ في الاتصال، تحقق من الشبكة",
+                accountNotSetup:
+                    "يجب إكمال إعداد الحساب في Keycloak ثم المحاولة مجددًا.",
                 companyCopyright: "© 2025 شركه بينتا للحلول الرقمية",
                 totp: "التحقق من المصادقة الثنائية",
                 totpDescription:

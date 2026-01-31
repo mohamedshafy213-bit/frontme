@@ -54,10 +54,11 @@ const theme = ref<TreePassThroughOptions>({
     nodeContent: `group rounded-md px-2 py-1 flex items-center text-surface-700 dark:text-surface-0 gap-1 transition-colors duration-200
         hover:p-selectable:not-p-selected:bg-surface-100 hover:p-selectable:not-p-selected:text-surface-700 
         dark:hover:p-selectable:not-p-selected:bg-surface-800 dark:hover:p-selectable:not-p-selected:text-surface-0
-        p-selected:bg-black
-        p-selected:text-white
-        dark:p-selected:bg-white
-        dark:p-selected:text-black
+        p-selected:bg-primary-700
+        p-selected:text-primary-contrast
+        dark:p-selected:bg-primary-700
+        p-selected:text-lg
+        dark:p-selected:text-primary-contrast
         font-semibold
         p-selectable:cursor-pointer p-selectable:select-none`,
     nodeToggleButton: `cursor-pointer select-none inline-flex justify-center rounded-full items-center overflow-hidden relative flex-shrink-0

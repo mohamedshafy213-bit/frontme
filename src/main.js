@@ -3,15 +3,14 @@ import { createPinia } from "pinia";
 import i18n from "./i18n";
 import App from "./App.vue";
 import PrimeVue from "primevue/config";
+import "primeicons/primeicons.css";
 import router from "./router";
 import "./assets/main.css";
+//import "primeicons/primeicons.css";
 import ToastService from "primevue/toastservice";
 import Tooltip from 'primevue/tooltip';
 import { importIcons } from "@/assets/icons/icons.js";
 import Column from "primevue/column";
-import TreeSelect from "primevue/treeselect";
-import vueAwesomeSidebar from "vue-awesome-sidebar";
-import "vue-awesome-sidebar/dist/vue-awesome-sidebar.css";
 
 // Initialize document direction based on saved locale
 const savedLocale = localStorage.getItem("selectedLocale") || "ar";
@@ -20,7 +19,6 @@ document.documentElement.setAttribute("dir", isRTL ? "rtl" : "ltr");
 
 const app = createApp(App);
 app.component("Column", Column);
-app.component("TreeSelect", TreeSelect);
 app.directive("tooltip", Tooltip);
 importIcons(app);
 app.use(createPinia());

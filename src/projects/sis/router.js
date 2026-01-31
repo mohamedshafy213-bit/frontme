@@ -2,12 +2,37 @@ const routes = [
     {
         path: "dashboard",
         name: "SIS Dashboard",
-        component: () => import("./pages/dashboard/dashboardPage.vue"),
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
+    },
+    {
+        path: "admin-dashboard",
+        name: "Admin Dashboard",
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard",
+        name: "Teacher Dashboard",
+        component: () => import("./pages/dashboard/TeacherDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard2",
+        name: "Teacher Dashboard 2",
+        component: () => import("./pages/dashboard/TeacherDashboard2.vue"),
+    },
+    {
+        path: "student-dashboard",
+        name: "Student Dashboard",
+        component: () => import("./pages/dashboard/StudentDashboard.vue"),
     },
     {
         path: "academic-years",
         name: "Academic Years",
         component: () => import("./pages/academicYears/academicYearsPage.vue"),
+    },
+    {
+        path: "academic-levels",
+        name: "Academic Levels",
+        component: () => import("./pages/academicLevel/AcademicLevelPage.vue"),
     },
     {
         path: "grade-scales",
@@ -28,9 +53,22 @@ const routes = [
         path: "sections",
         name: "Sections",
         component: () => import("./pages/sections/sectionsPage.vue"),
-    }
-
-    // Add more SIS routes here
+    },
+    {
+        path: "periods",
+        name: "Periods",
+        component: () => import("./pages/periods/periodsPage.vue"),
+    },
+    {
+        path: "course-categories",
+        name: "Course Categories",
+        component: () => import("./pages/courseCategories/courseCategoriesPage.vue"),
+    },
+    {
+        path: "courses",
+        name: "Courses",
+        component: () => import("./pages/courses/coursesPage.vue"),
+    },
 ];
 
 export default routes;

@@ -25,18 +25,10 @@
             </div>
         </div>
         <DataTable v-else class="w-full h-full" :value="enrollmentTypesFiltered">
+            <Column field="code" :header="$t('code')"></Column>
             <Column field="nameAr" :header="$t('nameAr')"></Column>
             <Column field="nameEn" :header="$t('nameEn')"></Column>
-            <Column field="isActive" :header="$t('isActive')">
-                <template #body="{ data }">
-                    <span v-if="data.isActive" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">
-                        {{ $t("yes") }}
-                    </span>
-                    <span v-else class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md">
-                        {{ $t("no") }}
-                    </span>
-                </template>
-            </Column>
+            <Column field="sortOrder" :header="$t('sortOrder')"></Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
                 <template #body="{ data }">
                     <EditButton @click="editEnrollmentType(data)" />

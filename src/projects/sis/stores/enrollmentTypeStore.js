@@ -9,8 +9,8 @@ export const useEnrollmentTypeStore = defineStore("enrollmentType", {
         async getEnrollmentTypes() {
             this.loading = true;
             try {
-                const response = await apiGet("/EnrollmentType");
-                this.enrollmentTypes = response.data.data || response.data || [];
+                const response = await apiGet("/sis_api/LookupEnrollmentCode");
+                this.enrollmentTypes = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching enrollment types:", error);
                 throw error;
@@ -18,18 +18,9 @@ export const useEnrollmentTypeStore = defineStore("enrollmentType", {
                 this.loading = false;
             }
         },
-        async getEnrollmentType(id) {
-            try {
-                const response = await apiGet(`/EnrollmentType/${id}`);
-                return response.data;
-            } catch (error) {
-                console.error("Error fetching enrollment type:", error);
-                throw error;
-            }
-        },
         async createEnrollmentType(enrollmentType) {
             try {
-                const response = await apiPost("/EnrollmentType", enrollmentType);
+                const response = await apiPost("/sis_api/LookupEnrollmentCode", enrollmentType);
                 await this.getEnrollmentTypes();
                 return response.data;
             } catch (error) {
@@ -39,7 +30,7 @@ export const useEnrollmentTypeStore = defineStore("enrollmentType", {
         },
         async updateEnrollmentType(enrollmentType) {
             try {
-                const response = await apiPut("/EnrollmentType", enrollmentType);
+                const response = await apiPut("/sis_api/LookupEnrollmentCode", enrollmentType);
                 await this.getEnrollmentTypes();
                 return response.data;
             } catch (error) {
@@ -49,7 +40,7 @@ export const useEnrollmentTypeStore = defineStore("enrollmentType", {
         },
         async deleteEnrollmentType(id, softDelete = true) {
             try {
-                const response = await apiDelete(`/EnrollmentType/${id}?softDelete=${softDelete}`);
+                const response = await apiDelete(`/sis_api/LookupEnrollmentCode/${id}`);
                 await this.getEnrollmentTypes();
                 return response.data;
             } catch (error) {

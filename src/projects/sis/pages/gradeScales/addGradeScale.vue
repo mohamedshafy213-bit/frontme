@@ -15,36 +15,40 @@
     >
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1 w-full">
-                <label for="title">{{ t("sis.gradeScale.title") }}</label>
-                <InputTextValid name="title" />
-            </div>
-            <div class="flex flex-col gap-1 w-full">
                 <label for="academicYearId">{{ t("sis.gradeScale.academicYear") }}</label>
                 <SelectValid
                     name="academicYearId"
                     :options="gradeScaleStore.academicYears"
-                    optionLabel="name"
+                    optionLabel="title"
                     optionValue="id"
                     :placeholder="t('sis.gradeScale.selectAcademicYear')"
                 />
             </div>
             <div class="flex flex-col gap-1 w-full">
-                <label for="gpScale">{{ t("sis.gradeScale.gpScale") }}</label>
-                <InputTextValid name="gpScale" type="number" step="0.1" />
+                <label for="title">{{ t("name") }}</label>
+                <InputTextValid name="title" />
             </div>
             <div class="flex flex-col gap-1 w-full">
                 <label for="description">{{ t("description") }}</label>
                 <TextareaValid name="description" />
             </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="flex flex-row gap-2 w-full items-center">
-                    <CheckboxValid name="isDefault" />
-                    <label for="isDefault">{{ t("sis.gradeScale.isDefault") }}</label>
-                </div>
-                <div class="flex flex-row gap-2 w-full items-center">
-                    <CheckboxValid name="isActive" />
-                    <label for="isActive">{{ t("sis.gradeScale.isActive") }}</label>
-                </div>
+            <div class="flex flex-col gap-1 w-full">
+                <label for="type">{{ t("sis.gradeScale.type") }}</label>
+                <SelectButtonValid
+                    name="type"
+                    :options="gradingTypeOptions"
+                    :allowEmpty="false"
+                    class="border border-surface-300 dark:border-surface-700 rounded-xl"
+                />
+            </div>
+            <div class="flex flex-col gap-1 w-full">
+                <label for="maxValue">{{ t("sis.gradeScale.maxValue") }}</label>
+                <InputTextValid name="maxValue" type="number" />
+            </div>
+
+            <div class="flex flex-row gap-2 w-full items-center">
+                <CheckboxValid name="isDefault" />
+                <label for="isDefault">{{ t("sis.gradeScale.isDefault") }}</label>
             </div>
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
@@ -62,6 +66,7 @@
 <script setup>
 import { useI18n } from "vue-i18n";
 import { useGradeScaleStore } from "../../stores/gradeScaleStore";
+import { getGradingTypeOptions, GradingType } from "../../enums";
 import * as yup from "yup";
 import TextareaValid from "@/components/validationFields/TextareaValid.vue";
 
@@ -71,21 +76,23 @@ const visible = defineModel("visible");
 const editData = defineModel("editData");
 const isEdit = computed(() => editData.value != null);
 
+const gradingTypeOptions = getGradingTypeOptions();
+
 const schema = yup.object().shape({
     title: yup.string().required().min(1).max(100),
-    academicYearId: yup.number().required(),
-    gpScale: yup.number().required().min(0),
     description: yup.string().nullable(),
+    type: yup.number().required(),
+    maxValue: yup.number().required().min(0),
     isDefault: yup.boolean(),
-    isActive: yup.boolean(),
+    academicYearId: yup.number().required(),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
         isDefault: false,
-        isActive: true,
-        gpScale: 4.0,
+        type: GradingType.GPA,
+        maxValue: 0,
     },
 });
 
@@ -93,12 +100,12 @@ const onSubmit = handleSubmit(
     (values) => {
         const payload = {
             title: values.title,
+            description: values.description || null,
+            type: values.type,
+            maxValue: Number(values.maxValue),
+            isDefault: values.isDefault,
             universityId: 1,
             academicYearId: values.academicYearId,
-            gpScale: Number(values.gpScale),
-            description: values.description || null,
-            isDefault: values.isDefault,
-            isActive: values.isActive,
         };
 
         if (editData.value != null) {
@@ -114,23 +121,21 @@ const onSubmit = handleSubmit(
     }
 );
 
-watch([visible, editData], ([newVisible, newEditData], [oldVisible, oldEditData]) => {
-    console.log('visible:', newVisible);
-    console.log('editData:', newEditData);
-    
-    if (newVisible && newEditData != null) {
+watch(visible, (newVisible) => {
+    if (newVisible && isEdit.value) {
         setValues({
-            title: newEditData.title,
-            academicYearId: newEditData.academicYearId,
-            gpScale: newEditData.gpScale,
-            description: newEditData.description,
-            isDefault: newEditData.isDefault,
-            isActive: newEditData.isActive,
+            title: editData.value.title,
+            description: editData.value.description,
+            type: editData.value.type,
+            maxValue: editData.value.maxValue,
+            isDefault: editData.value.isDefault,
+            academicYearId: editData.value.academicYearId,
         });
-    } else if (newVisible && newEditData == null) {
+    } else if (newVisible) {
         resetForm();
     } else if (!newVisible) {
-        editData.value = null;
-    }
-});
+            editData.value = null;
+        }
+    },
+);
 </script>

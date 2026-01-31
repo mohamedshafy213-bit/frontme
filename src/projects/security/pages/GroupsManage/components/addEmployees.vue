@@ -4,7 +4,7 @@
       scrollHeight="100%">
       <template #empty>
         <div class="w-full flex flex-col items-center justify-center">
-          <img src="../../../assets/emptyBox.png" alt="Empty" class="w-1/2 h-1/2 mb-4" />
+          <!-- <img src="../../../assets/emptyBox.png" alt="Empty" class="w-1/2 h-1/2 mb-4" /> -->
           <p v-if="props.isEmployee" class="text-lg">{{ $t('sec.employees.noEmployeesInGroup') }}</p>
           <p v-else class="text-lg">{{ $t('sec.employees.noJobsInGroup') }}</p>
         </div>

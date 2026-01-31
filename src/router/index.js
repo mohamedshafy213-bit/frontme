@@ -5,6 +5,7 @@ import {
 import structureRoutes from "@/projects/structure/router";
 import securityRoutes from "@/projects/security/router";
 import sisRoutes from "@/projects/sis/router";
+import hrCyclesRoutes from "@/projects/hr_cycles/router";
 //import { useBaseStore } from "@/stores/baseStore";
 
 const router = createRouter({
@@ -14,7 +15,7 @@ const router = createRouter({
         {
             path: "/",
             name: "main",
-            component: () => import("../layouts/mainLayout.vue"),
+            component: () => import("../layouts/mainLayoutWithSidebar.vue"),
             children: [
                 {
                     path: "/structure",
@@ -30,6 +31,11 @@ const router = createRouter({
                     path: "/sis",
                     name: "SIS",
                     children: sisRoutes,
+                },
+                {
+                    path: "/hr-cycles",
+                    name: "HR Cycles",
+                    children: hrCyclesRoutes,
                 },
                 {
                     path: "/user/settings",

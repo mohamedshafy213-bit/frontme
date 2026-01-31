@@ -38,17 +38,17 @@
             dataKey="id"
             @rowExpand="onRowExpand"
         >
-            <template #header>
-                <div class="flex flex-wrap justify-end gap-2">
-                    <Button variant="text" icon="pi pi-plus" :label="$t('sis.gradeScale.expandAll')" @click="expandAll" />
-                    <Button variant="text" icon="pi pi-minus" :label="$t('sis.gradeScale.collapseAll')" @click="collapseAll" />
-                </div>
-            </template>
             <Column expander style="width: 5rem" />
             <Column field="title" :header="$t('sis.gradeScale.title')"></Column>
-            <Column field="universityName" :header="$t('sis.gradeScale.university')"></Column>
-            <Column field="academicYearName" :header="$t('sis.gradeScale.academicYear')"></Column>
-            <Column field="gpScale" :header="$t('sis.gradeScale.gpScale')"></Column>
+            <Column field="description" :header="$t('description')"></Column>
+            <Column field="type" :header="$t('sis.gradeScale.type')">
+                <template #body="{ data }">
+                    <span class="px-2 py-1 rounded-md bg-surface-100 dark:bg-surface-700">
+                        {{ getGradingTypeLabel(data.type) }}
+                    </span>
+                </template>
+            </Column>
+            <Column field="maxValue" :header="$t('sis.gradeScale.maxValue')"></Column>
             <Column field="isDefault" :header="$t('sis.gradeScale.isDefault')">
                 <template #body="{ data }">
                     <span
@@ -62,22 +62,6 @@
                         class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
                     >
                         {{ $t("sis.gradeScale.notDefault") }}
-                    </span>
-                </template>
-            </Column>
-            <Column field="isActive" :header="$t('sis.gradeScale.isActive')">
-                <template #body="{ data }">
-                    <span
-                        v-if="data.isActive"
-                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                    >
-                        {{ $t("sis.gradeScale.active") }}
-                    </span>
-                    <span
-                        v-else
-                        class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md"
-                    >
-                        {{ $t("sis.gradeScale.inactive") }}
                     </span>
                 </template>
             </Column>
@@ -97,7 +81,7 @@
                 </template>
             </Column>
             <template #expansion="slotProps">
-                <div class="p-4">
+                <div class="p-4 bg-white dark:bg-surface-900 rounded-b-2xl">
                     <div class="flex justify-between items-center mb-4">
                         <h5 class="text-lg font-semibold dark:text-white">
                             {{ $t('sis.gradeScaleItem.itemsFor') }} {{ slotProps.data.title }}
@@ -114,13 +98,13 @@
                         </Button>
                     </div>
                     <div 
-                        v-if="loadingItems[slotProps.data.id]" 
+                        v-if="gradeScaleStore.loading" 
                         class="flex items-center justify-center py-8"
                     >
                         <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600"></div>
                     </div>
                     <div 
-                        v-else-if="!gradeScaleItems[slotProps.data.id] || gradeScaleItems[slotProps.data.id].length === 0"
+                        v-else-if="!slotProps.data.gradeScaleItems || slotProps.data.gradeScaleItems.length === 0"
                         class="flex flex-col gap-2 items-center py-8 text-surface-500"
                     >
                         <OctagonX class="w-8 h-8" />
@@ -128,41 +112,18 @@
                     </div>
                     <DataTable 
                         v-else 
-                        :value="gradeScaleItems[slotProps.data.id]"
+                        :value="slotProps.data.gradeScaleItems"
                         class="p-datatable-sm"
                     >
                         <Column field="title" :header="$t('sis.gradeScaleItem.title')" sortable></Column>
-                        <Column field="gpaValue" :header="$t('sis.gradeScaleItem.gpaValue')" sortable>
-                            <template #body="{ data }">
-                                {{ data.gpaValue?.toFixed(2) }}
-                            </template>
-                        </Column>
                         <Column field="minPercent" :header="$t('sis.gradeScaleItem.minPercent')" sortable>
                             <template #body="{ data }">
-                                {{ data.minPercent?.toFixed(1) }}%
+                                {{ data.minPercent }}%
                             </template>
                         </Column>
                         <Column field="maxPercent" :header="$t('sis.gradeScaleItem.maxPercent')" sortable>
                             <template #body="{ data }">
-                                {{ data.maxPercent?.toFixed(1) }}%
-                            </template>
-                        </Column>
-                        <Column field="description" :header="$t('description')"></Column>
-                        <Column field="sortOrder" :header="$t('sis.gradeScaleItem.sortOrder')" sortable></Column>
-                        <Column field="isPassing" :header="$t('sis.gradeScaleItem.isPassing')">
-                            <template #body="{ data }">
-                                <span
-                                    v-if="data.isPassing"
-                                    class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                                >
-                                    {{ $t("sis.gradeScaleItem.passing") }}
-                                </span>
-                                <span
-                                    v-else
-                                    class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md"
-                                >
-                                    {{ $t("sis.gradeScaleItem.failing") }}
-                                </span>
+                                {{ data.maxPercent }}%
                             </template>
                         </Column>
                         <Column
@@ -207,6 +168,15 @@
 import AddGradeScaleDialog from "./addGradeScale.vue";
 import AddGradeScaleItemDialog from "./addGradeScaleItem.vue";
 import { useGradeScaleStore } from "@/projects/sis/stores/gradeScaleStore";
+import { getGradingTypeOptions } from "@/projects/sis/enums.js";
+
+const { t } = useI18n();
+const gradingTypeOptions = getGradingTypeOptions();
+
+const getGradingTypeLabel = (type) => {
+    const option = gradingTypeOptions.find(opt => opt.value === type);
+    return option ? option.label : '-';
+};
 
 const gradeScaleStore = useGradeScaleStore();
 const addGradeScaleDialogVisible = ref(false);
@@ -229,8 +199,7 @@ const gradeScalesFiltered = computed(() => {
             const searchLower = search.value.toLowerCase();
             return (
                 gradeScale.title?.toLowerCase().includes(searchLower) ||
-                gradeScale.universityName?.toLowerCase().includes(searchLower) ||
-                gradeScale.academicYearName?.toLowerCase().includes(searchLower)
+                gradeScale.description?.toLowerCase().includes(searchLower)
             );
         })
         .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
@@ -243,44 +212,6 @@ const onPageChange = (event) => {
 const editGradeScale = (data) => {
     editedGradeScale.value = data;
     addGradeScaleDialogVisible.value = true;
-};
-
-// Row expansion handlers
-const onRowExpand = async (event) => {
-    const gradeScaleId = event.data.id;
-    if (!gradeScaleItems.value[gradeScaleId]) {
-        await loadGradeScaleItems(gradeScaleId);
-    }
-};
-
-const loadGradeScaleItems = async (gradeScaleId) => {
-    loadingItems.value[gradeScaleId] = true;
-    try {
-        const items = await gradeScaleStore.getGradeScaleItems(gradeScaleId);
-        gradeScaleItems.value[gradeScaleId] = items;
-    } catch (error) {
-        console.error("Error loading grade scale items:", error);
-        gradeScaleItems.value[gradeScaleId] = [];
-    } finally {
-        loadingItems.value[gradeScaleId] = false;
-    }
-};
-
-const expandAll = () => {
-    expandedRows.value = gradeScalesFiltered.value.reduce((acc, gs) => {
-        acc[gs.id] = true;
-        return acc;
-    }, {});
-    // Load items for all expanded rows
-    gradeScalesFiltered.value.forEach(gs => {
-        if (!gradeScaleItems.value[gs.id]) {
-            loadGradeScaleItems(gs.id);
-        }
-    });
-};
-
-const collapseAll = () => {
-    expandedRows.value = {};
 };
 
 // Grade Scale Item handlers
@@ -298,11 +229,11 @@ const editGradeScaleItem = (item, gradeScale) => {
 
 const deleteGradeScaleItem = async (itemId, gradeScaleId) => {
     await gradeScaleStore.deleteGradeScaleItem(itemId);
-    await loadGradeScaleItems(gradeScaleId);
+    await gradeScaleStore.getGradeScales(gradeScaleId);
 };
 
 const onGradeScaleItemSaved = async (gradeScaleId) => {
-    await loadGradeScaleItems(gradeScaleId);
+    await gradeScaleStore.getGradeScales(gradeScaleId);
 };
 
 onMounted(() => {
