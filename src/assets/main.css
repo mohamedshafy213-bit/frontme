@@ -11,13 +11,13 @@
     font-display: swap;
 }
 
-/* Apply Cairo font for Arabic (RTL) - exclude icon fonts */
+/* Apply Cairo font for Arabic (RTL) - exclude icon fonts specifically to avoid overrides */
 [dir="rtl"],
-html[dir="rtl"] *:not(.pi) {
+html[dir="rtl"] *:not(.pi):not(.pi *) {
     font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Preserve PrimeIcons font-family (must override RTL global rule) */
+/* Preserve PrimeIcons font-family (ensure it survives global selectors) */
 .pi {
     font-family: "primeicons" !important;
 }

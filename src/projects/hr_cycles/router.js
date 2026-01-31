@@ -73,5 +73,31 @@ const routes = [
         },
     },
 
+    // Recruitment: Jobs / Requirements / Hiring
+    {
+        path: "jobs",
+        name: "jobs",
+        component: () => import("./pages/Jobs/index.vue"),
+        meta: { title: "الوظائف" },
+    },
+    {
+        path: "requirements",
+        name: "requirements",
+        component: () => import("./pages/Requirements/index.vue"),
+        meta: { title: "المتطلبات" },
+    },
+    {
+        path: "job-requirements",
+        name: "job-requirements",
+        component: () => import("./pages/JobRequirements/index.vue"),
+        meta: { title: "متطلبات الوظائف" },
+    },
+    {
+        path: "hiring-jobs",
+        name: "hiring-jobs",
+        component: () => import("./pages/HiringJobs/index.vue"),
+        meta: { title: "وظائف التوظيف" },
+    },
+
 ];
 export default routes;

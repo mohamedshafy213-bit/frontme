@@ -82,7 +82,32 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         this.setLoading(true);
         this.clearError();
         const response = await apiGet(`${BASE_URL}/PunishData`);
-        this.PunishmentData = response.data.listOfObjects || response.data.objects || [];
+        const rawData = response.data.listOfObjects || response.data.objects || [];
+
+        this.PunishmentData = rawData.map(item => ({
+          id: item.ID,
+          emp_serial: item.EMP_SERIAL,
+          empName: item.EMP_NAME,
+          crimeCodeId: item.CRIME_CODE_ID,
+          crimeName: item.CRIME_NAME,
+          actionDate: item.CRIME_DATE,
+          decisionNumber: item.DECISION_NO,
+          decisionDate: item.DECISION_DATE,
+          crimeTxt: item.NOTES,
+          actionTxt: item.NOTES, // Mapping both to NOTES if actionTxt column is unknown
+          isCanceled: item.IS_CANCELLED === 1,
+          isSettled: item.IS_SETTLED === 1,
+          status: item.IS_CANCELLED === 1 ? "مرفوع" : (item.IS_SETTLED === 1 ? "معدل" : "نشط"),
+          deptName: item.DEPT_NAME,
+          cancelDate: item.CANCEL_DECISION_DATE,
+          cancelKararNo: item.CANCEL_DECISION_NO,
+          cancelKararDate: item.CANCEL_DECISION_DATE,
+          cancelReason: item.CANCEL_REASON,
+          settledDate: item.SETTLEMENT_DECISION_DATE,
+          settlementDecisionNo: item.SETTLEMENT_DECISION_NO,
+          settlementNotes: item.SETTLEMENT_NOTES
+        }));
+
         return this.PunishmentData;
       } catch (error) {
         console.error("Error fetching punishments:", error);
@@ -163,10 +188,23 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
 
         const response = await apiGet(`${BASE_URL}/PunishDataDetail/GetPunishDataDetail/${crimeId}`);
 
-        this.PunishmentDetailsData = response.data.listOfObjects || response.data.objects || [];
+        const data = response.data.listOfObjects || response.data.objects || [];
+
+        this.PunishmentDetailsData = data.map(item => ({
+          id: item.ID || item.id,
+          punishDataId: item.PUNISH_DATA_ID || item.punishDataId,
+          actionCodeId: item.ACTION_CODE_ID || item.actionCodeId,
+          actionName: item.ACTION_NAME || item.actionName,
+          days: item.DAYS || item.days || 0,
+          hours: item.HOURS || item.hours || 0,
+          mins: item.MINS || item.mins || 0,
+          expiryDate: item.EXPIRY_DATE || item.expiryDate,
+          punishDataDetailDate: item.INSERT_DATE || item.punishDataDetailDate, // For history sorting
+          isExpired: item.IS_EXPIRED || item.isExpired || false,
+          notes: item.NOTES || item.notes
+        }));
 
         return this.PunishmentDetailsData;
-
       } catch (error) {
         console.error("Error fetching punishment details:", error);
         this.setError("فشل في جلب تفاصيل العقوبة");
@@ -184,7 +222,18 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         this.setLoading(true);
         this.clearError();
         const response = await apiGet(`${BASE_URL}/PunishDataDetailEdited/GetByPunishDetailId/${punishmentId}`);
-        return response.data.listOfObjects || response.data.objects || response.data || [];
+        const data = response.data.listOfObjects || response.data.objects || response.data || [];
+        return data.map(item => ({
+          id: item.ID || item.id,
+          punishDataId: item.PUNISH_DATA_ID || item.punishDataId,
+          actionCodeId: item.ACTION_CODE_ID || item.actionCodeId,
+          actionName: item.ACTION_NAME || item.actionName,
+          days: item.DAYS || item.days || 0,
+          hours: item.HOURS || item.hours || 0,
+          mins: item.MINS || item.mins || 0,
+          punishDataDetailDate: item.INSERT_DATE || item.punishDataDetailDate,
+          notes: item.NOTES || item.notes
+        }));
       } catch (error) {
         console.error("Error fetching punishment history:", error);
         this.setError("فشل في جلب تاريخ العقوبة");
@@ -200,7 +249,14 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         this.setLoading(true);
         this.clearError();
         const response = await apiGet(`${BASE_URL}/ActionCode/ActionCodeWithDetails`);
-        this.PunishmentTypesData = response.data.listOfObjects || response.data.objects || [];
+        const data = response.data.listOfObjects || response.data.objects || [];
+        this.PunishmentTypesData = data.map(item => ({
+          id: item.ID || item.id,
+          name: item.ACTION_NAME || item.actionName || item.name,
+          hasValue: item.HAS_VALUE || item.hasValue || item.has_value || false,
+          isPeriod: item.IS_PERIOD || item.isPeriod || item.is_period || false,
+          details: item.Details || item.details || []
+        }));
         return this.PunishmentTypesData;
       } catch (error) {
         console.error("Error fetching punishment types:", error);
@@ -216,11 +272,35 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       try {
         this.setLoading(true);
         this.clearError();
-        const response = await apiPost(`${BASE_URL}/PunishDataDetail`, data);
+        const payload = {
+          EMP_SERIAL: Number(data.emp_serial),
+          CRIME_CODE_ID: data.crimeCodeId,
+          NOTES: data.crimeTxt,
+          DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
+          CRIME_DATE: data.actionDate,
+          IS_CANCELLED: data.isCanceled ? 1 : 0,
+          IS_SETTLED: data.isSettled ? 1 : 0
+        };
 
-        // Add to local state for optimistic update
-        const newPunishment = response.data.singleObject || response.data;
-        this.PunishmentData.unshift(newPunishment);
+        const response = await apiPost(`${BASE_URL}/PunishData/AddPunishData`, payload);
+
+        // Map back for optimistic update
+        const newItem = response.data.singleObject || response.data;
+        const mappedItem = {
+          id: newItem.ID,
+          emp_serial: newItem.EMP_SERIAL,
+          empName: newItem.EMP_NAME,
+          crimeCodeId: newItem.CRIME_CODE_ID,
+          crimeName: newItem.CRIME_NAME,
+          actionDate: newItem.CRIME_DATE,
+          decisionNumber: newItem.DECISION_NO,
+          crimeTxt: newItem.NOTES,
+          isCanceled: newItem.IS_CANCELLED === 1,
+          isSettled: newItem.IS_SETTLED === 1,
+          status: newItem.IS_CANCELLED === 1 ? "مرفوع" : (newItem.IS_SETTLED === 1 ? "معدل" : "نشط")
+        };
+
+        this.PunishmentData.unshift(mappedItem);
 
         return response.data;
       } catch (error) {
@@ -237,7 +317,21 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       try {
         this.setLoading(true);
         this.clearError();
-        const response = await apiPut(`${BASE_URL}/PunishData`, data);
+        const payload = {
+          ID: data.id,
+          EMP_SERIAL: Number(data.emp_serial),
+          CRIME_CODE_ID: data.crimeCodeId,
+          NOTES: data.crimeTxt,
+          DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
+          CRIME_DATE: data.actionDate,
+          IS_CANCELLED: data.isCanceled ? 1 : 0,
+          IS_SETTLED: data.isSettled ? 1 : 0,
+          CANCEL_DECISION_NO: data.cancelKararNo,
+          CANCEL_DECISION_DATE: data.cancelKararDate,
+          CANCEL_REASON: data.cancelReason
+        };
+
+        const response = await apiPut(`${BASE_URL}/PunishData`, payload);
 
         // Update local state
         const index = this.PunishmentData.findIndex(p => p.id === data.id);
