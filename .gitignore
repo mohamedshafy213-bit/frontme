@@ -30,4 +30,3 @@ coverage
 
 *.tsbuildinfo
 /exampleAssets/*
-.agent/skills
