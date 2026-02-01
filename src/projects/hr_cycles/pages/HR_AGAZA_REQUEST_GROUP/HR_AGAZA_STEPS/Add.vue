@@ -89,7 +89,7 @@
                   show-clear
                   v-model="field.value.ID"
                   :options="
-                    agazaSteps.filter((x) => {
+                    (agazaSteps || []).filter((x) => {
                       // Hide step type 3 (القائم بالاعمال) if catId is not 1 or 2
                       if (x.ID == 3 && router.params.catId != 1 && router.params.catId != 2) {
                         return false;
@@ -100,7 +100,7 @@
                           .filter((z, index) => {
                             return index != idx;
                           })
-                          .some((y) => y.value.ID.ID == 1);
+                          .some((y) => y.value.ID?.ID == 1);
                       }
                       // Filter out step type 3 (القائم بالاعمال) if already used
                       if (x.ID == 3) {
@@ -108,7 +108,7 @@
                           .filter((z, index) => {
                             return index != idx;
                           })
-                          .some((y) => y.value.ID.ID == 3);
+                          .some((y) => y.value.ID?.ID == 3);
                       }
                       return true;
                     })
@@ -137,13 +137,13 @@
                   @change="pushValue(field.value.JOBS, 1, field.value.ORDER_ID)"
                   v-model="field.value.JOBS"
                   :options="
-                    jobs.filter((x) => {
+                    (jobs || []).filter((x) => {
                       return !selected.jobs
                         .filter((z) => {
                           return idx != z.order_id - 1;
                         })
                         .some((z) => {
-                          return z.Value.Id == x.Id;
+                          return z.Value?.Id == x.Id;
                         });
                     })
                   "
@@ -170,7 +170,7 @@
                   filter
                   v-model="field.value.WORK_CAT_APPROVAL_EMP_ID"
                   :options="
-                    workCatGroup.workCatEmps.filter((s) => {
+                    (workCatGroup.workCatEmps || []).filter((s) => {
                       return (
                         field.value.APPROVAL_CYCLE_CAT_ID != undefined &&
                         s.WorkCat ==
@@ -275,14 +275,14 @@ const Remove = async (index) => {
 };
 
 const agazaSteps = computed(() => {
-  return hrAgazaGroupStore.agazaStepsTypes;
+  return hrAgazaGroupStore.agazaStepsTypes || [];
 });
 
 onMounted(async () => {
  
 });
 
-const jobs = computed(() => hrAgazaGroupStore.jobs);
+const jobs = computed(() => hrAgazaGroupStore.jobs || []);
 
 const props = defineProps({
  

@@ -1,37 +1,35 @@
 <template>
-  <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-6">
-    <div class="mx-auto">
+  <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-1">
+    <div class="">
       <!-- Top Bar with Logo and Title -->
-      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-3 overflow-hidden">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden">
         <div class="p-2">
           <div class="flex items-center justify-between gap-6">
             <!-- Logo and Title Section -->
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+              <div class="w-10 h-6 bg-red-100 rounded-lg flex items-center justify-center">
                 <TriangleAlert class="w-5 h-5 text-red-600" />
               </div>
               <div>
-                <h1 class="text-lg font-bold text-slate-800">مخالفات الموظفين</h1>
+                <h1 class="text-base font-bold text-slate-800">مخالفات الموظفين</h1>
                 <p class="text-slate-600 text-xs">إدارة مخالفات وعقوبات الموظفين</p>
               </div>
             </div>
 
             <!-- Add Button and Clear Punishments Button -->
-            <div class="flex items-center gap-4">
-             
+            <div class="flex items-center gap-2">
               <Button
                 @click="openClearPunishmentsDialog"
-                class=" p-button-warning"
-                outlined
-                severity="warning"
+                class="bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
               >
-                <Trash class="w-4 h-4 mr-2" />
+                <Trash class="w-4 h-4" />
                 <span>محو الجزائات</span>
               </Button>
               <Button
                 @click="openCreateDialog"
-                >
-                <Plus class="w-4 h-4 mr-2" />
+                class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
+              >
+                <Plus class="w-4 h-4" />
                 <span>إضافة</span>
               </Button>
             </div>
@@ -40,9 +38,9 @@
       </div>
 
       <!-- Main Content Card -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex-1">
+      <div class="bg-white flex flex-col w-full rounded-xl shadow-sm border border-slate-200 flex-1">
         <!-- Header with Count -->
-        <div class="px-6 py-2 border-b border-slate-100">
+        <div class="px-3 py-1 border-b w-full border-slate-100">
           <div class="flex items-center justify-between">
             <div>
               <p class="text-sm text-slate-600">
@@ -53,30 +51,37 @@
         </div>
 
         <!-- Filters Section -->
-        <div class="px-6 py-2 mx-2 border-b border-slate-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="px-3 py-2 border-b w-full border-slate-100 bg-slate-50">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2">
             <!-- Employee Name Filter (Search) -->
             <div class="flex flex-col">
-              <label class="text-xs font-semibold text-slate-800 mb-1 flex items-center gap-2">
+              <label class="text-sm font-semibold text-slate-800 mb-2">
                 اسم الموظف
               </label>
-              <AutoComplete
-                v-model="selectedEmployee"
-                :suggestions="filteredEmployees"
-                @complete="searchEmployees"
-                placeholder="ابحث عن موظف..."
-                class="w-full"
-                @item-select="applyFilters"
-                @clear="clearEmployeeFilter"
-                forceSelection
-                dropdownMode="current"
-                :showClear="true"
-              />
+              <div class="relative">
+                <AutoComplete
+                  v-model="selectedEmployee"
+                  :suggestions="filteredEmployees"
+                  @complete="searchEmployees"
+                  placeholder="ابحث عن موظف..."
+                  class="w-full"
+                  @item-select="applyFilters"
+                  @clear="clearEmployeeFilter"
+                  forceSelection
+                  dropdownMode="current"
+                  :showClear="true"
+                />
+                <div
+                  class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none"
+                >
+                  <Search class="w-4 h-4" />
+                </div>
+              </div>
             </div>
 
             <!-- Crime Type Filter -->
             <div class="flex flex-col">
-              <label class="text-xs font-semibold text-slate-800 mb-1 flex items-center gap-2">
+              <label class="text-sm font-semibold text-slate-800 mb-2">
                 نوع المخالفة
               </label>
               <Select
@@ -93,7 +98,7 @@
 
             <!-- Status Filter -->
             <div class="flex flex-col">
-              <label class="text-xs font-semibold text-slate-800 mb-1 flex items-center gap-2">
+              <label class="text-sm font-semibold text-slate-800 mb-2">
                 الحالة
               </label>
               <Select
@@ -110,7 +115,7 @@
 
             <!-- Date Range Filter - For Action Date (تاريخ العقوبة) -->
             <div class="flex flex-col">
-              <label class="text-xs font-semibold text-slate-800 mb-1 flex items-center gap-2">
+              <label class="text-sm font-semibold text-slate-800 mb-2">
                 من تاريخ العقوبة
               </label>
               <DatePicker
@@ -123,7 +128,7 @@
             </div>
 
             <div class="flex flex-col">
-              <label class="text-xs font-semibold text-slate-800 mb-1 flex items-center gap-2">
+              <label class="text-sm font-semibold text-slate-800 mb-2">
                 إلى تاريخ العقوبة
               </label>
               <DatePicker
@@ -138,10 +143,11 @@
         </div>
 
         <!-- Data Table -->
-        <div class="overflow-hidden">
+        <div class="pt-4 overflow-hidden w-full">
           <DataTable
             :value="paginatedEntities"
             dataKey="id"
+            class="w-full p-2"
             :paginator="false"
             :filters="filters"
             :globalFilterFields="[
@@ -150,7 +156,7 @@
               'actionTxt',
               'status',
               'actionDate',
-              'decisionNumber',
+              'sectionName',
             ]"
             :rowClass="getRowClass"
             :pt="{
@@ -167,114 +173,151 @@
                 ],
               }),
             }"
-            class="modern-table m-2"
           >
             <template #empty>
-              <div class="text-center py-16">
-                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <TriangleAlert class="w-12 h-12 text-slate-400" />
+              <div class="text-center py-12">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <TriangleAlert class="w-10 h-10 text-slate-400" />
                 </div>
-                <h3 class="text-xl font-semibold text-slate-700 mb-3">
+                <h3 class="text-lg font-semibold text-slate-700 mb-2">
                   لا توجد بيانات مخالفات الموظفين
                 </h3>
-                <p class="text-slate-500 text-base">
+                <p class="text-slate-500 text-sm">
                   لم يتم تسجيل أي مخالفات بعد
                 </p>
               </div>
             </template>
 
-            <Column field="empName" :header="'اسم الموظف'" :sortable="true" class="min-w-[200px]">
+            <Column field="empName" :header="'اسم الموظف'" :sortable="true" class="w-5/12" >
               <template #body="slotProps">
-                <div class="flex items-center">
-                  <div class="w-4 h-4 bg-red-500 rounded-full ml-3"></div>
-                  <span class="font-bold text-slate-800 text-lg">{{
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                  <span class="font-semibold text-slate-800">{{
                     slotProps.data.empName
                   }}</span>
                 </div>
               </template>
             </Column>
 
-            <Column field="crimeName" :header="'نوع المخالفة'" :sortable="true" class="min-w-[180px]">
+            <Column field="crimeName" :header="'نوع المخالفة'" :sortable="true" class="w-3/12 text-center" >
               <template #body="slotProps">
-                <span
-                  class="inline-flex items-center px-4 py-2 rounded-full text-base font-semibold bg-orange-100 text-orange-800"
-                >
-                  {{ slotProps.data.crimeName }}
-                </span>
+                <div class="flex justify-center">
+                  <span
+                    class="inline-flex justify-center items-center px-3 py-1 rounded-full text-sm font-medium bg-orange-100 text-orange-800"
+                  >
+                    {{ slotProps.data.crimeName }}
+                  </span>
+                </div>
               </template>
             </Column>
 
-            <Column field="decisionNumber" :header="'رقم القرار'" :sortable="true" class="min-w-[150px]">
+            <!-- <Column field="decisionNumber" :header="'رقم القرار'" :sortable="true" class="min-w-[150px]">
               <template #body="slotProps">
                 <span
-                  class="inline-flex items-center px-4 py-2 rounded-full text-base font-semibold bg-blue-100 text-blue-800"
+                  class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800"
                 >
                   {{ slotProps.data.decisionNumber || '-' }}
                 </span>
               </template>
-            </Column>
+            </Column> -->
 
-            <Column field="actionDate" :header="'تاريخ الاجراء'" :sortable="true" class="min-w-[150px]">
+            <Column field="actionDate" :header="'تاريخ الاجراء'" :sortable="true" class="w-1/12 text-center" >
               <template #body="slotProps">
-                <span
-                  class="inline-flex items-center px-4 py-2 rounded-full text-base font-semibold bg-purple-100 text-purple-800"
-                >
-                  {{ formatDate(slotProps.data.actionDate) }}
-                </span>
+                <div class="flex justify-center">
+                  <span class="text-slate-700">
+                    {{ formatDate(slotProps.data.actionDate) }}
+                  </span>
+                </div>
               </template>
             </Column>
 
-            <Column field="status" :header="'الحالة'" :sortable="true" class="min-w-[120px]">
+            <Column field="sectionName" :header="'طابور'" :sortable="true" class="w-2/12 text-center" >
               <template #body="slotProps">
-                <span
-                  :class="[
-                    'inline-flex items-center px-4 py-2 rounded-full text-base font-semibold',
-                    getStatusClass(slotProps.data)
-                  ]"
-                >
-                  <XCircle v-if="slotProps.data.isCanceled" class="w-4 h-4 mr-2" />
-                  <CheckCircle v-else-if="slotProps.data.isSettled" class="w-4 h-4 mr-2" />
-                  <Clock v-else class="w-4 h-4 mr-2" />
-                  {{ slotProps.data.status }}
-                </span>
+                <div class="flex justify-center">
+                  <span
+                    v-if="slotProps.data.sectionName"
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800"
+                  >
+                    {{ slotProps.data.sectionName }}
+                  </span>
+                  <span v-else class="text-slate-400">-</span>
+                </div>
               </template>
             </Column>
 
-            <Column field="actions" header="الإجراءات" class="w-40">
+            <Column field="status" :header="'الحالة'" :sortable="true" class="w-1/12 text-center" >
               <template #body="slotProps">
-                <div class="flex gap-2">
+                <div class="flex justify-center">
+                  <span
+                    :class="[
+                      'inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium',
+                      getStatusClass(slotProps.data)
+                    ]"
+                  >
+                    <XCircle v-if="slotProps.data.isCanceled" class="w-4 h-4" />
+                    <CheckCircle v-else-if="slotProps.data.isSettled" class="w-4 h-4" />
+                    <Clock v-else class="w-4 h-4" />
+                    {{ slotProps.data.status }}
+                  </span>
+                </div>
+              </template>
+            </Column>
+
+            <Column field="actions" header="الإجراءات" class="w-1/12" >
+              <template #body="slotProps">
+                <div class="flex flex-row gap-2 items-center justify-center">
                   <Button
                     @click="viewDetails(slotProps.data)"
-                    class="w-10 h-10 !bg-blue-50 !hover:bg-blue-100 !text-blue-600 border !border-blue-400 rounded-lg !transition-colors flex items-center justify-center"
+                    class="h-9 w-9"
+                    text
+                    raised
+                    rounded
+                    severity="info"
                     v-tooltip.top="'عرض التفاصيل'"
-                    outlined
                   >
-                    <Eye class="w-5 h-5" />
+                    <template #icon>
+                      <Eye class="w-4 h-4" />
+                    </template>
                   </Button>
                   <Button
                     @click="viewPunishmentDetails(slotProps.data)"
-                    class="w-10 h-10 !bg-green-50 !hover:bg-green-200 !text-green-700 border !border-green-600 rounded-lg !transition-colors flex items-center justify-center"
+                    class="h-9 w-9"
+                    text
+                    raised
+                    rounded
+                    severity="success"
                     v-tooltip.top="'عرض تفاصيل العقوبة'"
-                    outlined
                   >
-                    <List class="w-5 h-5" />
+                    <template #icon>
+                      <List class="w-4 h-4" />
+                    </template>
                   </Button>
                   <Button
                     @click="editItem(slotProps.data)"
-                    class="w-10 h-10 !bg-orange-50 !hover:bg-orange-100 !text-orange-600 border !border-orange-400 rounded-lg !transition-colors flex items-center justify-center"
+                    class="h-9 w-9"
+                    text
+                    raised
+                    rounded
+                    severity="info"
                     v-tooltip.top="'تعديل'"
-                    outlined
                   >
-                    <Pencil class="w-5 h-5" />
+                    <template #icon>
+                      <Pencil class="w-4 h-4" />
+                    </template>
                   </Button>
                   <Button
                     v-if="hasDeleteAuthority"
                     @click="openDeleteDialog(slotProps.data)"
-                    class="w-10 h-10 !bg-red-50 !hover:bg-red-100 !text-red-600 border !border-red-400 rounded-lg !transition-colors flex items-center justify-center"
+                    class="h-9 w-9"
+                    text
+                    raised
+                    rounded
+                    severity="danger"
                     v-tooltip.top="'حذف'"
-                    outlined
                   >
-                    <Trash class="w-5 h-5" />
+                    <template #icon>
+                      <Trash class="w-4 h-4" />
+                    </template>
                   </Button>
                 </div>
               </template>
@@ -593,3 +636,60 @@ const confirmDelete = async () => {
   }
 };
 </script>
+
+<style scoped>
+/* Custom styles for the modern table */
+:deep(.modern-table) {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+:deep(.modern-table .p-datatable-wrapper) {
+  width: 100%;
+}
+
+:deep(.modern-table .p-datatable-header) {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: none;
+  padding: 1rem;
+}
+
+:deep(.modern-table .p-datatable-thead > tr > th) {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  padding: 1rem 0.75rem;
+  text-align: right;
+}
+
+:deep(.modern-table .p-datatable-tbody > tr > td) {
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 1rem 0.75rem;
+  text-align: right;
+}
+
+/* Center all columns except the first one */
+:deep(.modern-table .p-datatable-tbody > tr > td:not(:first-child)) {
+  text-align: center;
+}
+
+/* Center header for all columns except the first one */
+:deep(.modern-table .p-datatable-thead > tr > th:not(:first-child)) {
+  text-align: center;
+}
+
+:deep(.modern-table .p-datatable-tbody > tr:hover > td) {
+  background-color: #f8fafc;
+}
+
+:deep(.modern-table .p-paginator) {
+  background: #f8fafc;
+  border: none;
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+</style>
