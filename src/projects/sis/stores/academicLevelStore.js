@@ -46,7 +46,7 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
             try {
                 const response = await apiPost("/sis_api/AcademicLevelIteration/ByAcademicLevel", {
                     academicLevelId: parseInt(levelId, 10),
-                    universityId: 1,
+                    universityId: 2,
                 }, false);
                 this.iterations = response.data.objects || response.data || [];
             } catch (error) {

@@ -104,7 +104,7 @@ const onSubmit = handleSubmit(
             type: values.type,
             maxValue: Number(values.maxValue),
             isDefault: values.isDefault,
-            universityId: 1,
+            universityId: 2,
             academicYearId: values.academicYearId,
         };
 

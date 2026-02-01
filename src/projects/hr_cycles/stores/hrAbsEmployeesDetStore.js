@@ -25,7 +25,8 @@ export const useHrAbsEmployeesDetStore = defineStore('hrAbsEmployeesDet', {
       this.error = null
 
       try {
-        const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
+        //const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
+        const response = await apiGet(`https://localhost:7177/hrcycles_api/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
         this.hrAbsEmployeesDetData = response.data
       } catch (error) {
         this.error = error.response?.data?.Message || 'حدث خطأ أثناء تحميل البيانات'

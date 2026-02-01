@@ -34,7 +34,7 @@
             <!-- Sync Button -->
             <div class="flex items-center gap-2">
               <Button
-                v-if="isTransferredView"
+                v-if="true"
                 @click="syncEmployees"
                 :disabled="leaveBalanceStore.isLoading || isSyncing"
                 :class="{

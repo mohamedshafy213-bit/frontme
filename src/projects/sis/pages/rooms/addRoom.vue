@@ -97,7 +97,7 @@ const onSubmit = handleSubmit(
             building: values.building || "",
             floor: values.floor || "",
             capacity: values.capacity ? Number(values.capacity) : 0,
-            universityId: 1,
+            universityId: 2,
             isActive: values.isActive ?? true,
         };
 
