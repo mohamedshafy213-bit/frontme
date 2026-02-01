@@ -4,7 +4,7 @@ import { useI18n } from "vue-i18n";
 export const PersonType = {
     Manager: 1,
     Student: 2,
-    Instructor: 3,
+    TeachingStaff: 3,
 };
 
 
@@ -34,8 +34,8 @@ export const getPersonTypeOptions = () => {
             label: t("enums.personType.student"),
         },
         {
-            value: PersonType.Instructor,
-            label: t("enums.personType.instructor"),
+            value: PersonType.TeachingStaff,
+            label: t("enums.personType.teachingStaff"),
         },
     ];
 };

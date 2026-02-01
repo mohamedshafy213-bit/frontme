@@ -145,10 +145,10 @@ export const useBaseStore = defineStore("base", {
                                 to: "/structure/students",
                             },
                             {
-                                nameEn: "Instructors",
-                                nameAr: "المحاضرين",
+                                nameEn: "Teaching Staff",
+                                nameAr: "أعضاء هيئة التدريس",
                                 icon: "BookUser",
-                                to: "/structure/instructors",
+                                to: "/structure/teaching-staff",
                             }
                         ],
                     },

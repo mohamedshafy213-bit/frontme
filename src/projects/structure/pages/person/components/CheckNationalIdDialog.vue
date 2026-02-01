@@ -152,8 +152,8 @@ const personTypeLabel = computed(() => {
             return t("structure.manager.manager");
         case PersonType.Student:
             return t("structure.student.student");
-        case PersonType.Instructor:
-            return t("structure.instructor.instructor");
+        case PersonType.TeachingStaff:
+            return t("structure.teachingStaff.teachingStaff");
         default:
             return "";
     }
@@ -181,8 +181,8 @@ const getEditRouteName = (type) => {
             return "manager-edit";
         case PersonType.Student:
             return "student-edit";
-        case PersonType.Instructor:
-            return "instructor-edit";
+        case PersonType.TeachingStaff:
+            return "teaching-staff-edit";
         default:
             return "person-edit";
     }
