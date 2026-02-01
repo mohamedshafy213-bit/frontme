@@ -13,6 +13,12 @@
                 <InputTextValid name="title" :placeholder="t('sis.period.titlePlaceholder')" />
             </div>
 
+            <!-- Period Type -->
+            <div class="flex flex-col gap-1 w-full">
+                <label for="periodType" class="required">{{ t("sis.period.periodType") }}</label>
+                <SelectButtonValid name="periodType" :allowEmpty="false" :options="periodTypeOptions" />
+            </div>
+
             <!-- Time Configuration Section -->
             <div class="bg-surface-50 dark:bg-surface-800 rounded-xl p-4 border border-surface-200 dark:border-surface-700">
                 <div class="flex items-center gap-2 mb-4">
@@ -123,6 +129,7 @@
 <script setup>
 import { useI18n } from "vue-i18n";
 import { usePeriodStore } from "../../stores/periodStore";
+import { getPeriodTypeOptions, PeriodType } from "../../enums";
 import * as yup from "yup";
 
 const periodStore = usePeriodStore();
@@ -130,6 +137,9 @@ const { t, locale } = useI18n();
 const visible = defineModel("visible");
 const editData = defineModel("editData");
 const isEdit = computed(() => editData.value != null);
+
+// Period type options
+const periodTypeOptions = getPeriodTypeOptions();
 
 // Locale-aware suffix for duration
 const durationSuffix = computed(() => locale.value === "ar" ? " د" : " min");
@@ -172,6 +182,7 @@ const endTime = computed(() => dateToTimeString(endTimeDate.value));
 // Form schema
 const schema = yup.object().shape({
     title: yup.string().required().max(100),
+    periodType: yup.number().required(),
     isAttendanceRequired: yup.boolean().nullable(),
     isActive: yup.boolean().nullable(),
 });
@@ -180,6 +191,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
         title: "",
+        periodType: PeriodType.Lecture,
         isAttendanceRequired: true,
         isActive: true,
     },
@@ -257,6 +269,7 @@ const onSubmit = handleSubmit(
 
         const payload = {
             title: formValues.title,
+            periodType: formValues.periodType,
             startTime: startTime.value,
             endTime: endTime.value,
             lengthMinutes: lengthMinutes.value,
@@ -285,6 +298,7 @@ watch(visible, (newValue) => {
         // Edit mode
         setValues({
             title: editData.value.title,
+            periodType: editData.value.periodType,
             isAttendanceRequired: editData.value.isAttendanceRequired,
             isActive: editData.value.isActive,
         });

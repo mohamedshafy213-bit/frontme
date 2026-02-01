@@ -13,6 +13,8 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         sectionsLoading: false,
         semestersLoading: false,
         currentAcademicYear: null,
+        students: [],
+        studentsLoading: false,
     }),
     actions: {
         async getAcademicLevels() {
@@ -333,7 +335,36 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 this.currentAcademicYear = null;
                 throw error;
             }
-        }
+        },
+        async getStudentsByIteration(academicLevelIterationId, universityId = 1) {
+            this.studentsLoading = true;
+            try {
+                const response = await apiPost("/sis_api/StudentEnrollment/GetStudentsByAcademicLevelIterationId", {
+                    academicLevelIterationId: parseInt(academicLevelIterationId, 10),
+                    universityId: parseInt(universityId, 10),
+                }, false);
+                this.students = response.data.objects || response.data || [];
+                return this.students;
+            } catch (error) {
+                console.error("Error fetching students by iteration:", error);
+                this.students = [];
+                throw error;
+            } finally {
+                this.studentsLoading = false;
+            }
+        },
+        async bulkUpdateSectionStudents(sectionId, studentEnrollmentIds) {
+            try {
+                const response = await apiPost("/sis_api/StudentEnrollment/BulkUpdateSection", {
+                    sectionId: parseInt(sectionId, 10),
+                    studentEnrollmentIds: studentEnrollmentIds.map(id => parseInt(id, 10)),
+                }, true);
+                return response.data;
+            } catch (error) {
+                console.error("Error bulk updating section students:", error);
+                throw error;
+            }
+        },
     },
 });
 
