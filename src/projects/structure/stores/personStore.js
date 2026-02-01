@@ -5,20 +5,20 @@ import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 export const usePersonStore = defineStore("person", {
     state: () => ({
         // Separate arrays for each person type
-        employees: [],
+        managers: [],
         students: [],
         instructors: [],
-        
+
         // Separate loading states
-        employeesLoading: false,
+        managersLoading: false,
         studentsLoading: false,
         instructorsLoading: false,
-        
+
         // Separate total counts
-        employeesTotalCount: 0,
+        managersTotalCount: 0,
         studentsTotalCount: 0,
         instructorsTotalCount: 0,
-        
+
         // Keep existing properties for backward compatibility
         people: [],
         person: null,
@@ -95,7 +95,7 @@ export const usePersonStore = defineStore("person", {
             { id: 6, name: "آخر", nameEn: "Other" },
         ],
         personTypes: [
-            { id: PersonType.Employee, name: "موظف", nameEn: "Employee" },
+            { id: PersonType.Manager, name: "مدير", nameEn: "Manager" },
             { id: PersonType.Student, name: "طالب", nameEn: "Student" },
             { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
         ],
@@ -128,13 +128,13 @@ export const usePersonStore = defineStore("person", {
             try {
                 // Construct query parameters
                 // Using standard query params if applicable, or adapt as needed
-                const response = await apiGet("sis_api/Person"); 
+                const response = await apiGet("sis_api/Person");
                 if (response.data.objects) {
-                     // Map the API objects to the structure expected by the UI
-                     const mappedPeople = response.data.objects.map(p => {
+                    // Map the API objects to the structure expected by the UI
+                    const mappedPeople = response.data.objects.map(p => {
                         // Construct full name
                         const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
-                        
+
                         // Map gender
                         const genderObj = this.genders.find(g => g.id === p.gender);
                         const genderName = genderObj ? genderObj.name : (p.gender === 1 ? "ذكر" : "أنثى");
@@ -150,15 +150,15 @@ export const usePersonStore = defineStore("person", {
                             personTypeName: "", // Missing from API
                             departmentName: "", // Missing from API
                         };
-                     });
+                    });
 
-                     this.people = mappedPeople;
-                     this.totalCount = mappedPeople.length; // Or response.totalCount if available separately
+                    this.people = mappedPeople;
+                    this.totalCount = mappedPeople.length; // Or response.totalCount if available separately
                 } else {
                     this.people = [];
                     this.totalCount = 0;
                 }
-                
+
                 return this.people;
             } catch (error) {
                 console.error("Error fetching people:", error);
@@ -167,26 +167,26 @@ export const usePersonStore = defineStore("person", {
                 this.loading = false;
             }
         },
-        
+
         // Get people by person type using new API
         async getPeopleByType(personType, page = 1, pageSize = 10) {
             const loadingKey = this.getLoadingKey(personType);
             const dataKey = this.getDataKey(personType);
             const countKey = this.getCountKey(personType);
-            
+
             this[loadingKey] = true;
             try {
                 const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
                     universityId: 2,
                     personType: personType
-                },false);
-                
+                }, false);
+
                 if (response.data.objects) {
                     // Map the API objects to the structure expected by the UI
                     const mappedPeople = response.data.objects.map(p => {
                         // Construct full name
                         const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
-                        
+
                         // Map gender
                         const genderObj = this.genders.find(g => g.id === p.gender);
                         const genderName = genderObj ? genderObj.name : (p.gender === 1 ? "ذكر" : "أنثى");
@@ -205,7 +205,7 @@ export const usePersonStore = defineStore("person", {
 
                     this[dataKey] = mappedPeople;
                     this[countKey] = mappedPeople.length;
-                    
+
                     return mappedPeople;
                 } else {
                     this[dataKey] = [];
@@ -219,44 +219,44 @@ export const usePersonStore = defineStore("person", {
                 this[loadingKey] = false;
             }
         },
-        
+
         // Helper methods to map person type to state keys
         getLoadingKey(personType) {
             const map = {
-                [PersonType.Employee]: 'employeesLoading',
+                [PersonType.Manager]: 'managersLoading',
                 [PersonType.Student]: 'studentsLoading',
                 [PersonType.Instructor]: 'instructorsLoading',
             };
             return map[personType];
         },
-        
+
         getDataKey(personType) {
             const map = {
-                [PersonType.Employee]: 'employees',
+                [PersonType.Manager]: 'managers',
                 [PersonType.Student]: 'students',
                 [PersonType.Instructor]: 'instructors',
             };
             return map[personType];
         },
-        
+
         getCountKey(personType) {
             const map = {
-                [PersonType.Employee]: 'employeesTotalCount',
+                [PersonType.Manager]: 'managersTotalCount',
                 [PersonType.Student]: 'studentsTotalCount',
                 [PersonType.Instructor]: 'instructorsTotalCount',
             };
             return map[personType];
         },
-        
+
         // Convenience methods for each person type
-        async getEmployees(page = 1, pageSize = 10) {
-            return this.getPeopleByType(PersonType.Employee, page, pageSize);
+        async getManagers(page = 1, pageSize = 10) {
+            return this.getPeopleByType(PersonType.Manager, page, pageSize);
         },
-        
+
         async getStudents(page = 1, pageSize = 10) {
             return this.getPeopleByType(PersonType.Student, page, pageSize);
         },
-        
+
         async getInstructors(page = 1, pageSize = 10) {
             return this.getPeopleByType(PersonType.Instructor, page, pageSize);
         },
@@ -265,7 +265,7 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 // Correctly call the API to get person by ID
-                const response = await apiGet(`sis_api/Person/${id}`,{},false);
+                const response = await apiGet(`sis_api/Person/${id}`, {}, false);
                 this.person = response.data.singleObject; // Assuming response.data contains the person object directly or wrapped
                 return this.person;
             } catch (error) {
@@ -285,21 +285,21 @@ export const usePersonStore = defineStore("person", {
                 const payload = {
                     ...personData,
                     universityId: 2,
-                     firstName: personData.firstName || "",
-                     middleName: personData.middleName || "",
-                     lastName: personData.lastName || "",
-                     // Ensure int32 for IDs
-                     personType: personData.personType,
-                     gender: personData.genderId, // Schema says Gender ref enum, likely int
+                    firstName: personData.firstName || "",
+                    middleName: personData.middleName || "",
+                    lastName: personData.lastName || "",
+                    // Ensure int32 for IDs
+                    personType: personData.personType,
+                    gender: personData.genderId, // Schema says Gender ref enum, likely int
                 };
-                
+
                 // Using generic apiPost
                 const response = await apiPost("sis_api/Person", payload);
-                if(response) {
-                     // Update local state is complex with pagination, better to refresh invalidating cache or similar.
-                     // But strictly speaking:
-                     this.people.push(response.data || response); 
-                     this.totalCount++;
+                if (response) {
+                    // Update local state is complex with pagination, better to refresh invalidating cache or similar.
+                    // But strictly speaking:
+                    this.people.push(response.data || response);
+                    this.totalCount++;
                 }
                 return response;
             } catch (error) {
@@ -313,7 +313,7 @@ export const usePersonStore = defineStore("person", {
         async updatePerson(personData) {
             this.loading = true;
             try {
-                 const payload = {
+                const payload = {
                     id: personData.id,
                     universityId: 2, // Included just in case, though UpdateDto might not need it if not updatable
                     ...personData,
@@ -321,10 +321,10 @@ export const usePersonStore = defineStore("person", {
                     middleName: personData.middleName || "",
                     lastName: personData.lastName || "",
                     gender: personData.genderId,
-                 };
-                 
+                };
+
                 const response = await apiPut("sis_api/Person", payload);
-                 // Update local
+                // Update local
                 const index = this.people.findIndex(p => p.id === personData.id);
                 if (index !== -1) {
                     this.people[index] = { ...this.people[index], ...response };

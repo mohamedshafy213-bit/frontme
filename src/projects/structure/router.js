@@ -5,9 +5,9 @@ const routes = [
         component: () => import("./pages/hierachy/HierarchyPage.vue"),
     },
     {
-        path: "employees",
-        name: "employees-list",
-        component: () => import("./pages/person/EmployeePage.vue"),
+        path: "managers",
+        name: "managers-list",
+        component: () => import("./pages/person/ManagersPage.vue"),
     },
     {
         path: "students",
@@ -20,14 +20,14 @@ const routes = [
         component: () => import("./pages/person/InstructorPage.vue"),
     },
     {
-        path: "employees/add",
-        name: "employee-add",
-        component: () => import("./pages/person/AddEditEmployee/Index.vue"),
+        path: "managers/add",
+        name: "manager-add",
+        component: () => import("./pages/person/AddEditManager/Index.vue"),
     },
     {
-        path: "employees/edit/:personId",
-        name: "employee-edit",
-        component: () => import("./pages/person/AddEditEmployee/Index.vue"),
+        path: "managers/edit/:personId",
+        name: "manager-edit",
+        component: () => import("./pages/person/AddEditManager/Index.vue"),
     },
     {
         path: "students/add",

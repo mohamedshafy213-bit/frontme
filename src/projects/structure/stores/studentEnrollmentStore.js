@@ -69,7 +69,7 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
          * Get iterations for an academic level
          * POST /AcademicLevelIteration/ByAcademicLevel
          */
-        async getIterations(academicLevelId, universityId = 1) {
+        async getIterations(academicLevelId) {
             this.iterationsLoading = true;
             this.iterations = [];
             this.sections = [];
@@ -78,7 +78,7 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
                     "sis_api/AcademicLevelIteration/ByAcademicLevel",
                     {
                         academicLevelId: parseInt(academicLevelId, 10),
-                        universityId: universityId,
+                        universityId: 2,
                     },
                     false
                 );

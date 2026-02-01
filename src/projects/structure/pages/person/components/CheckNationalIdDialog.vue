@@ -148,8 +148,8 @@ const personFullName = computed(() => {
 
 const personTypeLabel = computed(() => {
     switch (props.personType) {
-        case PersonType.Employee:
-            return t("structure.employee.employee");
+        case PersonType.Manager:
+            return t("structure.manager.manager");
         case PersonType.Student:
             return t("structure.student.student");
         case PersonType.Instructor:
@@ -177,8 +177,8 @@ const resetCheck = () => {
 
 const getEditRouteName = (type) => {
     switch (type) {
-        case PersonType.Employee:
-            return "employee-edit";
+        case PersonType.Manager:
+            return "manager-edit";
         case PersonType.Student:
             return "student-edit";
         case PersonType.Instructor:

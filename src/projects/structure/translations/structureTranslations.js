@@ -2,7 +2,7 @@ export default {
     en: {
         structure: {
             personTypeOptions: {
-                employee: "Employee",
+                manager: "Manager",
                 student: "Student",
             },
             genderOptions: {
@@ -54,15 +54,15 @@ export default {
                     addNew: "Add New",
                 },
             },
-            employee: {
-                title: "Employee Management",
-                searchPlaceholder: "Search employees by Name, Code, Phone, or National ID",
-                noEmployees: "No Employees Found",
-                noEmployeesDescription: "There are no employees matching your criteria.",
-                addEmployee: "Add Employee",
-                editEmployee: "Edit Employee",
-                saveEmployee: "Save Employee",
-                employee: "Employee",
+            manager: {
+                title: "Manager Management",
+                searchPlaceholder: "Search managers by Name, Code, Phone, or National ID",
+                noManagers: "No Managers Found",
+                noManagersDescription: "There are no managers matching your criteria.",
+                addManager: "Add Manager",
+                editManager: "Edit Manager",
+                saveManager: "Save Manager",
+                manager: "Manager",
                 jobHistory: "Job History",
                 addJob: "Add Job",
                 editJob: "Edit Job",
@@ -169,7 +169,7 @@ export default {
         structure: {
             title: "الهيكل التنظيمي",
             personTypeOptions: {
-                employee: "موظف",
+                manager: "مدير",
                 student: "طالب",
             },
             genderOptions: {
@@ -220,15 +220,15 @@ export default {
                     addNew: "إضافة جديد",
                 },
             },
-            employee: {
-                title: "إدارة الموظفين",
-                searchPlaceholder: "بحث عن موظف بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noEmployees: "لا يوجد موظفين",
-                noEmployeesDescription: "لا يوجد موظفين مطابقين لبحثك.",
-                addEmployee: "إضافة موظف",
-                editEmployee: "تعديل موظف",
-                saveEmployee: "حفظ موظف",
-                employee: "موظف",
+            manager: {
+                title: "إدارة المديرين",
+                searchPlaceholder: "بحث عن مدير بالاسم، الكود، الهاتف، أو الرقم القومي",
+                noManagers: "لا يوجد مديرين",
+                noManagersDescription: "لا يوجد مديرين مطابقين لبحثك.",
+                addManager: "إضافة مدير",
+                editManager: "تعديل مدير",
+                saveManager: "حفظ مدير",
+                manager: "مدير",
                 jobHistory: "السجل الوظيفي",
                 addJob: "إضافة وظيفة",
                 editJob: "تعديل وظيفة",
@@ -289,7 +289,7 @@ export default {
         },
         enums: {
             personType: {
-                employee: "موظف",
+                manager: "مدير",
                 student: "طالب",
                 instructor: "محاضر",
             }
