@@ -350,7 +350,7 @@ const selectedRequest = ref(null)
 
 
 // Computed properties
-const CATEGORY_ID = computed(() => Number(route.params.CATEGORY_ID))
+const CATEGORY_ID = computed(() => Number(route.params.categoryId))
 
 const CATEGORY_NAME = computed(() => {
   switch (CATEGORY_ID.value) {

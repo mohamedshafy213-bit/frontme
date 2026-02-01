@@ -146,7 +146,20 @@
           </div>
         </div>
 
-        <div class="overflow-hidden">
+        <!-- Loading State -->
+        <div v-if="isLoadingGridData" class="text-center py-16">
+          <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Clock class="w-12 h-12 text-blue-600 animate-spin" />
+          </div>
+          <h3 class="text-xl font-semibold text-slate-800 mb-3">
+            جاري تحميل البيانات...
+          </h3>
+          <p class="text-slate-500 text-base">
+            يرجى الانتظار بينما نقوم بتحميل طلبات الإجازات/الاذونات
+          </p>
+        </div>
+
+        <div v-else class="overflow-hidden">
           <!-- Data Table -->
           <DataTable
             ref="dataTable"
@@ -494,6 +507,7 @@ const leaveRequestsData = ref([]);
 const allEmployees = ref([]);
 const isLoadingEmployees = ref(false);
 const employeesLoaded = ref(false);
+const isLoadingGridData = ref(false);
 
 // Filter states
 const selectedLeaveType = ref(null);
@@ -953,12 +967,15 @@ const printWorkReturnReport = (rowData) => {
 // Fetch data methods
 const fetchLeaveRequestsData = async () => {
   try {
+    isLoadingGridData.value = true;
     const response = await leaveRequestsStore.fetchLeaveRequests(categoryId.value);
     // API returns data in response.data.listOfObjects structure
     leaveRequestsData.value = response?.data?.listOfObjects || response?.listOfObjects || [];
   } catch (error) {
     console.error('Error fetching leave requests:', error);
     leaveRequestsData.value = [];
+  } finally {
+    isLoadingGridData.value = false;
   }
 };
 

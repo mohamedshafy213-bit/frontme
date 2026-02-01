@@ -113,10 +113,9 @@ export const useHrAgazaGroupStore = defineStore("hrAgazaGroupStore", {
         async GetLookupData() {
             try {
                 const response = await apiGet(`${BASE_URL}/HrAgazaStep/GetLookupData/`);
-
                 this.agazaStepsTypes = response.data.AgazaStepsTypes;
                 this.workCycleCats = response.data.WorkCycleCats;
-                this.jobs = response.data.Jobs.Jobs;
+                this.jobs = response.data.Jobs;
             } catch (error) {
                 console.error("Error in SubraseedSqls action:", error);
                 throw error;

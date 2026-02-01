@@ -14,12 +14,15 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
     PunishmentTypesData: [],
     EmployeesData: [],
     CrimeCodesData: [],
+    SectionsData: [],
     loading: false,
     error: null,
     loadingEmployees: false,
     loadingCrimeCodes: false,
+    loadingSections: false,
     employeesLoaded: false,
     crimeCodesLoaded: false,
+    sectionsLoaded: false,
   }),
 
   getters: {
@@ -43,6 +46,10 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       return this.CrimeCodesData;
     },
 
+    getSectionsData() {
+      return this.SectionsData;
+    },
+
     isLoading() {
       return this.loading;
     },
@@ -53,6 +60,10 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
 
     isLoadingCrimeCodes() {
       return this.loadingCrimeCodes;
+    },
+
+    isLoadingSections() {
+      return this.loadingSections;
     },
 
     getError() {
@@ -95,6 +106,8 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           decisionDate: item.DECISION_DATE,
           crimeTxt: item.NOTES,
           actionTxt: item.NOTES, // Mapping both to NOTES if actionTxt column is unknown
+          sectionId: item.SECTION_ID || null,
+          sectionName: item.SECTION_NAME || null,
           isCanceled: item.IS_CANCELLED === 1,
           isSettled: item.IS_SETTLED === 1,
           status: item.IS_CANCELLED === 1 ? "مرفوع" : (item.IS_SETTLED === 1 ? "معدل" : "نشط"),
@@ -138,6 +151,44 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         return [];
       } finally {
         this.loadingCrimeCodes = false;
+      }
+    },
+
+    // Get sections
+    async getSections(searchTerm = '', forceRefresh = false) {
+      if (this.loadingSections || (this.sectionsLoaded && !searchTerm && !forceRefresh)) {
+        return this.SectionsData;
+      }
+
+      try {
+        this.loadingSections = true;
+        this.clearError();
+
+        const response = await apiGet(`${BASE_URL}/PunishData/GetPeriods`);
+
+        const data = response.data.listOfObjects || response.data.objects || response.data || [];
+
+        if (!searchTerm) {
+          this.SectionsData = data.map(section => ({
+            id: Number(section.Id || section.id),
+            name: section.Title || section.title
+          }));
+          this.sectionsLoaded = true;
+          return this.SectionsData;
+        }
+
+        return data.map(section => ({
+          id: Number(section.ID || section.id),
+          name: section.Title || section.title
+        })).filter(section => 
+          section.name?.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+      } catch (error) {
+        console.error("Error fetching sections:", error);
+        this.setError("فشل في جلب بيانات الطوابير");
+        return [];
+      } finally {
+        this.loadingSections = false;
       }
     },
 
@@ -278,6 +329,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           NOTES: data.crimeTxt,
           DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
           CRIME_DATE: data.actionDate,
+          SECTION_ID: data.sectionId || null,
           IS_CANCELLED: data.isCanceled ? 1 : 0,
           IS_SETTLED: data.isSettled ? 1 : 0
         };
@@ -324,6 +376,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           NOTES: data.crimeTxt,
           DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
           CRIME_DATE: data.actionDate,
+          SECTION_ID: data.sectionId || null,
           IS_CANCELLED: data.isCanceled ? 1 : 0,
           IS_SETTLED: data.isSettled ? 1 : 0,
           CANCEL_DECISION_NO: data.cancelKararNo,
@@ -591,11 +644,14 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       this.PunishmentTypesData = [];
       this.EmployeesData = [];
       this.CrimeCodesData = [];
+      this.SectionsData = [];
       this.loading = false;
       this.loadingEmployees = false;
       this.loadingCrimeCodes = false;
+      this.loadingSections = false;
       this.employeesLoaded = false;
       this.crimeCodesLoaded = false;
+      this.sectionsLoaded = false;
       this.error = null;
     }
   },

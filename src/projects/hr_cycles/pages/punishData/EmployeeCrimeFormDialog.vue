@@ -93,7 +93,7 @@
                 </div>
                 
                 <div class="grid grid-cols-2 gap-4">
-                <div class="field flex flex-col">
+                <!-- <div class="field flex flex-col">
                     <label for="decisionNumber" class="required mb-3">رقم القرار</label>
                     <InputNumber
                     id="decisionNumber"
@@ -105,7 +105,7 @@
                     @blur="onFieldBlur('decisionNumber')"
                     />
                     <small v-if="errors.decisionNumber && touchedFields.decisionNumber" class="text-red-600">{{ errors.decisionNumber }}</small>
-                </div>
+                </div> -->
                 
                 <div class="field flex flex-col">
                     <label for="actionDate" class="required mb-3">تاريخ الإجراء</label>
@@ -118,6 +118,39 @@
                     @blur="onFieldBlur('actionDate')"
                     />
                     <small v-if="errors.actionDate && touchedFields.actionDate" class="text-red-600">{{ errors.actionDate }}</small>
+                </div>
+                
+                <div class="field flex flex-col">
+                    <label for="sectionId" class="mb-3">طابور</label>
+                    <Select
+                    id="sectionId"
+                    v-model="formData.sectionId"
+                    :options="filteredSections"
+                    optionLabel="name"
+                    optionValue="id"
+                    placeholder="اختر الطابور"
+                    :invalid="!!(errors.sectionId && touchedFields.sectionId)"
+                    :loading="punishmentStore.isLoadingSections"
+                    showClear
+                    filter
+                    @filter="onSectionFilter"
+                    @show="onSectionDropdownShow"
+                    @change="onFieldChange('sectionId')"
+                    @blur="onFieldBlur('sectionId')"
+                    >
+                        <template #value="slotProps">
+                            <span v-if="slotProps.value">
+                                {{ filteredSections.find(s => s.id === slotProps.value)?.name || slotProps.value }}
+                            </span>
+                            <span v-else class="text-slate-500">
+                                {{ slotProps.placeholder }}
+                            </span>
+                        </template>
+                        <template #option="slotProps">
+                            <div>{{ slotProps.option.name }}</div>
+                        </template>
+                    </Select>
+                    <small v-if="errors.sectionId && touchedFields.sectionId" class="text-red-600">{{ errors.sectionId }}</small>
                 </div>
                 </div>
                 
@@ -274,6 +307,7 @@ const formData = reactive({
     decisionNumber: "",
     actionTxt: "",
     actionDate: null,
+    sectionId: null,
     isCanceled: false,
     isSettled: false,
     cancelDate: null,
@@ -289,12 +323,15 @@ const touchedFields = ref({});
 // Reactive data for filtering
 const filteredEmployees = ref([]);
 const filteredCrimeCodes = ref([]);
+const filteredSections = ref([]);
 const employeeSearchTerm = ref('');
 const crimeCodeSearchTerm = ref('');
+const sectionSearchTerm = ref('');
 
 // Computed for getting data from store
 const employees = computed(() => punishmentStore.getEmployeesData);
 const crimeCodes = computed(() => punishmentStore.getCrimeCodesData);
+const sections = computed(() => punishmentStore.getSectionsData);
 
 // Validation schema
 const getValidationSchema = () => {
@@ -304,9 +341,10 @@ const getValidationSchema = () => {
         }),
         crimeCodeId: yup.number().nullable().required("نوع المخالفة مطلوب").positive("يجب اختيار نوع مخالفة صحيح"),
         crimeTxt: yup.string().required("تفاصيل المخالفة مطلوبة"),
-        decisionNumber: yup.string().required("رقم القرار مطلوب"),
+        decisionNumber: yup.string().nullable().optional("رقم القرار مطلوب"),
         actionTxt: yup.string().required("الإجراء المتخذ مطلوب"),
         actionDate: yup.date().nullable().required("تاريخ الإجراء مطلوب"),
+        sectionId:  yup.number().nullable().required("نوع المخالفة مطلوب"),
         isCanceled: yup.boolean().default(false),
         isSettled: yup.boolean().default(false),
         cancelDate: yup.date().nullable().when('isCanceled', {
@@ -418,9 +456,25 @@ const fetchCrimeCodes = async (searchTerm = '') => {
     }
 };
 
+const fetchSections = async (searchTerm = '', forceRefresh = false) => {
+    try {
+        const sectionList = await punishmentStore.getSections(searchTerm, forceRefresh);
+        
+        if (searchTerm) {
+            filteredSections.value = sectionList;
+        } else {
+            filteredSections.value = sectionList;
+        }
+    } catch (err) {
+        console.error("Error loading sections:", err);
+        filteredSections.value = [];
+    }
+};
+
 // Debounced search functions
 let employeeSearchTimeout;
 let crimeCodeSearchTimeout;
+let sectionSearchTimeout;
 
 const debounce = (func, delay) => {
     return (...args) => {
@@ -436,8 +490,16 @@ const debouncecrimeCode = (func, delay) => {
     };
 };
 
+const debounceSection = (func, delay) => {
+    return (...args) => {
+        clearTimeout(sectionSearchTimeout);
+        sectionSearchTimeout = setTimeout(() => func.apply(null, args), delay);
+    };
+};
+
 const debouncedEmployeeSearch = debounce(fetchEmployees, 300);
 const debouncedCrimeCodeSearch = debouncecrimeCode(fetchCrimeCodes, 300);
+const debouncedSectionSearch = debounceSection(fetchSections, 300);
 
 // Dropdown event handlers
 const onEmployeeFilter = (event) => {
@@ -479,6 +541,27 @@ const onEmployeeDropdownShow = () => {
 const onCrimeCodeDropdownShow = () => {
     if (!punishmentStore.crimeCodesLoaded) {
         fetchCrimeCodes();
+    }
+};
+
+const onSectionFilter = (event) => {
+    const query = event.value.toLowerCase();
+    sectionSearchTerm.value = query;
+    
+    if (query.length >= 2) {
+        debouncedSectionSearch(query);
+    } else if (query.length === 0) {
+        filteredSections.value = sections.value;
+    } else {
+        filteredSections.value = sections.value.filter(section => 
+            section.name?.toLowerCase().includes(query)
+        );
+    }
+};
+
+const onSectionDropdownShow = () => {
+    if (!punishmentStore.sectionsLoaded) {
+        fetchSections();
     }
 };
 
@@ -534,6 +617,7 @@ const resetForm = () => {
         decisionNumber: "",
         actionTxt: "",
         actionDate: null,
+        sectionId: null,
         isCanceled: false,
         isSettled: false,
         cancelDate: null,
@@ -558,6 +642,7 @@ const setFormValues = async (data) => {
             decisionNumber: data.decisionNumber || "",
             actionTxt: data.actionTxt || "",
             actionDate: parseDateFromAPI(data.actionDate),
+            sectionId: data.sectionId ? Number(data.sectionId) : null,
             isCanceled: Boolean(data.isCanceled),
             isSettled: Boolean(data.isSettled),
             cancelDate: parseDateFromAPI(data.cancelDate),
@@ -606,6 +691,12 @@ watch(() => crimeCodes.value, (newCrimeCodes) => {
     }
 }, { immediate: true });
 
+watch(() => sections.value, (newSections) => {
+    if (newSections && newSections.length > 0) {
+        filteredSections.value = newSections;
+    }
+}, { immediate: true });
+
 // Load data on mount
 onMounted(async () => {
     const loadPromises = [];
@@ -616,6 +707,10 @@ onMounted(async () => {
     
     if (!punishmentStore.crimeCodesLoaded) {
         loadPromises.push(fetchCrimeCodes());
+    }
+    
+    if (!punishmentStore.sectionsLoaded) {
+        loadPromises.push(fetchSections());
     }
     
     Promise.all(loadPromises).catch(err => {
@@ -638,6 +733,7 @@ const createData = async (validatedData) => {
             decisionNumber: validatedData.decisionNumber,
             actionTxt: validatedData.actionTxt,
             actionDate: formatDateForAPI(validatedData.actionDate),
+            sectionId: validatedData.sectionId || null,
             isCanceled: false,
             isSettled: false
         };
@@ -663,6 +759,7 @@ const updateData = async (validatedData) => {
             decisionNumber: validatedData.decisionNumber,
             actionTxt: validatedData.actionTxt,
             actionDate: formatDateForAPI(validatedData.actionDate),
+            sectionId: validatedData.sectionId || null,
             isCanceled: validatedData.isCanceled,
             isSettled: validatedData.isSettled
         };
