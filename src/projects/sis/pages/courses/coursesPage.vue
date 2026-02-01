@@ -46,8 +46,15 @@
                     </span>
                 </template>
             </Column>
-            <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
+            <Column field="actions" :header="$t('actions')" headerClass="w-34" bodyClass="w-34 !p-0 !px-3">
                 <template #body="{ data }">
+                    <Button
+        @click="viewCourseDetails(data)"
+        v-tooltip.top="$t('sis.course.viewCourseDetails')"
+        class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-purple-500/10 hover:dark:!bg-purple-500/20"
+    >
+        <Eye class="w-4 h-4 !text-purple-500" />
+    </Button>
                     <EditButton @click="editCourse(data)" />
                     <DeleteButtonPrompt :itemType="$t('sis.course.course')" :itemName="data.title || data.code"
                         :confirm="() => courseStore.deleteCourse(data.id)" />
@@ -62,10 +69,10 @@
 <script setup>
 import AddCourseDialog from "./addCourse.vue";
 import { useCourseStore } from "@/projects/sis/stores/courseStore";
-
+import { useRouter } from "vue-router";
 const courseStore = useCourseStore();
 const addCourseDialogVisible = ref(false);
-
+const router = useRouter();
 const editedCourse = ref(null);
 const page = ref(1);
 const pageSize = ref(10);
@@ -91,6 +98,10 @@ const onPageChange = (event) => {
 const editCourse = (data) => {
     editedCourse.value = data;
     addCourseDialogVisible.value = true;
+};
+
+const viewCourseDetails = (data) => {
+    router.push(`/sis/courses/1`);
 };
 
 onMounted(() => {

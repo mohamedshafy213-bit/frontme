@@ -63,6 +63,13 @@ export default {
                 editEmployee: "Edit Employee",
                 saveEmployee: "Save Employee",
                 employee: "Employee",
+                jobHistory: "Job History",
+                addJob: "Add Job",
+                editJob: "Edit Job",
+                startDate: "Start Date",
+                endDate: "End Date",
+                isCurrent: "Current Job",
+                noJobHistory: "No job history found",
             },
             student: {
                 title: "Student Management",
@@ -83,6 +90,17 @@ export default {
                 editInstructor: "Edit Instructor",
                 saveInstructor: "Save Instructor",
                 instructor: "Instructor",
+            },
+            job: {
+                title: "Job Management",
+                searchPlaceholder: "Search by Name",
+                noJobs: "No Jobs Found",
+                noJobsDescription: "There are no jobs matching your criteria.",
+                addJob: "Add Job",
+                editJob: "Edit Job",
+                saveJob: "Save Job",
+                job: "Job",
+                name: "Job Name",
             },
         },
         hierarchy: {
@@ -112,6 +130,8 @@ export default {
             delete: "Delete",
             save: "Save",
             cancel: "Cancel",
+            error: "Error",
+            requiredFields: "Please fill in all required fields",
         },
         enums: {
             personType: {
@@ -123,7 +143,9 @@ export default {
                 male: "Male",
                 female: "Female",
             },
+
         }
+
     },
     ar: {
         structure: {
@@ -186,9 +208,16 @@ export default {
                 noEmployees: "لا يوجد موظفين",
                 noEmployeesDescription: "لا يوجد موظفين مطابقين لبحثك.",
                 addEmployee: "إضافة موظف",
-                editEmployee: "ت عديل موظف",
+                editEmployee: "تعديل موظف",
                 saveEmployee: "حفظ موظف",
                 employee: "موظف",
+                jobHistory: "السجل الوظيفي",
+                addJob: "إضافة وظيفة",
+                editJob: "تعديل وظيفة",
+                startDate: "تاريخ البداية",
+                endDate: "تاريخ النهاية",
+                isCurrent: "الوظيفة الحالية",
+                noJobHistory: "لا يوجد سجل وظيفي",
             },
             student: {
                 title: "إدارة الطلاب",
@@ -210,6 +239,17 @@ export default {
                 saveInstructor: "حفظ محاضر",
                 instructor: "محاضر",
             },
+            job: {
+                title: "إدارة الوظائف",
+                searchPlaceholder: "بحث عن وظيفة بالاسم",
+                noJobs: "لا يوجد وظائف",
+                noJobsDescription: "لا يوجد وظائف مطابقة لبحثك.",
+                addJob: "إضافة وظيفة",
+                editJob: "تعديل وظيفة",
+                saveJob: "حفظ وظيفة",
+                job: "وظيفة",
+                name: "اسم الوظيفة",
+            },
         },
         enums: {
             personType: {
@@ -218,6 +258,7 @@ export default {
                 instructor: "محاضر",
             }
         },
+
         hierarchy: {
             title: "الهيكل التنظيمي",
             search: "بحث...",
@@ -245,6 +286,8 @@ export default {
             delete: "حذف",
             save: "حفظ",
             cancel: "إلغاء",
+            error: "خطأ",
+            requiredFields: "يرجى ملء جميع الحقول المطلوبة",
         },
     },
 };

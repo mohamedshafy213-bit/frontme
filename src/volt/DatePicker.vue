@@ -2,6 +2,7 @@
   <DatePicker
     unstyled
     :pt="theme"
+    dateFormat="dd/mm/yy"
     :ptOptions="{
       mergeProps: ptViewMerge,
     }"

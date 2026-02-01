@@ -41,6 +41,12 @@
                                 </span>
                             </div>
                         </Tab>
+                        <Tab v-if="isEditMode" value="jobHistory" @click="activeTab = 'jobHistory'">
+                            <div class="flex items-center gap-2">
+                                <Briefcase class="w-4 h-4" />
+                                <span>{{ $t("structure.employee.jobHistory") }}</span>
+                            </div>
+                        </Tab>
                         <Tab value="additional" @click="activeTab = 'additional'">
                             <div class="flex items-center gap-2">
                                 <FileText class="w-4 h-4" />
@@ -51,6 +57,7 @@
                                 </span>
                             </div>
                         </Tab>
+
                     </TabList>
                 </div>
 
@@ -64,6 +71,10 @@
                             <AdditionalDataTab ref="additionalDataRef" :person="employeeData"
                                 @errors="(count) => (tabErrors.additional = count)" />
                         </TabPanel>
+                        <TabPanel v-if="isEditMode" value="jobHistory" class="bg-transparent! p-0!">
+                            <JobHistoryTab :personId="parseInt(route.params.personId)"
+                                :personType="PersonType.Employee" />
+                        </TabPanel>
                     </TabPanels>
                 </div>
             </Tabs>
@@ -74,6 +85,7 @@
 <script setup>
 import CommonDataTab from "../components/CommonDataTab.vue";
 import AdditionalDataTab from "../AddEditPerson/components/AdditionalDataTab.vue";
+import JobHistoryTab from "./components/JobHistoryTab.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 

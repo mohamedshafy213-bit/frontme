@@ -69,6 +69,11 @@ const routes = [
         name: "Courses",
         component: () => import("./pages/courses/coursesPage.vue"),
     },
+    {
+        path: "courses/1",
+        name: "Course Details",
+        component: () => import("./pages/courses/courseDetails.vue"),
+    },
 ];
 
 export default routes;
