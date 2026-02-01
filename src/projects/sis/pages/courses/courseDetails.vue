@@ -97,7 +97,7 @@ const route = useRoute();
 const courseStore = useCourseStore();
 const { t } = useI18n();
 
-const course = ref({name: "Course Name", code: "Course Code"});
+const course = computed(() => courseStore.selectedCourse);
 const loading = ref(false);
 const activeSection = ref("details");
 
@@ -129,8 +129,8 @@ const fetchCourse = async () => {
     
     loading.value = true;
     try {
-        const courseData = await courseStore.getCourse(courseId.value);
-        course.value = courseData;
+        //const courseData = await courseStore.getCourseDetails(courseId.value);
+       // course.value = courseData;
     } catch (error) {
         console.error("Error fetching course:", error);
         course.value = null;

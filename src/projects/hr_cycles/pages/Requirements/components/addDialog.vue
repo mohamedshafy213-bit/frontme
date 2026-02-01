@@ -42,7 +42,7 @@ import Dialog from "primevue/dialog";
 import Button from "primevue/button";
 import CheckboxValid from "@/components/validationFields/CheckboxValid.vue";
 import InputTextValid from "@/components/validationFields/InputTextValid.vue";
-import { validateName, validateBoolean } from "@/utils/validations";
+import { validateName, validateBoolean } from "@/utilities/validations";
 import { UseRequirementsStore } from "@/projects/hr_cycles/stores/requirementsStore.js";
 
 const visible = defineModel(false);

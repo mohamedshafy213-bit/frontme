@@ -482,6 +482,22 @@ watch(() => academicLevelStore.iterations, (newIterations) => {
     }
 });
 
+// Watch for iteration selection changes and fetch students and courses
+watch(
+    () => selectedIterationId.value,
+    (newIterationId) => {
+        if (newIterationId) {
+            academicLevelStore.getStudentsByIteration(newIterationId, 2);
+            academicLevelStore.getCourseAssignmentStatus(newIterationId);
+        } else {
+            // Clear students and courses when no iteration is selected
+            academicLevelStore.students = [];
+            academicLevelStore.courses = [];
+        }
+    },
+    { immediate: true }
+);
+
 
 const onNodeUnselect = () => {
     academicLevelStore.clearSelection();

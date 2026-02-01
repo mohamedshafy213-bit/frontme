@@ -10,7 +10,7 @@
           <Plus class="w-4 h-4" />
         </template>
       </Button>
-      </Button>
+      
     </div>
     <div class="text-center px-4 font-bold text-xl ease-in-out">
       <!-- <DataTable :value="filteredProps" responsiveLayout="scroll">

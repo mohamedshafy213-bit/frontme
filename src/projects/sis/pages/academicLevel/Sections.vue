@@ -29,15 +29,12 @@
                 <template #body="{ data }">
                     <Button
                     @click="openStudentSectionSelection(data.id)"
+                    v-tooltip.top="$t('sis.academicLevel.viewSectionStudents')"
         class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-orange-500/10 hover:dark:!bg-orange-500/20"
     >
         <Users class="w-4 h-4 !text-orange-500" />
     </Button>
-    <StudentSectionSelection
-        v-model:visible="studentSectionSelectionVisible"
-        :iterationId="props.iterationId"
-        :sectionId="selectedSectionId"
-    />
+
                     <EditButton @click="openEditDialog(data)" />
                     <DeleteButtonPrompt
                         :itemType="$t('sis.academicLevel.section')"
@@ -83,6 +80,11 @@
                 </div>
             </div>
         </Dialog>
+        <StudentSectionSelection
+        v-model:visible="studentSectionSelectionVisible"
+        :iterationId="props.iterationId"
+        :sectionId="selectedSectionId"
+    />
     </div>
 </template>
 

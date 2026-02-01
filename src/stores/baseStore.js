@@ -205,6 +205,191 @@ export const useBaseStore = defineStore("base", {
                 ],
             },
             {
+                nameEn: "HR Cycles",
+                nameAr: "دورات الموارد البشرية",
+                icon: "BriefcaseBusiness",
+                items: [
+                    // Category 1: Leave Request Management
+                    {
+                        nameEn: "Leave Request Management",
+                        nameAr: "إدارة طلبات الإجازة",
+                        icon: "CalendarDays",
+                        items: [
+                            {
+                                nameEn: "Leave Request Group",
+                                nameAr: "مجموعة طلبات الإجازة",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/1",
+                            },
+                            {
+                                nameEn: "Leave Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/1",
+                            },
+                            {
+                                nameEn: "Leave Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/1",
+                            },
+                            {
+                                nameEn: "Leave Requests (Admin)",
+                                nameAr: "الطلبات (مدير)",
+                                icon: "UserCog",
+                                to: "/hr-cycles/hr-abs-employees-admin/1",
+                            },
+                        ],
+                    },
+                    // Category 2: Mission Request Management
+                    {
+                        nameEn: "Mission Request Management",
+                        nameAr: "إدارة طلبات المأمورية",
+                        icon: "BriefcaseBusiness",
+                        items: [
+                            {
+                                nameEn: "Mission Request Group",
+                                nameAr: "مجموعة طلبات المأمورية",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/2",
+                            },
+                            {
+                                nameEn: "Mission Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/2",
+                            },
+                            {
+                                nameEn: "Mission Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/2",
+                            },
+                            {
+                                nameEn: "Mission Requests (Admin)",
+                                nameAr: "الطلبات (مدير)",
+                                icon: "UserCog",
+                                to: "/hr-cycles/hr-abs-employees-admin/2",
+                            },
+                        ],
+                    },
+                    // Category 3: Clinic Request Management
+                    {
+                        nameEn: "Clinic Request Management",
+                        nameAr: "إدارة طلبات العيادة",
+                        icon: "Stethoscope",
+                        items: [
+                            {
+                                nameEn: "Clinic Request Group",
+                                nameAr: "مجموعة طلبات العيادة",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/3",
+                            },
+                            {
+                                nameEn: "Clinic Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/3",
+                            },
+                            {
+                                nameEn: "Clinic Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/3",
+                            },
+                            {
+                                nameEn: "Clinic Requests (Admin)",
+                                nameAr: "الطلبات (مدير)",
+                                icon: "UserCog",
+                                to: "/hr-cycles/hr-abs-employees-admin/3",
+                            },
+                        ],
+                    },
+                    // Category 4: Efficiency Report
+                    {
+                        nameEn: "Efficiency Report",
+                        nameAr: "تقرير الكفاية",
+                        icon: "FileText",
+                        items: [
+                            {
+                                nameEn: "Efficiency Report Group",
+                                nameAr: "مجموعة تقرير الكفاية",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/4",
+                            },
+                            {
+                                nameEn: "Efficiency Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/4",
+                            },
+                            {
+                                nameEn: "Efficiency Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/4",
+                            },
+                            {
+                                nameEn: "Efficiency Requests (Admin)",
+                                nameAr: "الطلبات (مدير)",
+                                icon: "UserCog",
+                                to: "/hr-cycles/hr-abs-employees-admin/4",
+                            },
+                        ],
+                    },
+                    {
+                        nameEn: "Interrupt Leave Return",
+                        nameAr: "قطع الإجازة والعودة للعمل",
+                        icon: "CalendarX",
+                        to: "/hr-cycles/hr-interrupt-leave-return",
+                    },
+                    {
+                        nameEn: "Interrupt Leave Decisions",
+                        nameAr: "اتخاذ قرارات قطع الإجازة",
+                        icon: "CheckCircle",
+                        to: "/hr-cycles/hr-interrupt-leave-return/decision",
+                    },
+                    {
+                        nameEn: "Employee Leave Balance",
+                        nameAr: "أرصدة الإجازات",
+                        icon: "Scale",
+                        to: "/hr-cycles/emp-leave-balance",
+                    },
+                    // Discipline
+                    {
+                        nameEn: "Punish Data",
+                        nameAr: "بيانات العقوبات",
+                        icon: "AlertOctagon",
+                        to: "/hr-cycles/punish-data",
+                    },
+                    // Recruitment
+                    {
+                        nameEn: "Jobs",
+                        nameAr: "الوظائف",
+                        icon: "BriefcaseBusiness",
+                        to: "/hr-cycles/jobs",
+                    },
+                    {
+                        nameEn: "Requirements",
+                        nameAr: "المتطلبات",
+                        icon: "ClipboardList",
+                        to: "/hr-cycles/requirements",
+                    },
+                    {
+                        nameEn: "Job Requirements",
+                        nameAr: "متطلبات الوظائف",
+                        icon: "FileText",
+                        to: "/hr-cycles/job-requirements",
+                    },
+                    {
+                        nameEn: "Hiring Jobs",
+                        nameAr: "وظائف التوظيف",
+                        icon: "UserPlus",
+                        to: "/hr-cycles/hiring-jobs",
+                    },
+                ],
+            },
+            {
                 nameEn: "Settings",
                 nameAr: "الإعدادات",
                 icon: "Settings",

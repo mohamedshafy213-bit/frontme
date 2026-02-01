@@ -50,7 +50,7 @@ import TextareaValid from "@/components/validationFields/TextareaValid.vue";
 import InputTextValid from "@/components/validationFields/InputTextValid.vue";
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
-import { validateName, validateNumber, validateBoolean } from "@/utils/validations";
+import { validateName, validateNumber, validateBoolean } from "@/utilities/validations";
 import { UseJobsStore } from "@/projects/hr_cycles/stores/jobsStore.js";
 
 const visible = defineModel(false);

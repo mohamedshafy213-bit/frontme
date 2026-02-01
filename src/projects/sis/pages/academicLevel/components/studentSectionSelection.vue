@@ -29,26 +29,36 @@
                     <div v-else class="h-full overflow-y-auto">
                         <div
                             v-for="student in availableStudents"
-                            :key="student.id"
+                            :key="student.studentEnrollmentId"
                             class="flex items-center gap-3 p-3 hover:bg-surface-50 dark:hover:bg-surface-800 cursor-pointer border-b border-surface-100 dark:border-surface-700 last:border-b-0"
                             @click="selectStudent(student)"
                         >
                             <Checkbox
-                                :checked="isStudentSelected(student)"
+                                :modelValue="isStudentSelected(student)"
                                 :binary="true"
                                 class="rounded border-surface-300 dark:border-surface-600"
+                                @update:modelValue="() => selectStudent(student)"
+                                @click.stop
                             />
                             <User class="w-4 h-4 text-surface-500" />
                             <div class="flex flex-col flex-1">
-                                <span
-                                    class="text-sm font-medium text-surface-700 dark:text-surface-300"
-                                >
-                                    {{ getStudentName(student) }}
-                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="text-sm font-medium text-surface-700 dark:text-surface-300"
+                                    >
+                                        {{ getStudentName(student.student) }}
+                                    </span>
+                                    <span
+                                        v-if="student.sectionId && student.sectionId !== parseInt(props.sectionId, 10)"
+                                        class="text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300"
+                                    >
+                                        {{ $t("sis.academicLevel.inSection") }}: {{ student.sectionName || student.sectionId }}
+                                    </span>
+                                </div>
                                 <span
                                     class="text-xs text-surface-500 dark:text-surface-400"
                                 >
-                                    {{ getStudentDetails(student) }}
+                                    {{ student.student.nationalId + " - " + student.student.mobile }}
                                 </span>
                             </div>
                         </div>
@@ -155,7 +165,7 @@
                                         <span
                                             class="text-xs text-surface-500 dark:text-surface-400"
                                         >
-                                            {{ getStudentDetails(student) }}
+                                            {{ student.nationalId + " - " + student.mobile }}
                                         </span>
                                     </div>
 
@@ -214,7 +224,7 @@
 
 <script setup>
 import draggable from "vuedraggable";
-
+import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
 const props = defineProps({
     visible: {
         type: Boolean,
@@ -250,29 +260,43 @@ const students = computed(() => academicLevelStore.students);
 const loading = computed(() => academicLevelStore.studentsLoading);
 
 const availableStudents = computed(() => {
+    const currentSectionId = parseInt(props.sectionId, 10);
     return students.value.filter(
-        (student) =>
-            !selectedStudents.value.some(
-                (selected) => selected.studentEnrollmentId === student.studentEnrollmentId || selected.id === student.id
-            ) &&
-            (getStudentName(student)
-                .toLowerCase()
-                .includes(search.value.toLowerCase()) ||
-                (student.studentCode || "")
-                    .toLowerCase()
-                    .includes(search.value.toLowerCase()) ||
-                (student.nationalId || "")
-                    .toLowerCase()
-                    .includes(search.value.toLowerCase()) ||
-                (student.mobile || "")
-                    .toLowerCase()
-                    .includes(search.value.toLowerCase()))
+        (student) => {
+            // Exclude students already assigned to the current section
+            // They should only appear in the selected list, not in available list
+            const isInCurrentSection = student.sectionId === currentSectionId;
+            if (isInCurrentSection) {
+                return false;
+            }
+            
+            // Exclude students already in the selectedStudents list (for transfer)
+            const isAlreadySelected = selectedStudents.value.some(
+                (selected) => selected.studentEnrollmentId === student.studentEnrollmentId
+            );
+            if (isAlreadySelected) {
+                return false;
+            }
+            
+            // Search filter
+            const searchTerm = search.value.toLowerCase();
+            const fullName = getStudentName(student.student).toLowerCase();
+            const nationalId = (student.student.nationalId || "").toLowerCase();
+            const mobile = (student.student.mobile || "").toLowerCase();
+            
+            return (
+                fullName.includes(searchTerm) ||
+                nationalId.includes(searchTerm) ||
+                mobile.includes(searchTerm)
+            );
+        }
     );
 });
 
 watch(visible, (newValue) => {
     if (newValue) {
-        loadStudents();
+        // Students are already loaded in AcademicLevelPage when iteration is selected
+        // Just load the selected students for this section
         loadSelectedStudents();
     } else {
         // Reset when dialog closes
@@ -282,23 +306,16 @@ watch(visible, (newValue) => {
     }
 });
 
-const loadStudents = async () => {
-    if (!props.iterationId) return;
-
-    try {
-        await academicLevelStore.getStudentsByIteration(props.iterationId, 1);
-        // After loading all students, filter to get selected ones
-        loadSelectedStudents();
-    } catch (error) {
-        console.error("Error loading students:", error);
-        toast.add({
-            severity: "error",
-            summary: t("error"),
-            detail: t("sis.academicLevel.errorLoadingStudents"),
-            life: 3000,
-        });
-    }
-};
+// Watch for students changes in store to reload selected students
+watch(
+    () => academicLevelStore.students,
+    () => {
+        if (visible.value) {
+            loadSelectedStudents();
+        }
+    },
+    { deep: true }
+);
 
 const loadSelectedStudents = () => {
     if (!props.sectionId) {
@@ -307,49 +324,50 @@ const loadSelectedStudents = () => {
     }
 
     // Filter students that already have a sectionId matching our section
+    const currentSectionId = parseInt(props.sectionId, 10);
     const sectionStudents = students.value.filter(
-        (student) => student.sectionId === parseInt(props.sectionId, 10)
+        (student) => student.sectionId === currentSectionId
     );
     
     selectedStudents.value = sectionStudents.map((student) => ({
-        id: student.id || student.studentId,
-        studentEnrollmentId: student.studentEnrollmentId || student.id,
-        firstName: student.firstName,
-        lastName: student.lastName,
-        middleName: student.middleName,
-        studentCode: student.studentCode,
-        nationalId: student.nationalId,
-        mobile: student.mobile,
+        studentEnrollmentId: student.studentEnrollmentId,
+        firstName: student.student.firstName,
+        lastName: student.student.lastName,
+        middleName: student.student.middleName,
+        nationalId: student.student.nationalId,
+        mobile: student.student.mobile,
     }));
 };
 
 const isStudentSelected = (student) => {
     return selectedStudentsToTransfer.value.some(
-        (selected) => selected.studentEnrollmentId === student.studentEnrollmentId || selected.id === student.id
+        (selected) => selected.studentEnrollmentId === student.studentEnrollmentId
     );
 };
 
 const selectStudent = (student) => {
     const index = selectedStudentsToTransfer.value.findIndex(
-        (s) => s.id === student.id
+        (s) => s.studentEnrollmentId === student.studentEnrollmentId
     );
     if (index > -1) {
-        selectedStudentsToTransfer.value.splice(index, 1);
+        // Remove from selection
+        selectedStudentsToTransfer.value = selectedStudentsToTransfer.value.filter(
+            (s) => s.studentEnrollmentId !== student.studentEnrollmentId
+        );
     } else {
-        selectedStudentsToTransfer.value.push(student);
+        // Add to selection
+        selectedStudentsToTransfer.value = [...selectedStudentsToTransfer.value, student];
     }
 };
 
 const transferSelected = () => {
     const newStudents = selectedStudentsToTransfer.value.map((student) => ({
-        id: student.id || student.studentId,
-        studentEnrollmentId: student.studentEnrollmentId || student.id,
-        firstName: student.firstName,
-        lastName: student.lastName,
-        middleName: student.middleName,
-        studentCode: student.studentCode,
-        nationalId: student.nationalId,
-        mobile: student.mobile,
+        studentEnrollmentId: student.studentEnrollmentId,
+        firstName: student.student.firstName,
+        lastName: student.student.lastName,
+        middleName: student.student.middleName,
+        nationalId: student.student.nationalId,
+        mobile: student.student.mobile,
     }));
     selectedStudents.value = [...selectedStudents.value, ...newStudents];
     selectedStudentsToTransfer.value = [];
@@ -357,14 +375,12 @@ const transferSelected = () => {
 
 const transferAll = () => {
     const newStudents = availableStudents.value.map((student) => ({
-        id: student.id || student.studentId,
-        studentEnrollmentId: student.studentEnrollmentId || student.id,
-        firstName: student.firstName,
-        lastName: student.lastName,
-        middleName: student.middleName,
-        studentCode: student.studentCode,
-        nationalId: student.nationalId,
-        mobile: student.mobile,
+        studentEnrollmentId: student.studentEnrollmentId,
+        firstName: student.student.firstName,
+        lastName: student.student.lastName,
+        middleName: student.student.middleName,
+        nationalId: student.student.nationalId,
+        mobile: student.student.mobile,
     }));
     selectedStudents.value = [...selectedStudents.value, ...newStudents];
     selectedStudentsToTransfer.value = [];
@@ -372,25 +388,19 @@ const transferAll = () => {
 
 const removeStudent = (student) => {
     selectedStudents.value = selectedStudents.value.filter(
-        (s) => s.studentEnrollmentId !== student.studentEnrollmentId && s.id !== student.id
+        (s) => s.studentEnrollmentId !== student.studentEnrollmentId
     );
 };
 
 const getStudentName = (student) => {
+    // Handle both nested student object and flat object
+    const studentObj = student.student || student;
     const parts = [
-        student.firstName,
-        student.middleName,
-        student.lastName,
+        studentObj.firstName,
+        studentObj.middleName,
+        studentObj.lastName,
     ].filter(Boolean);
-    return parts.join(" ") || student.nameAr || student.nameEn || "N/A";
-};
-
-const getStudentDetails = (student) => {
-    const details = [];
-    if (student.studentCode) details.push(`ID: ${student.studentCode}`);
-    if (student.nationalId) details.push(`NID: ${student.nationalId}`);
-    if (student.mobile) details.push(`Phone: ${student.mobile}`);
-    return details.join(" | ") || "N/A";
+    return parts.join(" ") || "N/A";
 };
 
 const confirmSelection = async () => {
@@ -424,7 +434,8 @@ const confirmSelection = async () => {
 
         await academicLevelStore.bulkUpdateSectionStudents(
             props.sectionId,
-            studentEnrollmentIds
+            studentEnrollmentIds,
+            props.iterationId
         );
 
         toast.add({
