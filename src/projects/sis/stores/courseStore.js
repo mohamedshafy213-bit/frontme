@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 export const useCourseStore = defineStore("course", {
     state: () => ({
         courses: [],
+        selectedCourse: null,
         loading: false,
     }),
     actions: {
@@ -18,12 +19,12 @@ export const useCourseStore = defineStore("course", {
                 this.loading = false;
             }
         },
-        async getCourse(id) {
+        async getCourseDetails(id) {
             try {
-                const response = await apiGet(`/sis_api/Course/${id}`);
-                return response.data;
+                const response = await apiGet(`/sis_api/Course/${id}/details`);
+                this.selectedCourse = response.data;
             } catch (error) {
-                console.error("Error fetching course:", error);
+                console.error("Error fetching course details:", error);
                 throw error;
             }
         },

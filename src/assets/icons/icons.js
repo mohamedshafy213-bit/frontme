@@ -110,6 +110,7 @@ import {
     Trophy,
     TriangleAlert,
     RotateCcw,
+    BookType
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -224,4 +225,5 @@ export const importIcons = (app) => {
     app.component("TriangleAlert", TriangleAlert);
     app.component("BookOpen", BookOpen);
     app.component("RotateCcw", RotateCcw);
+    app.component("BookType", BookType);
 };

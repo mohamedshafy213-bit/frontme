@@ -13,7 +13,7 @@ export const useSectionStore = defineStore("section", {
             this.loading = true;
             try {
                 const response = await apiGet("sis_api/Section");
-                this.sections = response.data.data || response.data || [];
+                this.sections = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching sections:", error);
                 throw error;
@@ -64,15 +64,15 @@ export const useSectionStore = defineStore("section", {
         async getUniversities() {
             try {
                 const response = await apiGet("sis_api/University");
-                this.universities = response.data.data || response.data || [];
+                this.universities = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching universities:", error);
             }
         },
         async getAcademicYears() {
             try {
-                const response = await apiGet("sis_api/AcadmicYear");
-                this.academicYears = response.data.data || response.data || [];
+                const response = await apiGet("sis_api/AcademicYear");
+                this.academicYears = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching academic years:", error);
             }
@@ -80,7 +80,7 @@ export const useSectionStore = defineStore("section", {
         async getAcademicLevels() {
             try {
                 const response = await apiGet("sis_api/AcademicLevel");
-                this.academicLevels = response.data.data || response.data || [];
+                this.academicLevels = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching academic levels:", error);
             }

@@ -36,6 +36,14 @@
                     <span v-else class="text-surface-500">-</span>
                 </template>
             </Column>
+            <Column field="courseType" :header="$t('sis.course.courseType')">
+                <template #body="{ data }">
+                    <span v-if="data.courseType">
+                        {{ data.courseType.name }}
+                    </span>
+                    <span v-else class="text-surface-500">-</span>
+                </template>
+            </Column>
             <Column field="isActive" :header="$t('sis.course.isActive')">
                 <template #body="{ data }">
                     <span v-if="data.isActive" class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md">

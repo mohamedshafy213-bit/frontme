@@ -18,7 +18,7 @@
                 <slot :name="slotName" v-bind="slotProps ?? {}" />
             </template>
         </Select>
-        <span v-if="field.errorMessage" class="text-red-500 absolute -bottom-6 start-0">{{ field.errorMessage }}</span>
+        <span v-if="field.errorMessage" class="text-red-500  start-0">{{ field.errorMessage }}</span>
     </div>
 </template>
 <script setup>

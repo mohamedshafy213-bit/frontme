@@ -28,15 +28,27 @@
                 <label for="description">{{ t("sis.course.description") }}</label>
                 <InputTextValid name="description" />
             </div>
-            <div class="flex flex-col gap-1 w-full mb-2">
-                <label for="courseCategoryId" class="required">{{ t("sis.course.courseCategory") }}</label>
-                <SelectValid
-                    name="courseCategoryId"
-                    :options="courseCategoryStore.courseCategories"
-                    optionLabel="title"
-                    optionValue="id"
-                    :placeholder="t('sis.course.selectCourseCategory')"
-                />
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1 w-full mb-2">
+                    <label for="courseCategoryId" class="required">{{ t("sis.course.courseCategory") }}</label>
+                    <SelectValid
+                        name="courseCategoryId"
+                        :options="courseCategoryStore.courseCategories"
+                        optionLabel="title"
+                        optionValue="id"
+                        :placeholder="t('sis.course.selectCourseCategory')"
+                    />
+                </div>
+                <div class="flex flex-col gap-1 w-full mb-2">
+                    <label for="courseTypeId" class="required">{{ t("sis.course.courseType") }}</label>
+                    <SelectValid
+                        name="courseTypeId"
+                        :options="courseTypeStore.courseTypes"
+                        optionLabel="name"
+                        optionValue="id"
+                        :placeholder="t('sis.course.selectCourseType')"
+                    />
+                </div>
             </div>
             <div v-if="isEdit" class="flex flex-row gap-2 w-full items-center">
                 <CheckboxValid name="isActive" />
@@ -59,10 +71,12 @@
 import { useI18n } from "vue-i18n";
 import { useCourseStore } from "../../stores/courseStore";
 import { useCourseCategoryStore } from "../../stores/courseCategoryStore";
+import { useCourseTypeStore } from "../../stores/courseTypeStore";
 import * as yup from "yup";
 
 const courseStore = useCourseStore();
 const courseCategoryStore = useCourseCategoryStore();
+const courseTypeStore = useCourseTypeStore();
 const { t } = useI18n();
 const visible = defineModel("visible");
 const editData = defineModel("editData");
@@ -73,6 +87,7 @@ const schema = yup.object().shape({
     title: yup.string().required().max(100),
     description: yup.string().nullable().max(500),
     courseCategoryId: yup.number().required(),
+    courseTypeId: yup.number().required(),
     isActive: yup.boolean().nullable(),
 });
 
@@ -83,6 +98,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
         title: "",
         description: "",
         courseCategoryId: null,
+        courseTypeId: null,
         isActive: true,
     },
 });
@@ -95,6 +111,7 @@ const onSubmit = handleSubmit(
             description: values.description || "",
             universityId: 1,
             courseCategoryId: values.courseCategoryId,
+            courseTypeId: values.courseTypeId,
             isActive: values.isActive ?? true,
         };
 
@@ -114,6 +131,7 @@ const onSubmit = handleSubmit(
 watch(visible, (newValue) => {
     if (newValue) {
         courseCategoryStore.getCourseCategories();
+        courseTypeStore.getCourseTypes();
     }
     if (newValue && isEdit.value) {
         setValues({
@@ -121,6 +139,7 @@ watch(visible, (newValue) => {
             title: editData.value.title,
             description: editData.value.description,
             courseCategoryId: editData.value.courseCategoryId,
+            courseTypeId: editData.value.courseTypeId,
             isActive: editData.value.isActive,
         });
     } else if (newValue) {

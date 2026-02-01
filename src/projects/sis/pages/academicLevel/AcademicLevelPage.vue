@@ -131,6 +131,7 @@
                         <SelectButton
                             v-model="activeTab"
                             :options="tabOptions"
+                            :allow-empty="false"
                             optionLabel="label"
                             optionValue="value"
                             class="w-fit h-10"

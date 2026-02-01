@@ -74,8 +74,8 @@ export const useBaseStore = defineStore("base", {
                     },
                     {
                         nameEn: "Sections",
-                        nameAr: "الأقسام",
-                        icon: "LayoutGrid",
+                        nameAr: "المجموعات",
+                        icon: "Users",
                         to: "/sis/sections",
                     },
                     {
@@ -91,9 +91,15 @@ export const useBaseStore = defineStore("base", {
                         to: "/sis/course-categories",
                     },
                     {
+                        nameEn: "Course Types",
+                        nameAr: "أنواع المقررات",
+                        icon: "BookType",
+                        to: "/sis/course-types",
+                    },
+                    {
                         nameEn: "Courses",
                         nameAr: "المقررات",
-                        icon: "GraduationCap",
+                        icon: "BookOpen",
                         to: "/sis/courses",
                     },
                 ],
