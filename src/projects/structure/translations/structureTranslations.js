@@ -141,6 +141,8 @@ export default {
             deleteConfirm: "Are you sure you want to delete this unit?",
             shortName: "Short Name",
             noUnits: "No units found",
+            treeView: "Tree View",
+            chartView: "Chart View",
         },
         common: {
             add: "Add",
@@ -314,6 +316,8 @@ export default {
             deleteConfirm: "هل أنت متأكد من حذف هذه الوحدة؟",
             shortName: "الاسم المختصر",
             noUnits: "لا يوجد وحدات",
+            treeView: "عرض الشجرة",
+            chartView: "عرض الهيكل",
         },
         common: {
             add: "إضافة",

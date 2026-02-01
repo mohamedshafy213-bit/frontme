@@ -47,6 +47,7 @@ declare module 'vue' {
     MultiSelect: typeof import('./src/volt/MultiSelect.vue')['default']
     NotesViewDialog: typeof import('./src/components/NotesViewDialog.vue')['default']
     NotificationMenu: typeof import('./src/components/notificationMenu.vue')['default']
+    OrganizationChart: typeof import('./src/volt/OrganizationChart.vue')['default']
     Paginator: typeof import('./src/components/paginator.vue')['default']
     Pdf: typeof import('./src/components/pdf.vue')['default']
     Popover: typeof import('./src/volt/Popover.vue')['default']
