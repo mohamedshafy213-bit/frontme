@@ -145,7 +145,7 @@ const onSubmit = handleSubmit(
             name: values.name,
             capacity: values.capacity ? Number(values.capacity) : null,
             sortOrder: Number(values.sortOrder) || 0,
-            universityId: 1,
+            universityId: 2,
             academicYearId: parseInt(academicYearId, 10),
             academicLevelId: parseInt(academicLevelId, 10),
             academicLevelIterationId: parseInt(props.iterationId, 10),

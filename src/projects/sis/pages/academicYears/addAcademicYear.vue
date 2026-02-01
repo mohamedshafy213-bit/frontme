@@ -112,7 +112,7 @@ const onSubmit = handleSubmit(
             startDate: toDateOnly(values.startDate),
             endDate: toDateOnly(values.endDate),
             isCurrent: values.isCurrent ?? false,
-            universityId: 1,
+            universityId: 2,
         };
 
         if (editData.value != null) {

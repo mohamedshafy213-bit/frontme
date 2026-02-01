@@ -262,7 +262,7 @@ const onSubmit = handleSubmit(
             lengthMinutes: lengthMinutes.value,
             sortOrder: isEdit.value ? editData.value.sortOrder : nextSortOrder.value,
             isAttendanceRequired: formValues.isAttendanceRequired ?? true,
-            universityId: 1,
+            universityId: 2,
         };
 
         if (isEdit.value) {

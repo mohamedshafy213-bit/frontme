@@ -70,7 +70,7 @@ const onSubmit = handleSubmit(
         const payload = {
             code: values.code,
             title: values.title,
-            universityId: 1,
+            universityId: 2,
             isActive: values.isActive,
         };
 

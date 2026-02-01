@@ -93,7 +93,7 @@ const onSubmit = handleSubmit(
             code: values.code,
             title: values.title,
             description: values.description || "",
-            universityId: 1,
+            universityId: 2,
             courseCategoryId: values.courseCategoryId,
             isActive: values.isActive ?? true,
         };

@@ -92,6 +92,7 @@ import {
     Phone,
     Pencil,
     UserX,
+    Layers,
     Layers2,
     AlertCircle,
     ChevronDown,
@@ -206,6 +207,7 @@ export const importIcons = (app) => {
     app.component("Phone", Phone);
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
+    app.component("Layers", Layers);
     app.component("Layers2", Layers2);
     app.component("AlertCircle", AlertCircle);
     app.component("ChevronDown", ChevronDown);

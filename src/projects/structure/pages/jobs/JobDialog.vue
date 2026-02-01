@@ -45,7 +45,7 @@ const onSubmit = handleSubmit(
     async (values) => {
         const payload = {
             name: values.name,
-            universityId: 1,
+            universityId: 2,
         };
 
         if (editData.value != null) {
