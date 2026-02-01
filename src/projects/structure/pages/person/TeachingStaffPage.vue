@@ -1,11 +1,11 @@
 <template>
     <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
         <!-- Top Section: Search & Actions -->
-        <PersonTopSection v-model:search="search" v-model:viewType="viewType" @add="navigateToAddInstructor"
-            :showTypeFilter="false" :addLabel="$t('structure.instructor.addInstructor')" />
+        <PersonTopSection v-model:search="search" v-model:viewType="viewType" @add="navigateToAddTeachingStaff"
+            :showTypeFilter="false" :addLabel="$t('structure.teachingStaff.addTeachingStaff')" />
 
         <!-- Loading State (Skeleton) -->
-        <div v-if="personStore.instructorsLoading"
+        <div v-if="personStore.teachingStaffLoading"
             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             <div v-for="i in 10" :key="i"
                 class="flex flex-col items-center p-5 bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm animate-pulse h-full">
@@ -25,33 +25,33 @@
         </div>
 
         <!-- Empty State -->
-        <div v-else-if="instructorsFiltered.length === 0"
+        <div v-else-if="teachingStaffFiltered.length === 0"
             class="h-full grow flex flex-col items-center justify-center bg-surface-0 dark:bg-surface-900 rounded-2xl border border-dashed border-surface-300 dark:border-surface-700 p-12 text-center">
             <div
                 class="w-20 h-20 bg-surface-100 dark:bg-surface-800 rounded-full flex items-center justify-center mb-4">
                 <UserX class="w-10 h-10 text-surface-400 dark:text-surface-500" />
             </div>
             <h3 class="text-xl font-bold text-surface-900 dark:text-surface-100 mb-2">
-                {{ $t("structure.instructor.noInstructors") }}
+                {{ $t("structure.teachingStaff.noTeachingStaff") }}
             </h3>
             <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-6">
-                {{ $t("structure.instructor.noInstructorsDescription") }}
+                {{ $t("structure.teachingStaff.noTeachingStaffDescription") }}
             </p>
-            <Button @click="navigateToAddInstructor" class="gap-2 shadow-sm">
+            <Button @click="navigateToAddTeachingStaff" class="gap-2 shadow-sm">
                 <UserPlus class="w-4 h-4" />
-                {{ $t("structure.instructor.addInstructor") }}
+                {{ $t("structure.teachingStaff.addTeachingStaff") }}
             </Button>
         </div>
 
         <!-- Card View -->
         <div v-else-if="viewType === 'card'"
             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            <PersonCard v-for="instructor in instructorsFiltered" :key="instructor.id" :person="instructor"
-                @view="viewInstructor" @edit="editInstructor" @delete="confirmDeleteInstructor" />
+            <PersonCard v-for="staff in teachingStaffFiltered" :key="staff.id" :person="staff"
+                @view="viewTeachingStaff" @edit="editTeachingStaff" @delete="confirmDeleteTeachingStaff" />
         </div>
 
         <!-- Grid/Table View -->
-        <DataTable v-else class="w-full h-full" :value="instructorsFiltered">
+        <DataTable v-else class="w-full h-full" :value="teachingStaffFiltered">
             <Column field="code" :header="$t('structure.person.nationalId')">
             </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
@@ -60,36 +60,36 @@
             <Column field="genderName" :header="$t('structure.person.gender')"></Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
                 <template #body="{ data }">
-                    <EditButton @click="editInstructor(data)" />
-                    <DeleteButtonPrompt :itemType="$t('structure.instructor.instructor')" :itemName="data.nameAr"
-                        :confirm="() => deleteInstructor(data.id)" />
+                    <EditButton @click="editTeachingStaff(data)" />
+                    <DeleteButtonPrompt :itemType="$t('structure.teachingStaff.teachingStaff')" :itemName="data.nameAr"
+                        :confirm="() => deleteTeachingStaff(data.id)" />
                 </template>
             </Column>
         </DataTable>
 
         <!-- Paginator -->
         <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
-            :totalItems="personStore.instructorsTotalCount" @page-change="onPageChange" />
+            :totalItems="personStore.teachingStaffTotalCount" @page-change="onPageChange" />
 
         <!-- Delete Confirmation Dialog -->
         <Dialog v-model:visible="deleteDialogVisible" :header="$t('structure.person.deleteConfirmTitle')" :modal="true"
             class="w-96">
             <p class="text-surface-600 dark:text-surface-400">
-                {{ $t("structure.person.deleteConfirmMessage", { name: instructorToDelete?.nameAr }) }}
+                {{ $t("structure.person.deleteConfirmMessage", { name: teachingStaffToDelete?.nameAr }) }}
             </p>
             <template #footer>
                 <Button variant="text" @click="deleteDialogVisible = false">
                     {{ $t("cancel") }}
                 </Button>
-                <Button severity="danger" @click="deleteInstructor(instructorToDelete?.id)">
+                <Button severity="danger" @click="deleteTeachingStaff(teachingStaffToDelete?.id)">
                     {{ $t("delete") }}
                 </Button>
             </template>
         </Dialog>
 
         <!-- Check National ID Dialog -->
-        <CheckNationalIdDialog v-model:visible="checkNationalIdDialogVisible" :personType="PersonType.Instructor"
-            addRoute="/structure/instructors/add" @person-created="onPersonCreated" />
+        <CheckNationalIdDialog v-model:visible="checkNationalIdDialogVisible" :personType="PersonType.TeachingStaff"
+            addRoute="/structure/teaching-staff/add" @person-created="onPersonCreated" />
     </div>
 </template>
 
@@ -108,19 +108,19 @@ const viewType = ref("grid");
 const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
-const instructorToDelete = ref(null);
+const teachingStaffToDelete = ref(null);
 const checkNationalIdDialogVisible = ref(false);
 
-const instructorsFiltered = computed(() => {
-    return personStore.instructors
-        .filter((instructor) => {
+const teachingStaffFiltered = computed(() => {
+    return personStore.teachingStaff
+        .filter((staff) => {
             const searchLower = search.value.toLowerCase();
             const matchesSearch = (
-                instructor.nameAr?.toLowerCase().includes(searchLower) ||
-                instructor.nameEn?.toLowerCase().includes(searchLower) ||
-                instructor.code?.toLowerCase().includes(searchLower) ||
-                instructor.phone?.includes(searchLower) ||
-                instructor.nationalId?.includes(searchLower)
+                staff.nameAr?.toLowerCase().includes(searchLower) ||
+                staff.nameEn?.toLowerCase().includes(searchLower) ||
+                staff.code?.toLowerCase().includes(searchLower) ||
+                staff.phone?.includes(searchLower) ||
+                staff.nationalId?.includes(searchLower)
             );
 
             return matchesSearch;
@@ -132,37 +132,37 @@ const onPageChange = (newPage) => {
     page.value = newPage;
 };
 
-const navigateToAddInstructor = () => {
+const navigateToAddTeachingStaff = () => {
     checkNationalIdDialogVisible.value = true;
 };
 
-const viewInstructor = (instructor) => {
-    router.push(`person/edit/${instructor.id}`);
+const viewTeachingStaff = (staff) => {
+    router.push(`person/edit/${staff.id}`);
 };
 
-const editInstructor = (instructor) => {
-    router.push(`/structure/instructors/edit/${instructor.id}`);
+const editTeachingStaff = (staff) => {
+    router.push(`/structure/teaching-staff/edit/${staff.id}`);
 };
 
-const confirmDeleteInstructor = (instructor) => {
-    instructorToDelete.value = instructor;
+const confirmDeleteTeachingStaff = (staff) => {
+    teachingStaffToDelete.value = staff;
     deleteDialogVisible.value = true;
 };
 
 const onPersonCreated = async () => {
-    await personStore.getInstructors(page.value, pageSize.value);
+    await personStore.getTeachingStaff(page.value, pageSize.value);
 };
 
-const deleteInstructor = async (id) => {
+const deleteTeachingStaff = async (id) => {
     await personStore.deletePerson(id);
     deleteDialogVisible.value = false;
-    instructorToDelete.value = null;
+    teachingStaffToDelete.value = null;
     // Refresh the list
-    await personStore.getInstructors(page.value, pageSize.value);
+    await personStore.getTeachingStaff(page.value, pageSize.value);
 };
 
 onMounted(() => {
-    personStore.getInstructors();
+    personStore.getTeachingStaff();
 });
 
 onUnmounted(() => {

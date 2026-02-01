@@ -7,17 +7,17 @@ export const usePersonStore = defineStore("person", {
         // Separate arrays for each person type
         managers: [],
         students: [],
-        instructors: [],
+        teachingStaff: [],
 
         // Separate loading states
         managersLoading: false,
         studentsLoading: false,
-        instructorsLoading: false,
+        teachingStaffLoading: false,
 
         // Separate total counts
         managersTotalCount: 0,
         studentsTotalCount: 0,
-        instructorsTotalCount: 0,
+        teachingStaffTotalCount: 0,
 
         // Keep existing properties for backward compatibility
         people: [],
@@ -97,7 +97,7 @@ export const usePersonStore = defineStore("person", {
         personTypes: [
             { id: PersonType.Manager, name: "مدير", nameEn: "Manager" },
             { id: PersonType.Student, name: "طالب", nameEn: "Student" },
-            { id: PersonType.Instructor, name: "محاضر", nameEn: "Instructor" },
+            { id: PersonType.TeachingStaff, name: "عضو هيئة تدريس", nameEn: "Teaching Staff" },
         ],
         militaryRanks: [
             { id: 1, name: "جندي", nameEn: "Soldier" },
@@ -225,7 +225,7 @@ export const usePersonStore = defineStore("person", {
             const map = {
                 [PersonType.Manager]: 'managersLoading',
                 [PersonType.Student]: 'studentsLoading',
-                [PersonType.Instructor]: 'instructorsLoading',
+                [PersonType.TeachingStaff]: 'teachingStaffLoading',
             };
             return map[personType];
         },
@@ -234,7 +234,7 @@ export const usePersonStore = defineStore("person", {
             const map = {
                 [PersonType.Manager]: 'managers',
                 [PersonType.Student]: 'students',
-                [PersonType.Instructor]: 'instructors',
+                [PersonType.TeachingStaff]: 'teachingStaff',
             };
             return map[personType];
         },
@@ -243,7 +243,7 @@ export const usePersonStore = defineStore("person", {
             const map = {
                 [PersonType.Manager]: 'managersTotalCount',
                 [PersonType.Student]: 'studentsTotalCount',
-                [PersonType.Instructor]: 'instructorsTotalCount',
+                [PersonType.TeachingStaff]: 'teachingStaffTotalCount',
             };
             return map[personType];
         },
@@ -257,8 +257,8 @@ export const usePersonStore = defineStore("person", {
             return this.getPeopleByType(PersonType.Student, page, pageSize);
         },
 
-        async getInstructors(page = 1, pageSize = 10) {
-            return this.getPeopleByType(PersonType.Instructor, page, pageSize);
+        async getTeachingStaff(page = 1, pageSize = 10) {
+            return this.getPeopleByType(PersonType.TeachingStaff, page, pageSize);
         },
         // Get single person by ID
         async getPersonById(id) {
@@ -266,8 +266,15 @@ export const usePersonStore = defineStore("person", {
             try {
                 // Correctly call the API to get person by ID
                 const response = await apiGet(`sis_api/Person/${id}`, {}, false);
-                this.person = response.data.singleObject; // Assuming response.data contains the person object directly or wrapped
-                return this.person;
+
+                // Safety check and logging
+                if (response && response.data && response.data.singleObject) {
+                    this.person = response.data.singleObject;
+                    return this.person;
+                }
+
+                console.warn(`getPersonById(${id}): Person not found in response`, response);
+                return null;
             } catch (error) {
                 console.error("Error fetching person:", error);
                 throw error;

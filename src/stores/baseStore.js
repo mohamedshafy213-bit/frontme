@@ -102,6 +102,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "BookOpen",
                         to: "/sis/courses",
                     },
+                    {
+                        nameEn: "Academic Level Results",
+                        nameAr: "نتائج المستوى الأكاديمي",
+                        icon: "FileSpreadsheet",
+                        to: "/sis/academic-level-results",
+                    },
                 ],
             },
             {
@@ -145,10 +151,10 @@ export const useBaseStore = defineStore("base", {
                                 to: "/structure/students",
                             },
                             {
-                                nameEn: "Instructors",
-                                nameAr: "المحاضرين",
+                                nameEn: "Teaching Staff",
+                                nameAr: "أعضاء هيئة التدريس",
                                 icon: "BookUser",
-                                to: "/structure/instructors",
+                                to: "/structure/teaching-staff",
                             }
                         ],
                     },

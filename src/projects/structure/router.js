@@ -15,9 +15,9 @@ const routes = [
         component: () => import("./pages/person/StudentPage.vue"),
     },
     {
-        path: "instructors",
-        name: "instructors-list",
-        component: () => import("./pages/person/InstructorPage.vue"),
+        path: "teaching-staff",
+        name: "teaching-staff-list",
+        component: () => import("./pages/person/TeachingStaffPage.vue"),
     },
     {
         path: "managers/add",
@@ -40,14 +40,14 @@ const routes = [
         component: () => import("./pages/person/AddEditStudent/Index.vue"),
     },
     {
-        path: "instructors/add",
-        name: "instructor-add",
-        component: () => import("./pages/person/AddEditInstructor/Index.vue"),
+        path: "teaching-staff/add",
+        name: "teaching-staff-add",
+        component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
     },
     {
-        path: "instructors/edit/:personId",
-        name: "instructor-edit",
-        component: () => import("./pages/person/AddEditInstructor/Index.vue"),
+        path: "teaching-staff/edit/:personId",
+        name: "teaching-staff-edit",
+        component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
     },
     {
         path: "person",

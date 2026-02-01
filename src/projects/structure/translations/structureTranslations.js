@@ -99,15 +99,15 @@ export default {
                 enrollmentError: "Error saving enrollment",
                 enrollmentDeleteError: "Error deleting enrollment",
             },
-            instructor: {
-                title: "Instructor Management",
-                searchPlaceholder: "Search instructors by Name, Code, Phone, or National ID",
-                noInstructors: "No Instructors Found",
-                noInstructorsDescription: "There are no instructors matching your criteria.",
-                addInstructor: "Add Instructor",
-                editInstructor: "Edit Instructor",
-                saveInstructor: "Save Instructor",
-                instructor: "Instructor",
+            teachingStaff: {
+                title: "Teaching Staff Management",
+                searchPlaceholder: "Search teaching staff by Name, Code, Phone, or National ID",
+                noTeachingStaff: "No Teaching Staff Found",
+                noTeachingStaffDescription: "There are no teaching staff matching your criteria.",
+                addTeachingStaff: "Add Teaching Staff",
+                editTeachingStaff: "Edit Teaching Staff",
+                saveTeachingStaff: "Save Teaching Staff",
+                teachingStaff: "Teaching Staff",
             },
             job: {
                 title: "Job Management",
@@ -141,6 +141,8 @@ export default {
             deleteConfirm: "Are you sure you want to delete this unit?",
             shortName: "Short Name",
             noUnits: "No units found",
+            treeView: "Tree View",
+            chartView: "Chart View",
         },
         common: {
             add: "Add",
@@ -161,7 +163,6 @@ export default {
                 male: "Male",
                 female: "Female",
             },
-
         }
 
     },
@@ -179,7 +180,7 @@ export default {
             person: {
                 title: "إدارة الأشخاص",
                 searchPlaceholder: "بحث بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noPeople: "لا يوجد أشخاص",
+                noPeople: "لا يوجد الأشخاص",
                 noPeopleDescription: "لا يوجد أشخاص مطابقين لبحثك.",
                 addPerson: "إضافة شخص",
                 editPerson: "تعديل شخص",
@@ -265,15 +266,15 @@ export default {
                 enrollmentError: "حدث خطأ أثناء حفظ التسجيل",
                 enrollmentDeleteError: "حدث خطأ أثناء حذف التسجيل",
             },
-            instructor: {
-                title: "إدارة المحاضرين",
-                searchPlaceholder: "بحث عن محاضر بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noInstructors: "لا يوجد محاضرين",
-                noInstructorsDescription: "لا يوجد محاضرين مطابقين لبحثك.",
-                addInstructor: "إضافة محاضر",
-                editInstructor: "تعديل محاضر",
-                saveInstructor: "حفظ محاضر",
-                instructor: "محاضر",
+            teachingStaff: {
+                title: "إدارة هيئة التدريس",
+                searchPlaceholder: "بحث عن عضو هيئة تدريس بالاسم، الكود، الهاتف، أو الرقم القومي",
+                noTeachingStaff: "لا يوجد أعضاء هيئة تدريس",
+                noTeachingStaffDescription: "لا يوجد أعضاء هيئة تدريس مطابقين لبحثك.",
+                addTeachingStaff: "إضافة عضو هيئة تدريس",
+                editTeachingStaff: "تعديل عضو هيئة تدريس",
+                saveTeachingStaff: "حفظ عضو هيئة تدريس",
+                teachingStaff: "عضو هيئة تدريس",
             },
             job: {
                 title: "إدارة الوظائف",
@@ -291,7 +292,7 @@ export default {
             personType: {
                 manager: "مدير",
                 student: "طالب",
-                instructor: "محاضر",
+                teachingStaff: "عضو هيئة تدريس",
             }
         },
 
@@ -315,6 +316,8 @@ export default {
             deleteConfirm: "هل أنت متأكد من حذف هذه الوحدة؟",
             shortName: "الاسم المختصر",
             noUnits: "لا يوجد وحدات",
+            treeView: "عرض الشجرة",
+            chartView: "عرض الهيكل",
         },
         common: {
             add: "إضافة",
@@ -327,5 +330,3 @@ export default {
         },
     },
 };
-
-
