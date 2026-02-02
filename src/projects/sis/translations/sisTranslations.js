@@ -133,6 +133,13 @@ export default {
                 isCurrentHint: "This academic year is the current academic year",
                 isCurrentWarning: "Setting this academic year as current will automatically set all other academic years as not current.",
             },
+            calendar: {
+                monthView: "Month View",
+                weekView: "Week View",
+                today: "Today",
+                previous: "Previous",
+                next: "Next",
+            },
             academicCalendar: {
                 academicCalendar: "Academic Calendar",
                 configureCalendar: "Configure Calendar",
@@ -702,6 +709,13 @@ export default {
                 endDateAfterStart: "تاريخ النهاية يجب أن يكون بعد تاريخ البداية",
                 isCurrentHint: "هذه السنة الأكاديمية هي السنة الحالية",
                 isCurrentWarning: "تعيين هذه السنة الأكاديمية كسنة حالية سيؤدي تلقائياً إلى تعيين جميع السنوات الأكاديمية الأخرى كغير حالية.",
+            },
+            calendar: {
+                monthView: "عرض الشهر",
+                weekView: "عرض الأسبوع",
+                today: "اليوم",
+                previous: "السابق",
+                next: "التالي",
             },
             academicCalendar: {
                 academicCalendar: "التقويم الأكاديمي",

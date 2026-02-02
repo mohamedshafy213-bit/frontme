@@ -44,7 +44,7 @@ export const useBaseStore = defineStore("base", {
                     },
                     {
                         nameEn: "Academic Years",
-                        nameAr: "السنوات الأكاديمية",
+                        nameAr: "السنوات الدراسية",
                         icon: "CalendarDays",
                         to: "/sis/academic-years",
                     },
@@ -239,12 +239,6 @@ export const useBaseStore = defineStore("base", {
                                 icon: "FileText",
                                 to: "/hr-cycles/hr-abs-employees/1",
                             },
-                            {
-                                nameEn: "Leave Requests (Admin)",
-                                nameAr: "الطلبات (مدير)",
-                                icon: "UserCog",
-                                to: "/hr-cycles/hr-abs-employees-admin/1",
-                            },
                         ],
                     },
                     // Category 2: Mission Request Management
@@ -270,12 +264,6 @@ export const useBaseStore = defineStore("base", {
                                 nameAr: "الطلبات",
                                 icon: "FileText",
                                 to: "/hr-cycles/hr-abs-employees/2",
-                            },
-                            {
-                                nameEn: "Mission Requests (Admin)",
-                                nameAr: "الطلبات (مدير)",
-                                icon: "UserCog",
-                                to: "/hr-cycles/hr-abs-employees-admin/2",
                             },
                         ],
                     },
@@ -303,57 +291,7 @@ export const useBaseStore = defineStore("base", {
                                 icon: "FileText",
                                 to: "/hr-cycles/hr-abs-employees/3",
                             },
-                            {
-                                nameEn: "Clinic Requests (Admin)",
-                                nameAr: "الطلبات (مدير)",
-                                icon: "UserCog",
-                                to: "/hr-cycles/hr-abs-employees-admin/3",
-                            },
                         ],
-                    },
-                    // Category 4: Efficiency Report
-                    {
-                        nameEn: "Efficiency Report",
-                        nameAr: "تقرير الكفاية",
-                        icon: "FileText",
-                        items: [
-                            {
-                                nameEn: "Efficiency Report Group",
-                                nameAr: "مجموعة تقرير الكفاية",
-                                icon: "CalendarDays",
-                                to: "/hr-cycles/hr-agaza-group/4",
-                            },
-                            {
-                                nameEn: "Efficiency Approval",
-                                nameAr: "التصديق علي الطلبات",
-                                icon: "ClipboardCheck",
-                                to: "/hr-cycles/hr-abs-employees-det/4",
-                            },
-                            {
-                                nameEn: "Efficiency Requests",
-                                nameAr: "الطلبات",
-                                icon: "FileText",
-                                to: "/hr-cycles/hr-abs-employees/4",
-                            },
-                            {
-                                nameEn: "Efficiency Requests (Admin)",
-                                nameAr: "الطلبات (مدير)",
-                                icon: "UserCog",
-                                to: "/hr-cycles/hr-abs-employees-admin/4",
-                            },
-                        ],
-                    },
-                    {
-                        nameEn: "Interrupt Leave Return",
-                        nameAr: "قطع الإجازة والعودة للعمل",
-                        icon: "CalendarX",
-                        to: "/hr-cycles/hr-interrupt-leave-return",
-                    },
-                    {
-                        nameEn: "Interrupt Leave Decisions",
-                        nameAr: "اتخاذ قرارات قطع الإجازة",
-                        icon: "CheckCircle",
-                        to: "/hr-cycles/hr-interrupt-leave-return/decision",
                     },
                     {
                         nameEn: "Employee Leave Balance",
@@ -374,24 +312,6 @@ export const useBaseStore = defineStore("base", {
                         nameAr: "الوظائف",
                         icon: "BriefcaseBusiness",
                         to: "/hr-cycles/jobs",
-                    },
-                    {
-                        nameEn: "Requirements",
-                        nameAr: "المتطلبات",
-                        icon: "ClipboardList",
-                        to: "/hr-cycles/requirements",
-                    },
-                    {
-                        nameEn: "Job Requirements",
-                        nameAr: "متطلبات الوظائف",
-                        icon: "FileText",
-                        to: "/hr-cycles/job-requirements",
-                    },
-                    {
-                        nameEn: "Hiring Jobs",
-                        nameAr: "وظائف التوظيف",
-                        icon: "UserPlus",
-                        to: "/hr-cycles/hiring-jobs",
                     },
                 ],
             },

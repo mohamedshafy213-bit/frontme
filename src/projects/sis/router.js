@@ -84,6 +84,11 @@ const routes = [
         name: "Academic Level Results",
         component: () => import("./pages/academicLevelResults/AcademicLevelResultsPage.vue"),
     },
+    {
+        path: "calender",
+        name: "Calender",
+        component: () => import("./pages/calender/calenderPage.vue"),
+    },
 ];
 
 export default routes;
