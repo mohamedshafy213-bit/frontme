@@ -232,7 +232,7 @@ const createCalendar = async () => {
         const response = await academicYearStore.createAcademicCalendar({
             title: props.academicYear.title,
             academicYearId: props.academicYear.id,
-            universityId: 1,
+            universityId: 2,
         });
         academicCalendar.value = response.singleObject;
         selectedRecurringDays.value = [];

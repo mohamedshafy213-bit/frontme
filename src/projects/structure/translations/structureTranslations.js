@@ -2,7 +2,7 @@ export default {
     en: {
         structure: {
             personTypeOptions: {
-                employee: "Employee",
+                manager: "Manager",
                 student: "Student",
             },
             genderOptions: {
@@ -54,15 +54,15 @@ export default {
                     addNew: "Add New",
                 },
             },
-            employee: {
-                title: "Employee Management",
-                searchPlaceholder: "Search employees by Name, Code, Phone, or National ID",
-                noEmployees: "No Employees Found",
-                noEmployeesDescription: "There are no employees matching your criteria.",
-                addEmployee: "Add Employee",
-                editEmployee: "Edit Employee",
-                saveEmployee: "Save Employee",
-                employee: "Employee",
+            manager: {
+                title: "Manager Management",
+                searchPlaceholder: "Search managers by Name, Code, Phone, or National ID",
+                noManagers: "No Managers Found",
+                noManagersDescription: "There are no managers matching your criteria.",
+                addManager: "Add Manager",
+                editManager: "Edit Manager",
+                saveManager: "Save Manager",
+                manager: "Manager",
                 jobHistory: "Job History",
                 addJob: "Add Job",
                 editJob: "Edit Job",
@@ -80,16 +80,34 @@ export default {
                 editStudent: "Edit Student",
                 saveStudent: "Save Student",
                 student: "Student",
+                enrollmentData: "Enrollment Data",
+                enrollment: "Enrollment",
+                enrollments: "Enrollments",
+                addEnrollment: "Add Enrollment",
+                editEnrollment: "Edit Enrollment",
+                noEnrollments: "No Enrollments Found",
+                noEnrollmentsDescription: "This student has no academic level enrollments.",
+                academicLevel: "Academic Level",
+                academicLevelIteration: "Academic Year/Term",
+                section: "Section",
+                isCurrent: "Current Enrollment",
+                academicLevelRequired: "Academic Level is required",
+                academicLevelIterationRequired: "Academic Year/Term is required",
+                enrollmentCreated: "Enrollment created successfully",
+                enrollmentUpdated: "Enrollment updated successfully",
+                enrollmentDeleted: "Enrollment deleted successfully",
+                enrollmentError: "Error saving enrollment",
+                enrollmentDeleteError: "Error deleting enrollment",
             },
-            instructor: {
-                title: "Instructor Management",
-                searchPlaceholder: "Search instructors by Name, Code, Phone, or National ID",
-                noInstructors: "No Instructors Found",
-                noInstructorsDescription: "There are no instructors matching your criteria.",
-                addInstructor: "Add Instructor",
-                editInstructor: "Edit Instructor",
-                saveInstructor: "Save Instructor",
-                instructor: "Instructor",
+            teachingStaff: {
+                title: "Teaching Staff Management",
+                searchPlaceholder: "Search teaching staff by Name, Code, Phone, or National ID",
+                noTeachingStaff: "No Teaching Staff Found",
+                noTeachingStaffDescription: "There are no teaching staff matching your criteria.",
+                addTeachingStaff: "Add Teaching Staff",
+                editTeachingStaff: "Edit Teaching Staff",
+                saveTeachingStaff: "Save Teaching Staff",
+                teachingStaff: "Teaching Staff",
             },
             job: {
                 title: "Job Management",
@@ -123,6 +141,8 @@ export default {
             deleteConfirm: "Are you sure you want to delete this unit?",
             shortName: "Short Name",
             noUnits: "No units found",
+            treeView: "Tree View",
+            chartView: "Chart View",
         },
         common: {
             add: "Add",
@@ -143,7 +163,6 @@ export default {
                 male: "Male",
                 female: "Female",
             },
-
         }
 
     },
@@ -151,7 +170,7 @@ export default {
         structure: {
             title: "الهيكل التنظيمي",
             personTypeOptions: {
-                employee: "موظف",
+                manager: "مدير",
                 student: "طالب",
             },
             genderOptions: {
@@ -161,7 +180,7 @@ export default {
             person: {
                 title: "إدارة الأشخاص",
                 searchPlaceholder: "بحث بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noPeople: "لا يوجد أشخاص",
+                noPeople: "لا يوجد الأشخاص",
                 noPeopleDescription: "لا يوجد أشخاص مطابقين لبحثك.",
                 addPerson: "إضافة شخص",
                 editPerson: "تعديل شخص",
@@ -202,15 +221,15 @@ export default {
                     addNew: "إضافة جديد",
                 },
             },
-            employee: {
-                title: "إدارة الموظفين",
-                searchPlaceholder: "بحث عن موظف بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noEmployees: "لا يوجد موظفين",
-                noEmployeesDescription: "لا يوجد موظفين مطابقين لبحثك.",
-                addEmployee: "إضافة موظف",
-                editEmployee: "تعديل موظف",
-                saveEmployee: "حفظ موظف",
-                employee: "موظف",
+            manager: {
+                title: "إدارة المديرين",
+                searchPlaceholder: "بحث عن مدير بالاسم، الكود، الهاتف، أو الرقم القومي",
+                noManagers: "لا يوجد مديرين",
+                noManagersDescription: "لا يوجد مديرين مطابقين لبحثك.",
+                addManager: "إضافة مدير",
+                editManager: "تعديل مدير",
+                saveManager: "حفظ مدير",
+                manager: "مدير",
                 jobHistory: "السجل الوظيفي",
                 addJob: "إضافة وظيفة",
                 editJob: "تعديل وظيفة",
@@ -228,16 +247,34 @@ export default {
                 editStudent: "تعديل طالب",
                 saveStudent: "حفظ طالب",
                 student: "طالب",
+                enrollmentData: "بيانات التسجيل",
+                enrollment: "تسجيل",
+                enrollments: "التسجيلات",
+                addEnrollment: "إضافة تسجيل",
+                editEnrollment: "تعديل تسجيل",
+                noEnrollments: "لا توجد تسجيلات",
+                noEnrollmentsDescription: "هذا الطالب ليس له تسجيلات في مستويات أكاديمية.",
+                academicLevel: "المستوى الأكاديمي",
+                academicLevelIteration: "السنة/الفصل الدراسي",
+                section: "الشعبة",
+                isCurrent: "التسجيل الحالي",
+                academicLevelRequired: "المستوى الأكاديمي مطلوب",
+                academicLevelIterationRequired: "السنة/الفصل الدراسي مطلوب",
+                enrollmentCreated: "تم إضافة التسجيل بنجاح",
+                enrollmentUpdated: "تم تحديث التسجيل بنجاح",
+                enrollmentDeleted: "تم حذف التسجيل بنجاح",
+                enrollmentError: "حدث خطأ أثناء حفظ التسجيل",
+                enrollmentDeleteError: "حدث خطأ أثناء حذف التسجيل",
             },
-            instructor: {
-                title: "إدارة المحاضرين",
-                searchPlaceholder: "بحث عن محاضر بالاسم، الكود، الهاتف، أو الرقم القومي",
-                noInstructors: "لا يوجد محاضرين",
-                noInstructorsDescription: "لا يوجد محاضرين مطابقين لبحثك.",
-                addInstructor: "إضافة محاضر",
-                editInstructor: "تعديل محاضر",
-                saveInstructor: "حفظ محاضر",
-                instructor: "محاضر",
+            teachingStaff: {
+                title: "إدارة هيئة التدريس",
+                searchPlaceholder: "بحث عن عضو هيئة تدريس بالاسم، الكود، الهاتف، أو الرقم القومي",
+                noTeachingStaff: "لا يوجد أعضاء هيئة تدريس",
+                noTeachingStaffDescription: "لا يوجد أعضاء هيئة تدريس مطابقين لبحثك.",
+                addTeachingStaff: "إضافة عضو هيئة تدريس",
+                editTeachingStaff: "تعديل عضو هيئة تدريس",
+                saveTeachingStaff: "حفظ عضو هيئة تدريس",
+                teachingStaff: "عضو هيئة تدريس",
             },
             job: {
                 title: "إدارة الوظائف",
@@ -253,9 +290,9 @@ export default {
         },
         enums: {
             personType: {
-                employee: "موظف",
+                manager: "مدير",
                 student: "طالب",
-                instructor: "محاضر",
+                teachingStaff: "عضو هيئة تدريس",
             }
         },
 
@@ -279,6 +316,8 @@ export default {
             deleteConfirm: "هل أنت متأكد من حذف هذه الوحدة؟",
             shortName: "الاسم المختصر",
             noUnits: "لا يوجد وحدات",
+            treeView: "عرض الشجرة",
+            chartView: "عرض الهيكل",
         },
         common: {
             add: "إضافة",
@@ -291,5 +330,3 @@ export default {
         },
     },
 };
-
-

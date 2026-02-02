@@ -13,6 +13,10 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
         sectionsLoading: false,
         semestersLoading: false,
         currentAcademicYear: null,
+        students: [],
+        studentsLoading: false,
+        courses: [],
+        coursesLoading: false,
     }),
     actions: {
         async getAcademicLevels() {
@@ -44,7 +48,7 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
             try {
                 const response = await apiPost("/sis_api/AcademicLevelIteration/ByAcademicLevel", {
                     academicLevelId: parseInt(levelId, 10),
-                    universityId: 1,
+                    universityId: 2,
                 }, false);
                 this.iterations = response.data.objects || response.data || [];
             } catch (error) {
@@ -333,7 +337,91 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 this.currentAcademicYear = null;
                 throw error;
             }
-        }
+        },
+        async getStudentsByIteration(academicLevelIterationId, universityId = 2) {
+            this.studentsLoading = true;
+            try {
+                const response = await apiPost("/sis_api/StudentEnrollment/GetStudentsByAcademicLevelIterationId", {
+                    academicLevelIterationId: parseInt(academicLevelIterationId, 10),
+                    universityId: parseInt(universityId, 10),
+                }, false);
+                this.students = response.data.objects || response.data || [];
+                return this.students;
+            } catch (error) {
+                console.error("Error fetching students by iteration:", error);
+                this.students = [];
+                throw error;
+            } finally {
+                this.studentsLoading = false;
+            }
+        },
+        async bulkUpdateSectionStudents(sectionId, studentEnrollmentIds, academicLevelIterationId) {
+            try {
+                const response = await apiPost("/sis_api/StudentEnrollment/BulkUpdateSection", {
+                    sectionId: parseInt(sectionId, 10),
+                    studentEnrollmentIds: studentEnrollmentIds.map(id => parseInt(id, 10)),
+                }, true);
+                
+                // Refresh students after bulk update to get updated section assignments
+                if (academicLevelIterationId) {
+                    await this.getStudentsByIteration(academicLevelIterationId, 2);
+                }
+                
+                return response.data;
+            } catch (error) {
+                console.error("Error bulk updating section students:", error);
+                throw error;
+            }
+        },
+        async getCourseAssignmentStatus(academicLevelIterationId) {
+            this.coursesLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/Semester/GetCourseAssignmentStatus/${academicLevelIterationId}`);
+                const data = response.data.singleObject || response.data || {};
+                const availableCourses = data.availableCourses || [];
+                const assignedCourses = data.assignedCourses || [];
+                
+                // Merge availableCourses and assignedCourses into a single array
+                // Courses in assignedCourses will have semesterId and semesterName
+                const allCourses = [...availableCourses, ...assignedCourses];
+                
+                // Remove duplicates based on courseId, keeping the one with semesterId if exists
+                const coursesMap = new Map();
+                allCourses.forEach(course => {
+                    const existing = coursesMap.get(course.courseId);
+                    if (!existing || (course.semesterId && !existing.semesterId)) {
+                        coursesMap.set(course.courseId, course);
+                    }
+                });
+                
+                this.courses = Array.from(coursesMap.values());
+                return this.courses;
+            } catch (error) {
+                console.error("Error fetching course assignment status:", error);
+                this.courses = [];
+                throw error;
+            } finally {
+                this.coursesLoading = false;
+            }
+        },
+        async bulkAddCoursesToSemester(semesterId, courseIds, academicLevelIterationId) {
+            try {
+                const response = await apiPost("/sis_api/Semester/BulkAddCourses", {
+                    semesterId: parseInt(semesterId, 10),
+                    courseIds: courseIds.map(id => parseInt(id, 10)),
+                }, true);
+                
+                // Refresh courses after bulk update to get updated semester assignments
+                if (academicLevelIterationId) {
+                    await this.getCourseAssignmentStatus(academicLevelIterationId);
+                }
+                
+                return response.data;
+            } catch (error) {
+                console.error("Error bulk adding courses to semester:", error);
+                throw error;
+            }
+        },
     },
 });
 

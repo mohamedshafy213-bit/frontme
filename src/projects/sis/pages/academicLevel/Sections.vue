@@ -28,10 +28,13 @@
             <Column :header="$t('actions')" headerClass="w-34" bodyClass="w-34 !p-0 !px-3">
                 <template #body="{ data }">
                     <Button
+                    @click="openStudentSectionSelection(data.id)"
+                    v-tooltip.top="$t('sis.academicLevel.viewSectionStudents')"
         class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-orange-500/10 hover:dark:!bg-orange-500/20"
     >
         <Users class="w-4 h-4 !text-orange-500" />
     </Button>
+
                     <EditButton @click="openEditDialog(data)" />
                     <DeleteButtonPrompt
                         :itemType="$t('sis.academicLevel.section')"
@@ -77,6 +80,11 @@
                 </div>
             </div>
         </Dialog>
+        <StudentSectionSelection
+        v-model:visible="studentSectionSelectionVisible"
+        :iterationId="props.iterationId"
+        :sectionId="selectedSectionId"
+    />
     </div>
 </template>
 
@@ -84,7 +92,7 @@
 import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
 import { useForm } from "vee-validate";
 import * as yup from "yup";
-
+import StudentSectionSelection from "./components/studentSectionSelection.vue";
 const props = defineProps({
     iterationId: {
         type: [String, Number],
@@ -99,6 +107,8 @@ const props = defineProps({
 const emit = defineEmits(["update:visible"]);
 
 const academicLevelStore = useAcademicLevelStore();
+const studentSectionSelectionVisible = ref(false);
+const selectedSectionId = ref(null);
 const { t } = useI18n();
 
 const visible = computed({
@@ -145,7 +155,7 @@ const onSubmit = handleSubmit(
             name: values.name,
             capacity: values.capacity ? Number(values.capacity) : null,
             sortOrder: Number(values.sortOrder) || 0,
-            universityId: 1,
+            universityId: 2,
             academicYearId: parseInt(academicYearId, 10),
             academicLevelId: parseInt(academicLevelId, 10),
             academicLevelIterationId: parseInt(props.iterationId, 10),
@@ -171,6 +181,11 @@ const onSubmit = handleSubmit(
         console.log(errors);
     }
 );
+
+const openStudentSectionSelection = (sectionId) => {
+    studentSectionSelectionVisible.value = true;
+    selectedSectionId.value = sectionId;
+};
 
 const openEditDialog = (section) => {
     isEditMode.value = true;

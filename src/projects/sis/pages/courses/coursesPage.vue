@@ -30,8 +30,16 @@
             <Column field="description" :header="$t('sis.course.description')"></Column>
             <Column field="courseCategory" :header="$t('sis.course.courseCategory')">
                 <template #body="{ data }">
-                    <span v-if="data.courseCategory">
-                        {{ data.courseCategory.title }}
+                    <span v-if="data.courseCategoryName">
+                        {{ data.courseCategoryName }}
+                    </span>
+                    <span v-else class="text-surface-500">-</span>
+                </template>
+            </Column>
+            <Column field="courseType" :header="$t('sis.course.courseType')">
+                <template #body="{ data }">
+                    <span v-if="data.courseTypeName">
+                        {{ data.courseTypeName }}
                     </span>
                     <span v-else class="text-surface-500">-</span>
                 </template>
@@ -69,6 +77,7 @@
 <script setup>
 import AddCourseDialog from "./addCourse.vue";
 import { useCourseStore } from "@/projects/sis/stores/courseStore";
+import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 const courseStore = useCourseStore();
 const addCourseDialogVisible = ref(false);
@@ -101,7 +110,8 @@ const editCourse = (data) => {
 };
 
 const viewCourseDetails = (data) => {
-    router.push(`/sis/courses/1`);
+    courseStore.selectedCourse = data;
+    router.push(`/sis/courses/${data.id}`);
 };
 
 onMounted(() => {

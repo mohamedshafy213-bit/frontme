@@ -124,7 +124,7 @@ const onSubmit = handleSubmit(
             sortOrder: values.sortOrder ?? 0,
             isActive: values.isActive ?? true,
             parentId: parentIdValue,
-            universityId: 1,
+            universityId: 2,
         };
 
         if (editData.value != null) {

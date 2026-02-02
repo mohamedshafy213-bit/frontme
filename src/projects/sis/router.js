@@ -65,12 +65,17 @@ const routes = [
         component: () => import("./pages/courseCategories/courseCategoriesPage.vue"),
     },
     {
+        path: "course-types",
+        name: "Course Types",
+        component: () => import("./pages/courseTypes/courseTypesPage.vue"),
+    },
+    {
         path: "courses",
         name: "Courses",
         component: () => import("./pages/courses/coursesPage.vue"),
     },
     {
-        path: "courses/1",
+        path: "courses/:courseId",
         name: "Course Details",
         component: () => import("./pages/courses/courseDetails.vue"),
     },
@@ -78,6 +83,11 @@ const routes = [
         path: "course-attendance/:courseId",
         name: "Course Attendance",
         component: () => import("./pages/courseAttendance/courseAttendance.vue"),
+    },
+    {
+        path: "academic-level-results",
+        name: "Academic Level Results",
+        component: () => import("./pages/academicLevelResults/AcademicLevelResultsPage.vue"),
     },
 ];
 

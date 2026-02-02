@@ -52,19 +52,19 @@
                     class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4"
                 >
                     <!-- Course Details Section -->
-                    <div v-if="activeSection === 'details'" class="h-full">
+                    <GeneralDetails v-if="activeSection === 'details'" class="h-full">
                         <!-- Content will be added here -->
-                    </div>
+                    </GeneralDetails>
 
                     <!-- Schedule Section -->
-                    <div v-if="activeSection === 'schedule'" class="h-full">
+                    <Schedule v-if="activeSection === 'schedule'" class="h-full">
                         <!-- Content will be added here -->
-                    </div>
+                    </Schedule>
 
                     <!-- Materials Section -->
-                    <div v-if="activeSection === 'materials'" class="h-full">
+                    <Materials v-if="activeSection === 'materials'" class="h-full">
                         <!-- Content will be added here -->
-                    </div>
+                    </Materials>
                 </div>
             </div>
         </div>
@@ -89,12 +89,15 @@
 
 <script setup>
 import { useCourseStore } from "@/projects/sis/stores/courseStore";
+import GeneralDetails from "./courseDetails/generalDetails.vue";
+import Schedule from "./courseDetails/schedule.vue";
+import Materials from "./courseDetails/materials.vue";
 
 const route = useRoute();
 const courseStore = useCourseStore();
 const { t } = useI18n();
 
-const course = ref({name: "Course Name", code: "Course Code"});
+const course = computed(() => courseStore.selectedCourse);
 const loading = ref(false);
 const activeSection = ref("details");
 
@@ -126,8 +129,8 @@ const fetchCourse = async () => {
     
     loading.value = true;
     try {
-        const courseData = await courseStore.getCourse(courseId.value);
-        course.value = courseData;
+        //const courseData = await courseStore.getCourseDetails(courseId.value);
+       // course.value = courseData;
     } catch (error) {
         console.error("Error fetching course:", error);
         course.value = null;

@@ -6,14 +6,14 @@
             <div
                 class="flex items-center justify-between p-3 border-b border-surface-200 dark:border-surface-700 shrink-0">
                 <div class="flex items-center gap-3">
-                    <Button variant="text" class="p-2!" @click="router.push('/structure/instructors')"
+                    <Button variant="text" class="p-2!" @click="router.push('/structure/teaching-staff')"
                         v-tooltip.top="$t('structure.person.back')">
                         <ArrowRight v-if="locale === 'ar'" class="w-5 h-5" />
                         <ArrowLeft v-else class="w-5 h-5" />
                     </Button>
                     <h1 class="text-lg font-bold dark:text-white">
-                        {{ isEditMode ? $t("structure.instructor.editInstructor") :
-                            $t("structure.instructor.addInstructor") }}
+                        {{ isEditMode ? $t("structure.teachingStaff.editTeachingStaff") :
+                            $t("structure.teachingStaff.addTeachingStaff") }}
                     </h1>
                 </div>
                 <div class="flex items-center gap-2">
@@ -21,9 +21,9 @@
                         <Plus class="w-4 h-4 me-1" />
                         {{ $t("structure.person.saveAndAddNew") }}
                     </SecondaryButton>
-                    <Button @click="saveInstructor">
+                    <Button @click="saveTeachingStaff">
                         <Save class="w-4 h-4 me-1" />
-                        {{ $t("structure.instructor.saveInstructor") }}
+                        {{ $t("structure.teachingStaff.saveTeachingStaff") }}
                     </Button>
                 </div>
             </div>
@@ -58,11 +58,11 @@
                 <div class="bg-surface-50 dark:bg-surface-950 flex-1 overflow-y-auto p-4">
                     <TabPanels class="bg-transparent! p-0! h-full">
                         <TabPanel value="personal" class="bg-transparent! p-0!">
-                            <CommonDataTab ref="personalDataRef" :person="instructorData" :isEdit="isEditMode"
-                                :personType="PersonType.Instructor" @errors="(count) => (tabErrors.personal = count)" />
+                            <CommonDataTab ref="personalDataRef" :person="teachingStaffData" :isEdit="isEditMode"
+                                :personType="PersonType.TeachingStaff" @errors="(count) => (tabErrors.personal = count)" />
                         </TabPanel>
                         <TabPanel value="additional" class="bg-transparent! p-0!">
-                            <AdditionalDataTab ref="additionalDataRef" :person="instructorData"
+                            <AdditionalDataTab ref="additionalDataRef" :person="teachingStaffData"
                                 @errors="(count) => (tabErrors.additional = count)" />
                         </TabPanel>
                     </TabPanels>
@@ -85,7 +85,7 @@ const personStore = usePersonStore();
 const toast = useToast();
 
 const activeTab = ref("personal");
-const instructorData = ref({ personType: PersonType.Instructor });
+const teachingStaffData = ref({ personType: PersonType.TeachingStaff });
 const isEditMode = computed(() => !!route.params.personId);
 
 const tabErrors = ref({
@@ -125,8 +125,8 @@ const collectFormData = () => {
     };
 };
 
-// Save instructor
-const saveInstructor = async () => {
+// Save teachingStaff
+const saveTeachingStaff = async () => {
     const isValid = await validateAllTabs();
     if (!isValid) {
         toast.add({
@@ -149,7 +149,7 @@ const saveInstructor = async () => {
             toast.add({
                 severity: "success",
                 summary: "تم التحديث",
-                detail: "تم تحديث بيانات المحاضر بنجاح",
+                detail: "تم تحديث بيانات عضو هيئة التدريس بنجاح",
                 life: 3000,
             });
         } else {
@@ -157,11 +157,11 @@ const saveInstructor = async () => {
             toast.add({
                 severity: "success",
                 summary: "تمت الإضافة",
-                detail: "تم إضافة المحاضر بنجاح",
+                detail: "تم إضافة عضو هيئة التدريس بنجاح",
                 life: 3000,
             });
         }
-        router.push("/structure/instructors");
+        router.push("/structure/teaching-staff");
     } catch (error) {
         toast.add({
             severity: "error",
@@ -172,7 +172,7 @@ const saveInstructor = async () => {
     }
 };
 
-// Save and add new instructor
+// Save and add new teachingStaff
 const saveAndAddNew = async () => {
     const isValid = await validateAllTabs();
     if (!isValid) {
@@ -192,7 +192,7 @@ const saveAndAddNew = async () => {
         toast.add({
             severity: "success",
             summary: "تمت الإضافة",
-            detail: "تم إضافة المحاضر بنجاح",
+            detail: "تم إضافة عضو هيئة التدريس بنجاح",
             life: 3000,
         });
         // Reset form
@@ -213,30 +213,30 @@ const resetForms = () => {
     personalDataRef.value?.reset();
     additionalDataRef.value?.reset();
     tabErrors.value = { personal: 0, additional: 0 };
-    instructorData.value = { personType: PersonType.Instructor };
+    teachingStaffData.value = { personType: PersonType.TeachingStaff };
 };
 
-// Load instructor data in edit mode or pre-fill nationalId from query
+// Load teachingStaff data in edit mode or pre-fill nationalId from query
 onMounted(async () => {
     await personStore.getPeople();
 
     if (isEditMode.value) {
         const person = await personStore.getPersonById(parseInt(route.params.personId));
         if (person) {
-            instructorData.value = { ...person };
+            teachingStaffData.value = { ...person };
         } else {
             toast.add({
                 severity: "error",
                 summary: "خطأ",
-                detail: "لم يتم العثور على المحاضر",
+                detail: "لم يتم العثور على عضو هيئة التدريس",
                 life: 3000,
             });
-            router.push("/structure/instructors");
+            router.push("/structure/teaching-staff");
         }
     } else if (route.query.nationalId) {
         // Pre-fill nationalId from query parameter (from check dialog)
-        instructorData.value = {
-            ...instructorData.value,
+        teachingStaffData.value = {
+            ...teachingStaffData.value,
             nationalId: route.query.nationalId,
         };
     }

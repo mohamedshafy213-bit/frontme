@@ -131,6 +131,7 @@
                         <SelectButton
                             v-model="activeTab"
                             :options="tabOptions"
+                            :allow-empty="false"
                             optionLabel="label"
                             optionValue="value"
                             class="w-fit h-10"
@@ -480,6 +481,22 @@ watch(() => academicLevelStore.iterations, (newIterations) => {
         activeTab.value = "semester";
     }
 });
+
+// Watch for iteration selection changes and fetch students and courses
+watch(
+    () => selectedIterationId.value,
+    (newIterationId) => {
+        if (newIterationId) {
+            academicLevelStore.getStudentsByIteration(newIterationId, 2);
+            academicLevelStore.getCourseAssignmentStatus(newIterationId);
+        } else {
+            // Clear students and courses when no iteration is selected
+            academicLevelStore.students = [];
+            academicLevelStore.courses = [];
+        }
+    },
+    { immediate: true }
+);
 
 
 const onNodeUnselect = () => {

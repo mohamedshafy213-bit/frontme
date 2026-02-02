@@ -71,42 +71,31 @@
 
         <!-- Action Buttons -->
         <div class="flex flex-row gap-3 pt-4 border-t border-surface-200 dark:border-surface-700">
-            <Button @click="addChild" class="gap-2">
+            <Button @click="$emit('addChild')" class="gap-2">
                 <Plus class="w-4 h-4" />
                 {{ $t("hierarchy.addChild") }}
             </Button>
-            <SecondaryButton @click="editUnit" class="gap-2">
+            <SecondaryButton @click="$emit('editUnit')" class="gap-2">
                 <Pencil class="w-4 h-4" />
                 {{ $t("common.edit") }}
             </SecondaryButton>
-            <ContrastButton v-if="canDelete" @click="deleteVisible = true" class="gap-2" severity="danger">
+            <ContrastButton v-if="canDelete" @click="$emit('deleteUnit')" class="gap-2" severity="danger">
                 <Trash class="w-4 h-4" />
                 {{ $t("common.delete") }}
             </ContrastButton>
         </div>
     </div>
-
-    <!-- Add/Edit Dialog -->
-    <UnitDialog v-model="addVisible" :parentId="parentIdForDialog" :editData="editedUnit" />
-
-    <!-- Delete Confirmation -->
-    <DeleteDialog v-model="deleteVisible" :itemName="getNodeLabel(selectedNode)" :itemType="$t('hierarchy.unit')"
-        :confirm="confirmDelete" />
 </template>
 
 <script setup>
-import UnitDialog from "./UnitDialog.vue";
 import { useHierarchyStore } from "../../../stores/hierarchyStore.js";
+
+const emit = defineEmits(["addChild", "editUnit", "deleteUnit"]);
 
 const hierarchyStore = useHierarchyStore();
 const { locale } = useI18n();
 
 const selectedNode = computed(() => hierarchyStore.selectedNode);
-
-const addVisible = ref(false);
-const deleteVisible = ref(false);
-const editedUnit = ref(null);
-const parentIdForDialog = ref(null);
 
 // Get label based on locale
 const getNodeLabel = (node) => {
@@ -131,24 +120,5 @@ const canDelete = computed(() => {
     if (!selectedNode.value) return false;
     return !selectedNode.value.children || selectedNode.value.children.length === 0;
 });
-
-// Add child unit
-const addChild = () => {
-    editedUnit.value = null;
-    parentIdForDialog.value = selectedNode.value.key;
-    addVisible.value = true;
-};
-
-// Edit unit
-const editUnit = () => {
-    editedUnit.value = selectedNode.value;
-    parentIdForDialog.value = selectedNode.value.parentId;
-    addVisible.value = true;
-};
-
-// Confirm delete
-const confirmDelete = async () => {
-    await hierarchyStore.deleteUnit(selectedNode.value.key);
-    deleteVisible.value = false;
-};
 </script>
+

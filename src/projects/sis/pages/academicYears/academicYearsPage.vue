@@ -54,17 +54,17 @@
                     {{ data.endDate }}
                 </template>
             </Column>
-            <Column field="isCurrent" :header="$t('sis.academicYear.isCurrent')">
+            <Column field="isCurrent" :header="$t('sis.academicYear.isCurrent')" bodyClass="min-w-max">
                 <template #body="{ data }">
                     <span
                         v-if="data.isCurrent"
-                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
+                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md whitespace-nowrap"
                     >
                         {{ $t("sis.academicYear.current") }}
                     </span>
                     <span
                         v-else
-                        class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
+                        class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md whitespace-nowrap"
                     >
                         {{ $t("sis.academicYear.notCurrent") }}
                     </span>
