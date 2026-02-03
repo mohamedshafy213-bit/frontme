@@ -73,8 +73,8 @@
 </template>
 
 <script setup>
-import CommonDataTab from "../components/CommonDataTab.vue";
-import AdditionalDataTab from "../AddEditPerson/components/AdditionalDataTab.vue";
+import CommonDataTab from "../components/shared/CommonDataTab.vue";
+import AdditionalDataTab from "../components/shared/AdditionalDataTab.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 

@@ -114,11 +114,11 @@
 </template>
 
 <script setup>
-import CommonDataTab from "../components/CommonDataTab.vue";
-import AcademicDataTab from "../AddEditPerson/components/AcademicDataTab.vue";
-import GuardianDataTab from "../AddEditPerson/components/GuardianDataTab.vue";
-import AdditionalDataTab from "../AddEditPerson/components/AdditionalDataTab.vue";
-import EnrollmentDataTab from "../components/EnrollmentDataTab.vue";
+import CommonDataTab from "../components/shared/CommonDataTab.vue";
+import AcademicDataTab from "../components/student/AcademicDataTab.vue";
+import GuardianDataTab from "../components/student/GuardianDataTab.vue";
+import AdditionalDataTab from "../components/shared/AdditionalDataTab.vue";
+import EnrollmentDataTab from "../components/student/EnrollmentDataTab.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 

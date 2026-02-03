@@ -83,9 +83,9 @@
 </template>
 
 <script setup>
-import CommonDataTab from "../components/CommonDataTab.vue";
-import AdditionalDataTab from "../AddEditPerson/components/AdditionalDataTab.vue";
-import JobHistoryTab from "./components/JobHistoryTab.vue"; // Assuming this file stays in the same relative path or I do need to copy it?
+import CommonDataTab from "../components/shared/CommonDataTab.vue";
+import AdditionalDataTab from "../components/shared/AdditionalDataTab.vue";
+import JobHistoryTab from "../components/managers/JobHistoryTab.vue";
 // Wait, "JobHistoryTab.vue" was in "./components/JobHistoryTab.vue" relative to "AddEditEmployee".
 // If I create "AddEditManager/Index.vue", I should also check if "components" folder in "AddEditEmployee" needs to be copied.
 // Yes, I need to copy "components" folder from "AddEditEmployee" to "AddEditManager".
