@@ -81,6 +81,9 @@
                     </div>
                 </div>
             </template>
+            <template #event.week="{ event }">
+    <pre>{{ event }}</pre>
+  </template>
         </vue-cal>
     </div>
 </template>
@@ -154,6 +157,13 @@ const generateLectureEvents = (view) => {
             continue
         }
         
+        // Skip recurring closed days
+        const recurringDays = academicYearStore.academicCalendar?.recurringDays || []
+        if (recurringDays.includes(dayOfWeek)) {
+            currentDate.setDate(currentDate.getDate() + 1)
+            continue
+        }
+        
         // Check if this day is a holiday (closed)
         const dateStr = formatDate(currentDate, 'yyyy-MM-dd', 'en')
         const isHoliday = academicYearStore.academicCalendar?.academicCalendarDetails?.some(
@@ -183,8 +193,9 @@ const generateLectureEvents = (view) => {
                 lectureEvents.push({
                     start: start,
                     end: end,
-                    title: `${lecture.title} - ${currentSection.value}`,
-                    class: 'lecture',
+                    title: lecture.title,
+                    type: 'openLecture',
+                    section: null,
                     content: lecture.title
                 })
             })
@@ -322,13 +333,31 @@ watch(currentSection, () => {
     background: #ff000035;
     color: #ff0000;
 }
-.vuecal__event.lecture {
+
+.vuecal__event.openLecture {
+    background-color: #6b7280;
+    color: #fff;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+}
+.vuecal__event.closedLecture {
+    background-color: #ff000035;
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+}
+.vuecal__event.assignedLecture {
     background-color: #3b82f6;
     color: #fff;
     border: 1px solid #2563eb;
     border-radius: 4px;
     padding: 4px 8px;
     font-size: 0.875rem;
+    font-weight: bold;
 }
 .vuecal__special-hours {
   text-align: center;
