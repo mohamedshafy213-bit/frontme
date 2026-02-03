@@ -16,7 +16,7 @@
         <div
             class="bg-surface-50 dark:bg-surface-800 rounded-xl p-4 border border-surface-200 dark:border-surface-700"
         >
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                 <!-- University Dropdown (Mandatory) -->
                 <div class="flex flex-col gap-1">
                     <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
@@ -72,6 +72,27 @@
                         @change="onAcademicLevelChange"
                     />
                     <span v-if="validationErrors.academicLevel" class="text-xs text-red-500">
+                        {{ $t("sis.academicLevelResults.filters.required") }}
+                    </span>
+                </div>
+
+                <!-- Academic Level Iteration Dropdown (Mandatory) -->
+                <div class="flex flex-col gap-1">
+                    <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                        {{ $t("sis.academicLevelResults.filters.iteration") }}
+                    </label>
+                    <Select
+                        v-model="resultsStore.selectedAcademicLevelIterationId"
+                        :options="iterations"
+                        optionLabel="label"
+                        optionValue="id"
+                        :placeholder="$t('sis.academicLevelResults.filters.selectIteration')"
+                        class="w-full"
+                        :class="{ 'ring-2 ring-red-500': validationErrors.iteration }"
+                        :disabled="!resultsStore.selectedUniversityId || !resultsStore.selectedAcademicLevelId || resultsStore.iterationsLoading"
+                        :loading="resultsStore.iterationsLoading"
+                    />
+                    <span v-if="validationErrors.iteration" class="text-xs text-red-500">
                         {{ $t("sis.academicLevelResults.filters.required") }}
                     </span>
                 </div>
@@ -174,6 +195,7 @@ const validationErrors = ref({
     university: false,
     academicYear: false,
     academicLevel: false,
+    iteration: false,
 });
 
 // Helper to get localized name
@@ -214,18 +236,34 @@ const sections = computed(() => {
     }));
 });
 
+const iterations = computed(() => {
+    return (resultsStore.iterations || []).map((item) => ({
+        ...item,
+        label: item.name || getLocalizedName(item),
+    }));
+});
+
 // Handle university change
-const onUniversityChange = () => {
+const onUniversityChange = async () => {
     resultsStore.selectedAcademicLevelId = null;
+    resultsStore.selectedAcademicLevelIterationId = null;
     resultsStore.selectedSectionId = null;
+    resultsStore.iterations = [];
+    
+    // If academic level is already selected, reload iterations
+    if (resultsStore.selectedUniversityId && resultsStore.selectedAcademicLevelId) {
+        await resultsStore.getIterations();
+    }
 };
 
-// Handle academic level change - load sections
+// Handle academic level change - load iterations
 const onAcademicLevelChange = async () => {
+    resultsStore.selectedAcademicLevelIterationId = null;
     resultsStore.selectedSectionId = null;
-    if (resultsStore.selectedAcademicLevelId) {
-        // Load sections for the selected academic level
-        // This would need an API endpoint; for now, sections are loaded from sectionStore
+    resultsStore.iterations = [];
+    
+    if (resultsStore.selectedUniversityId && resultsStore.selectedAcademicLevelId) {
+        await resultsStore.getIterations();
     }
 };
 
@@ -235,6 +273,7 @@ const validateFilters = () => {
         university: !resultsStore.selectedUniversityId,
         academicYear: !resultsStore.selectedAcademicYearId,
         academicLevel: !resultsStore.selectedAcademicLevelId,
+        iteration: !resultsStore.selectedAcademicLevelIterationId,
     };
     return !Object.values(validationErrors.value).some((v) => v);
 };
@@ -246,6 +285,19 @@ const handleSearch = async () => {
     }
     await resultsStore.searchResults();
 };
+
+// Watch for changes to university and academic level to load iterations
+watch(
+    [() => resultsStore.selectedUniversityId, () => resultsStore.selectedAcademicLevelId],
+    async ([universityId, academicLevelId]) => {
+        if (universityId && academicLevelId) {
+            await resultsStore.getIterations();
+        } else {
+            resultsStore.iterations = [];
+            resultsStore.selectedAcademicLevelIterationId = null;
+        }
+    }
+);
 
 // Load data on mount
 onMounted(async () => {

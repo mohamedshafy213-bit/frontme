@@ -33,6 +33,7 @@ import {
     FileText,
     FilePlus,
     CheckCircle,
+    Check,
     XCircle,
     FilePen,
     ArrowLeft,
@@ -114,10 +115,15 @@ import {
     RotateCcw,
     BookType,
     FileSpreadsheet,
-    FileQuestion
+    FileQuestion,
+    Droplet,
+    Sword,
+    Map
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("Map", Map);
+    app.component("Sword", Sword);
     app.component("Camera", Camera);
     app.component("Sun", Sun);
     app.component("Moon", Moon);
@@ -152,6 +158,7 @@ export const importIcons = (app) => {
     app.component("FileText", FileText);
     app.component("FilePlus", FilePlus);
     app.component("CheckCircle", CheckCircle);
+    app.component("Check", Check);
     app.component("XCircle", XCircle);
     app.component("FilePen", FilePen);
     app.component("ArrowLeft", ArrowLeft);
@@ -234,4 +241,5 @@ export const importIcons = (app) => {
     app.component("BookType", BookType);
     app.component("FileSpreadsheet", FileSpreadsheet);
     app.component("FileQuestion", FileQuestion);
+    app.component("Droplet", Droplet);
 };

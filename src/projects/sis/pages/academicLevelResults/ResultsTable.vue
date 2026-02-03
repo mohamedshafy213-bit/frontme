@@ -16,26 +16,26 @@
                     <!-- Center: Title -->
                     <div class="flex-1 flex flex-col items-center justify-center p-2 text-center">
                         <h1 class="text-lg font-bold text-surface-900 dark:text-white">
-                            {{ data.meta.title }}
+                            {{ tableData.meta?.title }}
                         </h1>
                         <div class="flex gap-4 text-sm text-surface-700 dark:text-surface-300 mt-1">
-                            <span>{{ data.meta.round }}</span>
-                            <span>{{ $t("sis.academicLevelResults.table.academicYearLabel") }} {{ data.meta.academicYear }}</span>
+                            <span>{{ tableData.meta?.round }}</span>
+                            <span>{{ $t("sis.academicLevelResults.table.academicYearLabel") }} {{ tableData.meta?.academicYear }}</span>
                         </div>
                     </div>
                     
                     <!-- Right: College Info -->
                     <div class="w-48 p-2 border-s-2 border-e-0 border-surface-800 dark:border-surface-300 text-center">
-                        <div class="font-bold text-surface-900 dark:text-white">{{ data.meta.collegeName }}</div>
-                        <div class="text-sm text-surface-600 dark:text-surface-400">{{ data.meta.department }}</div>
-                        <div class="text-xs text-surface-500 dark:text-surface-500 mt-1">{{ data.meta.specialRanking }}</div>
+                        <div class="font-bold text-surface-900 dark:text-white">{{ tableData.meta?.collegeName }}</div>
+                        <div v-if="tableData.meta?.department" class="text-sm text-surface-600 dark:text-surface-400">{{ tableData.meta.department }}</div>
+                        <div v-if="tableData.meta?.specialRanking" class="text-xs text-surface-500 dark:text-surface-500 mt-1">{{ tableData.meta.specialRanking }}</div>
                     </div>
                 </div>
                 
                 <!-- Secondary Header: Level info -->
                 <div class="flex border-b-2 border-surface-800 dark:border-surface-300 bg-surface-100 dark:bg-surface-800">
                     <div class="flex-1 p-2 text-center font-semibold text-surface-800 dark:text-surface-200">
-                        {{ data.meta.level }}
+                        {{ tableData.meta?.level }}
                     </div>
                 </div>
 
@@ -44,13 +44,13 @@
                     <table class="w-full border-collapse text-xs">
                         <!-- Subject Groups Header -->
                         <thead>
-                            <tr class="bg-surface-200 dark:bg-surface-700">
+                            <tr class="bg-white dark:bg-surface-900">
                                 <!-- Student Info Columns (Right side) -->
                                 <th 
-                                    class="border border-surface-400 dark:border-surface-600 p-1 w-48 text-center font-bold"
+                                    class="border border-surface-400 dark:border-surface-600 p-1 w-10 text-center font-bold"
                                     rowspan="2"
                                 >
-                                    {{ $t("sis.academicLevelResults.table.studentName") }}
+                                    {{ $t("sis.academicLevelResults.table.sequence") }}
                                 </th>
                                 <th 
                                     class="border border-surface-400 dark:border-surface-600 p-1 w-16 text-center font-bold"
@@ -59,15 +59,15 @@
                                     {{ $t("sis.academicLevelResults.table.rank") }}
                                 </th>
                                 <th 
-                                    class="border border-surface-400 dark:border-surface-600 p-1 w-10 text-center font-bold"
+                                    class="border border-surface-400 dark:border-surface-600 p-1 w-48 text-center font-bold"
                                     rowspan="2"
                                 >
-                                    {{ $t("sis.academicLevelResults.table.sequence") }}
+                                    {{ $t("sis.academicLevelResults.table.studentName") }}
                                 </th>
                                 
                                 <!-- Subject Group Headers -->
                                 <th 
-                                    v-for="group in data.subjectGroups" 
+                                    v-for="group in tableData.subjectGroups" 
                                     :key="group.id"
                                     :colspan="group.subjects.length"
                                     class="border-2 border-surface-600 dark:border-surface-400 p-1 text-center font-bold bg-surface-300 dark:bg-surface-600"
@@ -78,16 +78,16 @@
                             
                             <!-- Subject Headers Row -->
                             <tr class="bg-surface-100 dark:bg-surface-800">
-                                <template v-for="group in data.subjectGroups" :key="'subj-' + group.id">
+                                <template v-for="group in tableData.subjectGroups" :key="'subj-' + group.id">
                                     <th 
                                         v-for="subject in group.subjects" 
                                         :key="subject.code"
-                                        class="border border-surface-400 dark:border-surface-600 p-0 w-12 h-24 relative"
+                                        class="border border-surface-400 dark:border-surface-600 p-0 w-16 h-48 relative"
                                         :class="{ 'border-s-2 border-surface-600 dark:border-surface-400': subject === group.subjects[0] }"
                                     >
                                         <div class="absolute inset-0 flex items-center justify-center">
                                             <span 
-                                                class="transform -rotate-90 whitespace-nowrap text-[10px] font-medium origin-center block"
+                                                class="transform -rotate-90 whitespace-nowrap text-[9px] font-medium origin-center block"
                                                 :title="subject.name"
                                             >
                                                 {{ subject.name }}
@@ -97,16 +97,33 @@
                                 </template>
                             </tr>
                             
+                            <!-- Credit Hours Row -->
+                            <tr class="bg-white dark:bg-surface-900">
+                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center font-medium text-[10px] dark:text-white" colspan="3">
+                                    {{ $t("sis.academicLevelResults.table.creditHours") }}
+                                </td>
+                                <template v-for="group in tableData.subjectGroups" :key="'credit-' + group.id">
+                                    <td 
+                                        v-for="subject in group.subjects" 
+                                        :key="'credit-' + subject.code"
+                                        class="border border-surface-400 dark:border-surface-600 p-1 text-center text-[10px] dark:text-white"
+                                        :class="{ 'border-s-2 border-surface-600 dark:border-surface-400': subject === group.subjects[0] }"
+                                    >
+                                        {{ subject.creditHours ?? '-' }}
+                                    </td>
+                                </template>
+                            </tr>
+                            
                             <!-- Max Score Row -->
-                            <tr class="bg-surface-50 dark:bg-surface-900">
-                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center font-medium" colspan="3">
+                            <tr class="bg-surface-100 dark:bg-surface-800">
+                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center font-medium text-[10px] dark:text-white" colspan="3">
                                     {{ $t("sis.academicLevelResults.table.maxScore") }}
                                 </td>
-                                <template v-for="group in data.subjectGroups" :key="'max-' + group.id">
+                                <template v-for="group in tableData.subjectGroups" :key="'max-' + group.id">
                                     <td 
                                         v-for="subject in group.subjects" 
                                         :key="'max-' + subject.code"
-                                        class="border border-surface-400 dark:border-surface-600 p-1 text-center text-[10px]"
+                                        class="border border-surface-400 dark:border-surface-600 p-1 text-center text-[10px] dark:text-white"
                                         :class="{ 'border-s-2 border-surface-600 dark:border-surface-400': subject === group.subjects[0] }"
                                     >
                                         {{ subject.maxScore ?? '-' }}
@@ -118,40 +135,43 @@
                         <!-- Student Data Rows -->
                         <tbody>
                             <tr 
-                                v-for="student in data.students" 
+                                v-for="(student, index) in tableData.students" 
                                 :key="student.id"
-                                class="hover:bg-surface-100 dark:hover:bg-surface-800"
+                                :class="[
+                                    index % 2 === 0 ? 'bg-white dark:bg-surface-900' : 'bg-surface-100 dark:bg-surface-800',
+                                    'hover:bg-surface-100 dark:hover:bg-surface-700'
+                                ]"
                             >
                                 <!-- Student Info -->
-                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-right font-medium">
-                                    {{ student.nameAr }}
+                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center dark:text-white">
+                                    {{ student.sequence }}
                                 </td>
-                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center text-[10px]">
+                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center text-[10px] dark:text-white">
                                     {{ student.rank }}
                                 </td>
-                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-center">
-                                    {{ student.sequence }}
+                                <td class="border border-surface-400 dark:border-surface-600 p-1 text-right font-medium dark:text-white">
+                                    {{ student.nameAr }}
                                 </td>
                                 
                                 <!-- Scores -->
-                                <template v-for="group in data.subjectGroups" :key="'score-' + group.id + '-' + student.id">
+                                <template v-for="group in tableData.subjectGroups" :key="'score-' + group.id + '-' + student.id">
                                     <td 
                                         v-for="subject in group.subjects" 
                                         :key="'score-' + subject.code + '-' + student.id"
-                                        class="border border-surface-400 dark:border-surface-600 p-1 text-center"
+                                        class="border border-surface-400 dark:border-surface-600 p-1 text-center dark:text-white"
                                         :class="[
                                             { 'border-s-2 border-surface-600 dark:border-surface-400': subject === group.subjects[0] },
                                             getCellClass(student.scores[subject.code])
                                         ]"
                                     >
                                         <template v-if="student.scores[subject.code]?.na">
-                                            <span class="text-[8px] text-surface-400">
+                                            <span class="text-[8px] text-surface-400 dark:text-surface-300">
                                                 {{ $t("sis.academicLevelResults.table.accordingToSpecialization") }}
                                             </span>
                                         </template>
                                         <template v-else-if="student.scores[subject.code]">
                                             <div class="flex flex-col">
-                                                <span v-if="student.scores[subject.code].numeric !== null" class="text-[10px]">
+                                                <span v-if="student.scores[subject.code].numeric !== null" class="text-[10px] dark:text-white">
                                                     {{ formatScore(student.scores[subject.code].numeric) }}
                                                 </span>
                                                 <span v-if="student.scores[subject.code].letter" class="text-[10px] font-semibold" :class="getLetterClass(student.scores[subject.code].letter)">
@@ -160,7 +180,7 @@
                                             </div>
                                         </template>
                                         <template v-else>
-                                            -
+                                            <span class="dark:text-white">-</span>
                                         </template>
                                     </td>
                                 </template>
@@ -179,6 +199,14 @@ const props = defineProps({
         type: Object,
         required: true,
     },
+});
+
+// Extract data from API response structure (handles both singleObject wrapper and direct data)
+const tableData = computed(() => {
+    if (props.data?.singleObject) {
+        return props.data.singleObject;
+    }
+    return props.data;
 });
 
 // Format numeric score
@@ -224,9 +252,15 @@ th, td {
 /* Rotate text for subject headers */
 .transform.-rotate-90 {
     font-weight: bold;
-    font-size: 10px;
+    font-size: 13px;
     writing-mode: vertical-lr;
     transform: rotate(-90deg);
+    max-height: 192px;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    white-space: nowrap;      /* يمنع النزول لسطر جديد */
 }
 
 /* Print styles */
