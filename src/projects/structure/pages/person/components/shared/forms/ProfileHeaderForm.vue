@@ -49,6 +49,12 @@
                         :invalid="!!errors.lastName" class="w-full" />
                     <small class="text-red-500 text-xs">{{ errors.lastName }}</small>
                 </div>
+                
+                <!-- Action Buttons (if showActions is true) -->
+                <div v-if="showActions" class="md:col-span-3 flex justify-end gap-3 mt-2 pt-2 border-t border-surface-100 dark:border-surface-800">
+                    <Button variant="text" size="small" @click="$emit('cancel')">{{ $t('cancel') }}</Button>
+                    <Button size="small" @click="$emit('save')">{{ $t('save') }}</Button>
+                </div>
             </div>
         </div>
     </div>
@@ -64,7 +70,13 @@ const props = defineProps({
         type: Object,
         default: () => ({}),
     },
+    showActions: {
+        type: Boolean,
+        default: false,
+    },
 });
+
+const emit = defineEmits(['save', 'cancel']);
 
 const fileInput = ref(null);
 

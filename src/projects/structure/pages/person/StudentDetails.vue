@@ -33,12 +33,13 @@
                             @edit="startEdit('header')" @contact="contactStudent" />
                      </template>
                      <template v-else>
-                        <ProfileHeaderForm ref="headerRef" :person="studentData" />
-                         <!-- Header Actions if editing inline -->
-                        <div v-if="!isAddMode" class="flex justify-end gap-3 mt-4">
-                            <Button variant="text" @click="cancelEdit('header')">{{ $t('cancel') }}</Button>
-                            <Button @click="saveSection('header')">{{ $t('save') }}</Button>
-                        </div>
+                        <ProfileHeaderForm 
+                            ref="headerRef" 
+                            :person="studentData" 
+                            :showActions="!isAddMode"
+                            @save="saveSection('header')"
+                            @cancel="cancelEdit('header')"
+                        />
                      </template>
                 </div>
 
