@@ -154,7 +154,8 @@
                 <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
                 <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
                     <div class="flex justify-between items-center gap-2">
-                        <SelectButton
+                        <div class="flex items-center gap-2">
+                            <SelectButton
                             v-model="activeTab"
                             :options="tabOptions"
                             :allow-empty="false"
@@ -162,14 +163,13 @@
                             optionValue="value"
                             class="w-fit h-10"
                         />
-                        <div class="flex items-center gap-2">                            
                             <!-- Add Semester Button (when semester tab is active) -->
                             <Button
                                 v-if="activeTab === 'semester'"
                                 class="p-2! text-sm"
                                 @click="addSemesterDialogVisible = true"
                             >
-                                <Calendar class="w-4 h-4" />
+                                <CalendarPlus2 class="w-4 h-4" />
                                 <span class="font-semibold">
                                     {{ $t("sis.academicLevel.addSemester") }}
                                 </span>
@@ -186,8 +186,21 @@
                                     {{ $t("sis.academicLevel.addSection") }}
                                 </span>
                             </Button>
+                        </div>
+
+                        <div class="flex items-center gap-2">                            
+
                             <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
-                            <!-- Iteration Info -->
+                            <!-- Enroll Button -->
+                            <Button
+                                v-if="canEnroll"
+                                class="bg-green-500! me-2 border-none hover:bg-green-600! !text-white p-2! text-sm"
+                            >
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.enrollStudents") }}
+                                </span>
+                            </Button>
+                                <!-- Iteration Info -->
                             <div
                                 
                                 class="flex items-center gap-2"
@@ -207,7 +220,9 @@
                                         {{ currentIteration.endDate || "-" }}
                                     </span>
                                 </div>
+                                
                             </div>
+
                             
                             <!-- Edit and Delete Iteration Buttons -->
                             <EditButton @click="editIteration" />
@@ -322,7 +337,6 @@ import AddIteration from "./AddIteration.vue";
 import ConfigureLevelDialog from "./ConfigureLevelDialog.vue";
 import Semesters from "./Semesters.vue";
 import Sections from "./Sections.vue";
-
 const academicLevelStore = useAcademicLevelStore();
 const { t } = useI18n();
 
@@ -374,6 +388,29 @@ const currentIteration = computed(() => {
     return academicLevelStore.iterations.find(
         (iter) => iter.id === selectedIterationId.value
     );
+});
+
+// Check if enrollment is possible (all students have sectionId and all courses have semesterId)
+const canEnroll = computed(() => {
+    const students = academicLevelStore.students || [];
+    const courses = academicLevelStore.courses || [];
+    
+    // If there are no students or no courses, enrollment is not possible
+    if (students.length === 0 || courses.length === 0) {
+        return false;
+    }
+    
+    // Check if all students have a sectionId
+    const allStudentsHaveSection = students.every(
+        (student) => student.sectionId != null && student.sectionId !== undefined
+    );
+    
+    // Check if all courses have a semesterId
+    const allCoursesHaveSemester = courses.every(
+        (course) => course.semesterId != null && course.semesterId !== undefined
+    );
+    
+    return allStudentsHaveSection && allCoursesHaveSemester;
 });
 
 // Popover menu items

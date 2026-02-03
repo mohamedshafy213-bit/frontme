@@ -79,6 +79,7 @@ import {
     MicOff,
     Speech,
     Contact,
+    CalendarPlus2,
     CalendarPlus,
     CalendarX,
     CalendarOff,
@@ -197,6 +198,7 @@ export const importIcons = (app) => {
     app.component("MicOff", MicOff);
     app.component("Speech", Speech);
     app.component("Contact", Contact);
+    app.component("CalendarPlus2", CalendarPlus2);
     app.component("CalendarPlus", CalendarPlus);
     app.component("CalendarX", CalendarX);
     app.component("CalendarOff", CalendarOff);

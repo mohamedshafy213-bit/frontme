@@ -7,8 +7,6 @@
     </div>
 </template>
 <script setup>
-import InputNumber from "primevue/inputnumber";
-
 const props = defineProps({
     name: String,
     disabled: Boolean,
