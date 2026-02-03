@@ -187,6 +187,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Sword",
                                 to: "/structure/weapons",
                             },
+                            {
+                                nameEn: "Nationalities",
+                                nameAr: "الجنسيات",
+                                icon: "Globe",
+                                to: "/structure/nationalities",
+                            },
                         ],
                     },
                 ],
