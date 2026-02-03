@@ -10,6 +10,7 @@ import {
     Search,
     Calendar,
     CalendarDays,
+    CalendarCheck,
     Clock,
     Bell,
     BellRing,
@@ -80,6 +81,7 @@ import {
     MicOff,
     Speech,
     Contact,
+    CalendarPlus2,
     CalendarPlus,
     CalendarX,
     CalendarOff,
@@ -111,6 +113,7 @@ import {
     MoreHorizontal,
     Trophy,
     TriangleAlert,
+    Star,
     RotateCcw,
     BookType,
     FileSpreadsheet,
@@ -134,6 +137,7 @@ export const importIcons = (app) => {
     app.component("Search", Search);
     app.component("Calendar", Calendar);
     app.component("CalendarDays", CalendarDays);
+    app.component("CalendarCheck", CalendarCheck);
     app.component("Clock", Clock);
     app.component("Bell", Bell);
     app.component("BellRing", BellRing);
@@ -204,6 +208,7 @@ export const importIcons = (app) => {
     app.component("MicOff", MicOff);
     app.component("Speech", Speech);
     app.component("Contact", Contact);
+    app.component("CalendarPlus2", CalendarPlus2);
     app.component("CalendarPlus", CalendarPlus);
     app.component("CalendarX", CalendarX);
     app.component("CalendarOff", CalendarOff);
@@ -234,6 +239,7 @@ export const importIcons = (app) => {
     app.component("MoreHorizontal", MoreHorizontal);
     app.component("Trophy", Trophy);
     app.component("TriangleAlert", TriangleAlert);
+    app.component("Star", Star);
     app.component("BookOpen", BookOpen);
     app.component("RotateCcw", RotateCcw);
     app.component("BookType", BookType);

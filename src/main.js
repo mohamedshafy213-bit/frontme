@@ -9,8 +9,8 @@ import ToastService from "primevue/toastservice";
 import Tooltip from 'primevue/tooltip';
 import { importIcons } from "@/assets/icons/icons.js";
 import Column from "primevue/column";
-import '@kodeglot/vue-calendar/style.css'
-
+import { VueCal } from 'vue-cal'
+import 'vue-cal/style'
 // Initialize document direction based on saved locale
 const savedLocale = localStorage.getItem("selectedLocale") || "ar";
 const isRTL = savedLocale === "ar";
@@ -19,6 +19,7 @@ document.documentElement.setAttribute("dir", isRTL ? "rtl" : "ltr");
 const app = createApp(App);
 app.component("Column", Column);
 app.directive("tooltip", Tooltip);
+app.component("VueCal", VueCal);
 importIcons(app);
 app.use(createPinia());
 app.use(router);

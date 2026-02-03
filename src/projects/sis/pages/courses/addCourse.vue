@@ -26,7 +26,7 @@
             </div>
             <div class="flex flex-col gap-1 w-full">
                 <label for="description">{{ t("sis.course.description") }}</label>
-                <InputTextValid name="description" />
+                <TextareaValid name="description" />
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full mb-2">
@@ -49,10 +49,40 @@
                         :placeholder="t('sis.course.selectCourseType')"
                     />
                 </div>
+                <div class="flex flex-col gap-1 w-full mb-2">
+                    <label for="creditHours" class="required">{{ t("sis.course.creditHours") }}</label>
+                    <InputNumberValid name="creditHours" :min="0" />
+                </div>
+                <div class="flex flex-col gap-1 w-full mb-2">
+                    <label for="maximumDegree" class="required">{{ t("sis.course.maximumDegree") }}</label>
+                    <InputNumberValid name="maximumDegree" :min="0" />
+                </div>
             </div>
-            <div v-if="isEdit" class="flex flex-row gap-2 w-full items-center">
-                <CheckboxValid name="isActive" />
-                <label for="isActive">{{ t("sis.course.isActive") }}</label>
+            <div class="grid grid-cols-2 gap-4 w-full">
+                <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                    <CheckboxValid name="isActive" />
+                    <div class="flex flex-col">
+                        <label for="isActive" class="font-medium">{{ t("sis.course.isActive") }}</label>
+                    </div>
+                </div>
+                <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                    <CheckboxValid name="isYearFail" />
+                    <div class="flex flex-col">
+                        <label for="isYearFail" class="font-medium">{{ t("sis.course.isYearFail") }}</label>
+                    </div>
+                </div>
+                <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                    <CheckboxValid name="isGraduationRequired" />
+                    <div class="flex flex-col">
+                        <label for="isGraduationRequired" class="font-medium">{{ t("sis.course.isGraduationRequired") }}</label>
+                    </div>
+                </div>
+                <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                    <CheckboxValid name="includeInGpa" />
+                    <div class="flex flex-col">
+                        <label for="includeInGpa" class="font-medium">{{ t("sis.course.includeInGpa") }}</label>
+                    </div>
+                </div>
             </div>
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
@@ -88,7 +118,12 @@ const schema = yup.object().shape({
     description: yup.string().nullable().max(500),
     courseCategoryId: yup.number().required(),
     courseTypeId: yup.number().required(),
+    creditHours: yup.number().required().min(0),
+    maximumDegree: yup.number().required().min(0),
     isActive: yup.boolean().nullable(),
+    isYearFail: yup.boolean().nullable(),
+    isGraduationRequired: yup.boolean().nullable(),
+    includeInGpa: yup.boolean().nullable(),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
@@ -99,20 +134,30 @@ const { handleSubmit, setValues, resetForm } = useForm({
         description: "",
         courseCategoryId: null,
         courseTypeId: null,
+        creditHours: 0,
+        maximumDegree: 0,
         isActive: true,
+        isYearFail: false,
+        isGraduationRequired: false,
+        includeInGpa: true,
     },
 });
 
 const onSubmit = handleSubmit(
     (values) => {
         const payload = {
-            code: values.code,
             title: values.title,
+            code: values.code,
             description: values.description || "",
             universityId: 2,
             courseCategoryId: values.courseCategoryId,
             courseTypeId: values.courseTypeId,
             isActive: values.isActive ?? true,
+            creditHours: values.creditHours || 0,
+            isYearFail: values.isYearFail ?? false,
+            isGraduationRequired: values.isGraduationRequired ?? false,
+            includeInGpa: values.includeInGpa ?? true,
+            maximumDegree: values.maximumDegree || 0,
         };
 
         if (editData.value != null) {
@@ -140,7 +185,12 @@ watch(visible, (newValue) => {
             description: editData.value.description,
             courseCategoryId: editData.value.courseCategoryId,
             courseTypeId: editData.value.courseTypeId,
-            isActive: editData.value.isActive,
+            creditHours: editData.value.creditHours || 0,
+            maximumDegree: editData.value.maximumDegree || 0,
+            isActive: editData.value.isActive ?? true,
+            isYearFail: editData.value.isYearFail ?? false,
+            isGraduationRequired: editData.value.isGraduationRequired ?? false,
+            includeInGpa: editData.value.includeInGpa ?? true,
         });
     } else if (newValue) {
         resetForm();

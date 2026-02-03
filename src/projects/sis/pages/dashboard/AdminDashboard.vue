@@ -168,48 +168,14 @@
             </div>
         </div>
 
-         <!-- Row 3: Admin Widgets -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-             <!-- Fees Collection -->
-             <div class="lg:col-span-2 bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-5">
-                <div class="flex items-center justify-between mb-6">
-                     <h3 class="font-semibold text-lg text-surface-900 dark:text-surface-0">{{ t("sis.adminDashboard.feesCollection.title") }}</h3>
-                     <div class="flex items-center gap-4 text-sm">
-                         <div>
-                             <span class="text-surface-500 block text-xs">Total Collections</span>
-                             <span class="font-bold text-surface-900 dark:text-surface-0">$64,522.24</span>
-                         </div>
-                         <div class="h-8 w-px bg-surface-200 dark:bg-surface-700"></div>
-                          <div>
-                             <span class="text-surface-500 block text-xs">Total Expenses</span>
-                             <span class="font-bold text-surface-900 dark:text-surface-0">$60,522.24</span>
-                         </div>
-                     </div>
-                </div>
-                <!-- Mock Bar Chart using CSS Grid -->
-                <div class="h-64 flex items-end justify-between gap-2 md:gap-4 pt-10 pb-2">
-                    <div v-for="i in 8" :key="i" class="flex flex-col items-center flex-1 h-full justify-end group cursor-pointer">
-                        <div class="relative w-full max-w-[40px] bg-slate-100 dark:bg-surface-800 rounded-t-lg overflow-hidden flex flex-col justify-end h-full group-hover:bg-slate-200 transition-colors">
-                            <div :style="{ height: `${Math.random() * 60 + 20}%` }" class="w-full bg-primary-500 rounded-t-lg relative group-hover:bg-primary-600 transition-all"></div>
-                             <div :style="{ height: `${Math.random() * 30 + 10}%` }" class="w-full bg-yellow-400 absolute bottom-0"></div>
-                        </div>
-                        <span class="text-xs text-surface-500 mt-2">Q{{ i }}</span>
-                    </div>
-                </div>
-             </div>
-
+         <!-- Row 3: Quick Links & Star Students -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
              <!-- Quick Links -->
             <div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-5">
                 <div class="flex items-center justify-between mb-6">
                     <h3 class="font-semibold text-lg text-surface-900 dark:text-surface-0">{{ t("sis.adminDashboard.quickLinks") }}</h3>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                     <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-[#3D5EE1] text-white cursor-pointer hover:shadow-lg hover:scale-105 transition-all">
-                        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
-                            <DollarSign class="w-6 h-6" />
-                        </div>
-                        <span class="text-sm font-semibold tracking-wide">Fees</span>
-                    </div>
+                <div class="grid grid-cols-1 gap-4">
                      <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-[#1B2559] text-white cursor-pointer hover:shadow-lg hover:scale-105 transition-all">
                          <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
                             <Users class="w-6 h-6" />
@@ -230,10 +196,7 @@
                     </div>
                 </div>
             </div>
-        </div>
-        
-        <!-- Row 4: Star Students & Activity & Notice Board -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
             <!-- Star Students -->
              <div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-5">
                  <div class="flex items-center justify-between mb-4">
@@ -258,7 +221,10 @@
                      </div>
                  </div>
              </div>
-
+        </div>
+        
+        <!-- Row 4: Student Activity & Notice Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
              <!-- Student Activity -->
              <div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-5">
                  <div class="flex items-center justify-between mb-4">

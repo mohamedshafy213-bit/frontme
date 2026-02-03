@@ -4,6 +4,8 @@ export const useAcademicYearStore = defineStore("academicYear", {
     state: () => ({
         academicYears: [],
         loading: false,
+        currentAcademicYear: null,
+        academicCalendar: null,
     }),
     actions: {
         async getAcademicYears() {
@@ -30,7 +32,9 @@ export const useAcademicYearStore = defineStore("academicYear", {
         async getCurrentAcademicYear(universityId = 2) {
             try {
                 const response = await apiGet(`/sis_api/AcademicYear/Current/${universityId}`);
-                return response.data.singleObject || response.data;
+                const academicYear = response.data.singleObject || response.data;
+                this.currentAcademicYear = academicYear;
+                return academicYear;
             } catch (error) {
                 console.error("Error fetching current academic year:", error);
                 throw error;
@@ -70,7 +74,9 @@ export const useAcademicYearStore = defineStore("academicYear", {
         async getAcademicCalendar(academicYearId) {
             try {
                 const response = await apiGet(`/sis_api/AcademicCalendar/ByAcademicYear/${academicYearId}`);
-                return response.data.singleObject;
+                const calendar = response.data.singleObject;
+                this.academicCalendar = calendar;
+                return calendar;
             } catch (error) {
                 console.error("Error fetching academic calendar:", error);
                 throw error;

@@ -58,7 +58,7 @@
             v-model:visible="visible"
             :title="isEditMode ? $t('sis.academicLevel.editSemester') : $t('sis.academicLevel.addSemester')"
             :subtitle="isEditMode ? $t('sis.academicLevel.editSemesterSubtitle') : $t('sis.academicLevel.addSemesterSubtitle')"
-            icon="Calendar"
+            icon="CalendarPlus2"
         >
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1 w-full">

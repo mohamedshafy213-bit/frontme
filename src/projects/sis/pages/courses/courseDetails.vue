@@ -49,18 +49,16 @@
             <div class="flex flex-col gap-4 h-full w-full">
                 <!-- Section Content -->
                 <div
-                    class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4"
+                    class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-2"
                 >
-                    <!-- Course Details Section -->
-                    <GeneralDetails v-if="activeSection === 'details'" class="h-full">
-                        <!-- Content will be added here -->
-                    </GeneralDetails>
-
                     <!-- Schedule Section -->
                     <Schedule v-if="activeSection === 'schedule'" class="h-full">
                         <!-- Content will be added here -->
                     </Schedule>
-
+                    <!-- Sections Section -->
+                    <Sections v-if="activeSection === 'sections'" class="h-full">
+                        <!-- Content will be added here -->
+                    </Sections>
                     <!-- Materials Section -->
                     <Materials v-if="activeSection === 'materials'" class="h-full">
                         <!-- Content will be added here -->
@@ -89,9 +87,9 @@
 
 <script setup>
 import { useCourseStore } from "@/projects/sis/stores/courseStore";
-import GeneralDetails from "./courseDetails/generalDetails.vue";
 import Schedule from "./courseDetails/schedule.vue";
 import Materials from "./courseDetails/materials.vue";
+import Sections from "./courseDetails/sections.vue";
 
 const route = useRoute();
 const courseStore = useCourseStore();
@@ -99,7 +97,7 @@ const { t } = useI18n();
 
 const course = computed(() => courseStore.selectedCourse);
 const loading = ref(false);
-const activeSection = ref("details");
+const activeSection = ref("schedule");
 
 // Get courseId from route params
 const courseId = computed(() => route.params.courseId);
@@ -107,14 +105,14 @@ const courseId = computed(() => route.params.courseId);
 // Navigation sections
 const navigationSections = computed(() => [
     {
-        label: t("sis.course.courseDetails"),
-        value: "details",
-        icon: "FileText",
-    },
-    {
         label: t("sis.course.schedule"),
         value: "schedule",
         icon: "Calendar",
+    },
+    {
+        label: t("sis.course.sections"),
+        value: "sections",
+        icon: "Users",
     },
     {
         label: t("sis.course.materials"),

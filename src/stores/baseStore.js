@@ -44,9 +44,15 @@ export const useBaseStore = defineStore("base", {
                     },
                     {
                         nameEn: "Academic Years",
-                        nameAr: "السنوات الدراسية",
-                        icon: "CalendarDays",
+                        nameAr: "الأعوام التدريبية",
+                        icon: "CalendarCog",
                         to: "/sis/academic-years",
+                    },
+                    {
+                        nameEn: "Calendar",
+                        nameAr: "التقويم ",
+                        icon: "CalendarDays",
+                        to: "/sis/calendar",
                     },
                     {
                         nameEn: "Academic Levels",
@@ -101,6 +107,12 @@ export const useBaseStore = defineStore("base", {
                         nameAr: "المقررات",
                         icon: "BookOpen",
                         to: "/sis/courses",
+                    },
+                    {
+                        nameEn: "Current Courses",
+                        nameAr: "المقررات الحالية",
+                        icon: "BookOpen",
+                        to: "/sis/current-courses",
                     },
                     {
                         nameEn: "Academic Level Results",

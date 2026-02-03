@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-6 h-full overflow-y-auto">
+    <div class="flex flex-col gap-6 py-4 px-1 w-full h-full">
         <!-- Info Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Enrolled Students Card -->
