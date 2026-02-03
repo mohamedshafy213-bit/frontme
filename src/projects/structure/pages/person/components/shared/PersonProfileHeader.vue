@@ -38,10 +38,7 @@
                     <Pencil class="w-4 h-4 me-1" />
                     {{ $t('edit') }}
                 </SecondaryButton>
-                <Button v-if="showContactButton" @click="$emit('contact')">
-                    <Mail class="w-4 h-4 me-1" />
-                    {{ contactLabel }}
-                </Button>
+
             </div>
         </div>
     </div>
