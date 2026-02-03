@@ -87,9 +87,9 @@
                          {{ selectedGovernate.nameEn }} / {{ selectedGovernate.nameAr }}
                     </span>
                  </div>
-            <div class="flex gap-2 grow justify-end">
-                <SearchField v-model="searchDistrict" class="!w-[50%]" />
-                <Button class="p-2! text-sm gap-2" @click="addDistrictDialogVisible = true">
+            <div class="flex gap-4 grow justify-between ms-12">
+                <SearchField v-model="searchDistrict" class="!w-[50%] h-9 district-search" />
+                <Button class="p-2! text-sm gap-2 h-9" @click="addDistrictDialogVisible = true">
                 <Plus class="w-4 h-4" />
                 <span class="font-semibold">
                     {{ $t("structure.district.addDistrict") }}
@@ -237,3 +237,9 @@ onMounted(() => {
     governateStore.getGovernates();
 });
 </script>
+
+<style scoped>
+.district-search :deep(input) {
+    height: 100% !important;
+}
+</style>
