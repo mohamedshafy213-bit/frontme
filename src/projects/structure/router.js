@@ -89,5 +89,10 @@ const routes = [
         name: "nationalities-list",
         component: () => import("./pages/mainData/nationality/NationalityPage.vue"),
     },
+    {
+        path: "governates",
+        name: "governates-list",
+        component: () => import("./pages/mainData/governate/GovernatePage.vue"),
+    },
 ];
 export default routes;

@@ -193,6 +193,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Globe",
                                 to: "/structure/nationalities",
                             },
+                            {
+                                nameEn: "Governates",
+                                nameAr: "المحافظات",
+                                icon: "Map",
+                                to: "/structure/governates",
+                            },
                         ],
                     },
                 ],
