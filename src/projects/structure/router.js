@@ -40,6 +40,11 @@ const routes = [
         component: () => import("./pages/person/AddEditStudent/Index.vue"),
     },
     {
+        path: "students/view/:personId",
+        name: "student-view",
+        component: () => import("./pages/person/ViewStudent/Index.vue"),
+    },
+    {
         path: "teaching-staff/add",
         name: "teaching-staff-add",
         component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
@@ -50,25 +55,44 @@ const routes = [
         component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
     },
     {
-        path: "person",
-        name: "person-list",
-        component: () => import("./pages/person/PersonPage.vue"),
-    },
-    {
-        path: "person/add",
-        name: "person-add",
-        component: () => import("./pages/person/AddEditPerson/Index.vue"),
-    },
-    {
-        path: "person/edit/:personId",
-        name: "person-edit",
-        component: () => import("./pages/person/AddEditPerson/Index.vue"),
-    },
-
-    {
         path: "jobs",
         name: "jobs-list",
         component: () => import("./pages/jobs/JobsPage.vue"),
+    },
+    {
+        path: "blood-types",
+        name: "blood-types-list",
+        component: () => import("./pages/mainData/bloodType/BloodTypePage.vue"),
+    },
+    {
+        path: "religions",
+        name: "religions-list",
+        component: () => import("./pages/mainData/religion/ReligionPage.vue"),
+    },
+    {
+        path: "batches",
+        name: "batches-list",
+        component: () => import("./pages/mainData/batch/BatchPage.vue"),
+    },
+    {
+        path: "military-ranks",
+        name: "military-ranks-list",
+        component: () => import("./pages/mainData/militaryRank/MilitaryRankPage.vue"),
+    },
+    {
+        path: "weapons",
+        name: "weapons-list",
+        component: () => import("./pages/mainData/weapon/WeaponPage.vue"),
+    },
+    {
+        path: "nationalities",
+        name: "nationalities-list",
+        component: () => import("./pages/mainData/nationality/NationalityPage.vue"),
+    },
+    {
+        path: "governates",
+        name: "governates-list",
+        component: () => import("./pages/mainData/governate/GovernatePage.vue"),
     },
 ];
 export default routes;

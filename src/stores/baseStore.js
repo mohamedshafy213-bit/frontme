@@ -128,16 +128,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/structure/jobs",
                     },
                     {
-                        nameEn: "Personnel",
-                        nameAr: "الموظفين",
+                        nameEn: "personnel",
+                        nameAr: "الاشخاص",
                         icon: "Users",
                         items: [
-                            {
-                                nameEn: "Person List",
-                                nameAr: "قائمة الأشخاص",
-                                icon: "List",
-                                to: "/structure/person",
-                            },
                             {
                                 nameEn: "Managers",
                                 nameAr: "المديرين",
@@ -158,7 +152,55 @@ export const useBaseStore = defineStore("base", {
                             }
                         ],
                     },
-
+                    {
+                        nameEn: "Main Data",
+                        nameAr: "البيانات الأساسية",
+                        icon: "FileText",
+                        items: [
+                            {
+                                nameEn: "Blood Types",
+                                nameAr: "فصائل الدم",
+                                icon: "Droplet",
+                                to: "/structure/blood-types",
+                            },
+                            {
+                                nameEn: "Religions",
+                                nameAr: "الديانات",
+                                icon: "Book",
+                                to: "/structure/religions",
+                            },
+                            {
+                                nameEn: "Batches",
+                                nameAr: "الدفعات",
+                                icon: "Layers",
+                                to: "/structure/batches",
+                            },
+                            {
+                                nameEn: "Military Ranks",
+                                nameAr: "الرتب العسكرية",
+                                icon: "Shield",
+                                to: "/structure/military-ranks",
+                            },
+                            {
+                                nameEn: "Weapons",
+                                nameAr: "الأسلحة",
+                                icon: "Sword",
+                                to: "/structure/weapons",
+                            },
+                            {
+                                nameEn: "Nationalities",
+                                nameAr: "الجنسيات",
+                                icon: "Globe",
+                                to: "/structure/nationalities",
+                            },
+                            {
+                                nameEn: "Governates",
+                                nameAr: "المحافظات",
+                                icon: "Map",
+                                to: "/structure/governates",
+                            },
+                        ],
+                    },
                 ],
             },
             {
