@@ -1,23 +1,7 @@
 <template>
     <div class="flex flex-col w-full h-full p-4 bg-surface-50/50 dark:bg-surface-950/50">
         <div class="layout-content-container flex flex-col max-w-[1400px] flex-1 w-full mx-auto gap-6">
-            <!-- Breadcrumbs -->
-            <div class="flex flex-wrap items-center gap-2 px-1">
-                <router-link to="/structure"
-                    class="flex items-center gap-1 text-surface-500 hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium transition-colors">
-                    <Home class="w-4 h-4" />
-                    {{ $t('home') }}
-                </router-link>
-                <ChevronRight class="w-4 h-4 text-surface-400" />
-                <router-link to="/structure/students"
-                    class="text-surface-500 hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium transition-colors">
-                    {{ $t('structure.student.title') }}
-                </router-link>
-                <ChevronRight class="w-4 h-4 text-surface-400" />
-                <span class="px-2 py-0.5 rounded-md bg-surface-200/50 dark:bg-surface-800/50 text-surface-900 dark:text-surface-100 text-sm font-semibold">
-                    {{ pageTitle }}
-                </span>
-            </div>
+ 
 
             <!-- Loading State -->
             <div v-if="loading" class="flex items-center justify-center h-64">
@@ -71,11 +55,11 @@
                                         @edit="startEdit('personal')">
                                         <InfoItem :label="$t('sis.students.birthDate')"
                                             :value="formatDate(studentData.birthdate)" />
-                                        <InfoItem :label="$t('sis.students.gender')" :value="studentData.genderName" />
+                                        <InfoItem :label="$t('sis.students.gender')" :value="studentData.gender ==1 ? $t('structure.genderOptions.male') : $t('structure.genderOptions.female')" />
                                         <InfoItem :label="$t('structure.person.militaryRank')"
-                                            :value="studentData.militaryRankName" />
+                                            :value=" locale == 'ar' ? studentData.militaryRankNameAr : studentData.militaryRankNameEn" />
                                         <InfoItem :label="$t('structure.person.nationalId')" :value="studentData.nationalId"
-                                            :isMasked="true" />
+                                            :isMasked="false" />
                                     </InfoCard>
                                 </template>
                                 <template v-else>
@@ -165,7 +149,7 @@ import { formatDate } from '@/utilities/functions';
 
 const router = useRouter();
 const route = useRoute();
-const { t } = useI18n();
+const { t , locale } = useI18n();
 const personStore = usePersonStore();
 const toast = useToast();
 
