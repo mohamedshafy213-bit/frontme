@@ -25,11 +25,7 @@
                             <span class="text-primary-600 dark:text-primary-400 font-mono font-medium tracking-wide">{{ person.nationalId || person.code }}</span>
                         </div>
                         
-                        <!-- Status Badge -->
-                        <span :class="statusBadgeClasses">
-                            <span class="mr-1.5 h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
-                            {{ statusLabel }}
-                        </span>
+
                     </div>
                 </div>
             </div>
