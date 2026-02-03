@@ -1,19 +1,20 @@
 <template>
-    <div class="flex flex-col w-full h-full p-2">
-        <div class="layout-content-container flex flex-col max-w-[1400px] flex-1 w-full mx-auto">
+    <div class="flex flex-col w-full h-full p-4 bg-surface-50/50 dark:bg-surface-950/50">
+        <div class="layout-content-container flex flex-col max-w-[1400px] flex-1 w-full mx-auto gap-6">
             <!-- Breadcrumbs -->
-            <div class="flex flex-wrap gap-2 px-4 py-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2 px-1">
                 <router-link to="/structure"
-                    class="text-surface-500 hover:text-primary-500 text-sm font-medium leading-normal transition-colors">
+                    class="flex items-center gap-1 text-surface-500 hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium transition-colors">
+                    <Home class="w-4 h-4" />
                     {{ $t('home') }}
                 </router-link>
-                <span class="text-surface-500 text-sm font-medium leading-normal">/</span>
+                <ChevronRight class="w-4 h-4 text-surface-400" />
                 <router-link to="/structure/students"
-                    class="text-surface-500 hover:text-primary-500 text-sm font-medium leading-normal transition-colors">
+                    class="text-surface-500 hover:text-primary-600 dark:hover:text-primary-400 text-sm font-medium transition-colors">
                     {{ $t('structure.student.title') }}
                 </router-link>
-                <span class="text-surface-500 text-sm font-medium leading-normal">/</span>
-                <span class="text-surface-900 dark:text-surface-100 text-sm font-medium leading-normal">
+                <ChevronRight class="w-4 h-4 text-surface-400" />
+                <span class="px-2 py-0.5 rounded-md bg-surface-200/50 dark:bg-surface-800/50 text-surface-900 dark:text-surface-100 text-sm font-semibold">
                     {{ pageTitle }}
                 </span>
             </div>
@@ -25,7 +26,7 @@
 
             <template v-else>
                 <!-- Profile Header -->
-                <div class="px-4 mb-6">
+                <div class="relative z-10">
                      <template v-if="!editingSections.header">
                         <PersonProfileHeader :person="studentData" :status="studentStatus" :statusLabel="studentStatusLabel"
                             :contactLabel="$t('structure.student.emailStudent')" :showEditButton="canEdit"
@@ -42,91 +43,87 @@
                 </div>
 
                 <!-- Tabs -->
-                <div class="mb-6 px-4">
-                    <div
-                        class="flex border-b border-surface-200 dark:border-surface-700 gap-8 overflow-x-auto bg-surface-0 dark:bg-surface-900 rounded-t-xl px-4">
+                <div class="sticky top-0 z-20 bg-surface-50/95 dark:bg-surface-950/95 backdrop-blur-sm -mx-4 px-4 py-2 border-b border-surface-200/50 dark:border-surface-800/50 mb-2">
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar max-w-[1400px] mx-auto">
                         <a v-for="tab in currentTabs" :key="tab.id" @click="activeTab = tab.id" :class="[
-                            'flex items-center gap-2 pb-3 pt-3 px-3 cursor-pointer transition-colors',
+                            'flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer transition-all duration-300 font-medium text-sm select-none border',
                             activeTab === tab.id
-                                ? 'border-b-[3px] border-primary-500 text-surface-900 dark:text-surface-100'
-                                : 'border-b-[3px] border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
+                                ? 'bg-primary-500 text-white shadow-md shadow-primary-500/20 border-primary-600 transform scale-100'
+                                : 'bg-surface-0 dark:bg-surface-900 text-surface-600 dark:text-surface-400 border-surface-200 dark:border-surface-700 hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-surface-900 dark:hover:text-surface-200'
                         ]">
-                            <component :is="tab.icon" class="w-5 h-5"
-                                :class="activeTab === tab.id ? 'text-primary-500' : ''" />
-                            <span class="text-sm font-medium leading-normal">{{ tab.label }}</span>
+                            <component :is="tab.icon" class="w-4 h-4" />
+                            <span>{{ tab.label }}</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Tab Content Container -->
                 <div class="px-4 pb-10">
-                    <!-- OVERVIEW TAB -->
-                    <div v-if="activeTab === 'overview'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <Transition name="fade-slide" mode="out-in">
+                        <!-- OVERVIEW TAB -->
+                        <div v-if="activeTab === 'overview'" key="overview" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                        <!-- Personal Details -->
-                        <div class="col-span-1">
-                            <template v-if="!editingSections.personal">
-                                <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit"
-                                    @edit="startEdit('personal')">
-                                    <InfoItem :label="$t('sis.students.birthDate')"
-                                        :value="formatDate(studentData.birthdate)" />
-                                    <InfoItem :label="$t('sis.students.gender')" :value="studentData.genderName" />
-                                    <InfoItem :label="$t('structure.person.militaryRank')"
-                                        :value="studentData.militaryRankName" />
-                                    <InfoItem :label="$t('structure.person.nationalId')" :value="studentData.nationalId"
-                                        :isMasked="true" />
-                                </InfoCard>
-                            </template>
-                            <template v-else>
-                                <FormCard :title="$t('structure.person.personalData')" :icon="User">
-                                    <PersonalDetailsForm ref="personalDataRef" :person="studentData" :isEdit="isEditMode" />
-                                    <div v-if="!isAddMode" class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                        <Button variant="text" size="small" @click="cancelEdit('personal')">{{ $t('cancel') }}</Button>
-                                        <Button size="small" @click="saveSection('personal')">{{ $t('save') }}</Button>
-                                    </div>
-                                </FormCard>
-                            </template>
+                            <!-- Personal Details -->
+                            <div class="col-span-1">
+                                <template v-if="!editingSections.personal">
+                                    <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit"
+                                        @edit="startEdit('personal')">
+                                        <InfoItem :label="$t('sis.students.birthDate')"
+                                            :value="formatDate(studentData.birthdate)" />
+                                        <InfoItem :label="$t('sis.students.gender')" :value="studentData.genderName" />
+                                        <InfoItem :label="$t('structure.person.militaryRank')"
+                                            :value="studentData.militaryRankName" />
+                                        <InfoItem :label="$t('structure.person.nationalId')" :value="studentData.nationalId"
+                                            :isMasked="true" />
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.person.personalData')" :icon="User">
+                                        <PersonalDetailsForm ref="personalDataRef" :person="studentData" :isEdit="isEditMode" />
+                                        <div v-if="!isAddMode" class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small" @click="cancelEdit('personal')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('personal')">{{ $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
+
+                            <!-- Contact Details -->
+                            <div class="col-span-1">
+                                <template v-if="!editingSections.contact">
+                                    <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone" :showEdit="canEdit"
+                                        @edit="startEdit('contact')">
+                                        <InfoItem :label="$t('sis.students.email')" :value="studentData.email"
+                                            :href="`mailto:${studentData.email}`" :valueIcon="Mail" />
+                                        <InfoItem :label="$t('sis.students.phone')" :value="studentData.mobile"
+                                            :href="`tel:${studentData.mobile}`" />
+                                        <InfoItem :label="$t('sis.students.address')" :value="studentData.address" />
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone">
+                                        <ContactDetailsForm ref="contactDataRef" :person="studentData" />
+                                        <div v-if="!isAddMode" class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small" @click="cancelEdit('contact')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('contact')">{{ $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
                         </div>
 
-                        <!-- Contact Details -->
-                        <div class="col-span-1">
-                            <template v-if="!editingSections.contact">
-                                <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone" :showEdit="canEdit"
-                                    @edit="startEdit('contact')">
-                                    <InfoItem :label="$t('sis.students.email')" :value="studentData.email"
-                                        :href="`mailto:${studentData.email}`" :valueIcon="Mail" />
-                                    <InfoItem :label="$t('sis.students.phone')" :value="studentData.mobile"
-                                        :href="`tel:${studentData.mobile}`" />
-                                    <InfoItem :label="$t('sis.students.address')" :value="studentData.address" />
-                                </InfoCard>
-                            </template>
-                            <template v-else>
-                                <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone">
-                                    <ContactDetailsForm ref="contactDataRef" :person="studentData" />
-                                    <div v-if="!isAddMode" class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                        <Button variant="text" size="small" @click="cancelEdit('contact')">{{ $t('cancel') }}</Button>
-                                        <Button size="small" @click="saveSection('contact')">{{ $t('save') }}</Button>
-                                    </div>
-                                </FormCard>
-                            </template>
+                        <!-- ENROLLMENT TAB -->
+                        <div v-else-if="activeTab === 'enrollment'" key="enrollment" class="bg-surface-0 dark:bg-surface-900 rounded-xl p-6">
+                            <EnrollmentDataTab :student="studentData" :isViewMode="!editingSections.enrollment" />
+                            <div v-if="canEdit" class="flex justify-end mt-4">
+                                <Button v-if="!editingSections.enrollment" @click="startEdit('enrollment')">{{ $t('edit') }}</Button>
+                                <div v-else class="flex gap-2">
+                                    <Button variant="text" @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
+                                    <Button @click="saveSection('enrollment')">{{ $t('save') }}</Button>
+                                </div>
+                            </div>
                         </div>
-                        
-
-                    </div>
-
-                    <!-- ENROLLMENT TAB -->
-                    <div v-else-if="activeTab === 'enrollment'" class="bg-surface-0 dark:bg-surface-900 rounded-xl p-6">
-                        <EnrollmentDataTab :student="studentData" :isViewMode="!editingSections.enrollment" />
-                         <div v-if="canEdit" class="flex justify-end mt-4">
-                              <Button v-if="!editingSections.enrollment" @click="startEdit('enrollment')">{{ $t('edit') }}</Button>
-                              <div v-else class="flex gap-2">
-                                  <Button variant="text" @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
-                                  <Button @click="saveSection('enrollment')">{{ $t('save') }}</Button>
-                              </div>
-                         </div>
-                    </div>
-
-
+                    </Transition>
 
                     <!-- Add Mode Global Actions -->
                     <div v-if="isAddMode" class="flex justify-end gap-3 mt-8 pt-6 border-t border-surface-200 dark:border-surface-700 col-span-full">
@@ -432,3 +429,44 @@ onMounted(() => {
 });
 
 </script>
+
+<style scoped>
+/* Transition Effects */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+    transition: all 0.3s ease;
+}
+
+.fade-slide-enter-from {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.fade-slide-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+</style>

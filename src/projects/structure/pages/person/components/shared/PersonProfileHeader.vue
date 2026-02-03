@@ -1,32 +1,33 @@
 <template>
-    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-6">
+    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border border-surface-200 dark:border-surface-700 p-6 group">
         <div class="flex flex-col gap-6 md:flex-row md:justify-between md:items-center">
             <!-- Left: Avatar + Info -->
             <div class="flex gap-6 items-center">
                 <!-- Avatar -->
                 <div
-                    class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24 md:h-32 md:w-32 border-4 border-surface-100 dark:border-surface-700 shadow-inner shrink-0 overflow-hidden">
+                    class="relative bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24 md:h-32 md:w-32 border-4 border-surface-0 dark:border-surface-800 shadow-sm shrink-0 overflow-hidden ring-1 ring-surface-200 dark:ring-surface-700">
                     <img v-if="person.imageUrl" :src="person.imageUrl" :alt="personName"
-                        class="w-full h-full object-cover" />
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     <div v-else
-                        class="w-full h-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+                        class="w-full h-full bg-surface-50 dark:bg-surface-800 flex items-center justify-center transition-colors duration-300 group-hover:bg-surface-100 dark:group-hover:bg-surface-700">
                         <User class="w-12 h-12 text-surface-400 dark:text-surface-500" />
                     </div>
                 </div>
                 <!-- Name & Info -->
-                <div class="flex flex-col justify-center gap-1">
+                <div class="flex flex-col justify-center gap-1.5">
                     <h1
-                        class="text-surface-900 dark:text-surface-100 text-2xl md:text-3xl font-bold leading-tight tracking-tight">
+                        class="text-surface-900 dark:text-surface-0 text-2xl md:text-3xl font-bold leading-tight tracking-tight">
                         {{ personName }}
                     </h1>
                     <div class="flex flex-wrap items-center gap-3">
-                        <p class="text-surface-500 text-base font-normal leading-normal">
-                            {{ $t('structure.person.nationalId') }}:
-                            <span class="text-primary-500 font-medium">{{ person.nationalId || person.code }}</span>
-                        </p>
-                        <span class="h-1.5 w-1.5 rounded-full bg-surface-300 dark:bg-surface-600"></span>
+                        <div class="flex items-center gap-2 text-surface-500 text-sm md:text-base font-normal leading-normal px-2 py-0.5 rounded-md bg-surface-50 dark:bg-surface-800/50">
+                            <span>{{ $t('structure.person.nationalId') }}:</span>
+                            <span class="text-primary-600 dark:text-primary-400 font-mono font-medium tracking-wide">{{ person.nationalId || person.code }}</span>
+                        </div>
+                        
                         <!-- Status Badge -->
                         <span :class="statusBadgeClasses">
+                            <span class="mr-1.5 h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
                             {{ statusLabel }}
                         </span>
                     </div>
@@ -34,11 +35,10 @@
             </div>
             <!-- Right: Action Buttons -->
             <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3">
-                <SecondaryButton v-if="showEditButton" @click="$emit('edit')">
-                    <Pencil class="w-4 h-4 me-1" />
+                <Button v-if="showEditButton" @click="$emit('edit')" outlined severity="secondary" size="small" class="!px-4 !py-2 !rounded-lg hover:!bg-surface-100 dark:hover:!bg-surface-800 !border-surface-300 dark:!border-surface-600">
+                    <Pencil class="w-4 h-4 me-2" />
                     {{ $t('edit') }}
-                </SecondaryButton>
-
+                </Button>
             </div>
         </div>
     </div>
