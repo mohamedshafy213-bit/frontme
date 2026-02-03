@@ -175,6 +175,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Layers",
                                 to: "/structure/batches",
                             },
+                            {
+                                nameEn: "Military Ranks",
+                                nameAr: "الرتب العسكرية",
+                                icon: "Shield",
+                                to: "/structure/military-ranks",
+                            },
                         ],
                     },
                 ],

@@ -74,5 +74,10 @@ const routes = [
         name: "batches-list",
         component: () => import("./pages/mainData/batch/BatchPage.vue"),
     },
+    {
+        path: "military-ranks",
+        name: "military-ranks-list",
+        component: () => import("./pages/mainData/militaryRank/MilitaryRankPage.vue"),
+    },
 ];
 export default routes;
