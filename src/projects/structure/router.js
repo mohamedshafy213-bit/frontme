@@ -32,17 +32,20 @@ const routes = [
     {
         path: "students/add",
         name: "student-add",
-        component: () => import("./pages/person/AddEditStudent/Index.vue"),
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
         path: "students/edit/:personId",
         name: "student-edit",
-        component: () => import("./pages/person/AddEditStudent/Index.vue"),
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'edit' }
     },
     {
         path: "students/view/:personId",
         name: "student-view",
-        component: () => import("./pages/person/ViewStudent/Index.vue"),
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'view' }
     },
     {
         path: "teaching-staff/add",
