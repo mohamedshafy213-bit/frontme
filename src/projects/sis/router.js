@@ -80,9 +80,19 @@ const routes = [
         component: () => import("./pages/courses/courseDetails.vue"),
     },
     {
+        path: "course-attendance/:courseId",
+        name: "Course Attendance",
+        component: () => import("./pages/courseAttendance/courseAttendance.vue"),
+    },
+    {
         path: "academic-level-results",
         name: "Academic Level Results",
         component: () => import("./pages/academicLevelResults/AcademicLevelResultsPage.vue"),
+    },
+    {
+        path: "calender",
+        name: "Calender",
+        component: () => import("./pages/calender/calenderPage.vue"),
     },
 ];
 

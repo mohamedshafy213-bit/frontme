@@ -137,7 +137,7 @@ const navigateToAddStudent = () => {
 };
 
 const viewStudent = (student) => {
-    router.push(`person/edit/${student.id}`);
+    router.push(`/structure/students/view/${student.id}`);
 };
 
 const editStudent = (student) => {

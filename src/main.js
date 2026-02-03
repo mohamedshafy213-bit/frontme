@@ -9,6 +9,7 @@ import ToastService from "primevue/toastservice";
 import Tooltip from 'primevue/tooltip';
 import { importIcons } from "@/assets/icons/icons.js";
 import Column from "primevue/column";
+import '@kodeglot/vue-calendar/style.css'
 
 // Initialize document direction based on saved locale
 const savedLocale = localStorage.getItem("selectedLocale") || "ar";

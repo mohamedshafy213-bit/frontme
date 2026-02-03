@@ -114,7 +114,8 @@ import {
     RotateCcw,
     BookType,
     FileSpreadsheet,
-    FileQuestion
+    FileQuestion,
+    Droplet
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -234,4 +235,5 @@ export const importIcons = (app) => {
     app.component("BookType", BookType);
     app.component("FileSpreadsheet", FileSpreadsheet);
     app.component("FileQuestion", FileQuestion);
+    app.component("Droplet", Droplet);
 };

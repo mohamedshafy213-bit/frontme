@@ -1,8 +1,34 @@
 <template>
     <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
-        <div class="flex gap-2 items-center">
+        <div class="flex gap-2 items-center justify-between">
             <SearchField v-model="search" />
-            <div class="flex gap-2 grow justify-end">
+                                        <!-- Academic Year Info -->
+                                         <div
+                                class="flex items-center gap-2 bg-surface-0 dark:bg-surface-900 rounded-lg p-2"
+                            >
+                                <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
+                                <div class="flex items-center gap-2 text-md">
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("sis.academicYear.academicYear") }}:
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.title || "-" }}
+                                    </span>
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("from") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.startDate || "-" }}
+                                    </span>
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("to") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.endDate || "-" }}
+                                    </span>
+                                </div>
+                            </div>
+            <div class="flex gap-2">
                 <Button
                     class="p-2! text-sm gap-2"
                     @click="addMainLevel"
@@ -551,7 +577,7 @@ const confirmAction = async () => {
 onMounted(async () => {
     await Promise.all([
         academicLevelStore.getAcademicLevels(),
-        academicLevelStore.fetchCurrentAcademicYear(1),
+        academicLevelStore.fetchCurrentAcademicYear(2),
     ]);
 });
 

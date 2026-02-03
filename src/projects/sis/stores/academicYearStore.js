@@ -27,9 +27,9 @@ export const useAcademicYearStore = defineStore("academicYear", {
                 throw error;
             }
         },
-        async getCurrentAcademicYear() {
+        async getCurrentAcademicYear(universityId = 2) {
             try {
-                const response = await apiGet(`/sis_api/AcademicYear/Current/2`);
+                const response = await apiGet(`/sis_api/AcademicYear/Current/${universityId}`);
                 return response.data.singleObject || response.data;
             } catch (error) {
                 console.error("Error fetching current academic year:", error);
