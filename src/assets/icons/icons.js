@@ -115,10 +115,12 @@ import {
     BookType,
     FileSpreadsheet,
     FileQuestion,
-    Droplet
+    Droplet,
+    Sword
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("Sword", Sword);
     app.component("Camera", Camera);
     app.component("Sun", Sun);
     app.component("Moon", Moon);
