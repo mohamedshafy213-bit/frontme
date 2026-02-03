@@ -156,6 +156,8 @@ const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
         await authStore.login(values);
+        // Redirect to landing page on successful login
+        router.push("/landing");
     } catch (error) {
         console.error('Login error:', error);
         // Handle Keycloak specific errors
