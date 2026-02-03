@@ -1,5 +1,5 @@
 <template>
-  <Dropdown v-model="selectedUnit" :options="optionsData"   :placeholder="$t('sec.modules.selectModule')" class="w-1/4 text-xl">
+  <Select v-model="selectedUnit" :options="optionsData"   :placeholder="$t('sec.modules.selectModule')" class="w-1/4 text-xl">
     <template #value="slotProps">
       <div v-if="slotProps.value" class="flex gap-6 items-center text-xl">
         <div>{{ slotProps.value.moduleName }}</div>
@@ -15,7 +15,7 @@
         <i  v-if="slotProps.option && slotProps.option.icon && slotProps.option.color" :class="[slotProps.option.icon, `!text-[${slotProps.option.color}]`]" class="mx-2"></i>
       </div>
     </template>
-  </Dropdown>
+  </Select>
 </template>
 <script setup>
 const selectedUnit = defineModel('selectedUnit');

@@ -33,6 +33,7 @@ import {
     FileText,
     FilePlus,
     CheckCircle,
+    Check,
     XCircle,
     FilePen,
     ArrowLeft,
@@ -151,6 +152,7 @@ export const importIcons = (app) => {
     app.component("FileText", FileText);
     app.component("FilePlus", FilePlus);
     app.component("CheckCircle", CheckCircle);
+    app.component("Check", Check);
     app.component("XCircle", XCircle);
     app.component("FilePen", FilePen);
     app.component("ArrowLeft", ArrowLeft);
