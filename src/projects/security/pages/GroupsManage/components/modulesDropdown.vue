@@ -6,7 +6,7 @@
         <component 
           v-if="slotProps.value && slotProps.value.icon"
           :is="formatIconName(slotProps.value.icon)"
-          :class="[`!text-[${slotProps.value.color}]`]" 
+          :style="{ color: slotProps.value.color }"
           class="mx-2 w-5 h-5"
         />
       </div>
@@ -20,7 +20,7 @@
         <component 
           v-if="slotProps.option && slotProps.option.icon"
           :is="formatIconName(slotProps.option.icon)"
-          :class="[`!text-[${slotProps.option.color}]`]" 
+          :style="{ color: slotProps.option.color }"
           class="mx-2 w-5 h-5"
         />
       </div>
@@ -35,6 +35,16 @@ const formatIconName = (iconClass) => {
   if (!iconClass) return null;
   // Remove 'pi pi-' or 'pi-' prefix
   let name = iconClass.replace(/pi\s+pi-|pi-/g, '');
+  
+  // Custom Mappings
+  const mappings = {
+    'cog': 'Settings',
+    'briefcase': 'BriefcaseBusiness',
+    // Add other mappings as needed
+  };
+  
+  if (mappings[name]) return mappings[name];
+
   // Convert kebab-case to PascalCase
   return name.split('-')
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
