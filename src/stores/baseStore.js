@@ -169,6 +169,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Book",
                                 to: "/structure/religions",
                             },
+                            {
+                                nameEn: "Batches",
+                                nameAr: "الدفعات",
+                                icon: "Layers",
+                                to: "/structure/batches",
+                            },
                         ],
                     },
                 ],

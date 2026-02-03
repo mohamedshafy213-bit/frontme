@@ -69,5 +69,10 @@ const routes = [
         name: "religions-list",
         component: () => import("./pages/mainData/religion/ReligionPage.vue"),
     },
+    {
+        path: "batches",
+        name: "batches-list",
+        component: () => import("./pages/mainData/batch/BatchPage.vue"),
+    },
 ];
 export default routes;
