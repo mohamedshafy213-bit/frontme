@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { apiPost } from "@/utilities/fetchApi";
 
 export const useAcademicLevelResultsStore = defineStore("academicLevelResults", {
     state: () => ({
@@ -6,12 +7,18 @@ export const useAcademicLevelResultsStore = defineStore("academicLevelResults", 
         selectedUniversityId: null,
         selectedAcademicYearId: null,
         selectedAcademicLevelId: null,
+        selectedAcademicLevelIterationId: null,
+        selectedSemesterId: null,
         selectedSectionId: null,
 
         // Results data
         results: null,
         loading: false,
         searched: false,
+
+        // Iterations data
+        iterations: [],
+        iterationsLoading: false,
 
         // Static mock data for demonstration
         mockResults: {
@@ -178,10 +185,26 @@ export const useAcademicLevelResultsStore = defineStore("academicLevelResults", 
             this.loading = true;
             this.searched = true;
             try {
-                // Simulate API call delay
-                await new Promise((resolve) => setTimeout(resolve, 500));
-                // For now, return mock data
-                this.results = this.mockResults;
+                // Prepare payload according to API specification
+                const payload = {
+                    UniversityId: this.selectedUniversityId,
+                    AcademicYearId: this.selectedAcademicYearId,
+                    AcademicLevelId: this.selectedAcademicLevelId,
+                    AcademicLevelIterationId: this.selectedAcademicLevelIterationId,
+                    SemesterId: this.selectedSemesterId || null,
+                    SectionId: this.selectedSectionId || null,
+                };
+
+                // Make API call
+                const response = await apiPost("/sis_api/FinalGrade/ByFilter", payload, false);
+                
+                // Extract singleObject from response
+                if (response.data?.singleObject) {
+                    this.results = response.data.singleObject;
+                } else {
+                    // Fallback: if response structure is different, use the whole response
+                    this.results = response.data;
+                }
             } catch (error) {
                 console.error("Error fetching results:", error);
                 this.results = null;
@@ -194,11 +217,37 @@ export const useAcademicLevelResultsStore = defineStore("academicLevelResults", 
             this.results = null;
             this.searched = false;
         },
+        async getIterations() {
+            // Only fetch if both university and academic level are selected
+            if (!this.selectedUniversityId || !this.selectedAcademicLevelId) {
+                this.iterations = [];
+                return;
+            }
+
+            this.iterationsLoading = true;
+            try {
+                const response = await apiPost("/sis_api/AcademicLevelIteration/ByAcademicLevel", {
+                    academicLevelId: this.selectedAcademicLevelId,
+                    universityId: this.selectedUniversityId,
+                }, false);
+                
+                this.iterations = response.data.objects || response.data || [];
+            } catch (error) {
+                console.error("Error fetching iterations:", error);
+                this.iterations = [];
+                throw error;
+            } finally {
+                this.iterationsLoading = false;
+            }
+        },
         resetFilters() {
             this.selectedUniversityId = null;
             this.selectedAcademicYearId = null;
             this.selectedAcademicLevelId = null;
+            this.selectedAcademicLevelIterationId = null;
+            this.selectedSemesterId = null;
             this.selectedSectionId = null;
+            this.iterations = [];
             this.clearResults();
         },
     },
