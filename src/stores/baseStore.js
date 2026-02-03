@@ -163,6 +163,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Droplet",
                                 to: "/structure/blood-types",
                             },
+                            {
+                                nameEn: "Religions",
+                                nameAr: "الديانات",
+                                icon: "Book",
+                                to: "/structure/religions",
+                            },
                         ],
                     },
                 ],

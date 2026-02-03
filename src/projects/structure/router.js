@@ -64,5 +64,10 @@ const routes = [
         name: "blood-types-list",
         component: () => import("./pages/mainData/bloodType/BloodTypePage.vue"),
     },
+    {
+        path: "religions",
+        name: "religions-list",
+        component: () => import("./pages/mainData/religion/ReligionPage.vue"),
+    },
 ];
 export default routes;
