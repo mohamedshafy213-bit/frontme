@@ -146,8 +146,11 @@ const props = defineProps({
 const loading = ref(false);
 const confirmDelete = async () => {
     loading.value = true;
-    await props.confirm();
-    menu.value.hide();
-    loading.value = false;
+    try {
+        await props.confirm();
+    } finally {
+        menu.value?.hide();
+        loading.value = false;
+    }
 };
 </script>

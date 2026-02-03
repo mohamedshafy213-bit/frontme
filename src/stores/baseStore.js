@@ -128,16 +128,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/structure/jobs",
                     },
                     {
-                        nameEn: "Personnel",
-                        nameAr: "الموظفين",
+                        nameEn: "personnel",
+                        nameAr: "الاشخاص",
                         icon: "Users",
                         items: [
-                            {
-                                nameEn: "Person List",
-                                nameAr: "قائمة الأشخاص",
-                                icon: "List",
-                                to: "/structure/person",
-                            },
                             {
                                 nameEn: "Managers",
                                 nameAr: "المديرين",
@@ -158,7 +152,19 @@ export const useBaseStore = defineStore("base", {
                             }
                         ],
                     },
-
+                    {
+                        nameEn: "Main Data",
+                        nameAr: "البيانات الأساسية",
+                        icon: "FileText",
+                        items: [
+                            {
+                                nameEn: "Blood Types",
+                                nameAr: "فصائل الدم",
+                                icon: "Droplet",
+                                to: "/structure/blood-types",
+                            },
+                        ],
+                    },
                 ],
             },
             {
