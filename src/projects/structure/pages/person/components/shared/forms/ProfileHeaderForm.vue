@@ -1,27 +1,27 @@
 <template>
-    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-6">
-        <div class="flex flex-col md:flex-row gap-8 items-start">
+    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-4">
+        <div class="flex flex-col md:flex-row gap-4 items-start">
             <!-- Photo Upload Section -->
-            <div class="flex flex-col items-center gap-3 shrink-0">
+            <div class="flex flex-col items-center gap-2 shrink-0">
                 <div class="relative group">
                     <div
-                        class="bg-surface-100 dark:bg-surface-700 rounded-full h-32 w-32 flex items-center justify-center border-2 border-dashed border-surface-300 dark:border-surface-600 overflow-hidden">
+                        class="bg-surface-50 dark:bg-surface-800 rounded-full h-16 w-16 md:h-20 md:w-20 flex items-center justify-center border-2 border-dashed border-surface-300 dark:border-surface-600 overflow-hidden relative">
                         <img v-if="imageUrl" :src="imageUrl" alt="Photo" class="w-full h-full object-cover" />
-                        <Camera v-else class="w-10 h-10 text-surface-400" />
+                        <Camera v-else class="w-8 h-8 text-surface-400" />
                         <input accept="image/*" ref="fileInput"
-                            class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" type="file"
+                            class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" type="file"
                             @change="handleFileUpload" />
                     </div>
                     <div
-                        class="absolute bottom-0 end-0 bg-primary-500 text-white rounded-full p-1.5 shadow-md border-2 border-white dark:border-surface-900">
-                        <Pencil class="w-4 h-4" />
+                        class="absolute bottom-0 end-0 bg-primary-500 text-white rounded-full p-1 shadow-md border-2 border-white dark:border-surface-900">
+                        <Pencil class="w-3 h-3" />
                     </div>
                 </div>
-                <span class="text-sm font-medium text-surface-500">{{ $t('structure.person.uploadPhoto') }}</span>
+                <span class="text-xs font-medium text-surface-500">{{ $t('structure.person.uploadPhoto') }}</span>
             </div>
 
             <!-- Name Fields -->
-            <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 w-full pt-1">
                 <!-- First Name -->
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-semibold text-surface-700 dark:text-surface-300 required">
