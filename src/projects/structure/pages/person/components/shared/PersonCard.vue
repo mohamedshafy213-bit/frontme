@@ -19,11 +19,8 @@
                 <div class="w-24 h-24 rounded-full bg-surface-50 dark:bg-surface-800 p-1 ring-1 ring-surface-200 dark:ring-surface-700 group-hover:ring-primary-100 dark:group-hover:ring-primary-900 transition-all duration-300">
                      <div class="w-full h-full rounded-full overflow-hidden bg-surface-100 dark:bg-surface-700 flex items-center justify-center relative">
                         <!-- Image with subtle zoom on hover -->
-                        <img v-if="person.imageUrl" :src="person.imageUrl" :alt="person.nameAr" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        <!-- Fallback with nice gradient -->
-                        <div v-else class="w-full h-full bg-linear-to-br from-surface-100 to-surface-200 dark:from-surface-700 dark:to-surface-800 flex items-center justify-center text-surface-400 dark:text-surface-500">
-                            <User class="w-10 h-10" />
-                        </div>
+                        <!-- Image with subtle zoom on hover -->
+                        <img :src="person.imageUrl || getAvatar(person)" :alt="person.nameAr" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     </div>
                 </div>
             </div>
@@ -41,7 +38,7 @@
             </div>
 
             <!-- Details List -->
-            <div class="w-full flex flex-col gap-2.5 px-1">
+            <div class="w-full flex-col gap-2.5 px-1 flex">
                 <!-- Department -->
                  <div v-if="person.departmentName" class="flex items-center gap-2.5 text-sm text-surface-600 dark:text-surface-400 group/item">
                     <div class="flex items-center justify-center w-6 h-6 rounded bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shrink-0 transition-colors group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40">
@@ -75,6 +72,14 @@
 
 <script setup>
 import { Building2, Mail, MapPin, Pencil, Trash, User } from 'lucide-vue-next';
+import avatar1 from '@/assets/images/placeholders/avatar_1.png';
+import avatar2 from '@/assets/images/placeholders/avatar_2.png';
+import avatar3 from '@/assets/images/placeholders/avatar_3.png';
+import avatar4 from '@/assets/images/placeholders/avatar_4.png';
+import avatar5 from '@/assets/images/placeholders/avatar_5.png';
+
+const maleAvatars = [avatar1, avatar3, avatar5];
+const femaleAvatars = [avatar2, avatar4];
 
 const props = defineProps({
     person: {
@@ -84,4 +89,25 @@ const props = defineProps({
 });
 
 defineEmits(["view", "edit", "delete"]);
+
+const getAvatar = (person) => {
+    // 1: Male, 2: Female
+    const gender = person.gender;
+    let targetAvatars = maleAvatars; // Default to male if unknown
+
+    if (gender === 2) {
+        targetAvatars = femaleAvatars;
+    } else if (gender === 1) {
+        targetAvatars = maleAvatars;
+    } else {
+         // Mixed fallback for unknown gender
+         targetAvatars = [...maleAvatars, ...femaleAvatars];
+    }
+
+    // Deterministic random: always returns same avatar for same ID
+    const id = person.id || person.code || person.nationalId || 'default';
+    const charCodeSum = String(id).split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const index = charCodeSum % targetAvatars.length;
+    return targetAvatars[index];
+};
 </script>
