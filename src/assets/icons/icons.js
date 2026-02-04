@@ -122,7 +122,8 @@ import {
     Sword,
     Map,
     Briefcase,
-    Award
+    Award,
+    BarChart3
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -250,4 +251,5 @@ export const importIcons = (app) => {
     app.component("FileSpreadsheet", FileSpreadsheet);
     app.component("FileQuestion", FileQuestion);
     app.component("Droplet", Droplet);
+    app.component("BarChart3", BarChart3);
 };
