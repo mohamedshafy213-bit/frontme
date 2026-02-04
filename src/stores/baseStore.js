@@ -211,6 +211,12 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Map",
                                 to: "/structure/governates",
                             },
+                            {
+                                nameEn: "Colleges",
+                                nameAr: "الكليات",
+                                icon: "GraduationCap",
+                                to: "/structure/lookup-colleges",
+                            },
                         ],
                     },
                 ],
