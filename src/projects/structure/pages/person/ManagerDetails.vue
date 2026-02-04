@@ -57,8 +57,7 @@
                                             :isMasked="false" />
                                         <InfoItem :label="$t('structure.person.bloodType')"
                                             :value="locale === 'ar' ? managerData.bloodTypeNameAr : managerData.bloodTypeNameEn" />
-                                        <InfoItem :label="$t('structure.person.bloodType')"
-                                            :value="locale === 'ar' ? managerData.bloodTypeNameAr : managerData.bloodTypeNameEn" />
+
                                     </InfoCard>
                                 </template>
                                 <template v-else>
