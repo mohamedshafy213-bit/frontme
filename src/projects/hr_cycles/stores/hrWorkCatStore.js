@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useHrWorkCatStore = defineStore("hrWorkCatStore", {
     state: () => ({
@@ -312,7 +312,7 @@ export const useHrWorkCatStore = defineStore("hrWorkCatStore", {
 
             try {
                 const response = await apiGet(
-                    `${BASE_URL}/HrWorkCycleEmployee/GetAllWorkCatEmps`
+                        `${BASE_URL}/HrWorkCycleEmployee/GetAllWorkCatEmps`
                 );
                 this.workCatEmps = response.data || [];
                 return this.workCatEmps;

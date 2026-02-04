@@ -1,7 +1,7 @@
 <template>
-    <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
+    <div class="flex flex-col gap-1 py-1 px-1 w-full h-full">
         <!-- Page Header -->
-        <div class="flex items-center justify-between">
+        <!-- <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-2xl font-bold dark:text-white">
                     {{ $t("sis.academicLevelResults.title") }}
@@ -10,11 +10,11 @@
                     {{ $t("sis.academicLevelResults.subtitle") }}
                 </p>
             </div>
-        </div>
+        </div> -->
 
         <!-- Filters Section -->
         <div
-            class="bg-surface-50 dark:bg-surface-800 rounded-xl p-4 border border-surface-200 dark:border-surface-700"
+            class="bg-surface-50 dark:bg-surface-800 rounded-xl p-2 border border-surface-200 dark:border-surface-700"
         >
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                 <!-- University Dropdown (Mandatory) -->

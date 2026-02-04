@@ -92,8 +92,8 @@ export const useAuthStore = defineStore("auth", {
                 localStorage.setItem("useTotp", "false");
 
                 // Load user pages and user data
-                await this.baseStore.getUserPages();
                 await this.baseStore.getUser();
+                // await this.baseStore.getUserPages();
 
                 this.loading = false;
                 return { success: true, accessToken };
