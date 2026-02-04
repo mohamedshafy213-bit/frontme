@@ -8,10 +8,18 @@ export const useCourseStore = defineStore("course", {
         instructors: [],
         academicLevels: [],
         allAcademicLevels: [],
+        degreeDivisions: [],
         instructorsLoading: false,
         academicLevelsLoading: false,
         allAcademicLevelsLoading: false,
+        degreeDivisionsLoading: false,
         persons: [],
+        courseSemesters: [],
+        selectedCourseSemester: null,
+        courseSemesterSections: [],
+        selectedCourseSemesterSection: null,
+        semestersLoading: false,
+        sectionsLoading: false,
     }),
     actions: {
         async getCourses() {
@@ -26,15 +34,15 @@ export const useCourseStore = defineStore("course", {
                 this.loading = false;
             }
         },
-        async getCourseDetails(id) {
-            try {
-                const response = await apiGet(`/sis_api/Course/${id}/details`);
-                this.selectedCourse = response.data;
-            } catch (error) {
-                console.error("Error fetching course details:", error);
-                throw error;
-            }
-        },
+        // async getCourseDetails(id) {
+        //     try {
+        //         const response = await apiGet(`/sis_api/Course/${id}/details`);
+        //         this.selectedCourse = response.data;
+        //     } catch (error) {
+        //         console.error("Error fetching course details:", error);
+        //         throw error;
+        //     }
+        // },
         async createCourse(course) {
             try {
                 const response = await apiPost("/sis_api/Course", course);
@@ -176,6 +184,95 @@ export const useCourseStore = defineStore("course", {
                 this.persons = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching persons:", error);
+                throw error;
+            }
+        },
+        // Course Semesters APIs
+        async getCourseSemesters(courseId, universityId) {
+            this.semestersLoading = true;
+            try {
+                const response = await apiPost("/sis_api/Course/GetCourseSemesters", {
+                    courseId: courseId,
+                    universityId: universityId || 0,
+                }, false);
+                this.courseSemesters = response.data.objects || response.data || [];
+                return this.courseSemesters;
+            } catch (error) {
+                console.error("Error fetching course semesters:", error);
+                this.courseSemesters = [];
+                throw error;
+            } finally {
+                this.semestersLoading = false;
+            }
+        },
+        async getCourseSemesterSections(courseSemesterId) {
+            this.sectionsLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/Course/GetCourseSemesterSections/${courseSemesterId}`,{}, false);
+                this.courseSemesterSections = response.data.objects || response.data || [];
+                return this.courseSemesterSections;
+            } catch (error) {
+                console.error("Error fetching course semester sections:", error);
+                this.courseSemesterSections = [];
+                throw error;
+            } finally {
+                this.sectionsLoading = false;
+            }
+        },
+        async setSelectedCourseSemester(semester) {
+            this.selectedCourseSemester = semester;
+            // Clear sections when semester changes
+            if (semester) {
+                await this.getCourseSemesterSections(semester.id);
+                // Auto-select first section if available
+                if (this.courseSemesterSections.length > 0) {
+                    this.selectedCourseSemesterSection = this.courseSemesterSections[0];
+                } else {
+                    this.selectedCourseSemesterSection = null;
+                }
+            } else {
+                this.courseSemesterSections = [];
+                this.selectedCourseSemesterSection = null;
+            }
+        },
+        setSelectedCourseSemesterSection(section) {
+            this.selectedCourseSemesterSection = section;
+        },
+        // Course Degree Division APIs
+        async getDegreeDivisionsByCourseId(courseId) {
+            this.degreeDivisionsLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/CourseDegreeDevisionCourse/GetDegreeDevisionsByCourseId/${courseId}`);
+                this.degreeDivisions = response.data.objects || response.data || [];
+                return this.degreeDivisions;
+            } catch (error) {
+                console.error("Error fetching degree divisions:", error);
+                this.degreeDivisions = [];
+                throw error;
+            } finally {
+                this.degreeDivisionsLoading = false;
+            }
+        },
+        async createCourseDegreeDivision(payload, refresh = true) {
+            try {
+                const response = await apiPost("/sis_api/CourseDegreeDevisionCourse", payload, true);
+                if (refresh) {
+                    await this.getDegreeDivisionsByCourseId(payload.courseId);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error creating course degree division:", error);
+                throw error;
+            }
+        },
+        async deleteCourseDegreeDivision(id, courseId, refresh = true) {
+            try {
+                await apiDelete(`/sis_api/CourseDegreeDevisionCourse/${id}`, {}, true);
+                if (refresh) {
+                    await this.getDegreeDivisionsByCourseId(courseId);
+                }
+            } catch (error) {
+                console.error("Error deleting course degree division:", error);
                 throw error;
             }
         },

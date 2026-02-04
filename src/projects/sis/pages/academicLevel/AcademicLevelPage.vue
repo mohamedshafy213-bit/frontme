@@ -3,7 +3,7 @@
         <div class="flex gap-2 items-center justify-between">
             <SearchField v-model="search" />
                                         <!-- Academic Year Info -->
-                                         <div
+                        <div
                                 class="flex items-center gap-2 bg-surface-0 dark:bg-surface-900 rounded-lg p-2"
                             >
                                 <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
@@ -28,17 +28,6 @@
                                     </span>
                                 </div>
                             </div>
-            <div class="flex gap-2">
-                <Button
-                    class="p-2! text-sm gap-2"
-                    @click="addMainLevel"
-                >
-                    <GraduationCap class="w-4 h-4" />
-                    <span class="font-semibold">
-                        {{ $t("sis.academicLevel.addMainLevel") }}
-                    </span>
-                </Button>
-            </div>
         </div>
         <LoadingSection class="min-w-80 h-full" v-if="academicLevelStore.loading" />
 
@@ -113,41 +102,15 @@
                             :placeholder="$t('sis.academicLevel.selectIteration')"
                             class="min-w-48"
                         />
-                        
-                        <Button class="p-2! text-sm" @click="toggleMenu">
-                            <EllipsisVertical class="w-5 h-5" />
-                        </Button>
-                        <Popover ref="menu">
-                            <div
-                                v-for="item in menuItems"
-                                :key="item.label"
-                                @click="item.command"
-                                class="cursor-pointer rounded-lg"
-                                :class="
-                                    item.color
-                                        ? `hover:bg-${item.color}-500/10! hover:dark:bg-${item.color}-500/20!`
-                                        : ''
-                                "
-                            >
-                                <div
-                                    v-if="!item.disabled"
-                                    class="flex items-center gap-2 p-1.5 cursor-pointer"
-                                >
-                                    <component
-                                        :is="item.icon"
-                                        class="w-5 h-5"
-                                        :class="
-                                            item.color
-                                                ? `!text-${item.color}-500`
-                                                : ''
-                                        "
-                                    />
-                                    <span class="font-semibold">{{
-                                        item.label
-                                    }}</span>
-                                </div>
-                            </div>
-                        </Popover>
+                        <Button
+                    class="p-2! text-sm gap-2"
+                    @click="addIterationDialogVisible = true"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addIteration") }}
+                    </span>
+                </Button>
                     </div>
                 </div>
 
@@ -491,7 +454,9 @@ const menuItems = computed(() => [
 const toggleMenu = (event) => {
     menu.value.toggle(event);
 };
-
+const addIteration = () => {
+    addIterationDialogVisible.value = true;
+}
 // Filter levels based on search
 const filteredLevels = computed(() => {
     const searchTerm = search.value.toLowerCase().trim();

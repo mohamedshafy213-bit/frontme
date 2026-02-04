@@ -49,23 +49,30 @@ export const useBaseStore = defineStore("base", {
                         to: "/sis/academic-years",
                     },
                     {
+                        nameEn: "Periods",
+                        nameAr: "الفترات",
+                        icon: "Clock",
+                        to: "/sis/periods",
+                    },
+                    {
+                        nameEn: "Academic Levels",
+                        nameAr: "المستويات الأكاديمية",
+                        icon: "Layers",
+                        to: "/sis/academic-levels",
+                    },
+                    {
+                        nameEn: "Academic Levels Configuration",
+                        nameAr: "تسكين المستويات الأكاديمية",
+                        icon: "LayersPlus",
+                        to: "/sis/academic-levels-configuration",
+                    },
+                    {
                         nameEn: "Calendar",
                         nameAr: "التقويم ",
                         icon: "CalendarDays",
                         to: "/sis/calendar",
                     },
-                    {
-                        nameEn: "Academic Levels",
-                        nameAr: "المستويات الأكاديمية",
-                        icon: "Layers2",
-                        to: "/sis/academic-levels",
-                    },
-                    {
-                        nameEn: "Grade Scales",
-                        nameAr: "مقاييس الدرجات",
-                        icon: "Scale",
-                        to: "/sis/grade-scales",
-                    },
+                    
                     {
                         nameEn: "Rooms",
                         nameAr: "القاعات",
@@ -73,47 +80,62 @@ export const useBaseStore = defineStore("base", {
                         to: "/sis/rooms",
                     },
                     {
-                        nameEn: "Enrollment Types",
-                        nameAr: "أنواع التسجيل",
-                        icon: "ClipboardList",
-                        to: "/sis/enrollment-types",
-                    },
-                    {
-                        nameEn: "Sections",
-                        nameAr: "المجموعات",
-                        icon: "Users",
-                        to: "/sis/sections",
-                    },
-                    {
-                        nameEn: "Periods",
-                        nameAr: "الفترات",
-                        icon: "Clock",
-                        to: "/sis/periods",
-                    },
-                    {
-                        nameEn: "Course Categories",
-                        nameAr: "فئات المقررات",
-                        icon: "BookUser",
-                        to: "/sis/course-categories",
-                    },
-                    {
-                        nameEn: "Course Types",
-                        nameAr: "أنواع المقررات",
-                        icon: "BookType",
-                        to: "/sis/course-types",
-                    },
-                    {
-                        nameEn: "Courses",
-                        nameAr: "المقررات",
+                        nameEn: "Courses Management",
+                        nameAr: "ادارة المقررات",
                         icon: "BookOpen",
-                        to: "/sis/courses",
+                        items: [
+                            {
+                                nameEn: "Courses",
+                                nameAr: "المقررات",
+                                icon: "BookOpen",
+                                to: "/sis/courses",
+                            },
+                            {
+                                nameEn: "Current Courses",
+                                nameAr: "المقررات الحالية",
+                                icon: "BookOpen",
+                                to: "/sis/current-courses",
+                            },
+                            {
+                                nameEn: "Course Categories",
+                                nameAr: "فئات المقررات",
+                                icon: "BookUser",
+                                to: "/sis/course-categories",
+                            },
+                            {
+                                nameEn: "Course Types",
+                                nameAr: "أنواع المقررات",
+                                icon: "BookType",
+                                to: "/sis/course-types",
+                            },
+                            {
+                                nameEn: "Degree Divisions",
+                                nameAr: "تقسيم الدرجات",
+                                icon: "CirclePercent",
+                                to: "/sis/degree-divisions",
+                            },
+                            {
+                                nameEn: "Grade Scales",
+                                nameAr: "مقاييس الدرجات",
+                                icon: "Scale",
+                                to: "/sis/grade-scales",
+                            },
+
+                        ],
                     },
-                    {
-                        nameEn: "Current Courses",
-                        nameAr: "المقررات الحالية",
-                        icon: "BookOpen",
-                        to: "/sis/current-courses",
-                    },
+                    // {
+                    //     nameEn: "Enrollment Types",
+                    //     nameAr: "أنواع التسجيل",
+                    //     icon: "ClipboardList",
+                    //     to: "/sis/enrollment-types",
+                    // },
+                    // {
+                    //     nameEn: "Sections",
+                    //     nameAr: "المجموعات",
+                    //     icon: "Users",
+                    //     to: "/sis/sections",
+                    // },
+
                     {
                         nameEn: "Academic Level Results",
                         nameAr: "نتائج المستوى الأكاديمي",

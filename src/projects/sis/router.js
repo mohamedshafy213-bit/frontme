@@ -30,9 +30,14 @@ const routes = [
         component: () => import("./pages/academicYears/academicYearsPage.vue"),
     },
     {
-        path: "academic-levels",
-        name: "Academic Levels",
+        path: "academic-levels-configuration",
+        name: "Academic Levels Configuration",
         component: () => import("./pages/academicLevel/AcademicLevelPage.vue"),
+    },
+    {
+        path: "academic-levels-simple",
+        name: "Academic Levels Simple",
+        component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
         path: "grade-scales",
@@ -70,6 +75,11 @@ const routes = [
         component: () => import("./pages/courseTypes/courseTypesPage.vue"),
     },
     {
+        path: "degree-divisions",
+        name: "Degree Divisions",
+        component: () => import("./pages/degreeDivisions/degreeDivisionsPage.vue"),
+    },
+    {
         path: "courses",
         name: "Courses",
         component: () => import("./pages/courses/coursesPage.vue"),
@@ -98,6 +108,11 @@ const routes = [
         path: "academic-level-results",
         name: "Academic Level Results",
         component: () => import("./pages/academicLevelResults/AcademicLevelResultsPage.vue"),
+    },
+    {
+        path: "academic-levels",
+        name: "Academic Levels",
+        component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
         path: "calendar",

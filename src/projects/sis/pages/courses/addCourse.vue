@@ -28,6 +28,16 @@
                 <label for="description">{{ t("sis.course.description") }}</label>
                 <TextareaValid name="description" />
             </div>
+            <div class="flex flex-col gap-1 w-full mb-2">
+                    <label for="gradeScaleId" class="required">{{ t("sis.course.gradeScale") }}</label>
+                    <SelectValid
+                        name="gradeScaleId"
+                        :options="gradeScaleStore.gradeScales"
+                        optionLabel="title"
+                        optionValue="id"
+                        :placeholder="t('sis.course.selectGradeScale')"
+                    />
+                </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full mb-2">
                     <label for="courseCategoryId" class="required">{{ t("sis.course.courseCategory") }}</label>
@@ -49,6 +59,7 @@
                         :placeholder="t('sis.course.selectCourseType')"
                     />
                 </div>
+
                 <div class="flex flex-col gap-1 w-full mb-2">
                     <label for="creditHours" class="required">{{ t("sis.course.creditHours") }}</label>
                     <InputNumberValid name="creditHours" :min="0" />
@@ -102,11 +113,13 @@ import { useI18n } from "vue-i18n";
 import { useCourseStore } from "../../stores/courseStore";
 import { useCourseCategoryStore } from "../../stores/courseCategoryStore";
 import { useCourseTypeStore } from "../../stores/courseTypeStore";
+import { useGradeScaleStore } from "../../stores/gradeScaleStore";
 import * as yup from "yup";
 
 const courseStore = useCourseStore();
 const courseCategoryStore = useCourseCategoryStore();
 const courseTypeStore = useCourseTypeStore();
+const gradeScaleStore = useGradeScaleStore();
 const { t } = useI18n();
 const visible = defineModel("visible");
 const editData = defineModel("editData");
@@ -118,6 +131,7 @@ const schema = yup.object().shape({
     description: yup.string().nullable().max(500),
     courseCategoryId: yup.number().required(),
     courseTypeId: yup.number().required(),
+    gradeScaleId: yup.number().required(),
     creditHours: yup.number().required().min(0),
     maximumDegree: yup.number().required().min(0),
     isActive: yup.boolean().nullable(),
@@ -134,6 +148,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
         description: "",
         courseCategoryId: null,
         courseTypeId: null,
+        gradeScaleId: null,
         creditHours: 0,
         maximumDegree: 0,
         isActive: true,
@@ -152,6 +167,7 @@ const onSubmit = handleSubmit(
             universityId: 2,
             courseCategoryId: values.courseCategoryId,
             courseTypeId: values.courseTypeId,
+            gradeScaleId: values.gradeScaleId,
             isActive: values.isActive ?? true,
             creditHours: values.creditHours || 0,
             isYearFail: values.isYearFail ?? false,
@@ -177,6 +193,7 @@ watch(visible, (newValue) => {
     if (newValue) {
         courseCategoryStore.getCourseCategories();
         courseTypeStore.getCourseTypes();
+        gradeScaleStore.getGradeScales();
     }
     if (newValue && isEdit.value) {
         setValues({
@@ -185,6 +202,7 @@ watch(visible, (newValue) => {
             description: editData.value.description,
             courseCategoryId: editData.value.courseCategoryId,
             courseTypeId: editData.value.courseTypeId,
+            gradeScaleId: editData.value.gradeScaleId,
             creditHours: editData.value.creditHours || 0,
             maximumDegree: editData.value.maximumDegree || 0,
             isActive: editData.value.isActive ?? true,

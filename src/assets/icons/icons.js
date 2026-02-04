@@ -120,10 +120,17 @@ import {
     FileQuestion,
     Droplet,
     Sword,
-    Map
+    Map,
+    CirclePercent,
+    ListFilterPlus,
+    LayersPlus,
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("ListFilterPlus", ListFilterPlus);
+    app.component("LayersPlus", LayersPlus);
+    app.component("Layers", Layers);
+    app.component("CirclePercent", CirclePercent);
     app.component("Map", Map);
     app.component("Sword", Sword);
     app.component("Camera", Camera);
@@ -222,7 +229,6 @@ export const importIcons = (app) => {
     app.component("Phone", Phone);
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
-    app.component("Layers", Layers);
     app.component("Layers2", Layers2);
     app.component("AlertCircle", AlertCircle);
     app.component("ChevronDown", ChevronDown);
