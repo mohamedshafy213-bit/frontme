@@ -95,6 +95,35 @@
                                     </FormCard>
                                 </template>
                             </div>
+
+                            <!-- Extra Data -->
+                            <div class="col-span-1">
+                                <template v-if="!editingSections.extra">
+                                    <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText"
+                                        :showEdit="canEdit" @edit="startEdit('extra')">
+                                        <InfoItem :label="$t('structure.person.religion')"
+                                            :value="studentData.religionName" />
+                                        <InfoItem :label="$t('structure.person.bloodType')"
+                                            :value="studentData.bloodTypeName" />
+                                        <InfoItem :label="$t('structure.person.nationality')"
+                                            :value="studentData.nationalityName" />
+                                        <InfoItem :label="$t('structure.person.governate')"
+                                            :value="studentData.governorateName" />
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.person.additionalData')" :icon="FileText">
+                                        <ExtraDetailsForm ref="extraDataRef" :person="studentData" />
+                                        <div v-if="!isAddMode"
+                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small"
+                                                @click="cancelEdit('extra')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('extra')">{{
+                                                $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
                         </div>
 
                         <!-- ENROLLMENT TAB -->
@@ -146,6 +175,7 @@ import FormCard from "./components/shared/FormCard.vue";
 import ProfileHeaderForm from "./components/shared/forms/ProfileHeaderForm.vue";
 import PersonalDetailsForm from "./components/shared/forms/PersonalDetailsForm.vue";
 import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue";
+import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 
 
 
@@ -164,6 +194,7 @@ const toast = useToast();
 const User = resolveComponent('User');
 const Phone = resolveComponent('Phone');
 const Mail = resolveComponent('Mail');
+const FileText = resolveComponent('FileText');
 
 
 const Layers = resolveComponent('Layers');
@@ -181,6 +212,7 @@ const editingSections = ref({
     header: false,
     personal: false,
     contact: false,
+    extra: false,
 
 
     enrollment: false
@@ -190,6 +222,7 @@ const editingSections = ref({
 const headerRef = ref(null);
 const personalDataRef = ref(null);
 const contactDataRef = ref(null);
+const extraDataRef = ref(null);
 
 
 const enrollmentDataRef = ref(null);
@@ -239,10 +272,10 @@ const init = async () => {
 
     // Reset Editing State
     if (mode === 'add') {
-        editingSections.value = { header: true, personal: true, contact: true, enrollment: true };
+        editingSections.value = { header: true, personal: true, contact: true, extra: true, enrollment: true };
         activeTab.value = 'overview';
     } else {
-        editingSections.value = { header: false, personal: false, contact: false, enrollment: false };
+        editingSections.value = { header: false, personal: false, contact: false, extra: false, enrollment: false };
         activeTab.value = 'overview';
     }
 
@@ -301,6 +334,7 @@ const getRef = (section) => {
         case 'header': return headerRef.value;
         case 'personal': return personalDataRef.value;
         case 'contact': return contactDataRef.value;
+        case 'extra': return extraDataRef.value;
 
 
         case 'enrollment': return enrollmentDataRef.value;
@@ -336,7 +370,7 @@ const saveSection = async (section) => {
 
 const saveAll = async () => {
     let hasError = false;
-    const refs = ['header', 'personal', 'contact', 'enrollment'];
+    const refs = ['header', 'personal', 'contact', 'extra', 'enrollment'];
     
     for (const section of refs) {
         const refComp = getRef(section);
@@ -376,7 +410,7 @@ const saveAll = async () => {
 
 const saveAndAddNew = async () => {
     let hasError = false;
-    const refs = ['header', 'personal', 'contact', 'enrollment'];
+    const refs = ['header', 'personal', 'contact', 'extra', 'enrollment'];
     
     for (const section of refs) {
         const refComp = getRef(section);

@@ -103,6 +103,8 @@
                                 <template v-if="!editingSections.additional">
                                     <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText"
                                         :showEdit="canEdit" @edit="startEdit('additional')">
+                                        <InfoItem :label="$t('structure.person.nationality')"
+                                            :value="managerData.nationalityName" />
                                         <InfoItem :label="$t('structure.person.religion')"
                                             :value="managerData.religionName" />
                                         <InfoItem :label="$t('structure.person.bloodType')"
@@ -111,11 +113,19 @@
                                             :value="managerData.maritalStatusName" />
                                         <InfoItem :label="$t('structure.person.governate')"
                                             :value="managerData.governorateName" />
+                                        <InfoItem :label="$t('structure.district.district')"
+                                            :value="managerData.districtName" />
+                                        <InfoItem :label="$t('structure.batch.batch')"
+                                            :value="managerData.batchName" />
+                                        <InfoItem :label="$t('hierarchy.unit')"
+                                            :value="managerData.universityName" />
+                                        <InfoItem :label="$t('structure.weapon.weapon')"
+                                            :value="managerData.weaponName" />
                                     </InfoCard>
                                 </template>
                                 <template v-else>
                                     <FormCard :title="$t('structure.person.additionalData')" :icon="FileText">
-                                        <AdditionalDetailsForm ref="additionalDataRef" :person="managerData" />
+                                        <ExtraDetailsForm ref="additionalDataRef" :person="managerData" />
                                         <div v-if="!isAddMode"
                                             class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                             <Button variant="text" size="small"
@@ -164,7 +174,7 @@ import FormCard from "./components/shared/FormCard.vue";
 import ProfileHeaderForm from "./components/shared/forms/ProfileHeaderForm.vue";
 import PersonalDetailsForm from "./components/shared/forms/PersonalDetailsForm.vue";
 import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue";
-import AdditionalDetailsForm from "./components/shared/forms/AdditionalDetailsForm.vue";
+import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 
 import JobHistoryTab from "./components/managers/JobHistoryTab.vue";
 

@@ -42,6 +42,8 @@ export default {
                 person: "Person",
                 personType: "Person Type",
                 militaryRank: "Military Rank",
+                isMilitary: "Is Military",
+                militaryNumber: "Military Number",
                 idAlreadyExists: "National ID is already registered",
                 back: "Back",
                 // Guardian and additional data keys
@@ -368,6 +370,8 @@ export default {
                 person: "شخص",
                 personType: "نوع الشخص",
                 militaryRank: "الرتبة العسكرية",
+                isMilitary: "عسكري",
+                militaryNumber: "الرقم العسكري",
                 idAlreadyExists: "الرقم القومي مسجل من قبل",
                 back: "العودة",
                 // Guardian and additional data keys
