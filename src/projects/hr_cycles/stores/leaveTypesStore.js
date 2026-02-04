@@ -2,7 +2,7 @@
 import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useLeaveTypesStore = defineStore("leaveTypesStore", {
   state: () => ({
@@ -153,7 +153,7 @@ export const useLeaveTypesStore = defineStore("leaveTypesStore", {
     async fetchLeaveStatuses() {
       this.isLoadingAgazaStats = true;
       try {
-        const response = await apiGet(`${BASE_URL}/AGAZA_STAT/GetAGAZA_STAT`);
+          const response = await apiGet(`${BASE_URL}/AGAZA_STAT/GetAGAZA_STAT`);
         this.agazaStats = response.data;
       } catch (error) {
         console.warn("Error getting Agaza Stats:", error);

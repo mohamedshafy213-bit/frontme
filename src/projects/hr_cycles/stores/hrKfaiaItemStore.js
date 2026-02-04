@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useHrKfaiaItemStore = defineStore("hrKfaiaItemStore", {
     state: () => ({

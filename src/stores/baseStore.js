@@ -440,7 +440,7 @@ export const useBaseStore = defineStore("base", {
         async getUser() {
             if (this.user) return;
             const response = await apiGet("/sis_api/Person/GetFullName");
-            this.user = response.data;
+            this.user = response.data.singleObject;
             localStorage.setItem("user", JSON.stringify(this.user));
         },
 

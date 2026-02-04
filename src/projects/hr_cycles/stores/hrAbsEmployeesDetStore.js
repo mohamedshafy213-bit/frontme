@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 import axios from "@/utilities/apiClient";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useHrAbsEmployeesDetStore = defineStore('hrAbsEmployeesDet', {
   state: () => ({
@@ -26,7 +26,7 @@ export const useHrAbsEmployeesDetStore = defineStore('hrAbsEmployeesDet', {
 
       try {
         //const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
-        const response = await apiGet(`https://localhost:7177/hrcycles_api/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
+        const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES_DET/GET_HR_ABS_EMPLOYEES_DET_DATA/${categoryId}`)
         this.hrAbsEmployeesDetData = response.data
       } catch (error) {
         this.error = error.response?.data?.Message || 'حدث خطأ أثناء تحميل البيانات'
