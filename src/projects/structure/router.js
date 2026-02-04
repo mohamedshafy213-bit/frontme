@@ -22,12 +22,20 @@ const routes = [
     {
         path: "managers/add",
         name: "manager-add",
-        component: () => import("./pages/person/AddEditManager/Index.vue"),
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
         path: "managers/edit/:personId",
         name: "manager-edit",
-        component: () => import("./pages/person/AddEditManager/Index.vue"),
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'edit' }
+    },
+    {
+        path: "managers/view/:personId",
+        name: "manager-view",
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'view' }
     },
     {
         path: "students/add",
@@ -50,12 +58,20 @@ const routes = [
     {
         path: "teaching-staff/add",
         name: "teaching-staff-add",
-        component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
         path: "teaching-staff/edit/:personId",
         name: "teaching-staff-edit",
-        component: () => import("./pages/person/AddEditTeachingStaff/Index.vue"),
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'edit' }
+    },
+    {
+        path: "teaching-staff/view/:personId",
+        name: "teaching-staff-view",
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'view' }
     },
     {
         path: "jobs",

@@ -137,7 +137,7 @@ const navigateToAddTeachingStaff = () => {
 };
 
 const viewTeachingStaff = (staff) => {
-    router.push(`person/edit/${staff.id}`);
+    router.push(`/structure/teaching-staff/view/${staff.id}`);
 };
 
 const editTeachingStaff = (staff) => {

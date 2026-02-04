@@ -133,11 +133,12 @@ const onPageChange = (newPage) => {
 };
 
 const navigateToAddManager = () => {
+    // Only set dialog header/type, logic handled inside dialog
     checkNationalIdDialogVisible.value = true;
 };
 
 const viewManager = (manager) => {
-    router.push(`person/edit/${manager.id}`);
+    router.push(`/structure/managers/view/${manager.id}`);
 };
 
 const editManager = (manager) => {
