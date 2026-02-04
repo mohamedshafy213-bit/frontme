@@ -32,7 +32,7 @@ defineProps({
         required: true,
     },
     icon: {
-        type: [String, Object],
+        type: [String, Object, Function],
         default: 'User',
     },
     showEdit: {

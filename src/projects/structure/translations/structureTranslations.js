@@ -11,6 +11,8 @@ export default {
             },
             person: {
                 title: "Person Management",
+                governate: "Governate",
+                nationality: "Nationality",
                 searchPlaceholder: "Search by Name, Code, Phone, or National ID",
                 noPeople: "No People Found",
                 noPeopleDescription: "There are no people matching your criteria.",
@@ -23,6 +25,7 @@ export default {
                 academicData: "Academic Data",
                 guardianData: "Guardian Data",
                 additionalData: "Additional Data",
+                militaryData: "Military Data",
                 code: "Code",
                 name: "Name",
                 firstName: "First Name",
@@ -281,6 +284,10 @@ export default {
             mainData: {
                 title: "Main Data",
             },
+            status: {
+                active: "Active",
+                inactive: "Inactive",
+            },
         },
         hierarchy: {
             title: "Organization Hierarchy",
@@ -308,11 +315,13 @@ export default {
         common: {
             add: "Add",
             edit: "Edit",
+            editing: "Editing",
             delete: "Delete",
             save: "Save",
             cancel: "Cancel",
             error: "Error",
             requiredFields: "Please fill in all required fields",
+            editing: "Editing",
         },
         enums: {
             personType: {
@@ -338,8 +347,14 @@ export default {
                 male: "ذكر",
                 female: "أنثى",
             },
+            status: {
+                active: "Active",
+                inactive: "Inactive",
+            },
             person: {
                 title: "إدارة الأشخاص",
+                governate: "المحافظة",
+                nationality: "الجنسية",
                 searchPlaceholder: "بحث بالاسم، الكود، الهاتف، أو الرقم القومي",
                 noPeople: "لا يوجد الأشخاص",
                 noPeopleDescription: "لا يوجد أشخاص مطابقين لبحثك.",
@@ -351,6 +366,7 @@ export default {
                 academicData: "البيانات الأكاديمية",
                 guardianData: "بيانات ولي الأمر",
                 additionalData: "بيانات إضافية",
+                militaryData: "البيانات العسكرية",
                 nationalId: "الرقم القومي",
                 name: "الاسم",
                 firstName: "الاسم الأول",
@@ -644,11 +660,14 @@ export default {
         common: {
             add: "إضافة",
             edit: "تعديل",
+            editing: "جار التجحرير",
             delete: "حذف",
             save: "حفظ",
             cancel: "إلغاء",
             error: "خطأ",
             requiredFields: "يرجى ملء جميع الحقول المطلوبة",
+            editing: "جار التحرير",
         },
     },
+    
 };

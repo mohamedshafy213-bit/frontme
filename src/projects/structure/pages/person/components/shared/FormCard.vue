@@ -12,7 +12,7 @@
             </div>
             <!-- Optional: Status indicator/badge -->
             <span class="text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 px-2 py-0.5 rounded-md border border-primary-100 dark:border-primary-800">
-                {{ $t('editing') }}
+                {{ $t('common.editing') }}
             </span>
         </div>
         <!-- Content -->
@@ -29,7 +29,7 @@ defineProps({
         required: true,
     },
     icon: {
-        type: [String, Object],
+        type: [String, Object, Function],
         default: 'User',
     },
 });

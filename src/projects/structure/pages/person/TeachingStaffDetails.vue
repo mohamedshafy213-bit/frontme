@@ -25,7 +25,7 @@
                 <div
                     class="sticky top-0 z-20 bg-surface-50/95 dark:bg-surface-950/95 backdrop-blur-sm -mx-4 px-4 py-2 border-b border-surface-200/50 dark:border-surface-800/50 mb-2">
                     <div class="flex gap-2 overflow-x-auto no-scrollbar max-w-[1400px] mx-auto">
-                        <a v-for="tab in currentTabs" :key="tab.id" @click="activeTab = tab.id" :class="[
+                        <a v-for="tab in currentTabs.filter(t => t.visible !== false)" :key="tab.id" @click="activeTab = tab.id" :class="[
                             'flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer transition-all duration-300 font-medium text-sm select-none border',
                             activeTab === tab.id
                                 ? 'bg-primary-500 text-white shadow-md shadow-primary-500/20 border-primary-600 transform scale-100'
@@ -52,10 +52,12 @@
                                             :value="formatDate(staffData.birthdate)" />
                                         <InfoItem :label="$t('sis.students.gender')"
                                             :value="staffData.gender == 1 ? $t('structure.genderOptions.male') : $t('structure.genderOptions.female')" />
-                                        <InfoItem :label="$t('structure.person.militaryRank')"
-                                            :value="locale == 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
+
                                         <InfoItem :label="$t('structure.person.nationalId')" :value="staffData.nationalId"
                                             :isMasked="false" />
+                                        <InfoItem :label="$t('structure.person.bloodType')"
+                                            :value="locale === 'ar' ? staffData.bloodTypeNameAr : staffData.bloodTypeNameEn" />
+
                                     </InfoCard>
                                 </template>
                                 <template v-else>
@@ -104,23 +106,17 @@
                                     <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText"
                                         :showEdit="canEdit" @edit="startEdit('additional')">
                                         <InfoItem :label="$t('structure.person.nationality')"
-                                            :value="staffData.nationalityName" />
+                                            :value="locale === 'ar' ? staffData.nationalityNameAr : staffData.nationalityNameEn" />
                                         <InfoItem :label="$t('structure.person.religion')"
-                                            :value="staffData.religionName" />
-                                        <InfoItem :label="$t('structure.person.bloodType')"
-                                            :value="staffData.bloodTypeName" />
-                                        <InfoItem :label="$t('structure.person.maritalStatus')"
-                                            :value="staffData.maritalStatusName" />
+                                            :value="locale === 'ar' ? staffData.religionNameAr : staffData.religionNameEn" />
+
                                         <InfoItem :label="$t('structure.person.governate')"
-                                            :value="staffData.governorateName" />
+                                            :value="locale === 'ar' ? staffData.governateNameAr : staffData.governateNameEn" />
                                         <InfoItem :label="$t('structure.district.district')"
-                                            :value="staffData.districtName" />
+                                            :value="locale === 'ar' ? staffData.districtNameAr : staffData.districtNameEn" />
                                         <InfoItem :label="$t('structure.batch.batch')"
-                                            :value="staffData.batchName" />
-                                        <InfoItem :label="$t('hierarchy.unit')"
-                                            :value="staffData.universityName" />
-                                        <InfoItem :label="$t('structure.weapon.weapon')"
-                                            :value="staffData.weaponName" />
+                                            :value="locale === 'ar' ? staffData.batchNameAr : staffData.batchNameEn" />
+
                                     </InfoCard>
                                 </template>
                                 <template v-else>
@@ -132,6 +128,34 @@
                                                 @click="cancelEdit('additional')">{{ $t('cancel') }}</Button>
                                             <Button size="small"
                                                 @click="saveSection('additional')">{{ $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- MILITARY TAB -->
+                        <div v-else-if="activeTab === 'military' && staffData.isMilitary" key="military" class="grid grid-cols-1">
+                             <div class="col-span-1">
+                                <template v-if="!editingSections.military">
+                                    <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText"
+                                        :showEdit="canEdit" @edit="startEdit('military')">
+                                        <InfoItem :label="$t('structure.person.militaryNumber')"
+                                            :value="staffData.militaryNumber" />
+                                        <InfoItem :label="$t('structure.person.militaryRank')"
+                                            :value="locale === 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
+                                        <InfoItem :label="$t('structure.weapon.weapon')"
+                                            :value="locale === 'ar' ? staffData.weaponNameAr : staffData.weaponNameEn" />
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.person.militaryData')" :icon="FileText">
+                                        <MilitaryDetailsForm ref="militaryDataRef" :modelValue="staffData" @update:modelValue="val => Object.assign(staffData, val)" />
+                                        <div v-if="!isAddMode"
+                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small"
+                                                @click="cancelEdit('military')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('military')">{{ $t('save') }}</Button>
                                         </div>
                                     </FormCard>
                                 </template>
@@ -171,6 +195,7 @@ import ProfileHeaderForm from "./components/shared/forms/ProfileHeaderForm.vue";
 import PersonalDetailsForm from "./components/shared/forms/PersonalDetailsForm.vue";
 import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue";
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
+import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
 
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
@@ -202,7 +227,9 @@ const editingSections = ref({
     header: false,
     personal: false,
     contact: false,
+    contact: false,
     additional: false,
+    military: false,
 });
 
 // Form Refs
@@ -210,11 +237,13 @@ const headerRef = ref(null);
 const personalDataRef = ref(null);
 const contactDataRef = ref(null);
 const additionalDataRef = ref(null);
+const militaryDataRef = ref(null);
 
 // Tab Definitions
 const viewTabs = computed(() => {
     const tabs = [
         { id: 'overview', label: t('structure.student.mainData'), icon: User },
+        { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: staffData.value.isMilitary },
     ];
     return tabs;
 });
@@ -228,10 +257,10 @@ const init = async () => {
 
     // Reset Editing State
     if (mode === 'add') {
-        editingSections.value = { header: true, personal: true, contact: true, additional: true };
+        editingSections.value = { header: true, personal: true, contact: true, additional: true, military: true };
         activeTab.value = 'overview';
     } else {
-        editingSections.value = { header: false, personal: false, contact: false, additional: false };
+        editingSections.value = { header: false, personal: false, contact: false, additional: false, military: false };
         activeTab.value = 'overview';
     }
 
@@ -291,6 +320,7 @@ const getRef = (section) => {
         case 'personal': return personalDataRef.value;
         case 'contact': return contactDataRef.value;
         case 'additional': return additionalDataRef.value;
+        case 'military': return militaryDataRef.value;
     }
     return null;
 }
@@ -307,7 +337,8 @@ const saveSection = async (section) => {
         ...staffData.value,
         ...sectionData,
         id: staffData.value.id,
-        personType: PersonType.TeachingStaff
+        personType: PersonType.TeachingStaff,
+        universityId: 2
     };
 
     try {
@@ -325,6 +356,7 @@ const saveSection = async (section) => {
 const saveAll = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
+    if (staffData.value.isMilitary) refs.push('military');
 
     for (const section of refs) {
         const refComp = getRef(section);
@@ -338,7 +370,7 @@ const saveAll = async () => {
         return;
     }
 
-    let fullData = { ...staffData.value };
+    let fullData = { ...staffData.value, universityId: 2 };
     for (const section of refs) {
         const refComp = getRef(section);
         if (refComp) {
@@ -366,6 +398,7 @@ const saveAll = async () => {
 const saveAndAddNew = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
+    if (staffData.value.isMilitary) refs.push('military');
 
     for (const section of refs) {
         const refComp = getRef(section);
@@ -376,7 +409,7 @@ const saveAndAddNew = async () => {
 
     if (hasError) return;
 
-    let fullData = { ...staffData.value };
+    let fullData = { ...staffData.value, universityId: 2 };
     for (const section of refs) {
         const refComp = getRef(section);
         if (refComp) {

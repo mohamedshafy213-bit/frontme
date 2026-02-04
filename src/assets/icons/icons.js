@@ -120,10 +120,12 @@ import {
     FileQuestion,
     Droplet,
     Sword,
-    Map
+    Map,
+    Briefcase
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("Briefcase", Briefcase);
     app.component("Map", Map);
     app.component("Sword", Sword);
     app.component("Camera", Camera);

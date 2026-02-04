@@ -13,7 +13,7 @@ export const useMilitaryRankStore = defineStore("militaryRank", {
         async fetchMilitaryRanks() {
             this.loading = true;
             try {
-                const response = await apiGet("sis_api/LookupMilitaryRank");
+                const response = await apiGet("/sis_api/LookupMilitaryRank");
                 if (response) {
                     this.militaryRanks = response.data.objects || [];
                 }

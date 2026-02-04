@@ -34,26 +34,32 @@
                 :placeholder="$t('sis.students.gender')" :invalid="!!errors.genderId"
                 :disabled="isGenderDerived || isEdit" />
             <small class="text-red-500 text-xs">{{ errors.genderId }}</small>
+
         </div>
-        <!-- Military Rank -->
+        
+        <!-- Blood Type -->
         <div class="flex flex-col gap-1.5">
-            <label
-                class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400 required">
-                {{ $t("structure.person.militaryRank") }}
+            <label class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400">
+                {{ $t("structure.bloodType.bloodType") }}
             </label>
-            <Select v-model="militaryRankId" :options="militaryRankStore.getMilitaryRanks"
+            <Select v-model="bloodTypeId" :options="bloodTypeStore.bloodTypes"
                 :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'" optionValue="id"
-                :placeholder="$t('structure.person.militaryRank')" :invalid="!!errors.militaryRankId" />
-            <small class="text-red-500 text-xs">{{ errors.militaryRankId }}</small>
+                :placeholder="$t('structure.bloodType.bloodType')" :filter="true" :loading="bloodTypeStore.loading"
+                class="w-full" />
         </div>
+
+
+
     </div>
 </template>
 
 <script setup>
 import * as Yup from "yup";
+
 import { useForm, useField } from "vee-validate";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
-import { useMilitaryRankStore } from "@/projects/structure/stores/militaryRankStore";
+import { useBloodTypeStore } from "@/projects/structure/stores/useBloodTypeStore";
+
 import { extractBirthDateFromNationalId, extractGenderFromNationalId } from "@/utilities/functions";
 
 const props = defineProps({
@@ -68,10 +74,10 @@ const props = defineProps({
 });
 
 const personStore = usePersonStore();
-const militaryRankStore = useMilitaryRankStore();
+const bloodTypeStore = useBloodTypeStore();
 
 onMounted(() => {
-    militaryRankStore.fetchMilitaryRanks();
+    if (bloodTypeStore.bloodTypes.length === 0) bloodTypeStore.getBloodTypes();
 });
 
 const schema = Yup.object({
@@ -80,7 +86,7 @@ const schema = Yup.object({
         .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
     birthDate: Yup.date().required("تاريخ الميلاد مطلوب").nullable(),
     genderId: Yup.number().required("النوع مطلوب"),
-    militaryRankId: Yup.number().required("الرتبة العسكرية مطلوبة"),
+    bloodTypeId: Yup.number().nullable(),
 });
 
 const { resetForm, errors, setValues, validate: formValidate } = useForm({
@@ -90,7 +96,8 @@ const { resetForm, errors, setValues, validate: formValidate } = useForm({
 const { value: nationalId } = useField("nationalId");
 const { value: birthDate } = useField("birthDate");
 const { value: genderId } = useField("genderId");
-const { value: militaryRankId } = useField("militaryRankId");
+const { value: bloodTypeId } = useField("bloodTypeId");
+
 
 // National ID Logic
 const isCheckingId = ref(false);
@@ -140,7 +147,8 @@ watch(() => props.person, (newPerson) => {
         setValues({
             nationalId: newPerson.nationalId,
             genderId: newPerson.gender || newPerson.genderId,
-            militaryRankId: newPerson.militaryRankId,
+            bloodTypeId: newPerson.bloodTypeId,
+
         });
         const bDate = newPerson.birthdate || newPerson.birthDate;
         birthDate.value = bDate ? new Date(bDate) : null;
@@ -162,7 +170,8 @@ const getData = () => {
         })() : null,
         genderId: genderId.value,
         genderName: personStore.genders.find(g => g.id === genderId.value)?.name,
-        militaryRankId: militaryRankId.value,
+        bloodTypeId: bloodTypeId.value,
+
     };
 };
 
@@ -170,7 +179,9 @@ const reset = () => {
     resetForm();
     birthDate.value = null;
     isBirthDateDerived.value = false;
+
     isGenderDerived.value = false;
+    bloodTypeId.value = null;
 };
 
 defineExpose({
