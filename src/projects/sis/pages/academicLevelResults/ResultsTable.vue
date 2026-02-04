@@ -16,31 +16,31 @@
             <!-- Header Section - Fixed at top -->
             <div class="border border-surface-200 dark:border-surface-700 rounded-2xl overflow-hidden shadow-xl bg-white dark:bg-surface-900 flex flex-col flex-1 min-h-0">
                 <!-- Single Combined Header Row -->
-                <div class="flex border-b border-surface-200 dark:border-surface-700 bg-gradient-to-l from-primary-500 to-primary-600 dark:from-primary-600 dark:to-primary-700">
+                <div class="flex border-b border-surface-200 dark:border-surface-700 bg-gradient-to-l from-primary-500 to-primary-600 dark:from-primary-600 dark:to-primary-700 h-16">
                     <!-- Left: Logo -->
-                    <div class="w-24 p-3 border-s-0 border-e border-white/20 flex items-center justify-center">
-                        <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
-                            <GraduationCap class="w-8 h-8 text-white" />
+                    <div class="w-20 border-s-0 border-e border-white/20 flex items-center justify-center">
+                        <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
+                            <GraduationCap class="w-6 h-6 text-white" />
                         </div>
                     </div>
                     
-                    <!-- Center: Title + Level + Year -->
-                    <div class="flex-1 flex flex-col items-center justify-center p-3 text-center">
-                        <h1 class="text-xl font-bold text-white tracking-wide">
+                    <!-- Center: Title + Level + Year (Single Row) -->
+                    <div class="flex-1 flex items-center justify-center gap-3 px-2 text-center text-white">
+                        <h1 class="text-lg font-bold tracking-wide whitespace-nowrap">
                             {{ tableData.meta?.title }}
                         </h1>
-                        <div class="flex gap-3 text-sm text-white/90 mt-2 font-medium flex-wrap justify-center">
-                            <span class="px-3 py-1 bg-white/20 rounded-full">{{ tableData.meta?.level }}</span>
-                            <span class="px-3 py-1 bg-white/20 rounded-full">{{ tableData.meta?.round }}</span>
-                            <span class="px-3 py-1 bg-white/20 rounded-full">{{ $t("sis.academicLevelResults.table.academicYearLabel") }} {{ tableData.meta?.academicYear }}</span>
-                        </div>
+                        <span class="text-white/40 text-lg font-light pb-1">|</span>
+                        <span class="text-lg font-bold whitespace-nowrap">{{ tableData.meta?.level }}</span>
+                        <span class="text-white/40 text-lg font-light pb-1">|</span>
+                        <span class="text-sm font-medium bg-white/20 px-2 py-0.5 rounded text-white/90">{{ tableData.meta?.round }}</span>
+                        <span class="text-sm font-medium text-white/90 whitespace-nowrap">{{ $t("sis.academicLevelResults.table.academicYearLabel") }} {{ tableData.meta?.academicYear }}</span>
                     </div>
                     
                     <!-- Right: College Info -->
-                    <div class="w-52 p-3 border-s border-e-0 border-white/20 text-center flex flex-col justify-center">
-                        <div class="font-bold text-white text-lg">{{ tableData.meta?.collegeName }}</div>
-                        <div v-if="tableData.meta?.department" class="text-xs text-white/80 mt-1">{{ tableData.meta.department }}</div>
-                        <div v-if="tableData.meta?.specialRanking" class="text-xs text-white/90 mt-1 font-semibold">{{ tableData.meta.specialRanking }}</div>
+                    <div class="w-48 px-3 border-s border-e-0 border-white/20 text-center flex flex-col justify-center text-white">
+                        <div class="font-bold text-base leading-tight">{{ tableData.meta?.collegeName }}</div>
+                        <div v-if="tableData.meta?.department" class="text-[10px] opacity-80 mt-0.5">{{ tableData.meta.department }}</div>
+                        <div v-if="tableData.meta?.specialRanking" class="text-[10px] font-semibold text-yellow-300 mt-0.5">{{ tableData.meta.specialRanking }}</div>
                     </div>
                 </div>
 
@@ -64,7 +64,7 @@
                                     {{ $t("sis.academicLevelResults.table.rank") }}
                                 </th>
                                 <th 
-                                    class="border border-slate-200 dark:border-surface-600 p-3 w-[200px] text-center font-bold text-slate-700 dark:text-surface-200 bg-slate-100 dark:bg-surface-800 text-base"
+                                    class="border border-slate-200 dark:border-surface-600 p-3 min-w-[180px] text-center font-bold text-slate-700 dark:text-surface-200 bg-slate-100 dark:bg-surface-800 text-base"
                                     rowspan="2"
                                 >
                                     {{ $t("sis.academicLevelResults.table.studentName") }}
@@ -157,7 +157,7 @@
                                 <td class="border border-slate-200 dark:border-surface-600 p-3 text-center text-base text-slate-600 dark:text-surface-300">
                                     {{ student.rank }}
                                 </td>
-                                <td class="border border-slate-200 dark:border-surface-600 p-3 text-right font-semibold text-base text-slate-800 dark:text-white w-[200px] whitespace-normal leading-relaxed">
+                                <td class="border border-slate-200 dark:border-surface-600 p-3 text-right font-semibold text-base text-slate-800 dark:text-white min-w-[180px] whitespace-normal leading-relaxed">
                                     {{ student.nameAr }}
                                 </td>
                                 
