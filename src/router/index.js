@@ -38,6 +38,14 @@ const router = createRouter({
                     children: hrCyclesRoutes,
                 },
                 {
+                    path: "/role-select",
+                    name: "Role Select",
+                    component: () =>
+                        import(
+                            "@/projects/security/pages/roleSelectPage.vue"
+                        ),
+                },
+                {
                     path: "/landing",
                     name: "Landing",
                     component: () =>

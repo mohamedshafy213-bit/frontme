@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import axios from "@/axios";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useLeaveRequestsStore = defineStore("leaveRequestsStore", {
     // State: The data of your application
@@ -136,7 +136,7 @@ export const useLeaveRequestsStore = defineStore("leaveRequestsStore", {
 
         async fetchEmployeesOnVacation() {
             try {
-                const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES/GetEmployeesOnVacation`);
+                    const response = await apiGet(`${BASE_URL}/HR_ABS_EMPLOYEES/GetEmployeesOnVacation`);
                 return response;
             } catch (error) {
                 console.error("Error fetching employees on vacation:", error);
@@ -297,7 +297,7 @@ async printAgazaWogobyaReport(requestId, empId) {
             return;
         }
         
-        const printUrl = `${BASE_URL}/HR_ABS_EMPLOYEES/PRINT_AgazaWogobya_REPORT/${requestId}/${empId}`;
+                const printUrl = `${BASE_URL}/HR_ABS_EMPLOYEES/PRINT_AgazaWogobya_REPORT/${requestId}/${empId}`;
 
         const response = await axios.get(printUrl, {
             responseType: "blob",

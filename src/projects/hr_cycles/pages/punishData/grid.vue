@@ -153,7 +153,7 @@
             :globalFilterFields="[
               'empName',
               'crimeName',
-              'actionTxt',
+              'PUNISHER_NAME',
               'status',
               'actionDate',
               'sectionName',
@@ -227,6 +227,20 @@
                   <span class="text-slate-700">
                     {{ formatDate(slotProps.data.actionDate) }}
                   </span>
+                </div>
+              </template>
+            </Column>
+
+            <Column field="PUNISHER_NAME" :header="'المعاقب'" :sortable="true" class="w-2/12 text-center" >
+              <template #body="slotProps">
+                <div class="flex justify-center">
+                  <span
+                    v-if="slotProps.data.PUNISHER_NAME"
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800"
+                  >
+                    {{ slotProps.data.PUNISHER_NAME }}
+                  </span>
+                  <span v-else class="text-slate-400">-</span>
                 </div>
               </template>
             </Column>

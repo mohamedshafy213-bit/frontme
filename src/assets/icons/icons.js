@@ -124,6 +124,8 @@ import {
     CirclePercent,
     ListFilterPlus,
     LayersPlus,
+    Briefcase,
+    Award
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -131,6 +133,8 @@ export const importIcons = (app) => {
     app.component("LayersPlus", LayersPlus);
     app.component("Layers", Layers);
     app.component("CirclePercent", CirclePercent);
+    app.component("Briefcase", Briefcase);
+    app.component("Award", Award);
     app.component("Map", Map);
     app.component("Sword", Sword);
     app.component("Camera", Camera);

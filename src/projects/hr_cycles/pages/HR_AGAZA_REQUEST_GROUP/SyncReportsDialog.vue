@@ -128,7 +128,7 @@ const endDateFormatted = formatDate(endDate.value);
     
     // Call the API
     const response = await apiPost(
-      `${hrAgazaGroupStore.BASE_URL}/HR_ABS_EMPLOYEES/AUTO_ADD_EMP_REP`,
+      `${hrAgazaGroupStore.BASE_URL}/${hrAgazaGroupStore.BASE_URL}/HR_ABS_EMPLOYEES/AUTO_ADD_EMP_REP`,
       {
         startDate: startDateFormatted,
         endDate: endDateFormatted

@@ -114,7 +114,7 @@
 <script setup>
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-// import { useAuthStore } from "../../stores/authStore";
+// import { useAuthStore } from "@/projects/security/stores/authStore.js";
 
 const router = useRouter();
 // const authStore = useAuthStore();
@@ -137,7 +137,8 @@ const navigateToModule = (path) => {
 };
 
 const logout = async () => {
-    await authStore.logout();
+    // await authStore.logout();
+    router.push("/login");
 };
 </script>
 

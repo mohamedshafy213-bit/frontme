@@ -130,6 +130,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { useBaseStore } from "@/stores/baseStore";
 import { useToast } from "primevue/usetoast";
+import { apiGet } from "@/utilities/fetchApi";
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -156,6 +157,30 @@ const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
         await authStore.login(values);
+        
+        // Get universities and roles for the logged-in user
+        try {
+            const response = await apiGet("/sis_api/Person/GetUniversitiesGrouped", {}, false);
+            const universities = response.data.objects || [];
+            
+            // If only one university with one person type, auto-select and route to landing
+            if (universities.length === 1 && universities[0].personTypes?.length === 1) {
+                const university = universities[0];
+                const personType = university.personTypes[0];
+                
+                localStorage.setItem("UniversityId", university.universityId.toString());
+                localStorage.setItem("RoleId", personType.personTypeId.toString());
+                
+                router.push("/landing");
+            } else {
+                // Multiple options, route to role selection page
+                router.push("/role-select");
+            }
+        } catch (apiError) {
+            console.error("Error fetching universities:", apiError);
+            // If API fails, still route to role select page
+            router.push("/role-select");
+        }
     } catch (error) {
         console.error('Login error:', error);
         // Handle Keycloak specific errors

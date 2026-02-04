@@ -233,6 +233,18 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Map",
                                 to: "/structure/governates",
                             },
+                            {
+                                nameEn: "Colleges",
+                                nameAr: "الكليات",
+                                icon: "GraduationCap",
+                                to: "/structure/lookup-colleges",
+                            },
+                            {
+                                nameEn: "Qualifications",
+                                nameAr: "المؤهلات",
+                                icon: "Award",
+                                to: "/structure/lookup-qualifications",
+                            },
                         ],
                     },
                 ],
@@ -450,7 +462,7 @@ export const useBaseStore = defineStore("base", {
         async getUser() {
             if (this.user) return;
             const response = await apiGet("/sis_api/Person/GetFullName");
-            this.user = response.data;
+            this.user = response.data.singleObject;
             localStorage.setItem("user", JSON.stringify(this.user));
         },
 

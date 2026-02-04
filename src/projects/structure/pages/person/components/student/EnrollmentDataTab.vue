@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl p-6">
+    <div class="flex flex-col gap-4">
         <!-- Empty State -->
         <div v-if="enrollments.length === 0 && !studentEnrollmentStore.loading"
             class="flex flex-col items-center justify-center py-12 text-center">
@@ -12,7 +12,7 @@
             <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-6">
                 {{ $t("structure.student.noEnrollmentsDescription") }}
             </p>
-            <Button @click="openAddDialog" class="gap-2" :disabled="!props.student?.id">
+            <Button v-if="!readOnly" @click="openAddDialog" class="gap-2" :disabled="!props.student?.id">
                 <Plus class="w-4 h-4" />
                 {{ $t("structure.student.addEnrollment") }}
             </Button>
@@ -20,10 +20,7 @@
 
         <!-- Enrollments Table -->
         <div v-else>
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-surface-900 dark:text-surface-100">
-                    {{ $t("structure.student.enrollments") }}
-                </h3>
+            <div v-if="!readOnly" class="flex justify-end mb-4">
                 <Button @click="openAddDialog" class="gap-2" :disabled="!props.student?.id">
                     <Plus class="w-4 h-4" />
                     {{ $t("structure.student.addEnrollment") }}
@@ -59,7 +56,7 @@
                         </span>
                     </template>
                 </Column>
-                <Column :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
+                <Column v-if="!readOnly" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
                     <template #body="{ data }">
                         <EditButton @click="openEditDialog(data)" />
                         <DeleteButtonPrompt :itemType="$t('structure.student.enrollment')"
@@ -140,6 +137,10 @@ const props = defineProps({
     student: {
         type: Object,
         default: () => ({}),
+    },
+    readOnly: {
+        type: Boolean,
+        default: false,
     },
 });
 

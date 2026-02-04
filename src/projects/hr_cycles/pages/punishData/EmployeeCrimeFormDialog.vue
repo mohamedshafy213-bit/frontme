@@ -155,16 +155,36 @@
                 </div>
                 
                 <div class="field flex flex-col">
-                <label for="actionTxt" class="required mb-3">الإجراء المتخذ</label>
-                <Textarea
-                    id="actionTxt"
-                    v-model="formData.actionTxt"
-                    :invalid="!!(errors.actionTxt && touchedFields.actionTxt)"
-                    rows="3"
-                    @input="onFieldChange('actionTxt')"
-                    @blur="onFieldBlur('actionTxt')"
-                />
-                <small v-if="errors.actionTxt && touchedFields.actionTxt" class="text-red-600">{{ errors.actionTxt }}</small>
+                <label for="PUNISHER_ID" class="required mb-3">المعاقب</label>
+                <Select
+                    id="PUNISHER_ID"
+                    v-model="formData.PUNISHER_ID"
+                    :options="filteredPunishers"
+                    optionLabel="fullName"
+                    optionValue="id"
+                    placeholder="اختر المعاقب"
+                    :invalid="!!(errors.PUNISHER_ID && touchedFields.PUNISHER_ID)"
+                    :loading="loadingPunishers"
+                    showClear
+                    filter
+                    @filter="onPunisherFilter"
+                    @show="onPunisherDropdownShow"
+                    @change="onFieldChange('PUNISHER_ID')"
+                    @blur="onFieldBlur('PUNISHER_ID')"
+                >
+                    <template #value="slotProps">
+                        <span v-if="slotProps.value">
+                            {{ filteredPunishers.find(p => p.id === slotProps.value)?.fullName || slotProps.value }}
+                        </span>
+                        <span v-else>
+                            {{ slotProps.placeholder }}
+                        </span>
+                    </template>
+                    <template #option="slotProps">
+                        <span>{{ slotProps.option.fullName }}</span>
+                    </template>
+                </Select>
+                <small v-if="errors.PUNISHER_ID && touchedFields.PUNISHER_ID" class="text-red-600">{{ errors.PUNISHER_ID }}</small>
                 </div>
                 
                 <!-- Only show checkboxes in edit mode -->
@@ -254,6 +274,7 @@
 import { ref, computed, watch, onMounted, reactive } from "vue";
 import * as yup from "yup";
 import { usePunishmentStore } from "../../stores/punishmentStore";
+import { apiPost } from "@/utilities/fetchApi";
 
 // Props
 const props = defineProps({
@@ -305,7 +326,7 @@ const formData = reactive({
     crimeCodeId: null,
     crimeTxt: "",
     decisionNumber: "",
-    actionTxt: "",
+    PUNISHER_ID: null,
     actionDate: null,
     sectionId: null,
     isCanceled: false,
@@ -324,9 +345,12 @@ const touchedFields = ref({});
 const filteredEmployees = ref([]);
 const filteredCrimeCodes = ref([]);
 const filteredSections = ref([]);
+const filteredPunishers = ref([]);
 const employeeSearchTerm = ref('');
 const crimeCodeSearchTerm = ref('');
 const sectionSearchTerm = ref('');
+const punisherSearchTerm = ref('');
+const loadingPunishers = ref(false);
 
 // Computed for getting data from store
 const employees = computed(() => punishmentStore.getEmployeesData);
@@ -342,7 +366,7 @@ const getValidationSchema = () => {
         crimeCodeId: yup.number().nullable().required("نوع المخالفة مطلوب").positive("يجب اختيار نوع مخالفة صحيح"),
         crimeTxt: yup.string().required("تفاصيل المخالفة مطلوبة"),
         decisionNumber: yup.string().nullable().optional("رقم القرار مطلوب"),
-        actionTxt: yup.string().required("الإجراء المتخذ مطلوب"),
+        PUNISHER_ID: yup.number().nullable().required("المعاقب مطلوب").positive("يجب اختيار معاقب صحيح"),
         actionDate: yup.date().nullable().required("تاريخ الإجراء مطلوب"),
         sectionId:  yup.number().nullable().required("نوع المخالفة مطلوب"),
         isCanceled: yup.boolean().default(false),
@@ -471,6 +495,42 @@ const fetchSections = async (searchTerm = '', forceRefresh = false) => {
     }
 };
 
+// Fetch punishers from API
+const fetchPunishers = async (searchTerm = '') => {
+    try {
+        loadingPunishers.value = true;
+        const response = await apiPost("/sis_api/Person/FindByUniversityAndPersonType", {
+            universityId: 2,
+            personType: 3
+        }, false);
+        
+        const persons = response.data.objects || [];
+        
+        // Map persons to include fullName
+        const punishersList = persons.map(person => ({
+            id: person.id,
+            fullName: `${person.firstName || ''} ${person.middleName || ''} ${person.lastName || ''}`.trim(),
+            firstName: person.firstName,
+            middleName: person.middleName,
+            lastName: person.lastName
+        }));
+        
+        if (searchTerm) {
+            const query = searchTerm.toLowerCase();
+            filteredPunishers.value = punishersList.filter(p => 
+                p.fullName.toLowerCase().includes(query)
+            );
+        } else {
+            filteredPunishers.value = punishersList;
+        }
+    } catch (err) {
+        console.error("Error loading punishers:", err);
+        filteredPunishers.value = [];
+    } finally {
+        loadingPunishers.value = false;
+    }
+};
+
 // Debounced search functions
 let employeeSearchTimeout;
 let crimeCodeSearchTimeout;
@@ -565,6 +625,28 @@ const onSectionDropdownShow = () => {
     }
 };
 
+// Punisher filter handlers
+const onPunisherFilter = (event) => {
+    const query = event.value.toLowerCase();
+    punisherSearchTerm.value = query;
+    
+    if (query.length >= 2) {
+        fetchPunishers(query);
+    } else if (query.length === 0) {
+        fetchPunishers();
+    } else {
+        filteredPunishers.value = filteredPunishers.value.filter(p => 
+            p.fullName?.toLowerCase().includes(query)
+        );
+    }
+};
+
+const onPunisherDropdownShow = () => {
+    if (filteredPunishers.value.length === 0) {
+        fetchPunishers();
+    }
+};
+
 // Helper function to parse date from API without timezone issues
 const parseDateFromAPI = (dateString) => {
     if (!dateString) return null;
@@ -615,7 +697,7 @@ const resetForm = () => {
         crimeCodeId: null,
         crimeTxt: "",
         decisionNumber: "",
-        actionTxt: "",
+        PUNISHER_ID: null,
         actionDate: null,
         sectionId: null,
         isCanceled: false,
@@ -640,7 +722,7 @@ const setFormValues = async (data) => {
             crimeCodeId: data.crimeCodeId || null,
             crimeTxt: data.crimeTxt || "",
             decisionNumber: data.decisionNumber || "",
-            actionTxt: data.actionTxt || "",
+            PUNISHER_ID: data.PUNISHER_ID || null,
             actionDate: parseDateFromAPI(data.actionDate),
             sectionId: data.sectionId ? Number(data.sectionId) : null,
             isCanceled: Boolean(data.isCanceled),
@@ -713,6 +795,9 @@ onMounted(async () => {
         loadPromises.push(fetchSections());
     }
     
+    // Load punishers on mount
+    loadPromises.push(fetchPunishers());
+    
     Promise.all(loadPromises).catch(err => {
         console.error("Error pre-loading dropdown data:", err);
     });
@@ -731,7 +816,7 @@ const createData = async (validatedData) => {
             crimeCodeId: validatedData.crimeCodeId,
             crimeTxt: validatedData.crimeTxt,
             decisionNumber: validatedData.decisionNumber,
-            actionTxt: validatedData.actionTxt,
+            PUNISHER_ID: validatedData.PUNISHER_ID,
             actionDate: formatDateForAPI(validatedData.actionDate),
             sectionId: validatedData.sectionId || null,
             isCanceled: false,
@@ -757,7 +842,7 @@ const updateData = async (validatedData) => {
             crimeCodeId: validatedData.crimeCodeId,
             crimeTxt: validatedData.crimeTxt,
             decisionNumber: validatedData.decisionNumber,
-            actionTxt: validatedData.actionTxt,
+            PUNISHER_ID: validatedData.PUNISHER_ID,
             actionDate: formatDateForAPI(validatedData.actionDate),
             sectionId: validatedData.sectionId || null,
             isCanceled: validatedData.isCanceled,

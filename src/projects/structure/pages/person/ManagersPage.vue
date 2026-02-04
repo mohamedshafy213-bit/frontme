@@ -104,7 +104,7 @@ const router = useRouter();
 const personStore = usePersonStore();
 
 const search = ref("");
-const viewType = ref("grid");
+const viewType = ref("card");
 const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
@@ -133,11 +133,12 @@ const onPageChange = (newPage) => {
 };
 
 const navigateToAddManager = () => {
+    // Only set dialog header/type, logic handled inside dialog
     checkNationalIdDialogVisible.value = true;
 };
 
 const viewManager = (manager) => {
-    router.push(`person/edit/${manager.id}`);
+    router.push(`/structure/managers/view/${manager.id}`);
 };
 
 const editManager = (manager) => {

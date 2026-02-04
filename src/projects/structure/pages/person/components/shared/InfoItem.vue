@@ -53,7 +53,7 @@ const props = defineProps({
         default: null,
     },
     valueIcon: {
-        type: [String, Object],
+        type: [String, Object, Function],
         default: null,
     },
     isBold: {
