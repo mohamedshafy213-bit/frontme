@@ -8,18 +8,30 @@
         <div v-if="personStore.teachingStaffLoading"
             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             <div v-for="i in 10" :key="i"
-                class="flex flex-col items-center p-5 bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm animate-pulse h-full">
+                class="flex flex-col items-center p-6 bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface-200 dark:border-surface-700 shadow-sm h-full">
                 <!-- Avatar Skeleton -->
-                <div class="w-24 h-24 rounded-full bg-surface-200 dark:bg-surface-700 mb-4"></div>
+                <div class="w-24 h-24 rounded-full bg-surface-100 dark:bg-surface-800 animate-pulse mb-5 p-1 ring-1 ring-surface-200 dark:ring-surface-700"></div>
+                
                 <!-- Name Skeleton -->
-                <div class="h-5 w-3/4 bg-surface-200 dark:bg-surface-700 rounded mb-2"></div>
+                <div class="h-4 w-3/4 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full mb-3"></div>
+                
                 <!-- Code Skeleton -->
-                <div class="h-4 w-1/2 bg-surface-200 dark:bg-surface-700 rounded mb-3"></div>
-                <!-- Badge Skeleton -->
-                <div class="h-6 w-1/3 bg-surface-200 dark:bg-surface-700 rounded mb-4"></div>
-                <!-- Phone Skeleton -->
-                <div class="mt-auto w-full pt-3 border-t border-surface-100 dark:border-surface-700">
-                    <div class="h-4 w-2/3 bg-surface-200 dark:bg-surface-700 rounded mx-auto"></div>
+                <div class="h-3 w-1/3 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full mb-6"></div>
+                
+                <!-- Details Skeleton (left aligned) -->
+                <div class="w-full space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded bg-surface-100 dark:bg-surface-800 animate-pulse shrink-0"></div>
+                        <div class="h-3 w-2/3 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded bg-surface-100 dark:bg-surface-800 animate-pulse shrink-0"></div>
+                        <div class="h-3 w-3/4 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full"></div>
+                    </div>
+                     <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded bg-surface-100 dark:bg-surface-800 animate-pulse shrink-0"></div>
+                        <div class="h-3 w-1/2 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full"></div>
+                    </div>
                 </div>
             </div>
         </div>
