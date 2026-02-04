@@ -162,6 +162,27 @@
                             </div>
                         </div>
 
+                        <!-- QUALIFICATION TAB -->
+                        <div v-else-if="activeTab === 'qualification'" key="qualification" class="animate-fade-in">
+                            <template v-if="!editingSections.qualification">
+                                <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :showEdit="canEdit"
+                                    @edit="startEdit('qualification')">
+                                    <QualificationDataTab :person-id="staffData.id" :person-type="3" :read-only="true" />
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap">
+                                    <QualificationDataTab ref="qualificationDataRef" :person-id="staffData.id" :person-type="3"
+                                        :read-only="false" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small"
+                                            @click="cancelEdit('qualification')">{{ $t('cancel') }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
+                        </div>
+
                         <!-- FUTURE TABS HERE -->
                     </Transition>
 
@@ -196,6 +217,7 @@ import PersonalDetailsForm from "./components/shared/forms/PersonalDetailsForm.v
 import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue";
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
+import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
 
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
@@ -212,6 +234,7 @@ const User = resolveComponent('User');
 const Phone = resolveComponent('Phone');
 const Mail = resolveComponent('Mail');
 const FileText = resolveComponent('FileText');
+const GraduationCap = resolveComponent('GraduationCap');
 const Briefcase = resolveComponent('Briefcase');
 
 
@@ -227,9 +250,9 @@ const editingSections = ref({
     header: false,
     personal: false,
     contact: false,
-    contact: false,
     additional: false,
     military: false,
+    qualification: false,
 });
 
 // Form Refs
@@ -238,12 +261,14 @@ const personalDataRef = ref(null);
 const contactDataRef = ref(null);
 const additionalDataRef = ref(null);
 const militaryDataRef = ref(null);
+const qualificationDataRef = ref(null);
 
 // Tab Definitions
 const viewTabs = computed(() => {
     const tabs = [
         { id: 'overview', label: t('structure.student.mainData'), icon: User },
         { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: staffData.value.isMilitary },
+        { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
     ];
     return tabs;
 });

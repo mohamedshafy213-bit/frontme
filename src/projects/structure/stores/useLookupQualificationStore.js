@@ -9,7 +9,11 @@ export const useLookupQualificationStore = defineStore("lookupQualification", {
         async getLookupQualifications() {
             this.loading = true;
             try {
-                const response = await apiGet("/sis_api/LookupQualification");
+                const response = await apiGet("/sis_api/LookupQualification", {
+                    params: {
+                        universityId: 2
+                    }
+                });
                 this.lookupQualifications = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching qualifications:", error);

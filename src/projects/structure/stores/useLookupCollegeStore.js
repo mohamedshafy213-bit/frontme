@@ -10,7 +10,11 @@ export const useLookupCollegeStore = defineStore("lookupCollege", {
         async getLookupColleges() {
             this.loading = true;
             try {
-                const response = await apiGet("/sis_api/LookupCollege");
+                const response = await apiGet("/sis_api/LookupCollege", {
+                    params: {
+                        universityId: 2
+                    }
+                });
                 // Adjust this based on actual API response structure (e.g. response.data.objects or response.data)
                 // Assuming simple array or object with list
                 this.lookupColleges = response.data.objects || response.data || [];

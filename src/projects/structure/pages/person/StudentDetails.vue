@@ -157,6 +157,26 @@
                             </div>
                         </div>
 
+                        <!-- QUALIFICATION TAB -->
+                        <div v-else-if="activeTab === 'qualification'" key="qualification">
+                            <template v-if="!editingSections.qualification">
+                                <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :showEdit="canEdit"
+                                    @edit="startEdit('qualification')">
+                                    <QualificationDataTab :person-id="studentData.id" :person-type="2" :read-only="true" />
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap">
+                                    <QualificationDataTab ref="qualificationDataRef" :person-id="studentData.id" :person-type="2" :read-only="false" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small"
+                                            @click="cancelEdit('qualification')">{{ $t('cancel') }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
+                        </div>
+
                         <!-- ENROLLMENT TAB -->
                         <div v-else-if="activeTab === 'enrollment'" key="enrollment">
                             <template v-if="!editingSections.enrollment">
@@ -208,7 +228,7 @@ import PersonalDetailsForm from "./components/shared/forms/PersonalDetailsForm.v
 import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue";
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
-
+import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
 
 
 import EnrollmentDataTab from "./components/student/EnrollmentDataTab.vue";
@@ -227,6 +247,7 @@ const User = resolveComponent('User');
 const Phone = resolveComponent('Phone');
 const Mail = resolveComponent('Mail');
 const FileText = resolveComponent('FileText');
+const GraduationCap = resolveComponent('GraduationCap');
 
 
 const Layers = resolveComponent('Layers');
@@ -246,7 +267,7 @@ const editingSections = ref({
     contact: false,
     extra: false,
     military: false,
-
+    qualification: false,
 
     enrollment: false
 });
@@ -257,13 +278,13 @@ const personalDataRef = ref(null);
 const contactDataRef = ref(null);
 const extraDataRef = ref(null);
 const militaryDataRef = ref(null);
-
+const qualificationDataRef = ref(null);
 
 const enrollmentDataRef = ref(null);
 
 const tabErrors = ref({
     personal: 0,
-
+    qualification: 0,
 
     enrollment: 0,
 });
@@ -272,6 +293,7 @@ const tabErrors = ref({
 const viewTabs = computed(() => [
     { id: 'overview', label: t('structure.student.mainData'), icon: User },
     { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: studentData.value.isMilitary },
+    { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
     { id: 'enrollment', label: t('structure.student.enrollments'), icon: Layers },
 
 ]);

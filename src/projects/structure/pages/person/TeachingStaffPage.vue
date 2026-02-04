@@ -26,19 +26,19 @@
 
         <!-- Empty State -->
         <div v-else-if="teachingStaffFiltered.length === 0"
-            class="h-full grow flex flex-col items-center justify-center bg-surface-0 dark:bg-surface-900 rounded-2xl border border-dashed border-surface-300 dark:border-surface-700 p-12 text-center">
+            class="h-full grow flex flex-col items-center justify-center bg-surface-0 dark:bg-surface-900 rounded-2xl border border-dashed border-surface-300 dark:border-surface-700 p-12 text-center group">
             <div
-                class="w-20 h-20 bg-surface-100 dark:bg-surface-800 rounded-full flex items-center justify-center mb-4">
-                <UserX class="w-10 h-10 text-surface-400 dark:text-surface-500" />
+                class="w-24 h-24 bg-surface-50 dark:bg-surface-800 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <UserX class="w-12 h-12 text-surface-400 dark:text-surface-500" />
             </div>
             <h3 class="text-xl font-bold text-surface-900 dark:text-surface-100 mb-2">
                 {{ $t("structure.teachingStaff.noTeachingStaff") }}
             </h3>
-            <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-6">
+            <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-8">
                 {{ $t("structure.teachingStaff.noTeachingStaffDescription") }}
             </p>
-            <Button @click="navigateToAddTeachingStaff" class="gap-2 shadow-sm">
-                <UserPlus class="w-4 h-4" />
+            <Button @click="navigateToAddTeachingStaff" class="!rounded-xl shadow-lg shadow-primary-500/20">
+                <UserPlus class="w-4 h-4 me-2" />
                 {{ $t("structure.teachingStaff.addTeachingStaff") }}
             </Button>
         </div>
@@ -46,44 +46,46 @@
         <!-- Card View -->
         <div v-else-if="viewType === 'card'"
             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            <PersonCard v-for="staff in teachingStaffFiltered" :key="staff.id" :person="staff"
-                @view="viewTeachingStaff" @edit="editTeachingStaff" @delete="confirmDeleteTeachingStaff" />
+            <template v-for="staff in teachingStaffFiltered" :key="staff.id">
+                <PersonCard :person="staff"
+                    @view="viewTeachingStaff" @edit="editTeachingStaff" @delete="confirmDeleteTeachingStaff" />
+            </template>
         </div>
 
         <!-- Grid/Table View -->
         <DataTable v-else class="w-full h-full" :value="teachingStaffFiltered">
             <Column field="code" :header="$t('structure.person.nationalId')">
-            </Column>
+                </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
 
             <Column field="phone" :header="$t('structure.person.phone')"></Column>
             <Column field="genderName" :header="$t('structure.person.gender')"></Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
-                <template #body="{ data }">
+                    <template #body="{ data }">
                     <EditButton @click="editTeachingStaff(data)" />
                     <DeleteButtonPrompt :itemType="$t('structure.teachingStaff.teachingStaff')" :itemName="data.nameAr"
                         :confirm="() => deleteTeachingStaff(data.id)" />
-                </template>
-            </Column>
-        </DataTable>
+                    </template>
+                </Column>
+            </DataTable>
 
         <!-- Paginator -->
-        <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
+        <Paginator class="justify-self-end mt-auto" :currentPage="page" :itemsPerPage="pageSize"
             :totalItems="personStore.teachingStaffTotalCount" @page-change="onPageChange" />
 
         <!-- Delete Confirmation Dialog -->
         <Dialog v-model:visible="deleteDialogVisible" :header="$t('structure.person.deleteConfirmTitle')" :modal="true"
             class="w-96">
             <p class="text-surface-600 dark:text-surface-400">
-                {{ $t("structure.person.deleteConfirmMessage", { name: teachingStaffToDelete?.nameAr }) }}
-            </p>
+                    {{ $t("structure.person.deleteConfirmMessage", { name: teachingStaffToDelete?.nameAr }) }}
+                </p>
             <template #footer>
                 <Button variant="text" @click="deleteDialogVisible = false">
-                    {{ $t("cancel") }}
-                </Button>
+                        {{ $t("cancel") }}
+                    </Button>
                 <Button severity="danger" @click="deleteTeachingStaff(teachingStaffToDelete?.id)">
-                    {{ $t("delete") }}
-                </Button>
+                        {{ $t("delete") }}
+                    </Button>
             </template>
         </Dialog>
 
@@ -104,7 +106,7 @@ const router = useRouter();
 const personStore = usePersonStore();
 
 const search = ref("");
-const viewType = ref("grid");
+const viewType = ref("card");
 const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
@@ -120,7 +122,8 @@ const teachingStaffFiltered = computed(() => {
                 staff.nameEn?.toLowerCase().includes(searchLower) ||
                 staff.code?.toLowerCase().includes(searchLower) ||
                 staff.phone?.includes(searchLower) ||
-                staff.nationalId?.includes(searchLower)
+                staff.nationalId?.includes(searchLower) ||
+                staff.email?.toLowerCase().includes(searchLower)
             );
 
             return matchesSearch;
