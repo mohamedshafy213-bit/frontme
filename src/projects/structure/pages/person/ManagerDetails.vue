@@ -209,7 +209,7 @@ const additionalDataRef = ref(null);
 // Tab Definitions
 const viewTabs = computed(() => {
     const tabs = [
-        { id: 'overview', label: t('structure.student.overview'), icon: User },
+        { id: 'overview', label: t('structure.student.mainData'), icon: User },
     ];
     if (!isAddMode.value) {
         tabs.push({ id: 'jobHistory', label: t('structure.manager.jobHistory'), icon: Briefcase });

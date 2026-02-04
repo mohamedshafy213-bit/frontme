@@ -204,7 +204,7 @@ const additionalDataRef = ref(null);
 // Tab Definitions
 const viewTabs = computed(() => {
     const tabs = [
-        { id: 'overview', label: t('structure.student.overview'), icon: User },
+        { id: 'overview', label: t('structure.student.mainData'), icon: User },
     ];
     return tabs;
 });

@@ -98,15 +98,23 @@
                         </div>
 
                         <!-- ENROLLMENT TAB -->
-                        <div v-else-if="activeTab === 'enrollment'" key="enrollment" class="bg-surface-0 dark:bg-surface-900 rounded-xl p-6">
-                            <EnrollmentDataTab :student="studentData" :isViewMode="!editingSections.enrollment" />
-                            <div v-if="canEdit" class="flex justify-end mt-4">
-                                <Button v-if="!editingSections.enrollment" @click="startEdit('enrollment')">{{ $t('edit') }}</Button>
-                                <div v-else class="flex gap-2">
-                                    <Button variant="text" @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
-                                    <Button @click="saveSection('enrollment')">{{ $t('save') }}</Button>
-                                </div>
-                            </div>
+                        <div v-else-if="activeTab === 'enrollment'" key="enrollment">
+                            <template v-if="!editingSections.enrollment">
+                                <InfoCard :title="$t('structure.student.enrollments')" :icon="Layers" :showEdit="canEdit"
+                                    @edit="startEdit('enrollment')">
+                                    <EnrollmentDataTab :student="studentData" :readOnly="true" />
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.student.enrollments')" :icon="Layers">
+                                    <EnrollmentDataTab :student="studentData" :readOnly="false" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small"
+                                            @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
                         </div>
                     </Transition>
 
@@ -195,7 +203,7 @@ const tabErrors = ref({
 
 // Tab Definitions
 const viewTabs = computed(() => [
-    { id: 'overview', label: t('structure.student.overview'), icon: User },
+    { id: 'overview', label: t('structure.student.mainData'), icon: User },
     { id: 'enrollment', label: t('structure.student.enrollments'), icon: Layers },
 
 ]);

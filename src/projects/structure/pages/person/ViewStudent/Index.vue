@@ -179,7 +179,7 @@ const Users = UsersIcon;
 const FileText = FileTextIcon;
 
 const tabs = computed(() => [
-    { id: 'overview', label: t('structure.student.overview'), icon: IdCardIcon },
+    { id: 'overview', label: t('structure.student.mainData'), icon: IdCardIcon },
     { id: 'enrollments', label: t('structure.student.enrollments'), icon: LayersIcon },
     { id: 'additional', label: t('structure.person.additionalData'), icon: FileTextIcon },
 ]);

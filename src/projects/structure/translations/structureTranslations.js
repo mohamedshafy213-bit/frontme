@@ -109,6 +109,7 @@ export default {
                 enrollmentDeleteError: "Error deleting enrollment",
                 // New view page keys
                 overview: "Overview",
+                mainData: "Main Data",
                 contactDetails: "Contact Details",
                 academicInfo: "Academic Info",
                 emailStudent: "Email Student",
@@ -434,6 +435,7 @@ export default {
                 enrollmentDeleteError: "حدث خطأ أثناء حذف التسجيل",
                 // New view page keys
                 overview: "نظرة عامة",
+                mainData: "البيانات الأساسية",
                 contactDetails: "بيانات الاتصال",
                 academicInfo: "البيانات الأكاديمية",
                 emailStudent: "مراسلة الطالب",
