@@ -8,10 +8,8 @@
                     class="relative bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 md:h-20 md:w-20 border-2 border-surface-0 dark:border-surface-800 shadow-sm shrink-0 overflow-hidden ring-1 ring-surface-200 dark:ring-surface-700">
                     <img v-if="person.imageUrl" :src="person.imageUrl" :alt="personName"
                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                    <div v-else
-                        class="w-full h-full bg-surface-50 dark:bg-surface-800 flex items-center justify-center transition-colors duration-300 group-hover:bg-surface-100 dark:group-hover:bg-surface-700">
-                        <User class="w-8 h-8 text-surface-400 dark:text-surface-500" />
-                    </div>
+                    <img v-else :src="emptyUserImg" :alt="personName"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                 </div>
                 <!-- Name & Info -->
                 <div class="flex flex-col justify-center gap-1">
@@ -41,6 +39,8 @@
 </template>
 
 <script setup>
+import emptyUserImg from '@/assets/images/emptyUser.jpg';
+
 const props = defineProps({
     person: {
         type: Object,

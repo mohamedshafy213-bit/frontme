@@ -113,5 +113,15 @@ const routes = [
         name: "governates-list",
         component: () => import("./pages/mainData/governate/GovernatePage.vue"),
     },
+    {
+        path: "lookup-colleges",
+        name: "lookup-colleges-list",
+        component: () => import("./pages/mainData/lookupCollege/LookupCollegePage.vue"),
+    },
+    {
+        path: "lookup-qualifications",
+        name: "lookup-qualifications-list",
+        component: () => import("./pages/mainData/lookupQualification/LookupQualificationPage.vue"),
+    },
 ];
 export default routes;

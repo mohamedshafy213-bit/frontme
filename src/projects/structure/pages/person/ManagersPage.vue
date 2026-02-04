@@ -104,7 +104,7 @@ const router = useRouter();
 const personStore = usePersonStore();
 
 const search = ref("");
-const viewType = ref("grid");
+const viewType = ref("card");
 const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
