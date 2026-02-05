@@ -259,6 +259,7 @@
 import { useI18n } from "vue-i18n";
 import { useMilitaryHousingStore } from "@/projects/structure/stores/militaryHousing";
 import { nextTick } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 
 import AddBattalionDialog from "./addBattalionsPage.vue";
 import AddCompanyDialog from "./addCompaniesPage.vue";

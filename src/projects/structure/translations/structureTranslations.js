@@ -3,6 +3,86 @@ export default {
     // ✅ Global keys used directly مثل t('actions')
     actions: "Actions",
 
+    // ✅ Common global keys used directly مثل t('description')
+    description: "Description",
+
+    // ================== Administrative Assignment ==================
+    administrativeAssignment: {
+      // ================== GENERAL ==================
+      administrativeAssignment: "Administrative Assignment",
+      administrativeAssignments: "Administrative Assignment Management",
+      noData: "No data available",
+      noDataDescription: "There is no data registered in the system",
+
+      add: "Add",
+      edit: "Edit",
+      delete: "Delete",
+      view: "View",
+      save: "Save",
+      cancel: "Cancel",
+      confirm: "Confirm",
+
+      isActive: "Active",
+      active: "Active",
+      inactive: "Inactive",
+
+      expandAll: "Expand All",
+      collapseAll: "Collapse All",
+
+      // ================== BUILDINGS ==================
+      buildings: "Buildings",
+      building: "Building",
+      building1: "The Building",
+      addBuilding: "Add Building",
+      addBuildingSubtitle: "Add a new building",
+      editBuilding: "Edit Building",
+      editBuildingSubtitle: "Edit an existing building",
+      noBuildings: "No buildings found",
+      noBuildingsDescription: "No buildings have been added yet",
+
+      buildingName: "Building Name",
+      buildingCode: "Building Code",
+      buildingDescription: "Building Description",
+
+      // ================== FLOORS ==================
+      floors: "Floors",
+      floor: "Floor",
+      floor1: "The Floor",
+      addFloor: "Add Floor",
+      addFloorSubtitle: "Add a new floor under the building",
+      editFloor: "Edit Floor",
+      editFloorSubtitle: "Edit an existing floor",
+      noFloors: "No floors found",
+      noFloorsDescription: "No floors have been added to this building",
+
+      floorName: "Floor Name",
+      floorCode: "Floor Code",
+      floorDescription: "Floor Description",
+
+      // ================== ROOMS ==================
+      rooms: "Rooms",
+      room: "Room",
+      room1: "The Room",
+      addRoom: "Add Room",
+      addRoomSubtitle: "Add a new room under the floor",
+      editRoom: "Edit Room",
+      editRoomSubtitle: "Edit an existing room",
+      noRooms: "No rooms found",
+      noRoomsDescription: "No rooms have been added to this floor",
+
+      roomTitle: "Room Title",
+      roomCode: "Room Code",
+      capacity: "Capacity",
+
+      // ================== VALIDATION & MESSAGES ==================
+      requiredField: "This field is required",
+      confirmDelete: "Are you sure you want to delete?",
+      deleteSuccess: "Deleted successfully",
+      saveSuccess: "Saved successfully",
+      updateSuccess: "Updated successfully",
+      operationFailed: "Operation failed, please try again",
+    },
+
     // ✅ Military Housing keys used directly مثل t('militaryHousing.addBattalion')
     militaryHousing: {
       // ================== GENERAL ==================
@@ -168,15 +248,18 @@ export default {
           personFoundMessage: "This person already exists in the system.",
           createAs: "Create as {type}",
           personNotFound: "Person Not Found",
-          personNotFoundMessage: "This National ID is not registered. You can add a new person.",
+          personNotFoundMessage:
+            "This National ID is not registered. You can add a new person.",
           addNew: "Add New",
         },
       },
       employee: {
         title: "Employee Management",
-        searchPlaceholder: "Search employees by Name, Code, Phone, or National ID",
+        searchPlaceholder:
+          "Search employees by Name, Code, Phone, or National ID",
         noEmployees: "No Employees Found",
-        noEmployeesDescription: "There are no employees matching your criteria.",
+        noEmployeesDescription:
+          "There are no employees matching your criteria.",
         addEmployee: "Add Employee",
         editEmployee: "Edit Employee",
         saveEmployee: "Save Employee",
@@ -191,9 +274,11 @@ export default {
       },
       student: {
         title: "Student Management",
-        searchPlaceholder: "Search students by Name, Code, Phone, or National ID",
+        searchPlaceholder:
+          "Search students by Name, Code, Phone, or National ID",
         noStudents: "No Students Found",
-        noStudentsDescription: "There are no students matching your criteria.",
+        noStudentsDescription:
+          "There are no students matching your criteria.",
         addStudent: "Add Student",
         editStudent: "Edit Student",
         saveStudent: "Save Student",
@@ -201,9 +286,11 @@ export default {
       },
       instructor: {
         title: "Instructor Management",
-        searchPlaceholder: "Search instructors by Name, Code, Phone, or National ID",
+        searchPlaceholder:
+          "Search instructors by Name, Code, Phone, or National ID",
         noInstructors: "No Instructors Found",
-        noInstructorsDescription: "There are no instructors matching your criteria.",
+        noInstructorsDescription:
+          "There are no instructors matching your criteria.",
         addInstructor: "Add Instructor",
         editInstructor: "Edit Instructor",
         saveInstructor: "Save Instructor",
@@ -270,6 +357,86 @@ export default {
   ar: {
     // ✅ Global keys used directly مثل t('actions')
     actions: "الإجراءات",
+
+    // ✅ Common global keys used directly مثل t('description')
+    description: "الوصف",
+
+    // ================== Administrative Assignment ==================
+    administrativeAssignment: {
+      // ================== GENERAL ==================
+      administrativeAssignment: "التوزيع الإداري",
+      administrativeAssignments: "إدارة التوزيع الإداري",
+      noData: "لا توجد بيانات",
+      noDataDescription: "لا توجد بيانات مسجلة في النظام",
+
+      add: "إضافة",
+      edit: "تعديل",
+      delete: "حذف",
+      view: "عرض",
+      save: "حفظ",
+      cancel: "إلغاء",
+      confirm: "تأكيد",
+
+      isActive: "نشط",
+      active: "نشط",
+      inactive: "غير نشط",
+
+      expandAll: "توسيع الكل",
+      collapseAll: "طي الكل",
+
+      // ================== BUILDINGS ==================
+      buildings: "المباني",
+      building: "مبنى",
+      building1: "المبنى",
+      addBuilding: "إضافة مبنى",
+      addBuildingSubtitle: "إضافة مبنى جديد",
+      editBuilding: "تعديل مبنى",
+      editBuildingSubtitle: "تعديل بيانات مبنى موجود",
+      noBuildings: "لا توجد مباني",
+      noBuildingsDescription: "لم يتم إضافة أي مباني بعد",
+
+      buildingName: "اسم المبنى",
+      buildingCode: "كود المبنى",
+      buildingDescription: "وصف المبنى",
+
+      // ================== FLOORS ==================
+      floors: "الأدوار",
+      floor: "دور",
+      floor1: "الدور",
+      addFloor: "إضافة دور",
+      addFloorSubtitle: "إضافة دور جديد تحت المبنى",
+      editFloor: "تعديل دور",
+      editFloorSubtitle: "تعديل بيانات دور موجود",
+      noFloors: "لا توجد أدوار",
+      noFloorsDescription: "لم يتم إضافة أي أدوار لهذا المبنى",
+
+      floorName: "اسم الدور",
+      floorCode: "كود الدور",
+      floorDescription: "وصف الدور",
+
+      // ================== ROOMS ==================
+      rooms: "الغرف",
+      room: "غرفة",
+      room1: "الغرفة",
+      addRoom: "إضافة غرفة",
+      addRoomSubtitle: "إضافة غرفة جديدة تحت الدور",
+      editRoom: "تعديل غرفة",
+      editRoomSubtitle: "تعديل بيانات غرفة موجودة",
+      noRooms: "لا توجد غرف",
+      noRoomsDescription: "لم يتم إضافة أي غرف لهذا الدور",
+
+      roomTitle: "اسم/عنوان الغرفة",
+      roomCode: "كود الغرفة",
+      capacity: "السعة",
+
+      // ================== VALIDATION & MESSAGES ==================
+      requiredField: "هذا الحقل مطلوب",
+      confirmDelete: "هل أنت متأكد من الحذف؟",
+      deleteSuccess: "تم الحذف بنجاح",
+      saveSuccess: "تم الحفظ بنجاح",
+      updateSuccess: "تم التعديل بنجاح",
+      operationFailed: "فشلت العملية، حاول مرة أخرى",
+    },
 
     // ✅ Military Housing keys used directly مثل t('militaryHousing.addBattalion')
     militaryHousing: {
@@ -436,7 +603,8 @@ export default {
           personFoundMessage: "هذا الشخص موجود بالفعل في النظام.",
           createAs: "إنشاء كـ {type}",
           personNotFound: "الشخص غير موجود",
-          personNotFoundMessage: "هذا الرقم القومي غير مسجل. يمكنك إضافة شخص جديد.",
+          personNotFoundMessage:
+            "هذا الرقم القومي غير مسجل. يمكنك إضافة شخص جديد.",
           addNew: "إضافة جديد",
         },
       },
@@ -469,7 +637,8 @@ export default {
       },
       instructor: {
         title: "إدارة المحاضرين",
-        searchPlaceholder: "بحث عن محاضر بالاسم، الكود، الهاتف، أو الرقم القومي",
+        searchPlaceholder:
+          "بحث عن محاضر بالاسم، الكود، الهاتف، أو الرقم القومي",
         noInstructors: "لا يوجد محاضرين",
         noInstructorsDescription: "لا يوجد محاضرين مطابقين لبحثك.",
         addInstructor: "إضافة محاضر",

@@ -44,6 +44,7 @@
 </template>
 
 <script setup>
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import * as yup from "yup";
 import TextareaValid from "@/components/validationFields/TextareaValid.vue";

@@ -8,7 +8,7 @@
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-1 w-full">
         <label>{{ t("militaryHousing.companyCode") }}</label>
-        <InputTextValid name="code" />
+        <InputTextValid name="code" :disabled="isEdit"/>
       </div>
       <div class="flex flex-col gap-1 w-full">
         <label class="required">{{ t("militaryHousing.companyName") }} (AR)</label>
@@ -48,6 +48,7 @@ import { useI18n } from "vue-i18n";
 import * as yup from "yup";
 import TextareaValid from "@/components/validationFields/TextareaValid.vue";
 import { useMilitaryHousingStore } from "@/projects/structure/stores/militaryHousing";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 
 const { t } = useI18n();
 const store = useMilitaryHousingStore();
