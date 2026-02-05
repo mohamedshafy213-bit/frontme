@@ -460,6 +460,8 @@ export default {
                 saveStudent: "Save",
                 cancel: "Cancel",
             },
+       
+
         },
     },
     ar: {
@@ -925,6 +927,7 @@ export default {
                 saveStudent: "حفظ",
                 cancel: "إلغاء",
             },
+      
         },
     },
 };

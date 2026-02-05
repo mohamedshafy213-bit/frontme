@@ -70,5 +70,10 @@ const routes = [
         name: "jobs-list",
         component: () => import("./pages/jobs/JobsPage.vue"),
     },
+    {
+        path: "militaryHousing",
+        name: "Military Housing",
+        component: () => import("./pages/militaryHousing/militaryHousingPage.vue"),
+   },
 ];
 export default routes;
