@@ -422,6 +422,17 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 throw error;
             }
         },
+        async startAcademicLevelIterationEnrollmentForStudents(academicLevelIterationId) {
+            try {
+                const response = await apiPost("/sis_api/AcademicLevelIteration/StartAcademicLevelIterationEnrollmentForStudents", {
+                    academicLevelIterationId: parseInt(academicLevelIterationId, 10),
+                }, true);
+                return response.data;
+            } catch (error) {
+                console.error("Error starting academic level iteration enrollment for students:", error);
+                throw error;
+            }
+        },
     },
 });
 

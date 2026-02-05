@@ -102,61 +102,12 @@
                             :placeholder="$t('sis.academicLevel.selectIteration')"
                             class="min-w-48"
                         />
-                        <Button
-                    class="p-2! text-sm gap-2"
-                    @click="addIterationDialogVisible = true"
-                >
-                    <GraduationCap class="w-4 h-4" />
-                    <span class="font-semibold">
-                        {{ $t("sis.academicLevel.addIteration") }}
-                    </span>
-                </Button>
-                    </div>
-                </div>
-
-                <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
-                <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
-                    <div class="flex justify-between items-center gap-2">
-                        <div class="flex items-center gap-2">
-                            <SelectButton
-                            v-model="activeTab"
-                            :options="tabOptions"
-                            :allow-empty="false"
-                            optionLabel="label"
-                            optionValue="value"
-                            class="w-fit h-10"
-                        />
-                            <!-- Add Semester Button (when semester tab is active) -->
-                            <Button
-                                v-if="activeTab === 'semester'"
-                                class="p-2! text-sm"
-                                @click="addSemesterDialogVisible = true"
-                            >
-                                <CalendarPlus2 class="w-4 h-4" />
-                                <span class="font-semibold">
-                                    {{ $t("sis.academicLevel.addSemester") }}
-                                </span>
-                            </Button>
-                            
-                            <!-- Add Section Button (when sections tab is active) -->
-                            <Button
-                                v-if="activeTab === 'sections'"
-                                class="p-2! text-sm"
-                                @click="addSectionDialogVisible = true"
-                            >
-                                <Users class="w-4 h-4" />
-                                <span class="font-semibold">
-                                    {{ $t("sis.academicLevel.addSection") }}
-                                </span>
-                            </Button>
-                        </div>
-
-                        <div class="flex items-center gap-2">                            
-
-                            <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
+                        <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
                             <!-- Enroll Button -->
                             <Button
-                                class="bg-green-500! me-2 border-none hover:bg-green-600! !text-white p-2! text-sm"
+                                class="bg-green-500! me-2 border-none hover:bg-green-600! text-white! p-2! text-sm"
+                                @click="handleEnrollStudents"
+                                :disabled="!selectedIterationId"
                             >
                                 <span class="font-semibold">
                                     {{ $t("sis.academicLevel.enrollStudents") }}
@@ -194,7 +145,55 @@
                                 :confirm="() => academicLevelStore.deleteIteration(currentIteration.id)"
                             />
                             </div>
+                        <Button
+                    class="p-2! text-sm gap-2"
+                    @click="addIterationDialogVisible = true"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addIteration") }}
+                    </span>
+                </Button>
+                    </div>
+                </div>
+
+                <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
+                <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
+                    <div class="flex justify-between items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <SelectButton
+                            v-model="activeTab"
+                            :options="tabOptions"
+                            :allow-empty="false"
+                            optionLabel="label"
+                            optionValue="value"
+                            class="w-fit h-10"
+                        />
+
                         </div>
+                            <!-- Add Semester Button (when semester tab is active) -->
+                            <Button
+                                v-if="activeTab === 'semester'"
+                                class="p-2! text-sm"
+                                @click="addSemesterDialogVisible = true"
+                            >
+                                <CalendarPlus2 class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSemester") }}
+                                </span>
+                            </Button>
+                            
+                            <!-- Add Section Button (when sections tab is active) -->
+                            <Button
+                                v-if="activeTab === 'sections'"
+                                class="p-2! text-sm"
+                                @click="addSectionDialogVisible = true"
+                            >
+                                <Users class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSection") }}
+                                </span>
+                            </Button>
                     </div>
 
 
@@ -556,6 +555,19 @@ const editIteration = () => {
     if (currentIteration.value) {
         editIterationData.value = currentIteration.value;
         editIterationDialogVisible.value = true;
+    }
+};
+
+// Handle enroll students
+const handleEnrollStudents = async () => {
+    if (!selectedIterationId.value) {
+        return;
+    }
+    try {
+        await academicLevelStore.startAcademicLevelIterationEnrollmentForStudents(selectedIterationId.value);
+    } catch (error) {
+        // Error is already handled by the API interceptor with toast notification
+        console.error("Failed to start enrollment:", error);
     }
 };
 
