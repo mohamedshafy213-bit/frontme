@@ -3,7 +3,8 @@ export const UseUsersStore = defineStore("UseUsersStore", {
     state: () => ({
         users: [],
         servicesForModule: [],
-        secPage:[]
+        secPage:[],
+        loading: false,
     }),
     getters: {
         getPagesData() {
@@ -12,12 +13,15 @@ export const UseUsersStore = defineStore("UseUsersStore", {
     },
     actions: {
         async getUsers() {
+            this.loading = true;
             try {
                 await apiGet("sec_api/User/GetUsers").then((response) => {
                     this.users = response.data.singleObject.employees;
                 });
             } catch (error) {
                 console.error("Error fetching Pages:", error);
+            } finally {
+                this.loading = false;
             }
         },
         async addUser(newUser) {

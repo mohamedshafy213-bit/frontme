@@ -4,13 +4,15 @@ export const useAcademicYearStore = defineStore("academicYear", {
     state: () => ({
         academicYears: [],
         loading: false,
+        currentAcademicYear: null,
+        academicCalendar: null,
     }),
     actions: {
         async getAcademicYears() {
             this.loading = true;
             try {
                 const response = await apiGet("/sis_api/AcademicYear");
-                this.academicYears = response.data.objects  || [];
+                this.academicYears = response.data.objects || [];
             } catch (error) {
                 console.error("Error fetching academic years:", error);
                 throw error;
@@ -24,6 +26,17 @@ export const useAcademicYearStore = defineStore("academicYear", {
                 return response.data;
             } catch (error) {
                 console.error("Error fetching academic year:", error);
+                throw error;
+            }
+        },
+        async getCurrentAcademicYear(universityId = 2) {
+            try {
+                const response = await apiGet(`/sis_api/AcademicYear/Current/${universityId}`);
+                const academicYear = response.data.singleObject || response.data;
+                this.currentAcademicYear = academicYear;
+                return academicYear;
+            } catch (error) {
+                console.error("Error fetching current academic year:", error);
                 throw error;
             }
         },
@@ -61,7 +74,9 @@ export const useAcademicYearStore = defineStore("academicYear", {
         async getAcademicCalendar(academicYearId) {
             try {
                 const response = await apiGet(`/sis_api/AcademicCalendar/ByAcademicYear/${academicYearId}`);
-                return response.data.singleObject;
+                const calendar = response.data.singleObject;
+                this.academicCalendar = calendar;
+                return calendar;
             } catch (error) {
                 console.error("Error fetching academic calendar:", error);
                 throw error;

@@ -2,7 +2,27 @@ const routes = [
     {
         path: "dashboard",
         name: "SIS Dashboard",
-        component: () => import("./pages/dashboard/dashboardPage.vue"),
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
+    },
+    {
+        path: "admin-dashboard",
+        name: "Admin Dashboard",
+        component: () => import("./pages/dashboard/AdminDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard",
+        name: "Teacher Dashboard",
+        component: () => import("./pages/dashboard/TeacherDashboard.vue"),
+    },
+    {
+        path: "teacher-dashboard2",
+        name: "Teacher Dashboard 2",
+        component: () => import("./pages/dashboard/TeacherDashboard2.vue"),
+    },
+    {
+        path: "student-dashboard",
+        name: "Student Dashboard",
+        component: () => import("./pages/dashboard/StudentDashboard.vue"),
     },
     {
         path: "academic-years",
@@ -10,9 +30,14 @@ const routes = [
         component: () => import("./pages/academicYears/academicYearsPage.vue"),
     },
     {
-        path: "academic-levels",
-        name: "Academic Levels",
+        path: "academic-levels-configuration",
+        name: "Academic Levels Configuration",
         component: () => import("./pages/academicLevel/AcademicLevelPage.vue"),
+    },
+    {
+        path: "academic-levels-simple",
+        name: "Academic Levels Simple",
+        component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
         path: "grade-scales",
@@ -44,22 +69,71 @@ const routes = [
         name: "Course Categories",
         component: () => import("./pages/courseCategories/courseCategoriesPage.vue"),
     },
-    // {
-    //     path: "students",
-    //     name: "Students",
-    //     component: () => import("./pages/students/studentsPage.vue"),
-    // },
-    // {
-    //     path: "students/add",
-    //     name: "Add Student",
-    //     component: () => import("./pages/students/AddEditStudent/Index.vue"),
-    // },
-    // {
-    //     path: "students/edit/:studentId",
-    //     name: "Edit Student",
-    //     component: () => import("./pages/students/AddEditStudent/Index.vue"),
-    // },
-    // Add more SIS routes here
+    {
+        path: "course-types",
+        name: "Course Types",
+        component: () => import("./pages/courseTypes/courseTypesPage.vue"),
+    },
+    {
+        path: "degree-divisions",
+        name: "Degree Divisions",
+        component: () => import("./pages/degreeDivisions/degreeDivisionsPage.vue"),
+    },
+    {
+        path: "courses",
+        name: "Courses",
+        component: () => import("./pages/courses/coursesPage.vue"),
+    },
+    {
+        path: "current-courses",
+        name: "Current Courses",
+        component: () => import("./pages/courses/coursesPage.vue"),
+    },
+    {
+        path: "current-courses/:courseId",
+        name: "Current Course Details",
+        component: () => import("./pages/courses/courseDetails.vue"),
+    },
+    {
+        path: "courses/:courseId",
+        name: "Course Details",
+        component: () => import("./pages/courses/courseDetails/generalDetails.vue"),
+    },
+    {
+        path: "course-attendance/:courseId",
+        name: "Course Attendance",
+        component: () => import("./pages/courseAttendance/courseAttendance.vue"),
+    },
+    {
+        path: "academic-level-results",
+        name: "Academic Level Results",
+        component: () => import("./pages/academicLevelResults/AcademicLevelResultsPage.vue"),
+    },
+    {
+        path: "academic-levels",
+        name: "Academic Levels",
+        component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
+    },
+    {
+        path: "course-grade-analysis",
+        name: "Course Grade Analysis",
+        component: () => import("./pages/courseGradeAnalysis/CourseGradeAnalysisPage.vue"),
+    },
+    {
+        path: "exam-results-analysis",
+        name: "Exam Results Analysis",
+        component: () => import("./pages/examResultsAnalysis/ExamResultsAnalysisPage.vue"),
+    },
+    {
+        path: "calendar",
+        name: "Calendar",
+        component: () => import("./pages/calendar/calendarPage.vue"),
+    },
+    {
+        path: "lecture-schedule",
+        name: "Lecture Schedule",
+        component: () => import("./pages/courses/lectureSchedulePage.vue"),
+    },
 ];
 
 export default routes;

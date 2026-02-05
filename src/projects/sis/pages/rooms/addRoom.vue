@@ -26,16 +26,6 @@
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full">
-                    <label for="building">{{ t("sis.room.building") }}</label>
-                    <InputTextValid name="building" />
-                </div>
-                <div class="flex flex-col gap-1 w-full">
-                    <label for="floor">{{ t("sis.room.floor") }}</label>
-                    <InputTextValid name="floor" />
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1 w-full">
                     <label for="capacity">{{ t("sis.room.capacity") }}</label>
                     <InputTextValid name="capacity" type="number" />
                 </div>
@@ -71,8 +61,6 @@ const isEdit = computed(() => editData.value != null);
 const schema = yup.object().shape({
     code: yup.string().required().max(30),
     title: yup.string().required().max(100),
-    building: yup.string().nullable().max(100),
-    floor: yup.string().nullable().max(20),
     capacity: yup.number().nullable().min(0),
     isActive: yup.boolean().nullable(),
 });
@@ -82,8 +70,6 @@ const { handleSubmit, setValues, resetForm } = useForm({
     initialValues: {
         code: "",
         title: "",
-        building: "",
-        floor: "",
         capacity: 0,
         isActive: true,
     },
@@ -94,10 +80,8 @@ const onSubmit = handleSubmit(
         const payload = {
             code: values.code,
             title: values.title,
-            building: values.building || "",
-            floor: values.floor || "",
             capacity: values.capacity ? Number(values.capacity) : 0,
-            universityId: 1,
+            universityId: 2,
             isActive: values.isActive ?? true,
         };
 
@@ -119,8 +103,6 @@ watch(visible, (newValue) => {
         setValues({
             code: editData.value.code,
             title: editData.value.title,
-            building: editData.value.building,
-            floor: editData.value.floor,
             capacity: editData.value.capacity,
             isActive: editData.value.isActive,
         });

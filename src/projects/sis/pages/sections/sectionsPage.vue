@@ -3,7 +3,7 @@
         <div class="flex gap-2 items-center">
             <SearchField v-model="search" />
             <div class="flex gap-2 grow justify-end">
-                <Button
+                <!-- <Button
                     class="p-2! text-sm gap-2"
                     @click="addSectionDialogVisible = true"
                     aria-label="Add Section"
@@ -12,7 +12,7 @@
                     <span class="font-semibold">
                         {{ $t("sis.section.addSection") }}
                     </span>
-                </Button>
+                </Button> -->
             </div>
         </div>
         <div
@@ -44,39 +44,26 @@
         </div>
         <DataTable v-else class="w-full h-full" :value="sectionsFiltered">
             <Column field="name" :header="$t('name')"></Column>
-            <Column field="universityName" :header="$t('sis.section.university')"></Column>
-            <Column field="academicYearName" :header="$t('sis.section.academicYear')"></Column>
-            <Column field="academicLevelName" :header="$t('sis.section.academicLevel')"></Column>
+            <Column field="academicLevelIterationName" :header="$t('sis.section.academicLevel')"></Column>
             <Column field="capacity" :header="$t('sis.section.capacity')"></Column>
-            <Column field="isActive" :header="$t('sis.section.isActive')">
-                <template #body="{ data }">
-                    <span
-                        v-if="data.isActive"
-                        class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md"
-                    >
-                        {{ $t("sis.section.active") }}
-                    </span>
-                    <span
-                        v-else
-                        class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md"
-                    >
-                        {{ $t("sis.section.inactive") }}
-                    </span>
-                </template>
-            </Column>
             <Column
                 field="actions"
                 :header="$t('actions')"
-                headerClass="w-24"
-                bodyClass="w-24 !p-0 !px-3"
+                headerClass="w-34"
+                bodyClass="w-34 !p-0 !px-3"
             >
                 <template #body="{ data }">
-                    <EditButton @click="editSection(data)" />
+                    <Button
+        class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-orange-500/10 hover:dark:!bg-orange-500/20"
+    >
+        <Users class="w-4 h-4 !text-orange-500" />
+    </Button>
+                    <!-- <EditButton @click="editSection(data)" />
                     <DeleteButtonPrompt
                         :itemType="$t('sis.section.section')"
                         :itemName="data.name"
                         :confirm="() => sectionStore.deleteSection(data.id)"
-                    />
+                    /> -->
                 </template>
             </Column>
         </DataTable>

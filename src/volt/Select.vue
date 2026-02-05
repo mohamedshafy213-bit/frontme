@@ -1,5 +1,6 @@
 <template>
-    <Select
+    <PrimeSelect
+        v-bind="$attrs"
         unstyled
         :pt="theme"
         showClear
@@ -35,7 +36,7 @@
         <template v-for="(_, slotName) in $slots" #[slotName]="slotProps">
             <slot :name="slotName" v-bind="slotProps ?? {}" />
         </template>
-    </Select>
+    </PrimeSelect>
 </template>
 
 <script setup lang="ts">
@@ -43,16 +44,18 @@ import ChevronDownIcon from "@primevue/icons/chevrondown";
 import SearchIcon from "@primevue/icons/search";
 import SpinnerIcon from "@primevue/icons/spinner";
 import TimesIcon from "@primevue/icons/times";
-import Select, {
+import PrimeSelect, {
     type SelectPassThroughOptions,
-    type SelectProps,
 } from "primevue/select";
 import { ref } from "vue";
 import { ptViewMerge } from "./utils";
 import { useI18n } from "vue-i18n";
+
+defineOptions({
+    inheritAttrs: false
+});
+
 const { t } = useI18n();
-interface Props extends /* @vue-ignore */ SelectProps {}
-defineProps<Props>();
 
 const theme = ref<SelectPassThroughOptions>({
     root: `inline-flex cursor-pointer relative select-none rounded-md p-fluid:flex

@@ -9,6 +9,7 @@
             :disabled="disabled"
             :allow-empty="allowEmpty"
             @blur="field.handleBlur"
+            class="border! border-surface-300 dark:border-surface-700 rounded-lg"
         />
         <span
             v-if="field.errorMessage"

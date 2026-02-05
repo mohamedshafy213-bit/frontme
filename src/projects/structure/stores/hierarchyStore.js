@@ -44,41 +44,24 @@ export const useHierarchyStore = defineStore("hierarchy", {
     },
 
     actions: {
-        // Transform API flat array to tree format using parentId relationships
-        transformApiToTree(apiNodes) {
-            if (!apiNodes || !Array.isArray(apiNodes)) return [];
+        // Normalize tree data from API (snake_case to camelCase)
+        normalizeTree(nodes) {
+            if (!nodes || !Array.isArray(nodes)) return [];
 
-            // First, convert all nodes to the tree format
-            const nodeMap = new Map();
-            const transformedNodes = apiNodes.map((node) => {
-                const transformed = {
-                    key: String(node.id),
-                    label: node.nameAr || "",
-                    labelEn: node.nameEn || "",
-                    code: node.shortName || "",
+            return nodes.map(node => {
+                const normalized = {
+                    key: String(node.key || node.id), // Ensure key is string
+                    label: node.label || node.nameAr || "",
+                    labelEn: node.labelEn || node.nameEn || "",
+                    code: node.code || node.shortName || "",
                     icon: node.icon || "",
-                    parentId: node.parentId ? String(node.parentId) : null,
+                    parentId: node.parent_id ? String(node.parent_id) : (node.parentId ? String(node.parentId) : null),
                     level: node.level || 1,
-                    children: [],
+                    data: node, // Keep original data if needed
+                    children: node.children ? this.normalizeTree(node.children) : []
                 };
-                nodeMap.set(transformed.key, transformed);
-                return transformed;
+                return normalized;
             });
-
-            // Build the tree by assigning children to their parents
-            const rootNodes = [];
-            transformedNodes.forEach((node) => {
-                if (node.parentId && nodeMap.has(node.parentId)) {
-                    // Has parent - add as child
-                    const parent = nodeMap.get(node.parentId);
-                    parent.children.push(node);
-                } else {
-                    // No parent or parent not found - root node
-                    rootNodes.push(node);
-                }
-            });
-
-            return rootNodes;
         },
 
         // Find parent node in tree
@@ -188,13 +171,13 @@ export const useHierarchyStore = defineStore("hierarchy", {
         // CRUD Operations
 
         // Get hierarchy from API
-        async getHierarchy() {
+        async getHierarchy(isOrgChart = false) {
             this.loading = true;
             try {
-                const response = await apiGet("/University");
+                const response = await apiPost("sis_api/University/FindUniversitiesAsTreeMode", { orgChart: isOrgChart });
                 
-                if (response && response.data && response.data.objects) {
-                    this.hierarchyTree = this.transformApiToTree(response.data.objects);
+                if (response && response.data.objects) {
+                     this.hierarchyTree = this.normalizeTree(response.data.objects);
                 }
             } catch (error) {
                 console.error("Failed to fetch hierarchy:", error);
@@ -234,7 +217,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
                     icon: data.icon || null,
                     parentId: data.parentId ? parseInt(data.parentId) : null,
                 };
-                await apiPost("/University", payload);
+                await apiPost("sis_api/University", payload);
                 // Refresh the tree after adding
                 await this.getHierarchy();
             } catch (error) {
@@ -256,7 +239,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
                     icon: data.icon || null,
                     parentId: data.parentId ? parseInt(data.parentId) : null,
                 };
-                await apiPut("/University", payload);
+                await apiPut("sis_api/University", payload);
                 // Refresh the tree after editing
                 await this.getHierarchy();
                 this.selectedNode = null;
@@ -272,7 +255,7 @@ export const useHierarchyStore = defineStore("hierarchy", {
             this.loading = true;
             try {
                 const id = parseInt(key);
-                await apiDelete(`/University/${id}`);
+                await apiDelete(`sis_api/University/${id}`);
                 // Refresh the tree after deleting
                 await this.getHierarchy();
                 this.selectedNode = null;

@@ -1,32 +1,30 @@
 <template>
-    <div class="topbar-container">
+    <div class="topbar-container rounded-e-md border-s-1 border-surface-200 dark:border-surface-700 ps-0.5">
+        <!-- Mobile Menu Button (only on small screens) -->
+        <button
+            class="mobile-menu-btn"
+            @click="toggleSidebar"
+            type="button"
+            aria-label="Toggle sidebar"
+        >
+            <Menu :size="20" />
+        </button>
+
         <!-- Breadcrumb Section -->
-        <nav class="breadcrumb-nav">
-            <template v-for="(crumb, index) in breadcrumbs" :key="index">
-                <span @click="crumb.path && navigateTo(crumb.path)" :class="[
-                    'breadcrumb-item',
-                    index === breadcrumbs.length - 1
-                        ? 'breadcrumb-active'
-                        : 'breadcrumb-link',
-                ]">
-                    {{ crumb.name }}
-                </span>
-                <ChevronRight v-if="index < breadcrumbs.length - 1" class="breadcrumb-separator" />
-            </template>
-        </nav>
+        <Breadcrumb  />
 
         <!-- Right Section -->
         <div class="right-section">
-            <!-- Date Display -->
+            <!-- Date Display
             <div v-if="isFullScreen" @click="navigateTo('/user/calendar')" class="date-display">
                 <div class="icon-wrapper date-icon-wrapper">
                     <Calendar class="icon date-icon" />
                 </div>
                 <span class="date-text">{{ currentDate }}</span>
-            </div>
+            </div> -->
 
             <!-- Time Display -->
-            <div v-if="isFullScreen" :class="[
+            <!-- <div v-if="isFullScreen" :class="[
                 'time-display',
                 currentLocale === 'ar' ? 'time-display-ar' : 'time-display-en',
             ]">
@@ -34,7 +32,7 @@
                     <Clock class="icon" />
                 </div>
                 <span class="time-text">{{ currentTime }}</span>
-            </div>
+            </div> -->
 
             <!-- Language Selector -->
             <I18nSwitch />
@@ -43,10 +41,42 @@
             <!-- <NotificationMenu /> -->
 
             <!-- User Profile -->
-            <div class="user-avatar">
+            <div class="user-avatar" @click="toggleUserMenu">
                 <img src="https://img.freepik.com/premium-vector/wavy-hair-caucasian-man-relaxed-standing-2d-vector-avatar-illustration-cheerful-western-european-male-cartoon-character-face-confident-headshot-posing-flat-color-user-profile-image-isolated-white_151150-21132.jpg?semt=ais_hybrid&w=740&q=80"
-                    alt="User" class="avatar-image" />
+                    alt="User" class="avatar-image cursor-pointer" />
             </div>
+            <Popover ref="userMenuRef">
+                <div class="flex flex-col gap-2 min-w-64">
+                    <!-- User Name -->
+                    <div class="px-3 py-2 border-b border-surface-200 dark:border-surface-700">
+                        <p class="text-sm font-semibold text-surface-900 dark:text-white">
+                            {{ userFullName || $t("sec.topBar.user") || "User" }}
+                        </p>
+                    </div>
+                    
+                    <!-- Switch Role -->
+                    <div
+                        @click="switchRole"
+                        class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded transition-colors"
+                    >
+                        <UserCog class="w-5 h-5 text-surface-600 dark:text-surface-400" />
+                        <span class="text-sm text-surface-700 dark:text-surface-300">
+                            {{ $t("sec.topBar.switchRole") || "Switch Role" }}
+                        </span>
+                    </div>
+                    
+                    <!-- Logout -->
+                    <div
+                        @click="logout"
+                        class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded transition-colors text-red-600 dark:text-red-400"
+                    >
+                        <LogOut class="w-5 h-5" />
+                        <span class="text-sm font-medium">
+                            {{ $t("sec.topBar.logout") || "Logout" }}
+                        </span>
+                    </div>
+                </div>
+            </Popover>
         </div>
     </div>
 </template>
@@ -54,21 +84,49 @@
 <script setup>
 import I18nSwitch from "../components/I18nSwitch.vue";
 import ThemeSwitch from "../components/themeSwitch.vue";
-import { Calendar, Clock, ChevronRight } from "lucide-vue-next";
+import Breadcrumb from "../components/Breadcrumb.vue";
+import Popover from "../volt/Popover.vue";
+import { Calendar, Clock, Menu, UserCog, LogOut } from "lucide-vue-next";
 import { getCurrentLocale } from "@/i18n";
 import { useRouter } from "vue-router";
+import { useSidebar } from "./sidebar/useSidebar";
+import { useBaseStore } from "@/stores/baseStore";
 
 const router = useRouter();
+const { toggleMobile } = useSidebar();
+const baseStore = useBaseStore();
+const userMenuRef = ref(null);
+
+// Get user full name from localStorage
+const userFullName = computed(() => {
+    return baseStore.user?.fullName || null;
+});
+
+const toggleUserMenu = (event) => {
+    if (userMenuRef.value) {
+        userMenuRef.value.toggle(event, event.currentTarget);
+    }
+};
+
+const switchRole = () => {
+    router.push("/role-select");
+};
+
+const logout = async () => {
+    // await authStore.logout();
+    localStorage.removeItem("accessToken");
+    // localStorage.removeItem("useTotp");
+    localStorage.removeItem("user");
+    router.push("/login");
+};
 
 const navigateTo = (path) => {
     router.push(path);
 };
 
-// Static breadcrumb data
-const breadcrumbs = [
-    { name: "بناء التطبيق الخاص بك", path: "/" },
-    { name: "جلب البيانات", path: null },
-];
+const toggleSidebar = () => {
+    toggleMobile();
+};
 
 const currentDate = ref("");
 const currentTime = ref("");
@@ -113,7 +171,7 @@ onUnmounted(() => {
 <style scoped>
 .topbar-container {
     background-color: var(--p-surface-0);
-    border-radius: 0.375rem;
+    
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     padding: 0.5rem;
     display: flex;
@@ -124,64 +182,6 @@ onUnmounted(() => {
 :deep(.dark) .topbar-container,
 .dark .topbar-container {
     background-color: var(--p-surface-900);
-}
-
-/* Breadcrumb Navigation */
-.breadcrumb-nav {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-}
-
-[dir="rtl"] .breadcrumb-nav {
-    flex-direction: row-reverse;
-}
-
-.breadcrumb-item {
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.breadcrumb-active {
-    color: var(--p-primary-600);
-    font-weight: 600;
-}
-
-.dark .breadcrumb-active {
-    color: var(--p-primary-400);
-}
-
-.breadcrumb-link {
-    color: #6b7280;
-    cursor: pointer;
-}
-
-.dark .breadcrumb-link {
-    color: #d1d5db;
-}
-
-.breadcrumb-link:hover {
-    color: var(--p-primary-600);
-}
-
-.dark .breadcrumb-link:hover {
-    color: var(--p-primary-400);
-}
-
-.breadcrumb-separator {
-    height: 1rem;
-    width: 1rem;
-    color: #9ca3af;
-    margin: 0 0.25rem;
-}
-
-.dark .breadcrumb-separator {
-    color: #6b7280;
-}
-
-[dir="rtl"] .breadcrumb-separator {
-    transform: rotate(180deg);
 }
 
 /* Right Section */
@@ -333,5 +333,36 @@ onUnmounted(() => {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--p-content-border-color);
+    background-color: var(--p-surface-0);
+    color: var(--p-text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dark .mobile-menu-btn {
+    background-color: var(--p-surface-900);
+    border-color: var(--p-content-border-color);
+    color: var(--p-text-color);
+}
+
+.mobile-menu-btn:hover {
+    background-color: var(--p-content-hover-background);
+}
+
+@media screen and (max-width: 991px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
 }
 </style>

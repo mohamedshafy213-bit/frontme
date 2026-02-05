@@ -2,6 +2,26 @@
 @import "tailwindcss-primeui";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Cairo Font for Arabic */
+@font-face {
+    font-family: "Cairo";
+    src: url("./fonts/Cairo/Cairo-VariableFont_slnt,wght.ttf") format("truetype-variations");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Apply Cairo font for Arabic (RTL) - exclude icon fonts specifically to avoid overrides */
+[dir="rtl"],
+html[dir="rtl"] *:not(.pi):not(.pi *) {
+    font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Preserve PrimeIcons font-family (ensure it survives global selectors) */
+.pi {
+    font-family: "primeicons" !important;
+}
+
 /* Primary and Surface Palettes */
 /* :root {
     --p-primary-50: #eff6ff;
@@ -93,6 +113,8 @@
     --p-text-hover-color: var(--p-surface-800);
     --p-text-muted-color: var(--p-surface-500);
     --p-text-hover-muted-color: var(--p-surface-600);
+    /* calendar styles */
+    --p-card-background: var(--p-surface-200);
 }
 
 /* :root[class="dark"] {
@@ -122,6 +144,7 @@
 } */
 
 :root[class="dark"] {
+
     --p-primary-color: var(--p-primary-500);
     --p-primary-contrast-color: var(--p-surface-0);
     --p-primary-hover-color: var(--p-primary-400);
@@ -137,6 +160,8 @@
     --p-text-hover-color: var(--p-surface-0);
     --p-text-muted-color: var(--p-surface-400);
     --p-text-hover-muted-color: var(--p-surface-300);
+    /* calendar styles */
+    --p-card-background: var(--p-surface-700);
 }
 
 /* Required field asterisk */

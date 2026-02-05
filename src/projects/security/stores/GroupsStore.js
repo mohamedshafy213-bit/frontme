@@ -1,12 +1,12 @@
 import { defineStore } from "pinia";
-import api from "@/axios";
+
 
 export const UseGroupsStore = defineStore("UseGroupsStore", {
     state: () => ({
         groupsData: [],
         filteredGroupsData: [],
         availableModulesWithGroup: [],
-        modulesForLookups:[]
+        modulesForLookups: []
     }),
     getters: {
         getGroupsData() {
@@ -53,7 +53,7 @@ export const UseGroupsStore = defineStore("UseGroupsStore", {
             await apiGet(`sec_api/SecGroup/GetModulesForLookups`).then((response) => {
                 this.modulesForLookups = response.data.objects;
             });
-           
+
         },
         search(text) {
             if (text === "") {

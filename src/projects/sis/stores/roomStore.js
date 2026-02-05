@@ -9,7 +9,7 @@ export const useRoomStore = defineStore("room", {
         async getRooms() {
             this.loading = true;
             try {
-                const response = await apiGet("/sis_api/Room");
+                const response = await apiGet("/sis_api/Hall");
                 this.rooms = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching rooms:", error);
@@ -20,7 +20,7 @@ export const useRoomStore = defineStore("room", {
         },
         async getRoom(id) {
             try {
-                const response = await apiGet(`/sis_api/Room/${id}`);
+                const response = await apiGet(`/sis_api/Hall/${id}`);
                 return response.data;
             } catch (error) {
                 console.error("Error fetching room:", error);
@@ -29,7 +29,7 @@ export const useRoomStore = defineStore("room", {
         },
         async createRoom(room) {
             try {
-                const response = await apiPost("/sis_api/Room", room);
+                const response = await apiPost("/sis_api/Hall", room);
                 await this.getRooms();
                 return response.data;
             } catch (error) {
@@ -39,7 +39,7 @@ export const useRoomStore = defineStore("room", {
         },
         async updateRoom(room) {
             try {
-                const response = await apiPut("/sis_api/Room", room);
+                const response = await apiPut("/sis_api/Hall", room);
                 await this.getRooms();
                 return response.data;
             } catch (error) {
@@ -49,7 +49,7 @@ export const useRoomStore = defineStore("room", {
         },
         async deleteRoom(id, softDelete = true) {
             try {
-                const response = await apiDelete(`/sis_api/Room/${id}`);
+                const response = await apiDelete(`/sis_api/Hall/${id}`);
                 await this.getRooms();
                 return response.data;
             } catch (error) {

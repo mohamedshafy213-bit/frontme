@@ -4,7 +4,7 @@
       scrollHeight="100%">
       <template #empty>
         <div class="w-full flex flex-col items-center justify-center">
-          <img src="../../../assets/emptyBox.png" alt="Empty" class="w-1/2 h-1/2 mb-4" />
+          <!-- <img src="../../../assets/emptyBox.png" alt="Empty" class="w-1/2 h-1/2 mb-4" /> -->
           <p v-if="props.isEmployee" class="text-lg">{{ $t('sec.employees.noEmployeesInGroup') }}</p>
           <p v-else class="text-lg">{{ $t('sec.employees.noJobsInGroup') }}</p>
         </div>
@@ -16,8 +16,9 @@
       <Column field="id" header="" style="width: 20%">
         <template #body="{ data, field }">
           <div class="flex flex-row justify-end gap-3">
-            <Button severity="danger" class="w-11 h-11 text-2xl" outlined @click="deleteEmployee(data[field])"><i
-                class="pi pi-trash"></i></Button>
+            <Button severity="danger" class="w-11 h-11 text-2xl" outlined @click="deleteEmployee(data[field])">
+              <Trash class="w-5 h-5" />
+            </Button>
           </div>
         </template>
       </Column>
@@ -25,7 +26,7 @@
     <div class="flex flex-row gap-2 mt-4 w-full items-center justify-around">
       <label v-if="props.isEmployee" class="text-lg">{{ $t('sec.employees.employees') }}</label>
       <label v-else class="text-lg">{{ $t('sec.employees.jobs') }}</label>
-      <MultiSelect selectionLimit="100" v-model="selectedSuggestions" :virtualScrollerOptions="{ itemSize: 65 }"
+      <MultiSelect :selectionLimit="100" v-model="selectedSuggestions" :virtualScrollerOptions="{ itemSize: 65 }"
         :options="props.isEmployee ? employees : jobs" filter filterMatchMode="contains"
         :filterFields="[props.isEmployee ? 'employeeName' : 'name', 'id', 'jobName', 'departmentName']"
         :placeholder="props.isEmployee ? $t('sec.employees.selectEmployees') : $t('sec.employees.selectJobs')" multiple :maxSelectedLabels="3"
@@ -54,7 +55,7 @@
       <Button class="p-button-success"
         :disabled="props.isEmployee ? selectedSuggestionEmployees.length === 0 : selectedSuggestionJobs.length === 0"
         @click="addData">
-        <i class="pi pi-plus"></i>
+        <Plus class="w-5 h-5 text-white" />
       </Button>
     </div>
   </div>

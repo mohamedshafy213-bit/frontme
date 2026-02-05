@@ -10,6 +10,7 @@ import {
     Search,
     Calendar,
     CalendarDays,
+    CalendarCheck,
     Clock,
     Bell,
     BellRing,
@@ -33,6 +34,7 @@ import {
     FileText,
     FilePlus,
     CheckCircle,
+    Check,
     XCircle,
     FilePen,
     ArrowLeft,
@@ -79,8 +81,10 @@ import {
     MicOff,
     Speech,
     Contact,
+    CalendarPlus2,
     CalendarPlus,
     CalendarX,
+    CalendarOff,
     ExternalLink,
     PhoneCall,
     Scale,
@@ -91,10 +95,49 @@ import {
     Phone,
     Pencil,
     UserX,
+    Layers,
     Layers2,
+    AlertCircle,
+    ChevronDown,
+    MapPin,
+    AlertOctagon,
+    Stethoscope,
+    Thermometer,
+    Bus,
+    Book,
+    BookOpen,
+    MessageSquare,
+    Utensils,
+    Home,
+    UserCheck,
+    MoreHorizontal,
+    Trophy,
+    TriangleAlert,
+    Star,
+    RotateCcw,
+    BookType,
+    FileSpreadsheet,
+    FileQuestion,
+    Droplet,
+    Sword,
+    Map,
+    CirclePercent,
+    ListFilterPlus,
+    LayersPlus,
+    Briefcase,
+    Award,
+    BarChart3
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("ListFilterPlus", ListFilterPlus);
+    app.component("LayersPlus", LayersPlus);
+    app.component("Layers", Layers);
+    app.component("CirclePercent", CirclePercent);
+    app.component("Briefcase", Briefcase);
+    app.component("Award", Award);
+    app.component("Map", Map);
+    app.component("Sword", Sword);
     app.component("Camera", Camera);
     app.component("Sun", Sun);
     app.component("Moon", Moon);
@@ -106,6 +149,7 @@ export const importIcons = (app) => {
     app.component("Search", Search);
     app.component("Calendar", Calendar);
     app.component("CalendarDays", CalendarDays);
+    app.component("CalendarCheck", CalendarCheck);
     app.component("Clock", Clock);
     app.component("Bell", Bell);
     app.component("BellRing", BellRing);
@@ -129,6 +173,7 @@ export const importIcons = (app) => {
     app.component("FileText", FileText);
     app.component("FilePlus", FilePlus);
     app.component("CheckCircle", CheckCircle);
+    app.component("Check", Check);
     app.component("XCircle", XCircle);
     app.component("FilePen", FilePen);
     app.component("ArrowLeft", ArrowLeft);
@@ -175,8 +220,10 @@ export const importIcons = (app) => {
     app.component("MicOff", MicOff);
     app.component("Speech", Speech);
     app.component("Contact", Contact);
+    app.component("CalendarPlus2", CalendarPlus2);
     app.component("CalendarPlus", CalendarPlus);
     app.component("CalendarX", CalendarX);
+    app.component("CalendarOff", CalendarOff);
     app.component("ExternalLink", ExternalLink);
     app.component("PhoneCall", PhoneCall);
     app.component("Scale", Scale);
@@ -188,4 +235,27 @@ export const importIcons = (app) => {
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
     app.component("Layers2", Layers2);
+    app.component("AlertCircle", AlertCircle);
+    app.component("ChevronDown", ChevronDown);
+    app.component("MapPin", MapPin);
+    app.component("AlertOctagon", AlertOctagon);
+    app.component("Stethoscope", Stethoscope);
+    app.component("Thermometer", Thermometer);
+    app.component("Bus", Bus);
+    app.component("Book", Book);
+    app.component("MessageSquare", MessageSquare);
+    app.component("Utensils", Utensils);
+    app.component("Home", Home);
+    app.component("UserCheck", UserCheck);
+    app.component("MoreHorizontal", MoreHorizontal);
+    app.component("Trophy", Trophy);
+    app.component("TriangleAlert", TriangleAlert);
+    app.component("Star", Star);
+    app.component("BookOpen", BookOpen);
+    app.component("RotateCcw", RotateCcw);
+    app.component("BookType", BookType);
+    app.component("FileSpreadsheet", FileSpreadsheet);
+    app.component("FileQuestion", FileQuestion);
+    app.component("Droplet", Droplet);
+    app.component("BarChart3", BarChart3);
 };

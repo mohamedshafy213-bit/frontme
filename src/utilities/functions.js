@@ -153,7 +153,6 @@ export const formatDate = (date, formatStringInput = null, localeInput = null) =
         result = toArabicNumerals(result);
         result = result.replace(/,/g, '،'); 
     }   
-    console.log("formatDate result", result);
     return result;
 };
 export const formatTime = (date, formatStringInput = null) => {
@@ -220,4 +219,47 @@ export const formatNumber = (number, formatStringInput = null) => {
     }
     
     return result;
+};
+
+export const extractBirthDateFromNationalId = (nationalId) => {
+    if (!nationalId || nationalId.length !== 14) return null;
+
+    const century = nationalId.charAt(0);
+    const year = nationalId.substring(1, 3);
+    const month = nationalId.substring(3, 5);
+    const day = nationalId.substring(5, 7);
+
+    // Check century (2 = 1900-1999, 3 = 2000-2099)
+    if (century !== '2' && century !== '3') return null;
+
+    const fullYear = (century === '2' ? 1900 : 2000) + parseInt(year);
+    const monthIndex = parseInt(month) - 1;
+    const dayNum = parseInt(day);
+    
+    // Strict date validation
+    const date = new Date(fullYear, monthIndex, dayNum);
+    if (
+        !isNaN(date.getTime()) &&
+        date.getFullYear() === fullYear &&
+        date.getMonth() === monthIndex &&
+        date.getDate() === dayNum
+    ) {
+        return date;
+    }
+    
+    return null;
+};
+
+export const extractGenderFromNationalId = (nationalId) => {
+    if (!nationalId || nationalId.length !== 14) return null;
+
+    const genderDigit = parseInt(nationalId.charAt(12));
+    if (isNaN(genderDigit)) return null;
+
+    // Odd = Male (1), Even = Female (2)
+    return genderDigit % 2 !== 0 ? 1 : 2;
+};
+export const getFullName = (entity) => {
+    console.log(entity);
+    return entity.firstName + " " + entity.middleName + " " + entity.lastName;
 };
