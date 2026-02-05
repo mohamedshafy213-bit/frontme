@@ -19,6 +19,11 @@ const routes = [
         name: "person-edit",
         component: () => import("./pages/person/AddEditPerson/Index.vue"),
     },
+    {
+        path: "/hierarchy/housing",
+        name: "housing",
+        component: () => import("./pages/housing/HousingPage.vue"),
+    },
 
 ];
 export default routes;
