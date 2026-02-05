@@ -6,8 +6,10 @@ import vueDevTools from "vite-plugin-vue-devtools";
 import AutoImport from "unplugin-auto-import/vite";
 import tailwindcss from "@tailwindcss/vite";
 import Components from "unplugin-vue-components/vite";
-//import { PrimeVueResolver } from "unplugin-vue-components/resolvers";
+import { VitePWA } from 'vite-plugin-pwa'
+
 //import federation from "@originjs/vite-plugin-federation";
+
 // https://vite.dev/config/
 export default defineConfig({
     base: process.env.VITE_BASE_PATH || "/", // Use relative paths for Electron
@@ -31,7 +33,6 @@ export default defineConfig({
         Components({
             dts: true,
             dirs: ["src/components", "src/volt"],
-            //resolvers: [PrimeVueResolver()],
         }),
         // federation({
         //     name: "root",
@@ -42,6 +43,30 @@ export default defineConfig({
         //     },
         //     shared: ["vue", "vue-router","pinia", "lucide-vue-next", "axios"],
         //   }),
+        VitePWA({ 
+            registerType: 'autoUpdate',      
+            devOptions: {
+            enabled: true
+          },
+          manifest: {
+            name: "MSDC-SIS",
+            short_name: "MSDC-SIS",
+            description: "MSDC-SIS",
+            theme_color: "#000000",
+            background_color: "#000000",
+            display: "standalone",
+            icons: [
+                {
+                    src: "/favicon/android-chrome-192x192.png",
+                    sizes: "192x192",
+                    type: "image/png"
+                },
+            ]
+          },
+          workbox: {
+            maximumFileSizeToCacheInBytes: 5242880,
+          }
+        })
     ],
     resolve: {
         alias: {
