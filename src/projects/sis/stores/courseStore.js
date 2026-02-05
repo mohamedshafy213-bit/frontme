@@ -238,6 +238,21 @@ export const useCourseStore = defineStore("course", {
         setSelectedCourseSemesterSection(section) {
             this.selectedCourseSemesterSection = section;
         },
+        // Course Section Meeting APIs
+        async getAvailablePeriods(universityId, courseSemesterSectionId, fromDate, toDate) {
+            try {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetAvailablePeriods", {
+                    universityId: universityId || 0,
+                    courseSemesterSectionId: courseSemesterSectionId || 0,
+                    fromDate: fromDate,
+                    toDate: toDate,
+                }, false);
+                return response.data.objects || response.data || [];
+            } catch (error) {
+                console.error("Error fetching available periods:", error);
+                throw error;
+            }
+        },
         // Course Degree Division APIs
         async getDegreeDivisionsByCourseId(courseId) {
             this.degreeDivisionsLoading = true;

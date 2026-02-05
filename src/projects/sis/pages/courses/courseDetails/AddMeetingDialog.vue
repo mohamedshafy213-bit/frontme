@@ -32,6 +32,12 @@
                     <InputText :value="dayOfWeekLabel" disabled class="w-full" />
                 </div>
             </div>
+            <div class="flex flex-col gap-1 w-full" v-if="eventDate">
+                <label for="eventDate" class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                    {{ t("sis.course.eventDate") }}
+                </label>
+                <InputText :value="formattedEventDate" disabled class="w-full" />
+            </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full">
                     <label for="teacherId" class="required">{{ t("sis.course.teacher") }}</label>
@@ -45,11 +51,11 @@
                     />
                 </div>
                 <div class="flex flex-col gap-1 w-full">
-                    <label for="roomId" class="required">{{ t("sis.course.room") }}</label>
+                    <label for="hallId" class="required">{{ t("sis.course.room") }}</label>
                     <SelectValid
-                        name="roomId"
+                        name="hallId"
                         :options="availableHalls"
-                        optionLabel="name"
+                        optionLabel="title"
                         optionValue="id"
                         :placeholder="t('sis.course.selectRoom')"
                         :disabled="loadingHalls"
@@ -58,12 +64,13 @@
             </div>
 
             <div class="flex flex-row items-center justify-center gap-3 w-full">
-                <Button @click="onSubmit()" class="w-full max-w-40">{{
-                    t("add")
-                }}</Button>
+                <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting">
+                    {{ submitting ? t("loading") : t("add") }}
+                </Button>
                 <SecondaryButton
                     @click="closeDialog"
                     class="w-full max-w-40"
+                    :disabled="submitting"
                     >{{ t("cancel") }}</SecondaryButton
                 >
             </div>
@@ -88,6 +95,10 @@ const props = defineProps({
         type: Number,
         required: true,
     },
+    eventDate: {
+        type: Date,
+        default: null,
+    },
 });
 
 const { t } = useI18n();
@@ -101,6 +112,7 @@ const availableTeachers = ref([]);
 const availableHalls = ref([]);
 const loadingTeachers = ref(false);
 const loadingHalls = ref(false);
+const submitting = ref(false);
 
 // Day of week labels mapping
 const dayOfWeekLabels = {
@@ -118,8 +130,19 @@ const dayOfWeekLabel = computed(() => {
 });
 const courseSemesterSectionId = computed(() => courseStore.selectedCourseSemesterSection?.id);
 
-// Calculate meeting date (next occurrence of the day of week)
+const formattedEventDate = computed(() => {
+    if (!props.eventDate) return "";
+    return formatDate(new Date(props.eventDate), 'yyyy-MM-dd', 'en');
+});
+
+// Calculate meeting date (use event date if provided, otherwise calculate next occurrence of the day of week)
 const calculateMeetingDate = () => {
+    // If event date is provided, use it
+    if (props.eventDate) {
+        return formatDate(new Date(props.eventDate), 'yyyy-MM-dd', 'en');
+    }
+    
+    // Otherwise, calculate next occurrence of the day of week
     const today = new Date();
     const currentDay = today.getDay();
     const targetDay = props.dayOfWeek;
@@ -183,31 +206,44 @@ const fetchAvailableHalls = async () => {
 
 const schema = yup.object().shape({
     teacherId: yup.number().required(),
-    roomId: yup.number().required(),
+    hallId: yup.number().required(),
 });
 
 const { handleSubmit, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
         teacherId: null,
-        roomId: null,
+        hallId: null,
     },
 });
 
 const onSubmit = handleSubmit(
-    (values) => {
-        const payload = {
-            periodId: props.periodId,
-            dayOfWeek: props.dayOfWeek,
-            teacherId: values.teacherId,
-            roomId: values.roomId,
-            courseSemesterSectionId: values.courseSemesterSectionId,
-        };
+    async (values) => {
+        if (!props.eventDate) {
+            console.error("Event date is required");
+            return;
+        }
 
-        // TODO: Implement API call to create meeting
-        console.log("Meeting payload:", payload);
-        
-        closeDialog();
+        submitting.value = true;
+        try {
+            const meetingDate = formatDate(new Date(props.eventDate), 'yyyy-MM-dd', 'en');
+            
+            const payload = {
+                courseSemesterSectionId: courseSemesterSectionId.value,
+                hallId: values.hallId,
+                courseInstructorId: values.teacherId,
+                periodId: parseInt(props.periodId),
+                meetingDate: meetingDate,
+            };
+
+            await apiPost("/sis_api/CourseSectionMeeting", payload);
+            
+            closeDialog();
+        } catch (error) {
+            console.error("Error creating meeting:", error);
+        } finally {
+            submitting.value = false;
+        }
     },
     (errors) => {
         console.log(errors);
@@ -219,7 +255,7 @@ const closeDialog = () => {
     resetForm({
         values: {
             teacherId: null,
-            roomId: null,
+            hallId: null,
             courseSemesterSectionId: null,
         },
     });
@@ -237,7 +273,7 @@ watch(visible, async (newValue) => {
         resetForm({
             values: {
                 teacherId: null,
-                roomId: null,
+                hallId: null,
                 courseSemesterSectionId: null,
             },
         });

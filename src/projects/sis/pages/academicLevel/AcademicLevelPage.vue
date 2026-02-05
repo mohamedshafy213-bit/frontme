@@ -156,7 +156,6 @@
                             <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
                             <!-- Enroll Button -->
                             <Button
-                                v-if="canEnroll"
                                 class="bg-green-500! me-2 border-none hover:bg-green-600! !text-white p-2! text-sm"
                             >
                                 <span class="font-semibold">

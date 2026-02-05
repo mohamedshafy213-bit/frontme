@@ -52,3 +52,17 @@ export const getPeriodTypeOptions = () => {
     ];
 };
 
+export const CourseStatus = {
+    Active: 1,
+    NotActive: 2,
+    InProgress: 3,
+};
+export const getCourseStatusOptions = () => {
+    const { t } = useI18n();
+    return [
+        { value: CourseStatus.Active, label: t("sis.courseStatusOptions.active") },
+        { value: CourseStatus.NotActive, label: t("sis.courseStatusOptions.notActive") },
+        { value: CourseStatus.InProgress, label: t("sis.courseStatusOptions.inProgress") },
+    ];
+};
+
