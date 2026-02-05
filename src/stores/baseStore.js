@@ -140,7 +140,26 @@ export const useBaseStore = defineStore("base", {
                         nameEn: "Academic Level Results",
                         nameAr: "نتائج المستوى الأكاديمي",
                         icon: "FileSpreadsheet",
-                        to: "/sis/academic-level-results",
+                        items: [
+                            {
+                                nameEn: "Academic Level Results",
+                                nameAr: "نتائج المستوى الأكاديمي",
+                                icon: "FileSpreadsheet",
+                                to: "/sis/academic-level-results",
+                            },
+                            {
+                                nameEn: "Course Grade Analysis",
+                                nameAr: "النتيجة النهائية (تحليل المواد)",
+                                icon: "FileText",
+                                to: "/sis/course-grade-analysis",
+                            },
+                            {
+                                nameEn: "Exam Results Analysis",
+                                nameAr: "إحصائية إجمالية للنتيجة",
+                                icon: "BarChart3",
+                                to: "/sis/exam-results-analysis",
+                            },
+                        ],
                     },
                 ],
             },

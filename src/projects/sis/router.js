@@ -115,6 +115,16 @@ const routes = [
         component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
+        path: "course-grade-analysis",
+        name: "Course Grade Analysis",
+        component: () => import("./pages/courseGradeAnalysis/CourseGradeAnalysisPage.vue"),
+    },
+    {
+        path: "exam-results-analysis",
+        name: "Exam Results Analysis",
+        component: () => import("./pages/examResultsAnalysis/ExamResultsAnalysisPage.vue"),
+    },
+    {
         path: "calendar",
         name: "Calendar",
         component: () => import("./pages/calendar/calendarPage.vue"),
