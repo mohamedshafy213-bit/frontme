@@ -41,10 +41,42 @@
             <!-- <NotificationMenu /> -->
 
             <!-- User Profile -->
-            <div class="user-avatar">
+            <div class="user-avatar" @click="toggleUserMenu">
                 <img src="https://img.freepik.com/premium-vector/wavy-hair-caucasian-man-relaxed-standing-2d-vector-avatar-illustration-cheerful-western-european-male-cartoon-character-face-confident-headshot-posing-flat-color-user-profile-image-isolated-white_151150-21132.jpg?semt=ais_hybrid&w=740&q=80"
-                    alt="User" class="avatar-image" />
+                    alt="User" class="avatar-image cursor-pointer" />
             </div>
+            <Popover ref="userMenuRef">
+                <div class="flex flex-col gap-2 min-w-64">
+                    <!-- User Name -->
+                    <div class="px-3 py-2 border-b border-surface-200 dark:border-surface-700">
+                        <p class="text-sm font-semibold text-surface-900 dark:text-white">
+                            {{ userFullName || $t("sec.topBar.user") || "User" }}
+                        </p>
+                    </div>
+                    
+                    <!-- Switch Role -->
+                    <div
+                        @click="switchRole"
+                        class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded transition-colors"
+                    >
+                        <UserCog class="w-5 h-5 text-surface-600 dark:text-surface-400" />
+                        <span class="text-sm text-surface-700 dark:text-surface-300">
+                            {{ $t("sec.topBar.switchRole") || "Switch Role" }}
+                        </span>
+                    </div>
+                    
+                    <!-- Logout -->
+                    <div
+                        @click="logout"
+                        class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-surface-100 dark:hover:bg-surface-800 rounded transition-colors text-red-600 dark:text-red-400"
+                    >
+                        <LogOut class="w-5 h-5" />
+                        <span class="text-sm font-medium">
+                            {{ $t("sec.topBar.logout") || "Logout" }}
+                        </span>
+                    </div>
+                </div>
+            </Popover>
         </div>
     </div>
 </template>
@@ -53,13 +85,40 @@
 import I18nSwitch from "../components/I18nSwitch.vue";
 import ThemeSwitch from "../components/themeSwitch.vue";
 import Breadcrumb from "../components/Breadcrumb.vue";
-import { Calendar, Clock, Menu } from "lucide-vue-next";
+import Popover from "../volt/Popover.vue";
+import { Calendar, Clock, Menu, UserCog, LogOut } from "lucide-vue-next";
 import { getCurrentLocale } from "@/i18n";
 import { useRouter } from "vue-router";
 import { useSidebar } from "./sidebar/useSidebar";
+import { useBaseStore } from "@/stores/baseStore";
 
 const router = useRouter();
 const { toggleMobile } = useSidebar();
+const baseStore = useBaseStore();
+const userMenuRef = ref(null);
+
+// Get user full name from localStorage
+const userFullName = computed(() => {
+    return baseStore.user?.fullName || null;
+});
+
+const toggleUserMenu = (event) => {
+    if (userMenuRef.value) {
+        userMenuRef.value.toggle(event, event.currentTarget);
+    }
+};
+
+const switchRole = () => {
+    router.push("/role-select");
+};
+
+const logout = async () => {
+    // await authStore.logout();
+    localStorage.removeItem("accessToken");
+    // localStorage.removeItem("useTotp");
+    localStorage.removeItem("user");
+    router.push("/login");
+};
 
 const navigateTo = (path) => {
     router.push(path);

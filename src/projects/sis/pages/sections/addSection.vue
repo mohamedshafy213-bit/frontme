@@ -98,7 +98,7 @@ const onSubmit = handleSubmit(
     (values) => {
         const payload = {
             name: values.name,
-            universityId: 1,
+            universityId: 2,
             academicYearId: values.academicYearId,
             academicLevelId: values.academicLevelId || null,
             capacity: values.capacity ? Number(values.capacity) : null,

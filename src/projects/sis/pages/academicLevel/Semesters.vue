@@ -37,11 +37,12 @@
             <Column :header="$t('actions')" headerClass="w-34" bodyClass="w-34 !p-0 !px-3">
                 <template #body="{ data }">
                     <Button
-                    v-tooltip.top="$t('sis.academicLevel.viewSemesterCourses')"
-        class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-orange-500/10 hover:dark:!bg-orange-500/20"
-    >
-        <Layers2 class="w-4 h-4 !text-orange-500" />
-    </Button>
+                        @click="openCourseSemesterSelection(data.id)"
+                        v-tooltip.top="$t('sis.academicLevel.viewSemesterCourses')"
+                        class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-orange-500/10 hover:dark:!bg-orange-500/20"
+                    >
+                        <Layers2 class="w-4 h-4 !text-orange-500" />
+                    </Button>
                     <EditButton @click="openEditDialog(data)" />
                     <DeleteButtonPrompt
                         :itemType="$t('sis.academicLevel.semester')"
@@ -57,7 +58,7 @@
             v-model:visible="visible"
             :title="isEditMode ? $t('sis.academicLevel.editSemester') : $t('sis.academicLevel.addSemester')"
             :subtitle="isEditMode ? $t('sis.academicLevel.editSemesterSubtitle') : $t('sis.academicLevel.addSemesterSubtitle')"
-            icon="Calendar"
+            icon="CalendarPlus2"
         >
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-1 w-full">
@@ -87,6 +88,11 @@
                 </div>
             </div>
         </Dialog>
+        <CourseSemesterSelection
+            v-model:visible="courseSemesterSelectionVisible"
+            :iteration-id="props.iterationId"
+            :semester-id="selectedSemesterId"
+        />
     </div>
 </template>
 
@@ -94,6 +100,7 @@
 import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
 import { useForm } from "vee-validate";
 import * as yup from "yup";
+import CourseSemesterSelection from "./components/courseSemesterSelection.vue";
 
 const props = defineProps({
     iterationId: {
@@ -110,6 +117,8 @@ const emit = defineEmits(["update:visible"]);
 
 const academicLevelStore = useAcademicLevelStore();
 const { t } = useI18n();
+const courseSemesterSelectionVisible = ref(false);
+const selectedSemesterId = ref(null);
 
 const visible = computed({
     get: () => props.visible,
@@ -220,6 +229,11 @@ const onSubmit = handleSubmit(
         console.log(errors);
     }
 );
+
+const openCourseSemesterSelection = (semesterId) => {
+    courseSemesterSelectionVisible.value = true;
+    selectedSemesterId.value = semesterId;
+};
 
 const openEditDialog = (semester) => {
     isEditMode.value = true;

@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 import axios from "@/utilities/apiClient";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 const AUTH_TOKEN = localStorage.getItem('accessToken')
   ? `Bearer ${localStorage.getItem('accessToken')}`
   : null;
@@ -105,7 +105,8 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           decisionNumber: item.DECISION_NO,
           decisionDate: item.DECISION_DATE,
           crimeTxt: item.NOTES,
-          actionTxt: item.NOTES, // Mapping both to NOTES if actionTxt column is unknown
+          PUNISHER_ID: item.PUNISHER_ID || null,
+          PUNISHER_NAME: item.PUNISHER_NAME || null,
           sectionId: item.SECTION_ID || null,
           sectionName: item.SECTION_NAME || null,
           isCanceled: item.IS_CANCELLED === 1,
@@ -329,6 +330,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           NOTES: data.crimeTxt,
           DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
           CRIME_DATE: data.actionDate,
+          PUNISHER_ID: data.PUNISHER_ID || null,
           SECTION_ID: data.sectionId || null,
           IS_CANCELLED: data.isCanceled ? 1 : 0,
           IS_SETTLED: data.isSettled ? 1 : 0
@@ -347,6 +349,8 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           actionDate: newItem.CRIME_DATE,
           decisionNumber: newItem.DECISION_NO,
           crimeTxt: newItem.NOTES,
+          PUNISHER_ID: newItem.PUNISHER_ID || null,
+          PUNISHER_NAME: newItem.PUNISHER_NAME || null,
           isCanceled: newItem.IS_CANCELLED === 1,
           isSettled: newItem.IS_SETTLED === 1,
           status: newItem.IS_CANCELLED === 1 ? "مرفوع" : (newItem.IS_SETTLED === 1 ? "معدل" : "نشط")
@@ -376,6 +380,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           NOTES: data.crimeTxt,
           DECISION_NO: data.decisionNumber ? String(data.decisionNumber) : null,
           CRIME_DATE: data.actionDate,
+          PUNISHER_ID: data.PUNISHER_ID || null,
           SECTION_ID: data.sectionId || null,
           IS_CANCELLED: data.isCanceled ? 1 : 0,
           IS_SETTLED: data.isSettled ? 1 : 0,
@@ -433,7 +438,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         };
         this.setLoading(true);
         this.clearError();
-        const response = await apiPut(`${BASE_URL}/PunishDataDetail`, sentData);
+          const response = await apiPut(`${BASE_URL}/PunishDataDetail`, sentData);
 
         // Refresh the punishment details for the specific employee and crime
         if (data.empId && data.crimeId) {
@@ -546,7 +551,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         console.log("Starting print Excel...", fromDate, toDate);
 
         const response = await axios.post(
-          `${BASE_URL}/PunishDataDetail/PrintReportExcel`,
+            `${BASE_URL}/PunishDataDetail/PrintReportExcel`,
           { fromDate, toDate },
           {
             responseType: 'blob',

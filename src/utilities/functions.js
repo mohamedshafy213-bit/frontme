@@ -259,3 +259,7 @@ export const extractGenderFromNationalId = (nationalId) => {
     // Odd = Male (1), Even = Female (2)
     return genderDigit % 2 !== 0 ? 1 : 2;
 };
+export const getFullName = (entity) => {
+    console.log(entity);
+    return entity.firstName + " " + entity.middleName + " " + entity.lastName;
+};

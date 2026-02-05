@@ -40,11 +40,14 @@
                         :key="period.id"
                         class="group"
                     >
-                        <div class="flex bg-white dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 shadow-sm hover:shadow-md transition-all overflow-hidden">
+                        <div 
+                            class="flex rounded-xl border shadow-sm hover:shadow-md transition-all overflow-hidden"
+                            :class="getPeriodTypeCardClasses(period.periodType)"
+                        >
                             <!-- Color Indicator -->
                             <div 
-                                class="w-1.5 shrink-0"
-                                :style="{ backgroundColor: getPeriodColor(index) }"
+                                class="w-2 shrink-0"
+                                :style="{ backgroundColor: getPeriodTypeColor(period.periodType) }"
                             ></div>
                             
                             <!-- Content -->
@@ -67,10 +70,22 @@
                                         </h3>
                                         
                                     <div class="flex items-center gap-2 flex-wrap">
+                                    <!-- Period Type Badge - Prominent -->
+                                    <span 
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 text-sm font-semibold rounded-lg shadow-sm"
+                                        :class="getPeriodTypeBadgeClasses(period.periodType)"
+                                    >
+                                        <component 
+                                            :is="period.periodType === PeriodType.Lecture ? 'BookOpen' : 'Users'" 
+                                            class="w-4 h-4 shrink-0"
+                                        />
+                                        {{ period.periodType === PeriodType.Lecture ? t("sis.periodTypeOptions.lecture") : t("sis.periodTypeOptions.line") }}
+                                    </span>
+                                    <span class="text-surface-500 dark:text-surface-400">•</span>
                                     <p class="text-sm text-surface-500 dark:text-surface-400">
                                         {{ period.lengthMinutes }} {{ $t("sis.period.minutes") }}
                                     </p>
-                                    <span class="text-surface-500 dark:text-surface-400">-</span>
+                                    <span class="text-surface-500 dark:text-surface-400">•</span>
                                     <!-- Attendance Badge -->
                                     <span 
                                             v-if="period.isAttendanceRequired"
@@ -122,8 +137,9 @@
 import { useI18n } from "vue-i18n";
 import AddPeriodDialog from "./addPeriod.vue";
 import { usePeriodStore } from "@/projects/sis/stores/periodStore";
+import { PeriodType } from "@/projects/sis/enums";
 
-const { locale } = useI18n();
+const { locale, t } = useI18n();
 const periodStore = usePeriodStore();
 const addDialogVisible = ref(false);
 
@@ -132,22 +148,29 @@ const page = ref(1);
 const pageSize = ref(10);
 const search = ref("");
 
-// Color palette for period indicators
-const periodColors = [
-    '#6366f1', // indigo
-    '#22c55e', // green  
-    '#f59e0b', // amber
-    '#3b82f6', // blue
-    '#ec4899', // pink
-    '#8b5cf6', // violet
-    '#14b8a6', // teal
-    '#f97316', // orange
-    '#06b6d4', // cyan
-    '#84cc16', // lime
-];
+// Period type colors and styling
+const getPeriodTypeColor = (periodType) => {
+    if (periodType === PeriodType.Lecture) {
+        return '#2366f1'; // indigo
+    } else {
+        return '#f59e0b'; // amber/orange
+    }
+};
 
-const getPeriodColor = (index) => {
-    return periodColors[index % periodColors.length];
+const getPeriodTypeCardClasses = (periodType) => {
+    if (periodType === PeriodType.Lecture) {
+        return 'bg-white dark:bg-surface-800 border-indigo-200 dark:border-indigo-800/50';
+    } else {
+        return 'bg-white dark:bg-surface-800 border-amber-200 dark:border-amber-800/50';
+    }
+};
+
+const getPeriodTypeBadgeClasses = (periodType) => {
+    if (periodType === PeriodType.Lecture) {
+        return 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-300 dark:border-blue-700';
+    } else {
+        return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700';
+    }
 };
 
 const formatTime = (time) => {

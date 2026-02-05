@@ -52,12 +52,23 @@ const { t } = useI18n();
 
 const visible = defineModel("visible");
 
+const props = defineProps({
+    selectedNode: {
+        type: Object,
+        default: null,
+    },
+});
+
 // TreeSelect values (they return { [key]: true } format)
 const selectedPreviousLevelId = ref(null);
 const selectedNextLevelId = ref(null);
 
+const selectedLevel = computed(() => {
+    return props.selectedNode || academicLevelStore.selectedLevel;
+});
+
 const onSubmit = async () => {
-    if (!academicLevelStore.selectedLevel) {
+    if (!selectedLevel.value) {
         console.error("No level selected");
         return;
     }
@@ -86,7 +97,7 @@ const onSubmit = async () => {
     }
 
     const payload = {
-        id: parseInt(academicLevelStore.selectedLevel.key, 10),
+        id: parseInt(selectedLevel.value.key || selectedLevel.value.id, 10),
         previousLevelId: previousLevelIdValue,
         nextLevelId: nextLevelIdValue,
     };
@@ -103,9 +114,9 @@ const onSubmit = async () => {
 };
 
 watch(visible, (newValue) => {
-    if (newValue && academicLevelStore.selectedLevel) {
+    if (newValue && selectedLevel.value) {
         // Populate form with existing data
-        const levelData = academicLevelStore.selectedLevel.data || {};
+        const levelData = selectedLevel.value.data || {};
         
         if (levelData.previousLevelId) {
             selectedPreviousLevelId.value = { [levelData.previousLevelId]: true };

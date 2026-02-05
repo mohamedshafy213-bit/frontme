@@ -10,7 +10,7 @@
             :placeholder="$t(placeholder)"
             aria-describedby="search-employee-help"
             aria-label="Search Employee"
-            class="text-sm h-8"
+            class="text-sm h-8 w-full"
             @input="onSearchChange"
         />
     </div>

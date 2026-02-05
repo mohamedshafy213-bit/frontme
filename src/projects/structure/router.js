@@ -5,9 +5,9 @@ const routes = [
         component: () => import("./pages/hierachy/HierarchyPage.vue"),
     },
     {
-        path: "employees",
-        name: "employees-list",
-        component: () => import("./pages/person/EmployeePage.vue"),
+        path: "managers",
+        name: "managers-list",
+        component: () => import("./pages/person/ManagersPage.vue"),
     },
     {
         path: "students",
@@ -15,56 +15,64 @@ const routes = [
         component: () => import("./pages/person/StudentPage.vue"),
     },
     {
-        path: "instructors",
-        name: "instructors-list",
-        component: () => import("./pages/person/InstructorPage.vue"),
+        path: "teaching-staff",
+        name: "teaching-staff-list",
+        component: () => import("./pages/person/TeachingStaffPage.vue"),
     },
     {
-        path: "employees/add",
-        name: "employee-add",
-        component: () => import("./pages/person/AddEditEmployee/Index.vue"),
+        path: "managers/add",
+        name: "manager-add",
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
-        path: "employees/edit/:personId",
-        name: "employee-edit",
-        component: () => import("./pages/person/AddEditEmployee/Index.vue"),
+        path: "managers/edit/:personId",
+        name: "manager-edit",
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'edit' }
+    },
+    {
+        path: "managers/view/:personId",
+        name: "manager-view",
+        component: () => import("./pages/person/ManagerDetails.vue"),
+        meta: { mode: 'view' }
     },
     {
         path: "students/add",
         name: "student-add",
-        component: () => import("./pages/person/AddEditStudent/Index.vue"),
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
         path: "students/edit/:personId",
         name: "student-edit",
-        component: () => import("./pages/person/AddEditStudent/Index.vue"),
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'edit' }
     },
     {
-        path: "instructors/add",
-        name: "instructor-add",
-        component: () => import("./pages/person/AddEditInstructor/Index.vue"),
+        path: "students/view/:personId",
+        name: "student-view",
+        component: () => import("./pages/person/StudentDetails.vue"),
+        meta: { mode: 'view' }
     },
     {
-        path: "instructors/edit/:personId",
-        name: "instructor-edit",
-        component: () => import("./pages/person/AddEditInstructor/Index.vue"),
+        path: "teaching-staff/add",
+        name: "teaching-staff-add",
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'add' }
     },
     {
-        path: "person",
-        name: "person-list",
-        component: () => import("./pages/person/PersonPage.vue"),
+        path: "teaching-staff/edit/:personId",
+        name: "teaching-staff-edit",
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'edit' }
     },
     {
-        path: "person/add",
-        name: "person-add",
-        component: () => import("./pages/person/AddEditPerson/Index.vue"),
+        path: "teaching-staff/view/:personId",
+        name: "teaching-staff-view",
+        component: () => import("./pages/person/TeachingStaffDetails.vue"),
+        meta: { mode: 'view' }
     },
-    {
-        path: "person/edit/:personId",
-        name: "person-edit",
-        component: () => import("./pages/person/AddEditPerson/Index.vue"),
-    },
-
     {
         path: "jobs",
         name: "jobs-list",
@@ -74,6 +82,51 @@ const routes = [
         path: "militaryHousing",
         name: "Military Housing",
         component: () => import("./pages/militaryHousing/militaryHousingPage.vue"),
-   },
+    },
+    {
+        path: "blood-types",
+        name: "blood-types-list",
+        component: () => import("./pages/mainData/bloodType/BloodTypePage.vue"),
+    },
+    {
+        path: "religions",
+        name: "religions-list",
+        component: () => import("./pages/mainData/religion/ReligionPage.vue"),
+    },
+    {
+        path: "batches",
+        name: "batches-list",
+        component: () => import("./pages/mainData/batch/BatchPage.vue"),
+    },
+    {
+        path: "military-ranks",
+        name: "military-ranks-list",
+        component: () => import("./pages/mainData/militaryRank/MilitaryRankPage.vue"),
+    },
+    {
+        path: "weapons",
+        name: "weapons-list",
+        component: () => import("./pages/mainData/weapon/WeaponPage.vue"),
+    },
+    {
+        path: "nationalities",
+        name: "nationalities-list",
+        component: () => import("./pages/mainData/nationality/NationalityPage.vue"),
+    },
+    {
+        path: "governates",
+        name: "governates-list",
+        component: () => import("./pages/mainData/governate/GovernatePage.vue"),
+    },
+    {
+        path: "lookup-colleges",
+        name: "lookup-colleges-list",
+        component: () => import("./pages/mainData/lookupCollege/LookupCollegePage.vue"),
+    },
+    {
+        path: "lookup-qualifications",
+        name: "lookup-qualifications-list",
+        component: () => import("./pages/mainData/lookupQualification/LookupQualificationPage.vue"),
+    },
 ];
 export default routes;

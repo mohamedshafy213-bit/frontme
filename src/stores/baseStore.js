@@ -8,19 +8,19 @@ export const useBaseStore = defineStore("base", {
             href: '/',
             title: 'Dashboard',
             icon: 'User',
-          },
-          {
+        },
+        {
             href: '/charts',
             title: 'Charts',
             icon: 'Building2',
             child: [
-              {
-                href: '/charts/sublink',
-                title: 'Sub Link',
-                icon: 'Building2',
-              },
+                {
+                    href: '/charts/sublink',
+                    title: 'Sub Link',
+                    icon: 'Building2',
+                },
             ],
-          }],
+        }],
         dateRange: {
             fromDate: new Date(new Date().setDate(new Date().getDate() - 30)),
             toDate: new Date(),
@@ -44,39 +44,9 @@ export const useBaseStore = defineStore("base", {
                     },
                     {
                         nameEn: "Academic Years",
-                        nameAr: "السنوات الأكاديمية",
-                        icon: "CalendarDays",
+                        nameAr: "الأعوام التدريبية",
+                        icon: "CalendarCog",
                         to: "/sis/academic-years",
-                    },
-                    {
-                        nameEn: "Academic Levels",
-                        nameAr: "المستويات الأكاديمية",
-                        icon: "Layers2",
-                        to: "/sis/academic-levels",
-                    },
-                    {
-                        nameEn: "Grade Scales",
-                        nameAr: "مقاييس الدرجات",
-                        icon: "Scale",
-                        to: "/sis/grade-scales",
-                    },
-                    {
-                        nameEn: "Rooms",
-                        nameAr: "القاعات",
-                        icon: "DoorOpen",
-                        to: "/sis/rooms",
-                    },
-                    {
-                        nameEn: "Enrollment Types",
-                        nameAr: "أنواع التسجيل",
-                        icon: "ClipboardList",
-                        to: "/sis/enrollment-types",
-                    },
-                    {
-                        nameEn: "Sections",
-                        nameAr: "الأقسام",
-                        icon: "LayoutGrid",
-                        to: "/sis/sections",
                     },
                     {
                         nameEn: "Periods",
@@ -85,16 +55,116 @@ export const useBaseStore = defineStore("base", {
                         to: "/sis/periods",
                     },
                     {
-                        nameEn: "Course Categories",
-                        nameAr: "فئات المقررات",
-                        icon: "BookUser",
-                        to: "/sis/course-categories",
+                        nameEn: "Academic Levels",
+                        nameAr: "المستويات الأكاديمية",
+                        icon: "Layers",
+                        to: "/sis/academic-levels",
                     },
                     {
-                        nameEn: "Courses",
-                        nameAr: "المقررات",
-                        icon: "GraduationCap",
-                        to: "/sis/courses",
+                        nameEn: "Academic Levels Configuration",
+                        nameAr: "تسكين المستويات الأكاديمية",
+                        icon: "LayersPlus",
+                        to: "/sis/academic-levels-configuration",
+                    },
+                    {
+                        nameEn: "Calendar",
+                        nameAr: "التقويم ",
+                        icon: "CalendarDays",
+                        to: "/sis/calendar",
+                    },
+                    
+                    {
+                        nameEn: "Rooms",
+                        nameAr: "القاعات",
+                        icon: "DoorOpen",
+                        to: "/sis/rooms",
+                    },
+                    {
+                        nameEn: "Courses Management",
+                        nameAr: "ادارة المقررات",
+                        icon: "BookOpen",
+                        items: [
+                            {
+                                nameEn: "Courses",
+                                nameAr: "المقررات",
+                                icon: "BookOpen",
+                                to: "/sis/courses",
+                            },
+                            {
+                                nameEn: "Current Courses",
+                                nameAr: "المقررات الحالية",
+                                icon: "BookOpen",
+                                to: "/sis/current-courses",
+                            },
+                            {
+                                nameEn: "Course Categories",
+                                nameAr: "فئات المقررات",
+                                icon: "BookUser",
+                                to: "/sis/course-categories",
+                            },
+                            {
+                                nameEn: "Course Types",
+                                nameAr: "أنواع المقررات",
+                                icon: "BookType",
+                                to: "/sis/course-types",
+                            },
+                            {
+                                nameEn: "Degree Divisions",
+                                nameAr: "تقسيم الدرجات",
+                                icon: "CirclePercent",
+                                to: "/sis/degree-divisions",
+                            },
+                            {
+                                nameEn: "Grade Scales",
+                                nameAr: "مقاييس الدرجات",
+                                icon: "Scale",
+                                to: "/sis/grade-scales",
+                            },
+
+                        ],
+                    },
+                    // {
+                    //     nameEn: "Enrollment Types",
+                    //     nameAr: "أنواع التسجيل",
+                    //     icon: "ClipboardList",
+                    //     to: "/sis/enrollment-types",
+                    // },
+                    // {
+                    //     nameEn: "Sections",
+                    //     nameAr: "المجموعات",
+                    //     icon: "Users",
+                    //     to: "/sis/sections",
+                    // },
+                    {
+                        nameEn: "Lecture Schedule",
+                        nameAr: "جدول المحاضرات اليومي",
+                        icon: "Clock",
+                        to: "/sis/lecture-schedule",
+                    },
+                    {
+                        nameEn: "Academic Level Results",
+                        nameAr: "نتائج المستوى الأكاديمي",
+                        icon: "FileSpreadsheet",
+                        items: [
+                            {
+                                nameEn: "Academic Level Results",
+                                nameAr: "نتائج المستوى الأكاديمي",
+                                icon: "FileSpreadsheet",
+                                to: "/sis/academic-level-results",
+                            },
+                            {
+                                nameEn: "Course Grade Analysis",
+                                nameAr: "النتيجة النهائية (تحليل المواد)",
+                                icon: "FileText",
+                                to: "/sis/course-grade-analysis",
+                            },
+                            {
+                                nameEn: "Exam Results Analysis",
+                                nameAr: "إحصائية إجمالية للنتيجة",
+                                icon: "BarChart3",
+                                to: "/sis/exam-results-analysis",
+                            },
+                        ],
                     },
                 ],
             },
@@ -116,21 +186,15 @@ export const useBaseStore = defineStore("base", {
                         to: "/structure/jobs",
                     },
                     {
-                        nameEn: "Personnel",
-                        nameAr: "الموظفين",
+                        nameEn: "personnel",
+                        nameAr: "الاشخاص",
                         icon: "Users",
                         items: [
                             {
-                                nameEn: "Person List",
-                                nameAr: "قائمة الأشخاص",
-                                icon: "List",
-                                to: "/structure/person",
-                            },
-                            {
-                                nameEn: "Employees",
-                                nameAr: "الموظفين",
+                                nameEn: "Managers",
+                                nameAr: "المديرين",
                                 icon: "UserCheck",
-                                to: "/structure/employees",
+                                to: "/structure/managers",
                             },
                             {
                                 nameEn: "Students",
@@ -139,14 +203,74 @@ export const useBaseStore = defineStore("base", {
                                 to: "/structure/students",
                             },
                             {
-                                nameEn: "Instructors",
-                                nameAr: "المحاضرين",
+                                nameEn: "Teaching Staff",
+                                nameAr: "أعضاء هيئة التدريس",
                                 icon: "BookUser",
-                                to: "/structure/instructors",
+                                to: "/structure/teaching-staff",
                             }
                         ],
                     },
-
+                    {
+                        nameEn: "Main Data",
+                        nameAr: "البيانات الأساسية",
+                        icon: "FileText",
+                        items: [
+                            {
+                                nameEn: "Blood Types",
+                                nameAr: "فصائل الدم",
+                                icon: "Droplet",
+                                to: "/structure/blood-types",
+                            },
+                            {
+                                nameEn: "Religions",
+                                nameAr: "الديانات",
+                                icon: "Book",
+                                to: "/structure/religions",
+                            },
+                            {
+                                nameEn: "Batches",
+                                nameAr: "الدفعات",
+                                icon: "Layers",
+                                to: "/structure/batches",
+                            },
+                            {
+                                nameEn: "Military Ranks",
+                                nameAr: "الرتب العسكرية",
+                                icon: "Shield",
+                                to: "/structure/military-ranks",
+                            },
+                            {
+                                nameEn: "Weapons",
+                                nameAr: "الأسلحة",
+                                icon: "Sword",
+                                to: "/structure/weapons",
+                            },
+                            {
+                                nameEn: "Nationalities",
+                                nameAr: "الجنسيات",
+                                icon: "Globe",
+                                to: "/structure/nationalities",
+                            },
+                            {
+                                nameEn: "Governates",
+                                nameAr: "المحافظات",
+                                icon: "Map",
+                                to: "/structure/governates",
+                            },
+                            {
+                                nameEn: "Colleges",
+                                nameAr: "الكليات",
+                                icon: "GraduationCap",
+                                to: "/structure/lookup-colleges",
+                            },
+                            {
+                                nameEn: "Qualifications",
+                                nameAr: "المؤهلات",
+                                icon: "Award",
+                                to: "/structure/lookup-qualifications",
+                            },
+                        ],
+                    },
                 ],
             },
             {
@@ -199,6 +323,111 @@ export const useBaseStore = defineStore("base", {
                 ],
             },
             {
+                nameEn: "HR Cycles",
+                nameAr: "دورات الموارد البشرية",
+                icon: "BriefcaseBusiness",
+                items: [
+                    // Category 1: Leave Request Management
+                    {
+                        nameEn: "Leave Request Management",
+                        nameAr: "إدارة طلبات الإجازة",
+                        icon: "CalendarDays",
+                        items: [
+                            {
+                                nameEn: "Leave Request Group",
+                                nameAr: "مجموعة طلبات الإجازة",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/1",
+                            },
+                            {
+                                nameEn: "Leave Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/1",
+                            },
+                            {
+                                nameEn: "Leave Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/1",
+                            },
+                        ],
+                    },
+                    // Category 2: Mission Request Management
+                    {
+                        nameEn: "Mission Request Management",
+                        nameAr: "إدارة طلبات المأمورية",
+                        icon: "BriefcaseBusiness",
+                        items: [
+                            {
+                                nameEn: "Mission Request Group",
+                                nameAr: "مجموعة طلبات المأمورية",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/2",
+                            },
+                            {
+                                nameEn: "Mission Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/2",
+                            },
+                            {
+                                nameEn: "Mission Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/2",
+                            },
+                        ],
+                    },
+                    // Category 3: Clinic Request Management
+                    {
+                        nameEn: "Clinic Request Management",
+                        nameAr: "إدارة طلبات العيادة",
+                        icon: "Stethoscope",
+                        items: [
+                            {
+                                nameEn: "Clinic Request Group",
+                                nameAr: "مجموعة طلبات العيادة",
+                                icon: "CalendarDays",
+                                to: "/hr-cycles/hr-agaza-group/3",
+                            },
+                            {
+                                nameEn: "Clinic Approval",
+                                nameAr: "التصديق علي الطلبات",
+                                icon: "ClipboardCheck",
+                                to: "/hr-cycles/hr-abs-employees-det/3",
+                            },
+                            {
+                                nameEn: "Clinic Requests",
+                                nameAr: "الطلبات",
+                                icon: "FileText",
+                                to: "/hr-cycles/hr-abs-employees/3",
+                            },
+                        ],
+                    },
+                    {
+                        nameEn: "Employee Leave Balance",
+                        nameAr: "أرصدة الإجازات",
+                        icon: "Scale",
+                        to: "/hr-cycles/emp-leave-balance",
+                    },
+                    // Discipline
+                    {
+                        nameEn: "Punish Data",
+                        nameAr: "بيانات العقوبات",
+                        icon: "AlertOctagon",
+                        to: "/hr-cycles/punish-data",
+                    },
+                    // Recruitment
+                    {
+                        nameEn: "Jobs",
+                        nameAr: "الوظائف",
+                        icon: "BriefcaseBusiness",
+                        to: "/hr-cycles/jobs",
+                    },
+                ],
+            },
+            {
                 nameEn: "Settings",
                 nameAr: "الإعدادات",
                 icon: "Settings",
@@ -219,10 +448,10 @@ export const useBaseStore = defineStore("base", {
             pageList.forEach(page => {
                 // Create the full title by concatenating parent title with current page title
                 const fullTitle = title ? title + " > " + page.Title : page.Title;
-                flatList.push({ 
-                    ...page, 
-                    Title: fullTitle, 
-                    Href: page.Children && page.Children.length > 0 ? null : page.Href 
+                flatList.push({
+                    ...page,
+                    Title: fullTitle,
+                    Href: page.Children && page.Children.length > 0 ? null : page.Href
                 });
                 if (page.Children && page.Children.length > 0) {
                     // Pass the full title (including current page) to children
@@ -236,15 +465,15 @@ export const useBaseStore = defineStore("base", {
             if (this.pageTree.length > 0) return;
             const response = await apiGet("/user/GET");
             const userData = response.data;
-            
+
             // Store user data
             this.user = userData;
             localStorage.setItem("user", JSON.stringify(this.user));
-            
+
             // Parse and flatten PAGES_TREE
             const pagesTree = JSON.parse(userData.PAGES_TREE || "[]");
             this.pageTree = this.flattenPageList("", pagesTree);
-            
+
             // Navigate to first available page if on login
             if (this.router.currentRoute.value.path === "/login" && this.pageTree.length > 0) {
                 const firstPageWithHref = this.pageTree.find(s => s.Href);
@@ -256,8 +485,8 @@ export const useBaseStore = defineStore("base", {
 
         async getUser() {
             if (this.user) return;
-            const response = await apiGet("/user/GET");
-            this.user = response.data;
+            const response = await apiGet("/sis_api/Person/GetFullName");
+            this.user = response.data.singleObject;
             localStorage.setItem("user", JSON.stringify(this.user));
         },
 
@@ -281,7 +510,7 @@ export const useBaseStore = defineStore("base", {
             let bestMatch = null;
             for (const section of this.pageTree) {
                 if (!section.Href) continue;
-                
+
                 if (searchPath.startsWith(section.Href + "/")) {
                     if (!bestMatch || section.Href.length > bestMatch.Href.length) {
                         bestMatch = section;
@@ -300,23 +529,23 @@ export const useBaseStore = defineStore("base", {
         // Generate breadcrumbs from menu model based on current route
         getBreadcrumbs(currentPath, locale = "en") {
             const breadcrumbs = [];
-            
+
             // Normalize path (remove trailing slash, handle hash mode)
             const normalizedPath = currentPath.replace(/\/$/, "").replace(/^#/, "");
-            
+
             // Helper function to find item by path
             const findItemByPath = (items, path, parentPath = []) => {
                 for (const item of items) {
                     const currentPathChain = [...parentPath, item];
-                    
+
                     // Normalize item path
                     const itemPath = item.to ? item.to.replace(/\/$/, "") : null;
-                    
+
                     // Exact match - highest priority
                     if (itemPath === path) {
                         return currentPathChain;
                     }
-                    
+
                     // Check children first (for nested routes)
                     if (item.items) {
                         const childResult = findItemByPath(item.items, path, currentPathChain);
@@ -324,7 +553,7 @@ export const useBaseStore = defineStore("base", {
                             return childResult;
                         }
                     }
-                    
+
                     // Check if path starts with this item's path (for dynamic/nested routes)
                     // Only if this item has a path and the current path is longer
                     if (itemPath && path.startsWith(itemPath + "/")) {
@@ -341,7 +570,7 @@ export const useBaseStore = defineStore("base", {
                 }
                 return null;
             };
-            
+
             // Search through menu model
             for (const rootItem of this.menuModel) {
                 if (rootItem.items) {
@@ -359,7 +588,7 @@ export const useBaseStore = defineStore("base", {
                     }
                 }
             }
-            
+
             return breadcrumbs;
         },
     },

@@ -2,7 +2,7 @@
 import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 // const BASE_URL = 'https://localhost:7147'
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
 
 export const useLeaveBalanceStore = defineStore("leaveBalance", {
   state: () => ({
@@ -229,7 +229,7 @@ export const useLeaveBalanceStore = defineStore("leaveBalance", {
       try {
         ;
         const response = await apiPost(
-          `${BASE_URL}/EMP_AGAZA_SUMRY/LeaveBalance/init`,
+            `${BASE_URL}/EMP_AGAZA_SUMRY/LeaveBalance/init`,
           leaveBalanceData
         );
         return response.data.listOfObjects;

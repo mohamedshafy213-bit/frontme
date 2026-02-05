@@ -157,11 +157,16 @@ export default {
                     "If you do not have an authenticator app please download",
                 totpGoogleAuthenticator: "Google Authenticator",
                 totpPlayStore: "Play Store",
-                totpAppStore: "App Store",
-                totpCode: "Enter the code from your authenticator app",
-                totpSkip: "Skip for now",
-                totpVerify: "Verify Code",
-                totpCodeError: "Invalid Code",
+            },
+            topBar: {
+                user: "User",
+                switchRole: "Switch Role",
+                logout: "Logout",
+            },
+            roleSelect: {
+                title: "Please Select Your Access Role",
+                subtitle: "Please select a university and your role to continue",
+                loadError: "Failed to load universities. Please try again.",
                 totpCodeErrorDetail: "Please enter a valid code",
             },
             user: {
@@ -382,11 +387,16 @@ export default {
                     "قم بمسح الرمز الخاص بك باستخدام تطبيق المصادقة",
                 totpManualDescription:
                     "إذا لم يكن لديك تطبيق مصادقة يرجى تحميل",
-                totpGoogleAuthenticator: "تطبيق Google Authenticator",
-                totpPlayStore: "متجر الأندرويد",
-                totpAppStore: "متجر الأيفون",
-                totpCode: "أدخل الرمز المولد من تطبيق مصادقة",
-                totpSkip: "تخطي للآن",
+            },
+            topBar: {
+                user: "المستخدم",
+                switchRole: "تغيير الصفة",
+                logout: "تسجيل الخروج",
+            },
+            roleSelect: {
+                title: "برجاء اختيار صفة الدخول",
+                subtitle: "يرجى اختيار الجامعة وصفة الدخول للمتابعة",
+                loadError: "فشل تحميل الجامعات. يرجى المحاولة مرة أخرى.",
                 totpVerify: "تحقق الرمز",
                 totpCodeError: "الرمز غير صالح",
                 totpCodeErrorDetail: "يرجى إدخال رمز صالح",

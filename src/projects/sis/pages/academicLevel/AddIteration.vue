@@ -45,12 +45,10 @@
 import { useI18n } from "vue-i18n";
 import { useForm } from "vee-validate";
 import { useAcademicLevelStore } from "../../stores/academicLevelStore";
-import { useAcademicYearStore } from "../../stores/academicYearStore";
 import * as yup from "yup";
 import { validateName } from "@/utilities/validations";
 
 const academicLevelStore = useAcademicLevelStore();
-const academicYearStore = useAcademicYearStore();
 const { t } = useI18n();
 
 const visible = defineModel("visible");
@@ -66,7 +64,7 @@ const schema = yup.object().shape({
     ),
 });
 
-const currentAcademicYearId = ref(null);
+const currentAcademicYearId = computed(() => academicLevelStore.currentAcademicYear?.id || null);
 
 const { handleSubmit, resetForm, setValues } = useForm({
     validationSchema: schema,
@@ -141,19 +139,10 @@ const fromDateOnly = (dateString) => {
     return new Date(dateString);
 };
 
-watch(visible, async (newValue) => {
+watch(visible, (newValue) => {
     if (newValue) {
         if (isEdit.value && editData.value) {
             // Edit mode - populate form with existing data
-            try {
-                const currentAcademicYear = await academicYearStore.getCurrentAcademicYear(1);
-                if (currentAcademicYear && currentAcademicYear.id) {
-                    currentAcademicYearId.value = currentAcademicYear.id;
-                }
-            } catch (error) {
-                console.error("Error fetching current academic year:", error);
-            }
-            
             setValues({
                 name: editData.value.name || "",
                 startDate: fromDateOnly(editData.value.startDate),
@@ -161,21 +150,7 @@ watch(visible, async (newValue) => {
                 sortOrder: editData.value.sortOrder ?? 0,
             });
         } else {
-            // Create mode - fetch current academic year and reset form
-            try {
-                const currentAcademicYear = await academicYearStore.getCurrentAcademicYear(1);
-                if (currentAcademicYear && currentAcademicYear.id) {
-                    currentAcademicYearId.value = currentAcademicYear.id;
-                } else {
-                    console.error("No current academic year found");
-                    currentAcademicYearId.value = null;
-                }
-            } catch (error) {
-                console.error("Error fetching current academic year:", error);
-                currentAcademicYearId.value = null;
-            }
-            
-            // Reset form when dialog opens
+            // Create mode - reset form
             resetForm({
                 values: {
                     name: "",

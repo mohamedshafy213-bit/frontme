@@ -1,18 +1,33 @@
 <template>
     <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
-        <div class="flex gap-2 items-center">
+        <div class="flex gap-2 items-center justify-between">
             <SearchField v-model="search" />
-            <div class="flex gap-2 grow justify-end">
-                <Button
-                    class="p-2! text-sm gap-2"
-                    @click="addMainLevel"
-                >
-                    <GraduationCap class="w-4 h-4" />
-                    <span class="font-semibold">
-                        {{ $t("sis.academicLevel.addMainLevel") }}
-                    </span>
-                </Button>
-            </div>
+                                        <!-- Academic Year Info -->
+                        <div
+                                class="flex items-center gap-2 bg-surface-0 dark:bg-surface-900 rounded-lg p-2"
+                            >
+                                <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
+                                <div class="flex items-center gap-2 text-md">
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("sis.academicYear.academicYear") }}:
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.title || "-" }}
+                                    </span>
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("from") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.startDate || "-" }}
+                                    </span>
+                                    <span class="text-surface-600 dark:text-surface-400">
+                                        {{ $t("to") }}
+                                    </span>
+                                    <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                        {{ academicLevelStore.currentAcademicYear?.endDate || "-" }}
+                                    </span>
+                                </div>
+                            </div>
         </div>
         <LoadingSection class="min-w-80 h-full" v-if="academicLevelStore.loading" />
 
@@ -87,80 +102,18 @@
                             :placeholder="$t('sis.academicLevel.selectIteration')"
                             class="min-w-48"
                         />
-                        
-                        <Button class="p-2! text-sm" @click="toggleMenu">
-                            <EllipsisVertical class="w-5 h-5" />
-                        </Button>
-                        <Popover ref="menu">
-                            <div
-                                v-for="item in menuItems"
-                                :key="item.label"
-                                @click="item.command"
-                                class="cursor-pointer rounded-lg"
-                                :class="
-                                    item.color
-                                        ? `hover:bg-${item.color}-500/10! hover:dark:bg-${item.color}-500/20!`
-                                        : ''
-                                "
-                            >
-                                <div
-                                    v-if="!item.disabled"
-                                    class="flex items-center gap-2 p-1.5 cursor-pointer"
-                                >
-                                    <component
-                                        :is="item.icon"
-                                        class="w-5 h-5"
-                                        :class="
-                                            item.color
-                                                ? `!text-${item.color}-500`
-                                                : ''
-                                        "
-                                    />
-                                    <span class="font-semibold">{{
-                                        item.label
-                                    }}</span>
-                                </div>
-                            </div>
-                        </Popover>
-                    </div>
-                </div>
-
-                <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
-                <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
-                    <div class="flex justify-between items-center gap-2">
-                        <SelectButton
-                            v-model="activeTab"
-                            :options="tabOptions"
-                            optionLabel="label"
-                            optionValue="value"
-                            class="w-fit h-10"
-                        />
-                        <div class="flex items-center gap-2">                            
-                            <!-- Add Semester Button (when semester tab is active) -->
+                        <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
+                            <!-- Enroll Button -->
                             <Button
-                                v-if="activeTab === 'semester'"
-                                class="p-2! text-sm"
-                                @click="addSemesterDialogVisible = true"
+                                class="bg-green-500! me-2 border-none hover:bg-green-600! text-white! p-2! text-sm"
+                                @click="handleEnrollStudents"
+                                :disabled="!selectedIterationId"
                             >
-                                <Calendar class="w-4 h-4" />
                                 <span class="font-semibold">
-                                    {{ $t("sis.academicLevel.addSemester") }}
+                                    {{ $t("sis.academicLevel.enrollStudents") }}
                                 </span>
                             </Button>
-                            
-                            <!-- Add Section Button (when sections tab is active) -->
-                            <Button
-                                v-if="activeTab === 'sections'"
-                                class="p-2! text-sm"
-                                @click="addSectionDialogVisible = true"
-                            >
-                                <Users class="w-4 h-4" />
-                                <span class="font-semibold">
-                                    {{ $t("sis.academicLevel.addSection") }}
-                                </span>
-                            </Button>
-                            <div v-if="currentIteration" class="flex items-center gap-1 bg-surface-0 dark:bg-surface-900 rounded-lg px-2 py-2">
-                            <!-- Iteration Info -->
+                                <!-- Iteration Info -->
                             <div
                                 
                                 class="flex items-center gap-2"
@@ -180,7 +133,9 @@
                                         {{ currentIteration.endDate || "-" }}
                                     </span>
                                 </div>
+                                
                             </div>
+
                             
                             <!-- Edit and Delete Iteration Buttons -->
                             <EditButton @click="editIteration" />
@@ -190,7 +145,55 @@
                                 :confirm="() => academicLevelStore.deleteIteration(currentIteration.id)"
                             />
                             </div>
+                        <Button
+                    class="p-2! text-sm gap-2"
+                    @click="addIterationDialogVisible = true"
+                >
+                    <GraduationCap class="w-4 h-4" />
+                    <span class="font-semibold">
+                        {{ $t("sis.academicLevel.addIteration") }}
+                    </span>
+                </Button>
+                    </div>
+                </div>
+
+                <!-- Iteration Content: SelectButton when iteration selected, Table when not -->
+                <div v-if="selectedIterationId" class="flex flex-col gap-4 h-full">
+                    <div class="flex justify-between items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <SelectButton
+                            v-model="activeTab"
+                            :options="tabOptions"
+                            :allow-empty="false"
+                            optionLabel="label"
+                            optionValue="value"
+                            class="w-fit h-10"
+                        />
+
                         </div>
+                            <!-- Add Semester Button (when semester tab is active) -->
+                            <Button
+                                v-if="activeTab === 'semester'"
+                                class="p-2! text-sm"
+                                @click="addSemesterDialogVisible = true"
+                            >
+                                <CalendarPlus2 class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSemester") }}
+                                </span>
+                            </Button>
+                            
+                            <!-- Add Section Button (when sections tab is active) -->
+                            <Button
+                                v-if="activeTab === 'sections'"
+                                class="p-2! text-sm"
+                                @click="addSectionDialogVisible = true"
+                            >
+                                <Users class="w-4 h-4" />
+                                <span class="font-semibold">
+                                    {{ $t("sis.academicLevel.addSection") }}
+                                </span>
+                            </Button>
                     </div>
 
 
@@ -295,7 +298,6 @@ import AddIteration from "./AddIteration.vue";
 import ConfigureLevelDialog from "./ConfigureLevelDialog.vue";
 import Semesters from "./Semesters.vue";
 import Sections from "./Sections.vue";
-
 const academicLevelStore = useAcademicLevelStore();
 const { t } = useI18n();
 
@@ -347,6 +349,29 @@ const currentIteration = computed(() => {
     return academicLevelStore.iterations.find(
         (iter) => iter.id === selectedIterationId.value
     );
+});
+
+// Check if enrollment is possible (all students have sectionId and all courses have semesterId)
+const canEnroll = computed(() => {
+    const students = academicLevelStore.students || [];
+    const courses = academicLevelStore.courses || [];
+    
+    // If there are no students or no courses, enrollment is not possible
+    if (students.length === 0 || courses.length === 0) {
+        return false;
+    }
+    
+    // Check if all students have a sectionId
+    const allStudentsHaveSection = students.every(
+        (student) => student.sectionId != null && student.sectionId !== undefined
+    );
+    
+    // Check if all courses have a semesterId
+    const allCoursesHaveSemester = courses.every(
+        (course) => course.semesterId != null && course.semesterId !== undefined
+    );
+    
+    return allStudentsHaveSection && allCoursesHaveSemester;
 });
 
 // Popover menu items
@@ -427,7 +452,9 @@ const menuItems = computed(() => [
 const toggleMenu = (event) => {
     menu.value.toggle(event);
 };
-
+const addIteration = () => {
+    addIterationDialogVisible.value = true;
+}
 // Filter levels based on search
 const filteredLevels = computed(() => {
     const searchTerm = search.value.toLowerCase().trim();
@@ -481,6 +508,22 @@ watch(() => academicLevelStore.iterations, (newIterations) => {
     }
 });
 
+// Watch for iteration selection changes and fetch students and courses
+watch(
+    () => selectedIterationId.value,
+    (newIterationId) => {
+        if (newIterationId) {
+            academicLevelStore.getStudentsByIteration(newIterationId, 2);
+            academicLevelStore.getCourseAssignmentStatus(newIterationId);
+        } else {
+            // Clear students and courses when no iteration is selected
+            academicLevelStore.students = [];
+            academicLevelStore.courses = [];
+        }
+    },
+    { immediate: true }
+);
+
 
 const onNodeUnselect = () => {
     academicLevelStore.clearSelection();
@@ -515,6 +558,19 @@ const editIteration = () => {
     }
 };
 
+// Handle enroll students
+const handleEnrollStudents = async () => {
+    if (!selectedIterationId.value) {
+        return;
+    }
+    try {
+        await academicLevelStore.startAcademicLevelIterationEnrollmentForStudents(selectedIterationId.value);
+    } catch (error) {
+        // Error is already handled by the API interceptor with toast notification
+        console.error("Failed to start enrollment:", error);
+    }
+};
+
 // Confirm action (delete, deactivate, or activate)
 const confirmAction = async () => {
         if (isDeactivateMode.value || isActivateMode.value) {
@@ -534,7 +590,7 @@ const confirmAction = async () => {
 onMounted(async () => {
     await Promise.all([
         academicLevelStore.getAcademicLevels(),
-        academicLevelStore.fetchCurrentAcademicYear(1),
+        academicLevelStore.fetchCurrentAcademicYear(2),
     ]);
 });
 

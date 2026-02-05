@@ -94,9 +94,9 @@
 </template>
 
 <script setup>
-import PersonTopSection from "./components/PersonTopSection.vue";
-import PersonCard from "./components/PersonCard.vue";
-import CheckNationalIdDialog from "./components/CheckNationalIdDialog.vue";
+import PersonTopSection from "./components/shared/PersonTopSection.vue";
+import PersonCard from "./components/shared/PersonCard.vue";
+import CheckNationalIdDialog from "./components/shared/CheckNationalIdDialog.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 
@@ -104,7 +104,7 @@ const router = useRouter();
 const personStore = usePersonStore();
 
 const search = ref("");
-const viewType = ref("grid");
+const viewType = ref("card");
 const page = ref(1);
 const pageSize = ref(10);
 const deleteDialogVisible = ref(false);
@@ -137,7 +137,7 @@ const navigateToAddStudent = () => {
 };
 
 const viewStudent = (student) => {
-    router.push(`person/edit/${student.id}`);
+    router.push(`/structure/students/view/${student.id}`);
 };
 
 const editStudent = (student) => {

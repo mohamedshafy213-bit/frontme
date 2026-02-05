@@ -71,6 +71,16 @@
                                 </span>
                             </div>
                         </Tab>
+                        <Tab value="enrollment" @click="activeTab = 'enrollment'">
+                            <div class="flex items-center gap-2">
+                                <Layers class="w-4 h-4" />
+                                <span>{{ $t("structure.student.enrollmentData") }}</span>
+                                <span v-if="tabErrors.enrollment > 0"
+                                    class="px-2 py-0.5 bg-red-500 text-white text-xs rounded-full">
+                                    {{ tabErrors.enrollment }}
+                                </span>
+                            </div>
+                        </Tab>
                     </TabList>
                 </div>
 
@@ -92,6 +102,10 @@
                             <AdditionalDataTab ref="additionalDataRef" :person="studentData"
                                 @errors="(count) => (tabErrors.additional = count)" />
                         </TabPanel>
+                        <TabPanel value="enrollment" class="bg-transparent! p-0!">
+                            <EnrollmentDataTab ref="enrollmentDataRef" :student="studentData"
+                                @errors="(count) => (tabErrors.enrollment = count)" />
+                        </TabPanel>
                     </TabPanels>
                 </div>
             </Tabs>
@@ -100,10 +114,11 @@
 </template>
 
 <script setup>
-import CommonDataTab from "../components/CommonDataTab.vue";
-import AcademicDataTab from "../AddEditPerson/components/AcademicDataTab.vue";
-import GuardianDataTab from "../AddEditPerson/components/GuardianDataTab.vue";
-import AdditionalDataTab from "../AddEditPerson/components/AdditionalDataTab.vue";
+import CommonDataTab from "../components/shared/CommonDataTab.vue";
+import AcademicDataTab from "../components/student/AcademicDataTab.vue";
+import GuardianDataTab from "../components/student/GuardianDataTab.vue";
+import AdditionalDataTab from "../components/shared/AdditionalDataTab.vue";
+import EnrollmentDataTab from "../components/student/EnrollmentDataTab.vue";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 
@@ -122,12 +137,14 @@ const tabErrors = ref({
     academic: 0,
     guardian: 0,
     additional: 0,
+    enrollment: 0,
 });
 
 const personalDataRef = ref(null);
 const academicDataRef = ref(null);
 const guardianDataRef = ref(null);
 const additionalDataRef = ref(null);
+const enrollmentDataRef = ref(null);
 
 // Validate all tabs
 const validateAllTabs = async () => {
@@ -135,15 +152,17 @@ const validateAllTabs = async () => {
     const academicErrors = await academicDataRef.value?.validate() || 0;
     const guardianErrors = await guardianDataRef.value?.validate() || 0;
     const additionalErrors = await additionalDataRef.value?.validate() || 0;
+    const enrollmentErrors = await enrollmentDataRef.value?.validate() || 0;
 
     tabErrors.value = {
         personal: personalErrors,
         academic: academicErrors,
         guardian: guardianErrors,
         additional: additionalErrors,
+        enrollment: enrollmentErrors,
     };
 
-    const totalErrors = personalErrors + academicErrors + guardianErrors + additionalErrors;
+    const totalErrors = personalErrors + academicErrors + guardianErrors + additionalErrors + enrollmentErrors;
 
     // Navigate to first tab with errors
     if (totalErrors > 0) {
@@ -151,6 +170,7 @@ const validateAllTabs = async () => {
         else if (academicErrors > 0) activeTab.value = "academic";
         else if (guardianErrors > 0) activeTab.value = "guardian";
         else if (additionalErrors > 0) activeTab.value = "additional";
+        else if (enrollmentErrors > 0) activeTab.value = "enrollment";
     }
 
     return totalErrors === 0;
@@ -163,6 +183,7 @@ const collectFormData = () => {
         ...academicDataRef.value?.getData(),
         ...guardianDataRef.value?.getData(),
         ...additionalDataRef.value?.getData(),
+        ...enrollmentDataRef.value?.getData(),
     };
 };
 
@@ -255,7 +276,8 @@ const resetForms = () => {
     academicDataRef.value?.reset();
     guardianDataRef.value?.reset();
     additionalDataRef.value?.reset();
-    tabErrors.value = { personal: 0, academic: 0, guardian: 0, additional: 0 };
+    enrollmentDataRef.value?.reset();
+    tabErrors.value = { personal: 0, academic: 0, guardian: 0, additional: 0, enrollment: 0 };
     studentData.value = { personType: PersonType.Student };
 };
 
