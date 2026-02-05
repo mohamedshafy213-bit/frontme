@@ -40,7 +40,7 @@
             </div>
         </div>
         <!-- Cards View -->
-        <div v-else-if="currentView === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div v-else-if="currentView === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <div
                 v-for="course in coursesFiltered"
                 :key="course.id"
@@ -179,9 +179,9 @@ const router = useRouter();
 const route = useRoute();
 const editedCourse = ref(null);
 const page = ref(1);
-const pageSize = ref(10);
+const pageSize = ref(8);
 const search = ref("");
-const currentView = ref("table");
+const currentView = ref("cards");
 
 const currentCourses = computed(() => {
     return route.path.includes("current-courses")
@@ -190,8 +190,8 @@ const currentCourses = computed(() => {
 
 const { t } = useI18n();
 const viewOptions = computed(() => [
-    { label: t("sis.course.tableView"), value: "table", icon: "List" },
     { label: t("sis.course.cardsView"), value: "cards", icon: "LayoutGrid" },
+    { label: t("sis.course.tableView"), value: "table", icon: "List" },
 ]);
 
 const coursesFiltered = computed(() => {
@@ -229,8 +229,5 @@ onMounted(() => {
     courseStore.getCourses();
 });
 
-onUnmounted(() => {
-    courseStore.$dispose();
-});
 </script>
 

@@ -56,7 +56,14 @@
                     </div>
                     
                     <!-- Button -->
-                    <div class="flex items-start">
+                    <div class="flex items-start gap-2">
+                        <Button 
+                            @click="openVirtualClassroom" 
+                            class="gap-2 bg-green-500! border-none! text-white! hover:bg-green-600! hover:text-white!"
+                        >
+                            <Eye class="w-4 h-4" />
+                            <span>{{  "virtual Classroom" }}</span>
+                        </Button>
                         <Button 
                             v-if="attendance.length === 0"
                             @click="loadAttendance" 
@@ -274,7 +281,9 @@ const saveAllAttendance = async () => {
         savingAll.value = false;
     }
 };
-
+const openVirtualClassroom = () => {
+    window.open("https://www.isd-sis.mil/classroom/?Participant=Alice&Room=TeamMeeting&isCreator=true", "_blank");
+}
 // Watch for route changes
 watch(() => route.params.id || route.params.courseId, (newId) => {
     if (newId) {

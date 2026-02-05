@@ -1,56 +1,19 @@
 <template>
-    <div class="flex flex-col gap-4 py-4 px-4 w-full h-full overflow-hidden">
-        <div class="flex items-center justify-between bg-white dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 p-4">
-            <div class="flex items-center justify-between w-full gap-4">
-                <div v-if="currentAcademicYear" class="flex items-center gap-2 text">
-                    <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("sis.academicYear.academicYear") }}:
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ currentAcademicYear.title || "-" }}
-                    </span>
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("from") }}
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ formatDate(currentAcademicYear.startDate) || "-" }}
-                    </span>
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("to") }}
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ formatDate(currentAcademicYear.endDate) || "-" }}
-                    </span>
-                </div>
-                                    <!-- View Switcher Buttons -->
-                <div class="flex items-center justify-center gap-2">
-                        <button
-                            v-for="section in ['section 1', 'section 2']"
-                            :key="section"
-                            @click="currentSection = section"
-                            class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-                            :class="
-                                currentSection === section
-                                    ? 'bg-primary-500/10 dark:bg-primary-500/20 text-primary-600 dark:text-primary-400'
-                                    : 'hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300'
-                            "
-                        >
-                            {{ section }}
-                        </button>
-                    </div>  
-            </div>
-        </div>
+    <div  class="flex flex-col gap-4  w-full h-full overflow-hidden">
         <vue-cal 
             ref="calendarRef"
             :views="['week']" 
             start-week-on-sunday 
             :special-hours="specialHours"  
             :time-from="7 * 60" 
-            :time-to="19 * 60" 
+            :time-to="17 * 60" 
             view="week"
+            :dark="isDarkMode"
+            :locale="currentLocale"
+            :time-cell-height="58"
             :events="events" 
             :disable-days="disabledDays"
+            @event-click="onEventClick"
             @view-change="onViewChange"
         >
             <template #header="{ view, availableViews }">
@@ -81,10 +44,29 @@
                     </div>
                 </div>
             </template>
+            <template #weekday-heading="{ label, id }">
+                <span class="text-lg font-bold text-surface-800 dark:text-surface-200">
+                    {{ label }}
+                </span>
+            </template>
             <template #event.week="{ event }">
-    <pre>{{ event }}</pre>
-  </template>
+                <div v-tooltip.top="event.whyNotAvailable" class="flex flex-col items-start w-full h-full">
+                    <span class="text-lg font-bold text-surface-800 dark:text-surface-200">
+                        {{ event.title }}
+                    </span>
+                    <span class="text-sm font-semibold text-surface-500 dark:text-surface-400 w-full">
+                        {{ event._.startTimeFormatted24 }} - {{ event._.endTimeFormatted24 }}
+                    </span>
+                </div>
+            </template>
         </vue-cal>
+
+        <AddMeetingDialog
+            v-model:visible="showMeetingDialog"
+            :period-id="selectedPeriodId"
+            :day-of-week="selectedDayOfWeek"
+            :event-date="selectedEventDate"
+        />
     </div>
 </template>
 
@@ -93,10 +75,16 @@ import { computed } from 'vue'
 import { useAcademicYearStore } from '../../../stores/academicYearStore'
 import { formatDate } from '@/utilities/functions'
 import { HolidayType } from '../../../enums'
-
+import { getCurrentLocale } from '@/i18n'
+import AddMeetingDialog from './AddMeetingDialog.vue'
+import { useCourseStore } from '../../../stores/courseStore'
+const courseStore = useCourseStore()
 const academicYearStore = useAcademicYearStore()
 const { t } = useI18n()
-
+const currentLocale = computed(() => getCurrentLocale())
+const isDarkMode = computed(() => {
+    return document.documentElement.classList.contains('dark');
+});
 // Day mapping: 0 = Sunday, 1 = Monday, ..., 6 = Saturday
 const dayMap = {
     0: 'sun',
@@ -107,111 +95,10 @@ const dayMap = {
     5: 'fri',
     6: 'sat',
 }
-const currentSection = ref('section 1')
 const calendarRef = ref(null)
+const selectedSection = computed(() => courseStore.selectedCourseSemesterSection?.id || null)
 const currentViewState = ref(null)
-
-// Lecture times (4 lectures per day)
-const lectureTimes = [
-    { start: 8, end: 9.5, title: 'Lecture 1' },   // 8:00 - 9:30
-    { start: 10, end: 11.5, title: 'Lecture 2' },  // 10:00 - 11:30
-    { start: 12, end: 13.5, title: 'Lecture 3' }, // 12:00 - 13:30
-    { start: 14, end: 15.5, title: 'Lecture 4' },  // 14:00 - 15:30
-]
-
-// Function to generate lecture events for visible days (week view only)
-const generateLectureEvents = (view) => {
-    if (!view) return []
-    
-    const lectureEvents = []
-    let startDate, endDate
-    
-    // Get visible date range for week view
-    if (view.startDate && view.endDate) {
-        startDate = new Date(view.startDate)
-        endDate = new Date(view.endDate)
-    } else if (view.start && view.end) {
-        startDate = new Date(view.start)
-        endDate = new Date(view.end)
-    } else {
-        // Fallback: calculate current week (Sunday to Saturday)
-        const today = new Date()
-        const day = today.getDay()
-        startDate = new Date(today)
-        startDate.setDate(today.getDate() - day)
-        endDate = new Date(startDate)
-        endDate.setDate(startDate.getDate() + 6)
-    }
-    
-    // Generate events for each day in the visible range
-    const currentDate = new Date(startDate)
-    // Reset time to start of day for comparison
-    currentDate.setHours(0, 0, 0, 0)
-    endDate.setHours(23, 59, 59, 999)
-    
-    while (currentDate <= endDate) {
-        // Skip disabled days
-        const dayOfWeek = currentDate.getDay()
-        if (disabledDays.includes(dayOfWeek)) {
-            currentDate.setDate(currentDate.getDate() + 1)
-            continue
-        }
-        
-        // Skip recurring closed days
-        const recurringDays = academicYearStore.academicCalendar?.recurringDays || []
-        if (recurringDays.includes(dayOfWeek)) {
-            currentDate.setDate(currentDate.getDate() + 1)
-            continue
-        }
-        
-        // Check if this day is a holiday (closed)
-        const dateStr = formatDate(currentDate, 'yyyy-MM-dd', 'en')
-        const isHoliday = academicYearStore.academicCalendar?.academicCalendarDetails?.some(
-            detail => {
-                if (detail.holidayType === HolidayType.Holiday && detail.academicDate) {
-                    const holidayDate = formatDate(detail.academicDate, 'yyyy-MM-dd', 'en')
-                    return holidayDate === dateStr
-                }
-                return false
-            }
-        )
-        
-        // Only add lectures if not a holiday
-        if (!isHoliday) {
-            // Create 4 lecture events for this day
-            lectureTimes.forEach((lecture) => {
-                const start = new Date(currentDate)
-                const startHour = Math.floor(lecture.start)
-                const startMinute = (lecture.start % 1) * 60
-                start.setHours(startHour, startMinute, 0, 0)
-                
-                const end = new Date(currentDate)
-                const endHour = Math.floor(lecture.end)
-                const endMinute = (lecture.end % 1) * 60
-                end.setHours(endHour, endMinute, 0, 0)
-                
-                lectureEvents.push({
-                    start: start,
-                    end: end,
-                    title: lecture.title,
-                    type: 'openLecture',
-                    section: null,
-                    content: lecture.title
-                })
-            })
-        }
-        
-        // Move to next day
-        currentDate.setDate(currentDate.getDate() + 1)
-    }
-    
-    return lectureEvents
-}
-
-// Handle view change to update visible days
-const onViewChange = (view) => {
-    currentViewState.value = view
-}
+const availablePeriods = ref([])
 
 const specialHours = computed(() => {
     const hours = {}
@@ -224,12 +111,83 @@ const specialHours = computed(() => {
                 from: 7 * 60,
                 to: 20 * 60,
                 class: 'closed',
-                label: '<strong>Closed</strong>'
+                label: t('sis.academicCalendar.closed')
             }
         }
     })
     return hours
 })
+// Function to generate lecture events from available periods
+const generateLectureEvents = () => {
+    if (!availablePeriods.value || availablePeriods.value.length === 0) return []
+    
+    const lectureEvents = []
+    
+    // Iterate over each date in availablePeriods
+    availablePeriods.value.forEach((dateData) => {
+        const eventDate = new Date(dateData.date)
+        const dayOfWeek = eventDate.getDay()
+        
+        // Skip disabled days
+        if (disabledDays.includes(dayOfWeek)) {
+            return
+        }
+        
+        // Skip recurring closed days
+        const recurringDays = academicYearStore.academicCalendar?.recurringDays || []
+        if (recurringDays.includes(dayOfWeek)) {
+            return
+        }
+        
+        // Skip if it's a holiday (already handled by calendar events)
+        if (dateData.isHoliday) {
+            return
+        }
+        
+        // Create events from periods for this date
+        if (dateData.periods && dateData.periods.length > 0) {
+            dateData.periods.forEach((period) => {
+                // Parse startTime (format: "HH:MM:SS")
+                const [startHour, startMinute] = period.startTime.split(':').map(Number)
+                const start = new Date(eventDate)
+                start.setHours(startHour, startMinute, 0, 0)
+                
+                // Parse endTime (format: "HH:MM:SS")
+                const [endHour, endMinute] = period.endTime.split(':').map(Number)
+                const end = new Date(eventDate)
+                end.setHours(endHour, endMinute, 0, 0)
+                
+                // Determine event class based on availability
+                const eventClass = period.isAvailable ? 'openLecture' : 'closedLecture'
+                const eventType = period.isAvailable ? 'openLecture' : 'closedLecture'
+                
+                lectureEvents.push({
+                    start: start,
+                    end: end,
+                    title: period.title,
+                    type: eventType,
+                    section: null,
+                    content: period.title,
+                    class: eventClass,
+                    periodId: period.id,
+                    dayOfWeek: dayOfWeek,
+                    isAvailable: period.isAvailable,
+                    whyNotAvailable: period.whyNotAvailable
+                })
+            })
+        }
+    })
+    
+    return lectureEvents
+}
+
+// Handle view change to update visible days
+const onViewChange = (view) => {
+    currentViewState.value = view
+    // Refetch available periods when view changes
+    fetchAvailablePeriods()
+}
+
 
 const disabledDays = []
 
@@ -259,11 +217,9 @@ const events = computed(() => {
         })
     }
     
-    // Add lecture events for visible days
-    if (currentViewState.value) {
-        const lectureEvents = generateLectureEvents(currentViewState.value)
-        calendarEvents.push(...lectureEvents)
-    }
+    // Add lecture events from available periods
+    const lectureEvents = generateLectureEvents()
+    calendarEvents.push(...lectureEvents)
     
     return calendarEvents
 })
@@ -285,10 +241,64 @@ const loadAcademicCalendar = async () => {
     }
 }
 
+const showMeetingDialog = ref(false)
+const selectedPeriodId = ref(null)
+const selectedDayOfWeek = ref(null)
+const selectedEventDate = ref(null)
+
+const onEventClick = (event) => {
+    if(event.event.type === 'openLecture') {
+        selectedPeriodId.value = event.event.periodId
+        selectedDayOfWeek.value = event.event.dayOfWeek
+        selectedEventDate.value = event.event.start
+        showMeetingDialog.value = true
+    }
+}
+
+// Fetch available periods
+const fetchAvailablePeriods = async () => {
+    if (!selectedSection.value || !currentViewState.value) return;
+    
+    try {
+        const universityId = 2;
+        let fromDate, toDate;
+        
+        // Get date range from current view
+        if (currentViewState.value.startDate && currentViewState.value.endDate) {
+            fromDate = formatDate(new Date(currentViewState.value.startDate), 'yyyy-MM-dd', 'en');
+            toDate = formatDate(new Date(currentViewState.value.endDate), 'yyyy-MM-dd', 'en');
+        } else if (currentViewState.value.start && currentViewState.value.end) {
+            fromDate = formatDate(new Date(currentViewState.value.start), 'yyyy-MM-dd', 'en');
+            toDate = formatDate(new Date(currentViewState.value.end), 'yyyy-MM-dd', 'en');
+        } else {
+            // Fallback to current week
+            const today = new Date();
+            const day = today.getDay();
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() - day);
+            const endDate = new Date(startDate);
+            endDate.setDate(startDate.getDate() + 6);
+            fromDate = formatDate(startDate, 'yyyy-MM-dd', 'en');
+            toDate = formatDate(endDate, 'yyyy-MM-dd', 'en');
+        }
+        
+        const periods = await courseStore.getAvailablePeriods(
+            universityId,
+            selectedSection.value,
+            fromDate,
+            toDate
+        );
+        
+        availablePeriods.value = periods;
+    } catch (error) {
+        console.error("Error fetching available periods:", error);
+        availablePeriods.value = [];
+    }
+}
+
 // Initialize view state when calendar is ready
 onMounted(async () => {
     await loadAcademicCalendar()
-    
     // Wait for calendar to be ready and get initial view
     await nextTick()
     if (calendarRef.value) {
@@ -298,12 +308,18 @@ onMounted(async () => {
             currentViewState.value = calendar.view
         }
     }
+    
+    // Fetch available periods after calendar is ready
+    await fetchAvailablePeriods()
 })
 
-// Watch for section changes to update lecture titles
-watch(currentSection, () => {
-    // Events will automatically update due to computed property
+// Watch for section changes to refetch available periods
+watch([selectedSection, showMeetingDialog], async () => {
+    if (selectedSection.value) {
+        await fetchAvailablePeriods()
+    }
 })
+
 
 </script>
 
@@ -335,9 +351,10 @@ watch(currentSection, () => {
 }
 
 .vuecal__event.openLecture {
-    background-color: #6b7280;
-    color: #fff;
-    border: 1px solid #374151;
+    background-color: var(--p-card-background) ;
+    border: none;
+    border-inline-start: 6px solid var(--p-text-color);
+    color: #29303b;
     border-radius: 4px;
     padding: 4px 8px;
     font-size: 0.875rem;
@@ -345,7 +362,8 @@ watch(currentSection, () => {
 .vuecal__event.closedLecture {
     background-color: #ff000035;
     color: #ff0000;
-    border: 1px solid #ff0000;
+    border: none;
+    border-inline-start: 6px solid #c20000;
     border-radius: 4px;
     padding: 4px 8px;
     font-size: 0.875rem;

@@ -103,10 +103,11 @@ const closeDialog = () => {
 const fetchInstructors = async () => {
     loadingInstructors.value = true;
     try {
+        
         const universityId = 2; // Default university ID - adjust as needed
         await courseStore.findPersonsByUniversityAndType(
             universityId,
-            PersonType.Instructor
+            PersonType.TeachingStaff
         );
         
     } catch (error) {
