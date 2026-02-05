@@ -38,7 +38,7 @@ export const useExamResultsAnalysisStore = defineStore("examResultsAnalysis", {
             this.hasSearched = true;
 
             try {
-                const response = await apiPost("/FinalGrade/ExamResultsAnalysis", {
+                const response = await apiPost("/sis_api/FinalGrade/ExamResultsAnalysis", {
                     universityId: this.selectedUniversityId,
                     academicYearId: this.selectedAcademicYearId,
                     academicLevelId: this.selectedAcademicLevelId,
@@ -48,12 +48,14 @@ export const useExamResultsAnalysisStore = defineStore("examResultsAnalysis", {
                     courseIds: this.selectedCourseIds?.length > 0 ? this.selectedCourseIds : null,
                 });
 
-                if (response?.singleObject) {
-                    this.results = response.singleObject;
-                    this.meta = response.singleObject.meta || response.singleObject.Meta;
-                    this.coursePassRates = response.singleObject.coursePassRates || response.singleObject.CoursePassRates || [];
-                    this.passingStudents = response.singleObject.passingStudents || response.singleObject.PassingStudents || [];
-                    this.failingStudents = response.singleObject.failingStudents || response.singleObject.FailingStudents || null;
+                const data = response.data?.singleObject;
+
+                if (data) {
+                    this.results = data;
+                    this.meta = data.meta || data.Meta;
+                    this.coursePassRates = data.coursePassRates || data.CoursePassRates || [];
+                    this.passingStudents = data.passingStudents || data.PassingStudents || [];
+                    this.failingStudents = data.failingStudents || data.FailingStudents || null;
                 } else {
                     this.clearResults();
                 }

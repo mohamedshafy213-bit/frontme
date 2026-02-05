@@ -22,8 +22,8 @@
                     </label>
                     <Select
                         v-model="store.selectedUniversityId"
-                        :options="baseStore.universities"
-                        optionLabel="nameAr"
+                        :options="universities"
+                        optionLabel="label"
                         optionValue="id"
                         :placeholder="$t('sis.examResultsAnalysis.filters.selectUniversity')"
                         class="w-full"
@@ -40,8 +40,8 @@
                     </label>
                     <Select
                         v-model="store.selectedAcademicYearId"
-                        :options="baseStore.academicYears"
-                        optionLabel="nameAr"
+                        :options="academicYears"
+                        optionLabel="label"
                         optionValue="id"
                         :placeholder="$t('sis.examResultsAnalysis.filters.selectAcademicYear')"
                         class="w-full"
@@ -59,8 +59,8 @@
                     </label>
                     <Select
                         v-model="store.selectedAcademicLevelId"
-                        :options="baseStore.academicLevels"
-                        optionLabel="nameAr"
+                        :options="academicLevels"
+                        optionLabel="label"
                         optionValue="id"
                         :placeholder="$t('sis.examResultsAnalysis.filters.selectAcademicLevel')"
                         class="w-full"
@@ -78,8 +78,8 @@
                     </label>
                     <Select
                         v-model="store.selectedIterationId"
-                        :options="iterations"
-                        optionLabel="nameAr"
+                        :options="iterationOptions"
+                        optionLabel="label"
                         optionValue="id"
                         :placeholder="$t('sis.examResultsAnalysis.filters.selectIteration')"
                         class="w-full"
@@ -96,8 +96,8 @@
                     </label>
                     <Select
                         v-model="store.selectedSectionId"
-                        :options="baseStore.sections"
-                        optionLabel="nameAr"
+                        :options="sections"
+                        optionLabel="label"
                         optionValue="id"
                         :placeholder="$t('sis.examResultsAnalysis.filters.selectSection')"
                         class="w-full"
@@ -165,7 +165,7 @@
                     </h3>
                 </div>
                 <div class="overflow-x-auto p-4">
-                    <table class="w-full border-collapse text-sm">
+                    <table class="w-full border-collapse text-base">
                         <thead>
                             <tr>
                                 <th class="border border-surface-300 dark:border-surface-600 px-3 py-2 bg-surface-100 dark:bg-surface-700 text-right font-bold">البيان</th>
@@ -178,8 +178,8 @@
                             <tr>
                                 <th class="border border-surface-300 dark:border-surface-600 px-3 py-1 bg-surface-50 dark:bg-surface-600"></th>
                                 <template v-for="(course, idx) in getCourseNames()" :key="'sub-' + idx">
-                                    <th class="border border-surface-300 dark:border-surface-600 px-2 py-1 bg-surface-50 dark:bg-surface-600 text-center text-xs">العدد</th>
-                                    <th class="border border-surface-300 dark:border-surface-600 px-2 py-1 bg-surface-50 dark:bg-surface-600 text-center text-xs">النسبة</th>
+                                    <th class="border border-surface-300 dark:border-surface-600 px-2 py-1 bg-surface-50 dark:bg-surface-600 text-center text-sm">العدد</th>
+                                    <th class="border border-surface-300 dark:border-surface-600 px-2 py-1 bg-surface-50 dark:bg-surface-600 text-center text-sm">النسبة</th>
                                 </template>
                             </tr>
                         </thead>
@@ -210,7 +210,7 @@
                     </h3>
                 </div>
                 <div class="overflow-x-auto p-4">
-                    <table class="w-full border-collapse text-sm">
+                    <table class="w-full border-collapse text-base">
                         <thead>
                             <tr>
                                 <th class="border border-surface-300 dark:border-surface-600 px-3 py-2 bg-surface-100 dark:bg-surface-700 text-right font-bold">البيان</th>
@@ -252,7 +252,7 @@
                     </h3>
                 </div>
                 <div class="overflow-x-auto p-4">
-                    <table class="w-full border-collapse text-sm">
+                    <table class="w-full border-collapse text-base">
                         <thead>
                             <tr>
                                 <th class="border border-surface-300 dark:border-surface-600 px-3 py-2 bg-surface-100 dark:bg-surface-700 text-right font-bold">البيان</th>
@@ -310,19 +310,71 @@
 
 <script setup>
 import { useExamResultsAnalysisStore } from "@/projects/sis/stores/examResultsAnalysisStore.js";
-import { useBaseStore } from "@/stores/baseStore.js";
 import { useCourseStore } from "@/projects/sis/stores/courseStore.js";
+import { useSectionStore } from "@/projects/sis/stores/sectionStore";
+import { useAcademicYearStore } from "@/projects/sis/stores/academicYearStore";
+import { apiGet, apiPost } from "@/utilities/fetchApi.js";
+import ProgressSpinner from "primevue/progressspinner";
 
 const store = useExamResultsAnalysisStore();
-const baseStore = useBaseStore();
 const courseStore = useCourseStore();
-const { t } = useI18n();
+const sectionStore = useSectionStore();
+const academicYearStore = useAcademicYearStore();
+const { t, locale } = useI18n();
+
+const getLocalizedName = (item) => {
+    if (!item) return "";
+    if (locale.value === "ar") {
+        return item.nameAr || item.nameEn || item.name || item.title || "";
+    }
+    return item.nameEn || item.nameAr || item.name || item.title || "";
+};
+
+const universities = computed(() => {
+    return (sectionStore.universities || []).map((item) => ({
+        ...item,
+        label: getLocalizedName(item),
+    }));
+});
+
+const academicYears = computed(() => {
+    return (academicYearStore.academicYears || []).map((item) => ({
+        ...item,
+        label: item.title || getLocalizedName(item),
+    }));
+});
+
+const academicLevels = computed(() => {
+    return (sectionStore.academicLevels || []).map((item) => ({
+        ...item,
+        label: getLocalizedName(item),
+    }));
+});
+
+const sections = computed(() => {
+    return (sectionStore.sections || []).map((item) => ({
+        ...item,
+        label: item.name || getLocalizedName(item),
+    }));
+});
+
+const iterationOptions = computed(() => {
+    return (iterations.value || []).map((item) => ({
+        ...item,
+        label: item.name || getLocalizedName(item),
+    }));
+});
 
 const iterations = ref([]);
 const validationErrors = ref({});
 
 onMounted(async () => {
-    await baseStore.getUniversities();
+    await Promise.all([
+        sectionStore.getUniversities(),
+        sectionStore.getAcademicLevels(),
+        sectionStore.getSections(),
+        academicYearStore.getAcademicYears()
+    ]);
 });
 
 const onUniversityChange = async () => {
@@ -332,9 +384,7 @@ const onUniversityChange = async () => {
     store.selectedSectionId = null;
     store.selectedCourseIds = [];
     iterations.value = [];
-    if (store.selectedUniversityId) {
-        await baseStore.getAcademicYears(store.selectedUniversityId);
-    }
+    // Universities loaded in onMounted
 };
 
 const onAcademicYearChange = async () => {
@@ -343,19 +393,30 @@ const onAcademicYearChange = async () => {
     store.selectedSectionId = null;
     store.selectedCourseIds = [];
     iterations.value = [];
-    if (store.selectedAcademicYearId) {
-        await baseStore.getAcademicLevels(store.selectedUniversityId);
-    }
+    // Academic levels loaded in onMounted
 };
 
 const onAcademicLevelChange = async () => {
     store.selectedIterationId = null;
     store.selectedSectionId = null;
     store.selectedCourseIds = [];
-    if (store.selectedAcademicLevelId && store.selectedAcademicYearId) {
-        const response = await apiGet(`/AcademicLevelIteration/ByAcademicLevelAndYear/${store.selectedAcademicLevelId}/${store.selectedAcademicYearId}`);
-        iterations.value = response?.listOfObjects || [];
-        await baseStore.getSections(store.selectedUniversityId);
+    if (store.selectedAcademicLevelId && store.selectedUniversityId) {
+        const response = await apiPost("/sis_api/AcademicLevelIteration/ByAcademicLevel", {
+            academicLevelId: store.selectedAcademicLevelId,
+            universityId: store.selectedUniversityId
+        });
+        
+        let allIterations = response.data?.objects || [];
+        
+        // Filter by selected academic year if selected
+        if (store.selectedAcademicYearId) {
+            allIterations = allIterations.filter(i => 
+                i.academicYearId === store.selectedAcademicYearId || 
+                i.AcademicYearId === store.selectedAcademicYearId
+            );
+        }
+        
+        iterations.value = allIterations;
         await courseStore.getCourses();
     }
 };
