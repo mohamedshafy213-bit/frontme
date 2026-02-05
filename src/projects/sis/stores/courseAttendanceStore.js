@@ -16,8 +16,8 @@ export const useCourseAttendanceStore = defineStore("courseAttendance", {
         getDummyCourseDetails(id) {
             return {
                 id: id || 1,
-                courseName: "Mathematics 101",
-                name: "Mathematics 101",
+                courseName: "هندسة ميكروويف الرادار",
+                name: "هندسة ميكروويف الرادار",
                 teacherName: "Dr. Ahmed Hassan",
                 teacher: "Dr. Ahmed Hassan",
                 date: "2024-01-15",

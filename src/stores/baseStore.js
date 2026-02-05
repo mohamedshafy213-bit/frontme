@@ -135,7 +135,12 @@ export const useBaseStore = defineStore("base", {
                     //     icon: "Users",
                     //     to: "/sis/sections",
                     // },
-
+                    {
+                        nameEn: "Lecture Schedule",
+                        nameAr: "جدول المحاضرات اليومي",
+                        icon: "Clock",
+                        to: "/sis/lecture-schedule",
+                    },
                     {
                         nameEn: "Academic Level Results",
                         nameAr: "نتائج المستوى الأكاديمي",

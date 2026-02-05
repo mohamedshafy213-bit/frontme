@@ -129,6 +129,11 @@ const routes = [
         name: "Calendar",
         component: () => import("./pages/calendar/calendarPage.vue"),
     },
+    {
+        path: "lecture-schedule",
+        name: "Lecture Schedule",
+        component: () => import("./pages/courses/lectureSchedulePage.vue"),
+    },
 ];
 
 export default routes;

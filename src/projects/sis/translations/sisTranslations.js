@@ -175,6 +175,7 @@ export default {
                 selectDate: "Select date",
                 description: "Description",
                 descriptionPlaceholder: "Enter holiday description",
+                closed: "Closed",
             },
             gradeScale: {
                 gradeScales: "Grade Scales",
@@ -379,6 +380,7 @@ export default {
                 academicInformation: "Academic Information",
                 courseSettings: "Course Settings",
                 noDescription: "No description available",
+                join: "Join",
             },
             courseAttendance: {
                 loadAttendance: "Load Attendance",
@@ -902,6 +904,7 @@ export default {
                 descriptionPlaceholder: "أدخل وصف العطلة",
                 notes: "ملاحظات",
                 notesPlaceholder: "أدخل ملاحظات (اختياري)",
+                closed: "عطلة",
             },
             gradeScale: {
                 gradeScales: "مقاييس الدرجات",
@@ -1106,6 +1109,7 @@ export default {
                 academicInformation: "المعلومات الأكاديمية",
                 courseSettings: "إعدادات المقرر",
                 noDescription: "لا يوجد وصف متاح",
+                join: "انضم",
             },
             courseAttendance: {
                 loadAttendance: "تحميل الحضور",
