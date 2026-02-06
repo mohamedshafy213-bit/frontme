@@ -134,6 +134,11 @@ const routes = [
         name: "Lecture Schedule",
         component: () => import("./pages/courses/lectureSchedulePage.vue"),
     },
+    {
+        path: "group-schedule",
+        name: "Group Schedule",
+        component: () => import("./pages/groupSchedule/GroupSchedulePage.vue"),
+    },
 ];
 
 export default routes;
