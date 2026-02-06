@@ -720,7 +720,7 @@ export default {
                 noResults: "No Results",
                 noResultsDescription: "No results found. Please select filters and search.",
             },
-                        groupSchedule: {
+            groupSchedule: {
                 title: "Group Schedule",
                 subtitle: "Schedule courses for a specific group",
                 weekView: "Week",
@@ -1483,7 +1483,7 @@ export default {
                 noResults: "لا توجد نتائج",
                 noResultsDescription: "لا توجد نتائج. يرجى اختيار الفلاتر والبحث.",
             },
-                        groupSchedule: {
+            groupSchedule: {
                 title: "جدول المجموعة",
                 subtitle: "جدولة المحاضرات لمجموعة معينة",
                 weekView: "أسبوع",
@@ -1505,6 +1505,9 @@ export default {
                 hallBusy: "القاعة مشغولة في هذا الوقت",
                 teacherBusy: "المدرس مشغول في هذا الوقت",
                 sectionBusy: "المجموعة لديها جدول بالفعل في هذا الوقت",
+                dailySchedule: "الجدول اليومي",
+                liveNow: "مباشر الآن",
+                viewDetails: "عرض التفاصيل",
             },
         },
     },
