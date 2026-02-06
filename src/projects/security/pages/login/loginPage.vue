@@ -130,7 +130,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { useBaseStore } from "@/stores/baseStore";
 import { useToast } from "primevue/usetoast";
-import { apiGet } from "@/utilities/fetchApi";
+import { apiGet, apiPost } from "@/utilities/fetchApi";
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -153,6 +153,62 @@ const { defineComponentBinds, handleSubmit, resetForm, errors } = useForm({
 const username = defineComponentBinds("username");
 const password = defineComponentBinds("password");
 
+const setUpdatedUserSession = (accessToken, refreshToken, fallbackUsername) => {
+    localStorage.setItem("accessToken", accessToken);
+    localStorage.setItem("token", accessToken);
+
+    if (refreshToken) {
+        localStorage.setItem("refreshToken", refreshToken);
+    }
+
+    const payload = authStore.decodeToken(accessToken);
+    if (!payload) {
+        return;
+    }
+
+    const empSerial = payload.USER_CODE || payload.user_code || payload.emp_serial || payload.sub;
+    const userInfo = {
+        EMP_SERIAL: empSerial,
+        emp_serial: empSerial,
+        username: payload.preferred_username || fallbackUsername,
+        email: payload.email,
+        name: payload.name || payload.given_name,
+        ...payload,
+    };
+
+    localStorage.setItem("userInfo", JSON.stringify(userInfo));
+};
+
+const applyRoleSelection = async (universityId, personTypeId, fallbackUsername) => {
+    const currentRefreshToken = localStorage.getItem("refreshToken");
+    if (!currentRefreshToken) {
+        throw new Error("Refresh token is missing. Please login again.");
+    }
+
+    const response = await apiPost(
+        "/sis_api/Person/SelectRoleAndUniversity",
+        {
+            universityId,
+            personTypeId,
+            refreshToken: currentRefreshToken,
+        },
+        false
+    );
+
+    const tokenData = response?.data?.data || response?.data?.Data;
+    const newAccessToken = tokenData?.accessToken || tokenData?.AccessToken;
+    const newRefreshToken = tokenData?.refreshToken || tokenData?.RefreshToken || currentRefreshToken;
+
+    if (!newAccessToken) {
+        throw new Error("Failed to retrieve updated access token.");
+    }
+
+    setUpdatedUserSession(newAccessToken, newRefreshToken, fallbackUsername);
+
+    localStorage.setItem("UniversityId", universityId.toString());
+    localStorage.setItem("RoleId", personTypeId.toString());
+};
+
 const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
@@ -167,11 +223,14 @@ const Login = handleSubmit(async (values) => {
             if (universities.length === 1 && universities[0].personTypes?.length === 1) {
                 const university = universities[0];
                 const personType = university.personTypes[0];
-                
-                localStorage.setItem("UniversityId", university.universityId.toString());
-                localStorage.setItem("RoleId", personType.personTypeId.toString());
-                
-                router.push("/landing");
+
+                try {
+                    await applyRoleSelection(university.universityId, personType.personTypeId, values.username);
+                    router.push("/landing");
+                } catch (roleSelectionError) {
+                    console.error("Error auto-selecting role:", roleSelectionError);
+                    router.push("/role-select");
+                }
             } else {
                 // Multiple options, route to role selection page
                 router.push("/role-select");

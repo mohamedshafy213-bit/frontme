@@ -55,7 +55,7 @@
                                         <Users class="w-4 h-4 text-white" />
                                     </div>
                                     <span class="font-semibold text-surface-900 dark:text-white">
-                                        {{ personType.personTypeName }}
+                                        {{ getDisplayRoleName(personType.personTypeName) }}
                                     </span>
                                 </div>
                                 <ArrowRight class="w-5 h-5 text-surface-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors" />
@@ -72,13 +72,16 @@
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useToast } from "primevue/usetoast";
-import { apiGet } from "@/utilities/fetchApi";
+import { apiGet, apiPost } from "@/utilities/fetchApi";
+import { useAuthStore } from "@/projects/security/stores/authStore.js";
 
 const router = useRouter();
 const toast = useToast();
+const authStore = useAuthStore();
 const { t } = useI18n();
 const universities = ref([]);
 const loading = ref(true);
+const selecting = ref(false);
 
 const loadUniversities = async () => {
     loading.value = true;
@@ -116,13 +119,94 @@ const loadUniversities = async () => {
     }
 };
 
-const selectRole = (universityId, personTypeId) => {
-    // Save to localStorage
-    localStorage.setItem("UniversityId", universityId.toString());
-    localStorage.setItem("RoleId", personTypeId.toString());
-    
-    // Route to landing page
-    router.push("/landing");
+const getDisplayRoleName = (roleName) => {
+    if (!roleName) return "";
+
+    return roleName.toLowerCase() === "instructor" ? "Teacher" : roleName;
+};
+
+const setUpdatedUserSession = (accessToken, refreshToken) => {
+    localStorage.setItem("accessToken", accessToken);
+    localStorage.setItem("token", accessToken);
+
+    if (refreshToken) {
+        localStorage.setItem("refreshToken", refreshToken);
+    }
+
+    const payload = authStore.decodeToken(accessToken);
+    if (!payload) {
+        return;
+    }
+
+    const empSerial = payload.USER_CODE || payload.user_code || payload.emp_serial || payload.sub;
+    const userInfo = {
+        EMP_SERIAL: empSerial,
+        emp_serial: empSerial,
+        username: payload.preferred_username,
+        email: payload.email,
+        name: payload.name || payload.given_name,
+        ...payload,
+    };
+
+    localStorage.setItem("userInfo", JSON.stringify(userInfo));
+};
+
+const selectRole = async (universityId, personTypeId) => {
+    if (selecting.value) {
+        return;
+    }
+
+    selecting.value = true;
+
+    try {
+        const currentRefreshToken = localStorage.getItem("refreshToken");
+        if (!currentRefreshToken) {
+            throw new Error("Refresh token is missing. Please login again.");
+        }
+
+        const response = await apiPost(
+            "/sis_api/Person/SelectRoleAndUniversity",
+            {
+                universityId,
+                personTypeId,
+                refreshToken: currentRefreshToken,
+            },
+            false
+        );
+
+        const tokenData = response?.data?.data || response?.data?.Data;
+        const newAccessToken = tokenData?.accessToken || tokenData?.AccessToken;
+        const newRefreshToken = tokenData?.refreshToken || tokenData?.RefreshToken || currentRefreshToken;
+
+        if (!newAccessToken) {
+            throw new Error("Failed to retrieve updated access token.");
+        }
+
+        setUpdatedUserSession(newAccessToken, newRefreshToken);
+
+        localStorage.setItem("UniversityId", universityId.toString());
+        localStorage.setItem("RoleId", personTypeId.toString());
+
+        router.push("/landing");
+    } catch (error) {
+        console.error("Error selecting role:", error);
+
+        let errorMessage = t("sec.roleSelect.loadError") || "Failed to select role. Please try again.";
+        if (error?.response?.data?.returnMessage) {
+            errorMessage = error.response.data.returnMessage;
+        } else if (error?.message) {
+            errorMessage = error.message;
+        }
+
+        toast.add({
+            severity: "error",
+            summary: t("error") || "Error",
+            detail: errorMessage,
+            life: 5000,
+        });
+    } finally {
+        selecting.value = false;
+    }
 };
 
 onMounted(() => {
