@@ -71,35 +71,31 @@ const schema = yup.object().shape({
   isActive: yup.boolean(),
 });
 
+
 const { handleSubmit, setValues, resetForm } = useForm({
   validationSchema: schema,
   initialValues: {
     isActive: true,
   },
 });
-const battalionIdNum = computed(() => {
-  const v = props.battalionId;
-  return v == null ? null : Number(v);
-});
+
+
+
 
 const onSubmit = handleSubmit(
   async (values) => {
-    if (!battalionIdNum.value) {
-    console.error("Missing battalionId - cannot create/update company");
-    return;
-  }
-
-    const payload = {
+     const payload = {
       id: isEdit.value ? editData.value.id : undefined,
       isActive: values.isActive,
       code: values.code || null,
       nameAr: values.nameAr,
       nameEn: values.nameEn || null,
       description: values.description || null,
-      battalionId: battalionIdNum.value,
+      battalionId: props.battalionId,
       ...(isEdit.value ? { id: editData.value.id } : { universityId: 2 }),
     };
 
+    
     if (isEdit.value) {
       payload.id = editData.value.id;
       await store.updateCompany(payload);
@@ -107,11 +103,15 @@ const onSubmit = handleSubmit(
       await store.createCompany(payload);
     }
 
-    emit("saved", props.battalionId);
+     emit("saved", props.battalionId);
     visible.value = false;
   },
   (errors) => console.log(errors)
 );
+
+
+
+
 
 watch(visible, (newVisible) => {
   if (newVisible && isEdit.value) {
