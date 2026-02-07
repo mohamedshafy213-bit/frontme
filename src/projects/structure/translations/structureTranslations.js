@@ -510,7 +510,7 @@ export default {
                 noEnrollmentsDescription: "هذا الطالب ليس له تسجيلات في مستويات أكاديمية.",
                 academicLevel: "المستوى الأكاديمي",
                 academicLevelIteration: "السنة/الفصل الدراسي",
-                section: "الشعبة",
+                section: "المجموعة",
                 isCurrent: "التسجيل الحالي",
                 academicLevelRequired: "المستوى الأكاديمي مطلوب",
                 academicLevelIterationRequired: "السنة/الفصل الدراسي مطلوب",

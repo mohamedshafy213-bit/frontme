@@ -910,9 +910,9 @@ export default {
                 select: "اختر الفصل الدراسي",
             },
             section: {
-                sections: "الشعب",
-                section: "الشعبة",
-                select: "اختر الشعبة",
+                sections: "المجموعات",
+                section: "المجموعة",
+                select: "اختر المجموعة",
             },
             calendar: {
                 monthView: "عرض الشهر",
