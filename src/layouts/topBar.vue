@@ -372,7 +372,7 @@ onUnmounted(() => {
     background-color: var(--p-content-hover-background);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
     .mobile-menu-btn {
         display: flex;
     }

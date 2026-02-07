@@ -45,56 +45,42 @@ export default defineConfig({
         //   }),
         VitePWA({ 
             registerType: 'autoUpdate',
-            includeAssets: ['favicon.ico', 'favicon/favicon-16x16.png', 'favicon/favicon-32x32.png', 'favicon/apple-touch-icon.png', 'favicon/android-chrome-192x192.png', 'favicon/android-chrome-512x512.png', 'favicon/safari-pinned-tab.svg'],
+            includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'safari-pinned-tab.svg'],
             manifest: {
                 name: "MSDC-SIS",
                 short_name: "MSDC-SIS",
                 description: "MSDC-SIS",
                 theme_color: "#000000",
-                display: "standalone",
-                orientation: "any",
+                // display: "standalone",
+                // orientation: "any",
                 icons: [
                     {
-                      src: "/favicon/favicon-16x16.png",
-                      sizes: "16x16",
-                      type: "image/png",
-                    },
-                    {
-                      src: "/favicon/favicon-32x32.png",
-                      sizes: "32x32",
-                      type: "image/png",
-                    },
-                    {
-                      src: "/favicon/android-chrome-192x192.png",
+                      src: "android-chrome-192x192.png",
                       sizes: "192x192",
                       type: "image/png",
-                      purpose: "any",
                     },
                     {
-                      src: "/favicon/android-chrome-512x512.png",
+                      src: "android-chrome-512x512.png",
                       sizes: "512x512",
                       type: "image/png",
-                      purpose: "any",
-                    },
-                    {
-                      src: "/favicon/android-chrome-512x512.png",
-                      sizes: "512x512",
-                      type: "image/png",
-                      purpose: "maskable",
                     },
                   ],
             },
-              injectManifest: {
-                globPatterns: ['**/*.{js,css,html,svg,png,svg,ico}'],
-              },
               devOptions: {
                 enabled: false,
-                navigateFallback: 'index.html',
-                suppressWarnings: true,
                 type: 'module',
               },
         })
     ],
+    server: {
+        host: true, // Allow all hosts
+    },
+    preview: {
+        host: true, // Allow all hosts in preview mode
+        allowedHosts: [
+            'c77e-62-117-33-69.ngrok-free.app'
+        ],
+    },
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),

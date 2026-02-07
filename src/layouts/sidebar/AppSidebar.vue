@@ -31,7 +31,7 @@ let collapseTimeout = null;
 
 // Check if we're on mobile using VueUse
 const { width: windowWidth } = useWindowSize();
-const isMobile = computed(() => windowWidth.value <= 991);
+const isMobile = computed(() => windowWidth.value <= 1024);
 
 function onMouseEnter() {
     // Only expand on hover if not mobile and not anchored

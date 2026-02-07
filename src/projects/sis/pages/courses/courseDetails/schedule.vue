@@ -275,22 +275,8 @@ const availablePeriodsMap = computed(() => {
 });
 
 const periodRows = computed(() => {
-    const uniquePeriods = new Map();
-
-    for (const dayData of availablePeriods.value || []) {
-        for (const period of dayData.periods || []) {
-            if (!uniquePeriods.has(period.id)) {
-                uniquePeriods.set(period.id, period);
-            }
-        }
-    }
-
-    return [...uniquePeriods.values()].sort((a, b) => {
-        if ((a.sortOrder || 0) !== (b.sortOrder || 0)) {
-            return (a.sortOrder || 0) - (b.sortOrder || 0);
-        }
-        return String(a.startTime || "").localeCompare(String(b.startTime || ""));
-    });
+    const uniquePeriods = availablePeriods.value[0]?.periods || [];
+    return uniquePeriods || [];
 });
 
 const getDayData = (dateString) => {

@@ -37,7 +37,7 @@ import AppSidebar from "./sidebar/AppSidebar.vue";
     padding: 0;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
     .sidebar-wrapper {
         position: fixed;
         top: 0;
