@@ -183,23 +183,105 @@
                         </div>
 
                         <!-- ENROLLMENT TAB -->
-                        <div v-else-if="activeTab === 'enrollment'" key="enrollment">
-                            <template v-if="!editingSections.enrollment">
-                                <InfoCard :title="$t('structure.student.enrollments')" :icon="Layers" :showEdit="canEdit"
-                                    @edit="startEdit('enrollment')">
-                                    <EnrollmentDataTab :student="studentData" :readOnly="true" />
-                                </InfoCard>
-                            </template>
-                            <template v-else>
-                                <FormCard :title="$t('structure.student.enrollments')" :icon="Layers">
-                                    <EnrollmentDataTab :student="studentData" :readOnly="false" />
-                                    <div v-if="!isAddMode"
-                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                        <Button variant="text" size="small"
-                                            @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
-                                    </div>
-                                </FormCard>
-                            </template>
+                        <div v-else-if="activeTab === 'enrollment'" key="enrollment" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            
+                            <!-- Enrollment List (Column 1) -->
+                            <div class="col-span-1">
+                                <template v-if="!editingSections.enrollment">
+                                    <InfoCard :title="$t('structure.student.enrollments')" :icon="Layers" :showEdit="canEdit"
+                                        @edit="startEdit('enrollment')">
+                                        <EnrollmentDataTab 
+                                            :student="studentData" 
+                                            v-model:selectedEnrollment="selectedEnrollment" 
+                                            :readOnly="true" 
+                                        />
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.student.enrollments')" :icon="Layers">
+                                        <EnrollmentDataTab 
+                                            ref="enrollmentDataRef" 
+                                            :student="studentData" 
+                                            v-model:selectedEnrollment="selectedEnrollment" 
+                                            :readOnly="false"
+                                            @enrollment-updated="onEnrollmentUpdated" 
+                                        />
+                                        <div v-if="!isAddMode"
+                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small"
+                                                @click="cancelEdit('enrollment')">{{ $t('cancel') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
+
+                            <!-- Administrative Accommodation (Column 2) -->
+                            <div class="col-span-1">
+                                <template v-if="!editingSections.adminAccom">
+                                    <InfoCard :title="$t('structure.student.administrativeAccommodation')" :icon="Building" :showEdit="canEdit"
+                                        @edit="startEdit('adminAccom')">
+                                        <template v-if="selectedEnrollment">
+                                            <InfoItem :label="$t('structure.student.building')" :value="locale === 'ar' ? selectedEnrollment.buildingNameAr : selectedEnrollment.buildingNameEn" />
+                                            <InfoItem :label="$t('structure.student.floor')" :value="locale === 'ar' ? selectedEnrollment.floorNameAr : selectedEnrollment.floorNameEn" />
+                                            <InfoItem :label="$t('structure.student.room')" :value="locale === 'ar' ? selectedEnrollment.roomNameAr : selectedEnrollment.roomNameEn" />
+                                            <InfoItem :label="$t('structure.student.bedNumber')" :value="selectedEnrollment.bedNumber" />
+                                            <InfoItem :label="$t('structure.student.cupboardNumber')" :value="selectedEnrollment.cupboardNumber" />
+                                        </template>
+                                        <div v-else class="text-center p-4 text-surface-500 text-sm">
+                                            {{ $t('structure.student.selectEnrollmentToViewAccommodation') }}
+                                        </div>
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.student.administrativeAccommodation')" :icon="Building">
+                                        <AdministrativeAccommodationCard 
+                                            ref="adminAccomRef"
+                                            :enrollment="selectedEnrollment" 
+                                            :showActions="false"
+                                            @saved="onEnrollmentUpdated"
+                                        />
+                                        <div v-if="!isAddMode"
+                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small"
+                                                @click="cancelEdit('adminAccom')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('adminAccom')">{{ $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
+
+                            <!-- Military Accommodation (Column 3) -->
+                            <div class="col-span-1" v-if="studentData.isMilitary">
+                                <template v-if="!editingSections.militaryAccom">
+                                    <InfoCard :title="$t('structure.student.militaryAccommodation')" :icon="Shield" :showEdit="canEdit"
+                                        @edit="startEdit('militaryAccom')">
+                                        <template v-if="selectedEnrollment">
+                                            <InfoItem :label="$t('structure.student.battalion')" :value="locale === 'ar' ? selectedEnrollment.battalionNameAr : selectedEnrollment.battalionNameEn" />
+                                            <InfoItem :label="$t('structure.student.company')" :value="locale === 'ar' ? selectedEnrollment.companyNameAr : selectedEnrollment.companyNameEn" />
+                                            <InfoItem :label="$t('structure.student.platoon')" :value="locale === 'ar' ? selectedEnrollment.platoonNameAr : selectedEnrollment.platoonNameEn" />
+                                        </template>
+                                        <div v-else class="text-center p-4 text-surface-500 text-sm">
+                                            {{ $t('structure.student.selectEnrollmentToViewAccommodation') }}
+                                        </div>
+                                    </InfoCard>
+                                </template>
+                                <template v-else>
+                                    <FormCard :title="$t('structure.student.militaryAccommodation')" :icon="Shield">
+                                        <MilitaryAccommodationCard 
+                                            ref="militaryAccomRef"
+                                            :enrollment="selectedEnrollment" 
+                                            :showActions="false"
+                                            @saved="onEnrollmentUpdated"
+                                        />
+                                        <div v-if="!isAddMode"
+                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                            <Button variant="text" size="small"
+                                                @click="cancelEdit('militaryAccom')">{{ $t('cancel') }}</Button>
+                                            <Button size="small" @click="saveSection('militaryAccom')">{{ $t('save') }}</Button>
+                                        </div>
+                                    </FormCard>
+                                </template>
+                            </div>
                         </div>
                     </Transition>
 
@@ -236,6 +318,9 @@ import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.v
 import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
 
 
+import AdministrativeAccommodationCard from "./components/student/AdministrativeAccommodationCard.vue";
+import MilitaryAccommodationCard from "./components/student/MilitaryAccommodationCard.vue";
+
 import EnrollmentDataTab from "./components/student/EnrollmentDataTab.vue";
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
@@ -253,7 +338,8 @@ const Phone = resolveComponent('Phone');
 const Mail = resolveComponent('Mail');
 const FileText = resolveComponent('FileText');
 const GraduationCap = resolveComponent('GraduationCap');
-
+const Building = resolveComponent('Building');
+const Shield = resolveComponent('Shield');
 
 const Layers = resolveComponent('Layers');
 
@@ -266,6 +352,8 @@ const isAddMode = computed(() => route.meta.mode === 'add');
 const isEditMode = computed(() => !!route.params.personId); 
 const canEdit = computed(() => !isAddMode.value);
 
+const selectedEnrollment = ref(null);
+
 const editingSections = ref({
     header: false,
     personal: false,
@@ -274,7 +362,9 @@ const editingSections = ref({
     military: false,
     qualification: false,
 
-    enrollment: false
+    enrollment: false,
+    adminAccom: false,
+    militaryAccom: false
 });
 
 // Form Refs
@@ -286,6 +376,8 @@ const militaryDataRef = ref(null);
 const qualificationDataRef = ref(null);
 
 const enrollmentDataRef = ref(null);
+const adminAccomRef = ref(null);
+const militaryAccomRef = ref(null);
 
 const tabErrors = ref({
     personal: 0,
@@ -334,10 +426,18 @@ const init = async () => {
 
     // Reset Editing State
     if (mode === 'add') {
-        editingSections.value = { header: true, personal: true, contact: true, extra: true, enrollment: true, military: true };
+        editingSections.value = { 
+            header: true, personal: true, contact: true, extra: true, 
+            enrollment: true, military: true, qualification: true,
+            adminAccom: false, militaryAccom: false
+        };
         activeTab.value = 'overview';
     } else {
-        editingSections.value = { header: false, personal: false, contact: false, extra: false, enrollment: false, military: false };
+        editingSections.value = { 
+            header: false, personal: false, contact: false, extra: false, 
+            enrollment: false, military: false, qualification: false,
+            adminAccom: false, militaryAccom: false
+        };
         activeTab.value = 'overview';
     }
 
@@ -381,7 +481,9 @@ const startEdit = (section) => {
 const cancelEdit = (section) => {
     if (isAddMode.value) return; 
     editingSections.value[section] = false;
-    fetchStudent(studentData.value.id);
+    // For accommodation, we might reload data, but typically cancelling just hides form.
+    // If specific reload needed:
+    // fetchStudent(studentData.value.id);
 };
 
 const contactStudent = () => {
@@ -389,6 +491,13 @@ const contactStudent = () => {
         window.location.href = `mailto:${studentData.value.email}`;
     }
 };
+
+const onEnrollmentUpdated = () => {
+    editingSections.value.adminAccom = false;
+    editingSections.value.militaryAccom = false;
+    editingSections.value.enrollment = false;
+    // Enrollment refresh happens in children
+}
 
 // Section Saving
 const getRef = (section) => {
@@ -398,20 +507,32 @@ const getRef = (section) => {
         case 'contact': return contactDataRef.value;
         case 'extra': return extraDataRef.value;
         case 'military': return militaryDataRef.value;
-
+        case 'qualification': return qualificationDataRef.value;
 
         case 'enrollment': return enrollmentDataRef.value;
+        case 'adminAccom': return adminAccomRef.value;
+        case 'militaryAccom': return militaryAccomRef.value;
     }
     return null;
 }
 
 const saveSection = async (section) => {
+    // Special handling for accommodation cards which have their own state/save logic
+    if (section === 'adminAccom' || section === 'militaryAccom') {
+        const refComp = getRef(section);
+        if (refComp && refComp.save) {
+            await refComp.save();
+            editingSections.value[section] = false;
+        }
+        return;
+    }
+
     const refComp = getRef(section);
     if (!refComp) return;
 
-    if (await refComp.validate() > 0) return;
+    if (refComp.validate && await refComp.validate() > 0) return;
     
-    let sectionData = refComp.getData();
+    let sectionData = refComp.getData ? refComp.getData() : {};
 
     // Special handling for military section
     if (section === 'military') {
