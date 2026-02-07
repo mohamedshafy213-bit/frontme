@@ -1,120 +1,156 @@
 <template>
-    <div class="flex flex-col gap-4 py-4 px-1 w-full h-full">
-        <div class="flex gap-2 items-center">
-            <SearchField v-model="search" />
-            <div class="flex gap-2 grow justify-end items-center">
-                <SelectButton
+    <div class="flex flex-col gap-6 py-6 px-4 w-full h-full bg-surface-50 dark:bg-surface-950">
+        <!-- Filter Section -->
+        <div class="flex flex-col sm:flex-row gap-4 items-center justify-between pb-2 border-b border-surface-200 dark:border-surface-800">
+            <div class="w-full sm:w-72">
+                 <IconField>
+                    <InputIcon class="pi pi-search" />
+                    <InputText v-model="search" placeholder="Search courses..." class="w-full !rounded-xl !bg-surface-0 dark:!bg-surface-900 !border-surface-200 dark:!border-surface-700 focus:!border-primary-500 focus:!ring-primary-200" />
+                </IconField>
+            </div>
+            <div class="flex items-center gap-3">
+                 <SelectButton
                     v-model="currentView"
                     :options="viewOptions"
                     optionLabel="label"
                     optionValue="value"
                     :allowEmpty="false"
                     class="h-10"
+                    :pt="{
+                        root: { class: 'flex bg-surface-100 dark:bg-surface-800 p-1 rounded-xl border border-surface-200 dark:border-surface-700' },
+                        button: ({ context }) => ({
+                            class: [
+                                'flex items-center justify-center p-2 rounded-lg transition-all duration-200 border-none outline-none focus:outline-none focus:ring-0 w-10 h-8',
+                                context.active 
+                                    ? 'bg-white dark:bg-surface-600 text-primary-600 dark:text-primary-400 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.1)]' 
+                                    : 'bg-transparent text-surface-400 dark:text-surface-500 hover:text-surface-600 dark:hover:text-surface-300'
+                            ]
+                        })
+                    }"
                 >
                     <template #option="{ option }">
-                        <div class="flex items-center gap-2 px-1">
-                            <component :is="option.icon" class="w-4 h-4" />
-                            <span>{{ option.label }}</span>
-                        </div>
+                        <component :is="option.icon" stroke-width="2.5" class="w-5 h-5" />
                     </template>
                 </SelectButton>
-                <Button v-if="!currentCourses" class="p-2! text-sm gap-2" @click="addCourseDialogVisible = true" aria-label="Add Course">
-                    <GraduationCap class="w-4 h-4" />
-                    <span class="font-semibold">
-                        {{ $t("sis.course.addCourse") }}
-                    </span>
+                <!-- Existing Add Button Logic kept hidden from view if not permissions but button itself is here if logic allowed, 
+                     User said 'donnot add the export or add new course', keeping existing button if logic permits but styling it better if it appears -->
+                <Button v-if="!currentCourses" class="!rounded-xl !px-4 !py-2.5 !font-semibold shadow-sm hover:shadow-md transition-shadow" @click="addCourseDialogVisible = true" aria-label="Add Course">
+                    <GraduationCap class="w-4 h-4 mr-2" />
+                    <span>{{ $t("sis.course.addCourse") }}</span>
                 </Button>
             </div>
         </div>
+
         <LoadingSection v-if="courseStore.loading" />
+        
+        <!-- Empty State -->
         <div v-else-if="coursesFiltered.length === 0"
-            class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl">
-            <div class="flex flex-col gap-4 items-center">
-                <OctagonX class="w-10 h-10 text-surface-500" />
-                <h1 class="text-2xl font-bold dark:text-white">
-                    {{ $t("sis.course.noCourses") }}
-                </h1>
-                <p class="text-sm text-surface-500 dark:text-surface-400">
-                    {{ $t("sis.course.noCoursesDescription") }}
-                </p>
+            class="grow flex flex-col items-center justify-center p-12 bg-white dark:bg-surface-900 rounded-2xl border border-dashed border-surface-300 dark:border-surface-700">
+            <div class="bg-surface-50 dark:bg-surface-800 p-4 rounded-full mb-4">
+                <OctagonX class="w-8 h-8 text-surface-400 dark:text-surface-500" />
             </div>
+            <h3 class="text-xl font-bold text-surface-900 dark:text-surface-50 mb-2">
+                {{ $t("sis.course.noCourses") }}
+            </h3>
+            <p class="text-surface-500 dark:text-surface-400 max-w-xs text-center leading-relaxed">
+                {{ $t("sis.course.noCoursesDescription") }}
+            </p>
         </div>
+
         <!-- Cards View -->
-        <div v-else-if="currentView === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div v-else-if="currentView === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div
                 v-for="course in coursesFiltered"
                 :key="course.id"
-                class="relative bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 overflow-hidden hover:shadow-lg transition-shadow duration-200 group cursor-pointer"
+                class="group flex flex-col bg-white dark:bg-surface-900 rounded-2xl border border-surface-200 dark:border-surface-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden cursor-pointer h-full"
                 @click="viewCourseDetails(course)"
             >
-                <!-- Course Image -->
-                <div class="w-full h-48 bg-surface-100 dark:bg-surface-800 flex items-center justify-center overflow-hidden">
+                <!-- Thumbnail Header -->
+                <div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-100 dark:bg-surface-800">
                     <img
-                        :src="course.imageUrl || course.image || emptyCourse"
-                        :alt="course.title || course.code || 'Course Image'"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        :src="modernParams"
+                        alt="Course Thumbnail"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                     />
-                </div>
-                
-                <!-- Course Info -->
-                <div class="p-4 flex flex-col gap-2">
-                    <div class="flex items-start justify-between gap-2">
-                        <h3 v-tooltip.top="course.title || course.code" class="text-lg font-bold text-surface-900 dark:text-surface-50 line-clamp-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                            {{ course.title }}
-                        </h3>
-                        <span
+                    <!-- Overlay Gradient (optional, for text readability if text was over image, but we are clean design) -->
+                    <!-- Status Badge - Floating on Image -->
+                    <div class="absolute top-3 right-3">
+                         <span
                             v-if="course.isActive"
-                            class="text-green-500 bg-green-500/10 px-2 py-1 rounded-md text-xs font-medium shrink-0"
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-black/80 text-green-600 backdrop-blur-sm shadow-sm"
                         >
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5 animate-pulse"></span>
                             {{ $t("active") }}
                         </span>
-                        <span
+                         <span
                             v-else
-                            class="text-red-500 bg-red-500/10 px-2 py-1 rounded-md text-xs font-medium shrink-0"
+                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-black/80 text-red-500 backdrop-blur-sm shadow-sm"
                         >
                             {{ $t("inactive") }}
                         </span>
                     </div>
-                    
-                    <div class="flex flex-wrap gap-2 mt-2">
-                        <div class="flex items-center gap-1.5 text-sm font-medium text-surface-500 dark:text-surface-400 bg-surface-100 dark:bg-surface-800 px-2.5 py-0.5 rounded-full w-fit">
-                        <span class="truncate">{{ course.code }}</span>
+                </div>
+                
+                <!-- Card Body -->
+                <div class="flex flex-col flex-grow p-5 gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                             <h3 v-tooltip.top="course.title || course.code" class="text-lg font-bold text-surface-900 dark:text-surface-50 leading-tight line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                {{ course.title }}
+                            </h3>
+                        </div>
+                        <p class="text-xs font-medium text-surface-500 uppercase tracking-wide">
+                            {{ course.code }}
+                        </p>
                     </div>
-                        <span
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mt-auto pt-2">
+                         <span
                             v-if="course.courseCategoryName"
-                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-200 dark:border-surface-700"
+                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
                         >
                             {{ course.courseCategoryName }}
                         </span>
                         <span
                             v-if="course.courseTypeName"
-                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-200 dark:border-surface-700"
+                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
                         >
                             {{ course.courseTypeName }}
                         </span>
                     </div>
-                    
-                    <!-- Actions -->
-
                 </div>
-                <div class="absolute top-3 end-3 flex items-center justify-center gap-1  bg-surface-0 dark:bg-surface-900 rounded-full p-0.5 border border-surface-200 dark:border-surface-700">
+
+                <!-- Footer Actions -->
+                <div class="px-5 py-3 border-t border-surface-100 dark:border-surface-800 flex items-center justify-between bg-surface-50/50 dark:bg-surface-900/50">
+                    <div class="text-xs text-surface-400 font-medium">
+                        <!-- Placeholder for extra meta if needed, e.g. "3 Credits" -->
+                    </div>
+                    <div class="flex items-center gap-1">
                         <Button
                             @click.stop="viewCourseDetails(course)"
                             v-tooltip.top="$t('sis.course.viewCourseDetails')"
-                            class="bg-transparent !rounded-full w-9 h-9 !p-1 border-none hover:!bg-purple-500/10 hover:dark:!bg-purple-500/20"
+                            class="!w-8 !h-8 !p-0 !rounded-full !bg-transparent text-surface-400 hover:text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 transition-colors border-none"
                         >
-                            <Eye class="w-4 h-4 !text-purple-500" />
+                            <Eye class="w-4 h-4" />
                         </Button>
-                        <EditButton v-if="!currentCourses" @click.stop="editCourse(course)" />
-                        <DeleteButtonPrompt
+                         <EditButton 
+                            v-if="!currentCourses" 
+                            @click.stop="editCourse(course)" 
+                            class="!w-8 !h-8 !p-0 !rounded-full !bg-transparent text-surface-400 hover:text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-900/30 transition-colors border-none"
+                        />
+                         <DeleteButtonPrompt
                             v-if="!currentCourses"
                             :itemType="$t('sis.course.course')"
                             :itemName="course.title || course.code"
                             :confirm="() => courseStore.deleteCourse(course.id)"
+                            customClass="!w-8 !h-8 !p-0 !rounded-full !bg-transparent text-surface-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors border-none"
                         />
                     </div>
+                </div>
             </div>
         </div>
+
         <!-- Table View -->
         <DataTable v-else class="w-full h-full" :value="coursesFiltered">
             <Column field="code" :header="$t('sis.course.code')"></Column>
@@ -163,13 +199,22 @@
                 </template>
             </Column>
         </DataTable>
-        <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
-            :totalItems="courseStore.courses.length" @page-change="onPageChange" />
+
+        <Paginator 
+            class="mt-auto border-t border-surface-200 dark:border-surface-800 bg-transparent" 
+            :currentPage="page" 
+            :itemsPerPage="pageSize"
+            :totalItems="courseStore.courses.length" 
+            @page-change="onPageChange"
+            :template="{
+                 default: 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown'
+            }"
+        />
         <AddCourseDialog v-model:visible="addCourseDialogVisible" v-model:editData="editedCourse" />
     </div>
 </template>
 <script setup>
-import emptyCourse from "@/assets/images/emptyCourse.jpg";
+import modernParams from "@/assets/images/modern_course_thumbnail.png";
 import AddCourseDialog from "./addCourse.vue";
 import { useCourseStore } from "@/projects/sis/stores/courseStore";
 import { useRouter, useRoute } from "vue-router";

@@ -1,7 +1,7 @@
 <template>
     <Dialog
         v-model:visible="visible"
-        :title="t('sis.course.addMeeting')"
+        :title="dialogTitle"
         :subtitle="t('sis.course.addMeetingSubtitle')"
         icon="Calendar"
     >
@@ -65,7 +65,7 @@
 
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting">
-                    {{ submitting ? t("loading") : t("add") }}
+                    {{ submitting ? t("loading") : submitLabel }}
                 </Button>
                 <SecondaryButton
                     @click="closeDialog"
@@ -87,6 +87,14 @@ const courseStore = useCourseStore();
 const route = useRoute();
 
 const props = defineProps({
+    mode: {
+        type: String,
+        default: "create",
+    },
+    meetingId: {
+        type: [String, Number, null],
+        default: null,
+    },
     periodId: {
         type: [String, Number],
         required: true,
@@ -99,10 +107,29 @@ const props = defineProps({
         type: Date,
         default: null,
     },
+    initialTeacherId: {
+        type: [String, Number, null],
+        default: null,
+    },
+    initialHallId: {
+        type: [String, Number, null],
+        default: null,
+    },
+    initialTeacherName: {
+        type: String,
+        default: "",
+    },
+    initialHallName: {
+        type: String,
+        default: "",
+    },
 });
 
 const { t } = useI18n();
 const visible = defineModel("visible");
+const isEditMode = computed(() => props.mode === "edit");
+const dialogTitle = computed(() => isEditMode.value ? t("sis.edit") : t("sis.course.addMeeting"));
+const submitLabel = computed(() => isEditMode.value ? t("sis.edit") : t("add"));
 
 // Get courseId from route
 const courseId = computed(() => route.params.courseId ? parseInt(route.params.courseId) : null);
@@ -209,13 +236,57 @@ const schema = yup.object().shape({
     hallId: yup.number().required(),
 });
 
-const { handleSubmit, resetForm } = useForm({
+const { handleSubmit, resetForm, setFieldValue } = useForm({
     validationSchema: schema,
     initialValues: {
         teacherId: null,
         hallId: null,
     },
 });
+
+const toNumberOrNull = (value) => {
+    if (value === null || value === undefined || value === "") return null;
+    const parsed = Number(value);
+    return Number.isNaN(parsed) ? null : parsed;
+};
+
+const ensureEditOptionsExist = () => {
+    if (!isEditMode.value) return;
+
+    const teacherId = toNumberOrNull(props.initialTeacherId);
+    const hallId = toNumberOrNull(props.initialHallId);
+
+    if (teacherId && !availableTeachers.value.some((t) => Number(t.id) === teacherId)) {
+        availableTeachers.value = [
+            ...availableTeachers.value,
+            {
+                id: teacherId,
+                personFullName: props.initialTeacherName || `#${teacherId}`,
+            },
+        ];
+    }
+
+    if (hallId && !availableHalls.value.some((h) => Number(h.id) === hallId)) {
+        availableHalls.value = [
+            ...availableHalls.value,
+            {
+                id: hallId,
+                title: props.initialHallName || `#${hallId}`,
+            },
+        ];
+    }
+};
+
+const applyInitialSelections = () => {
+    if (isEditMode.value) {
+        setFieldValue("teacherId", toNumberOrNull(props.initialTeacherId));
+        setFieldValue("hallId", toNumberOrNull(props.initialHallId));
+        return;
+    }
+
+    setFieldValue("teacherId", null);
+    setFieldValue("hallId", null);
+};
 
 const onSubmit = handleSubmit(
     async (values) => {
@@ -236,11 +307,24 @@ const onSubmit = handleSubmit(
                 meetingDate: meetingDate,
             };
 
-            await apiPost("/sis_api/CourseSectionMeeting", payload);
+            if (isEditMode.value) {
+                const meetingId = toNumberOrNull(props.meetingId);
+                if (!meetingId) {
+                    console.error("Meeting id is required for update");
+                    return;
+                }
+
+                await apiPut("/sis_api/CourseSectionMeeting", {
+                    id: meetingId,
+                    ...payload,
+                });
+            } else {
+                await apiPost("/sis_api/CourseSectionMeeting", payload);
+            }
             
             closeDialog();
         } catch (error) {
-            console.error("Error creating meeting:", error);
+            console.error("Error saving meeting:", error);
         } finally {
             submitting.value = false;
         }
@@ -268,6 +352,8 @@ watch(visible, async (newValue) => {
             fetchAvailableInstructors(),
             fetchAvailableHalls()
         ]);
+        ensureEditOptionsExist();
+        applyInitialSelections();
     } else {
         // Reset form when dialog closes
         resetForm({

@@ -247,7 +247,8 @@ const message = t('key');
 7. **Maintain accessibility** standards
 8. **Write clean, readable code** with proper documentation
 9. **Use auto-imports** effectively to reduce boilerplate
-10. **Follow the modular architecture** for better maintainability# Vue 3 Project Rules - Correspondence Management System
+10. **Follow the modular architecture** for better maintainability
+11. **Prefer defineModel over watch** for two-way binding and prop synchronization# Vue 3 Project Rules - Correspondence Management System
 
 ## Project Overview
 This is a Vue 3 correspondence management system with modular architecture, internationalization (Arabic/English), and enterprise-grade features.

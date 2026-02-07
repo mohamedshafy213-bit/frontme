@@ -70,7 +70,7 @@ export const useBaseStore = defineStore("base", {
                         nameEn: "Calendar",
                         nameAr: "التقويم ",
                         icon: "CalendarDays",
-                        to: "/sis/calendar",
+                        to: "/sis/group-schedule",
                     },
                     
                     {

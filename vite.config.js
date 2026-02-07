@@ -44,28 +44,55 @@ export default defineConfig({
         //     shared: ["vue", "vue-router","pinia", "lucide-vue-next", "axios"],
         //   }),
         VitePWA({ 
-            registerType: 'autoUpdate',      
-            devOptions: {
-            enabled: true
-          },
-          manifest: {
-            name: "MSDC-SIS",
-            short_name: "MSDC-SIS",
-            description: "MSDC-SIS",
-            theme_color: "#000000",
-            background_color: "#000000",
-            display: "standalone",
-            icons: [
-                {
-                    src: "/favicon/android-chrome-192x192.png",
-                    sizes: "192x192",
-                    type: "image/png"
-                },
-            ]
-          },
-          workbox: {
-            maximumFileSizeToCacheInBytes: 5242880,
-          }
+            registerType: 'autoUpdate',
+            includeAssets: ['favicon.ico', 'favicon/favicon-16x16.png', 'favicon/favicon-32x32.png', 'favicon/apple-touch-icon.png', 'favicon/android-chrome-192x192.png', 'favicon/android-chrome-512x512.png', 'favicon/safari-pinned-tab.svg'],
+            manifest: {
+                name: "MSDC-SIS",
+                short_name: "MSDC-SIS",
+                description: "MSDC-SIS",
+                theme_color: "#000000",
+                display: "standalone",
+                orientation: "any",
+                icons: [
+                    {
+                      src: "/favicon/favicon-16x16.png",
+                      sizes: "16x16",
+                      type: "image/png",
+                    },
+                    {
+                      src: "/favicon/favicon-32x32.png",
+                      sizes: "32x32",
+                      type: "image/png",
+                    },
+                    {
+                      src: "/favicon/android-chrome-192x192.png",
+                      sizes: "192x192",
+                      type: "image/png",
+                      purpose: "any",
+                    },
+                    {
+                      src: "/favicon/android-chrome-512x512.png",
+                      sizes: "512x512",
+                      type: "image/png",
+                      purpose: "any",
+                    },
+                    {
+                      src: "/favicon/android-chrome-512x512.png",
+                      sizes: "512x512",
+                      type: "image/png",
+                      purpose: "maskable",
+                    },
+                  ],
+            },
+              injectManifest: {
+                globPatterns: ['**/*.{js,css,html,svg,png,svg,ico}'],
+              },
+              devOptions: {
+                enabled: false,
+                navigateFallback: 'index.html',
+                suppressWarnings: true,
+                type: 'module',
+              },
         })
     ],
     resolve: {
