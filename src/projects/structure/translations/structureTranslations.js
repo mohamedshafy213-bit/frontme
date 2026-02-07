@@ -381,9 +381,8 @@ export default {
                 male: "Male",
                 female: "Female",
             },
-        }
-
-    },
+        },
+      },
     ar: {
         structure: {
             title: "الهيكل التنظيمي",
@@ -765,4 +764,5 @@ export default {
         },
     },
     
-};
+
+}

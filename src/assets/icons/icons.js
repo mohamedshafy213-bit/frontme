@@ -126,10 +126,14 @@ import {
     LayersPlus,
     Briefcase,
     Award,
-    BarChart3
+    BarChart3,
+    Video,
+    Info
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("Video", Video);
+    app.component("Info", Info);
     app.component("ListFilterPlus", ListFilterPlus);
     app.component("LayersPlus", LayersPlus);
     app.component("Layers", Layers);
