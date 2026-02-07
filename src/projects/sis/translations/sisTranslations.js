@@ -764,6 +764,7 @@ export default {
             dashboard: "لوحة التحكم",
             title: "SIS",
             description: "نظام معلومات الطلاب",
+            delete: "حذف",
             adminDashboard: {
                 stats: {
                     totalStudents: "إجمالي الطلاب",
@@ -896,6 +897,22 @@ export default {
                 endDateAfterStart: "تاريخ النهاية يجب أن يكون بعد تاريخ البداية",
                 isCurrentHint: "هذا العام التدريبي هو العام الحالي",
                 isCurrentWarning: "تعيين هذا العام التدريبي كعام حالٍ سيؤدي تلقائياً إلى تعيين جميع الأعوام التدريبية الأخرى كغير حالية.",
+                select: "اختر العام التدريبي",
+            },
+            academicLevel: {
+                academicLevels: "المستويات الأكاديمية",
+                academicLevel: "المستوى الأكاديمي",
+                select: "اختر المستوى الأكاديمي",
+            },
+            semester: {
+                semesters: "الفصول الدراسية",
+                semester: "الفصل الدراسي",
+                select: "اختر الفصل الدراسي",
+            },
+            section: {
+                sections: "الشعب",
+                section: "الشعبة",
+                select: "اختر الشعبة",
             },
             calendar: {
                 monthView: "عرض الشهر",

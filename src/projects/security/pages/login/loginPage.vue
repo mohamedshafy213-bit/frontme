@@ -118,6 +118,13 @@
                 </form>
             </div>
         </div>
+
+        <RoleSelectPopup
+            v-model:visible="showRoleSelectPopup"
+            :force-select="true"
+            :navigate-on-success="true"
+            redirect-path="/landing"
+        />
     </div>
 </template>
 
@@ -127,18 +134,17 @@ import { useForm } from "vee-validate";
 import * as Yup from "yup";
 import { useAuthStore } from "../../stores/authStore.js";
 import { useI18n } from "vue-i18n";
-import { useRouter } from "vue-router";
 import { useBaseStore } from "@/stores/baseStore";
 import { useToast } from "primevue/usetoast";
-import { apiGet, apiPost } from "@/utilities/fetchApi";
+import RoleSelectPopup from "@/projects/security/components/RoleSelectPopup.vue";
 
-const router = useRouter();
 const authStore = useAuthStore();
 const baseStore = useBaseStore();
 const toast = useToast();
 const { t } = useI18n();
 const showPassword = ref(false);
 const loginError = ref(null);
+const showRoleSelectPopup = ref(false);
 
 const schema = Yup.object({
     username: Yup.string().required(t("validation.emailRequired")).label(""),
@@ -153,93 +159,11 @@ const { defineComponentBinds, handleSubmit, resetForm, errors } = useForm({
 const username = defineComponentBinds("username");
 const password = defineComponentBinds("password");
 
-const setUpdatedUserSession = (accessToken, refreshToken, fallbackUsername) => {
-    localStorage.setItem("accessToken", accessToken);
-    localStorage.setItem("token", accessToken);
-
-    if (refreshToken) {
-        localStorage.setItem("refreshToken", refreshToken);
-    }
-
-    const payload = authStore.decodeToken(accessToken);
-    if (!payload) {
-        return;
-    }
-
-    const empSerial = payload.USER_CODE || payload.user_code || payload.emp_serial || payload.sub;
-    const userInfo = {
-        EMP_SERIAL: empSerial,
-        emp_serial: empSerial,
-        username: payload.preferred_username || fallbackUsername,
-        email: payload.email,
-        name: payload.name || payload.given_name,
-        ...payload,
-    };
-
-    localStorage.setItem("userInfo", JSON.stringify(userInfo));
-};
-
-const applyRoleSelection = async (universityId, personTypeId, fallbackUsername) => {
-    const currentRefreshToken = localStorage.getItem("refreshToken");
-    if (!currentRefreshToken) {
-        throw new Error("Refresh token is missing. Please login again.");
-    }
-
-    const response = await apiPost(
-        "/sis_api/Person/SelectRoleAndUniversity",
-        {
-            universityId,
-            personTypeId,
-            refreshToken: currentRefreshToken,
-        },
-        false
-    );
-
-    const tokenData = response?.data?.data || response?.data?.Data;
-    const newAccessToken = tokenData?.accessToken || tokenData?.AccessToken;
-    const newRefreshToken = tokenData?.refreshToken || tokenData?.RefreshToken || currentRefreshToken;
-
-    if (!newAccessToken) {
-        throw new Error("Failed to retrieve updated access token.");
-    }
-
-    setUpdatedUserSession(newAccessToken, newRefreshToken, fallbackUsername);
-
-    localStorage.setItem("UniversityId", universityId.toString());
-    localStorage.setItem("RoleId", personTypeId.toString());
-};
-
 const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
         await authStore.login(values);
-        
-        // Get universities and roles for the logged-in user
-        try {
-            const response = await apiGet("/sis_api/Person/GetUniversitiesGrouped", {}, false);
-            const universities = response.data.objects || [];
-            
-            // If only one university with one person type, auto-select and route to landing
-            if (universities.length === 1 && universities[0].personTypes?.length === 1) {
-                const university = universities[0];
-                const personType = university.personTypes[0];
-
-                try {
-                    await applyRoleSelection(university.universityId, personType.personTypeId, values.username);
-                    router.push("/landing");
-                } catch (roleSelectionError) {
-                    console.error("Error auto-selecting role:", roleSelectionError);
-                    router.push("/role-select");
-                }
-            } else {
-                // Multiple options, route to role selection page
-                router.push("/role-select");
-            }
-        } catch (apiError) {
-            console.error("Error fetching universities:", apiError);
-            // If API fails, still route to role select page
-            router.push("/role-select");
-        }
+        showRoleSelectPopup.value = true;
     } catch (error) {
         console.error('Login error:', error);
         // Handle Keycloak specific errors
@@ -275,6 +199,8 @@ onBeforeMount(() => {
     localStorage.removeItem("useTotp");
     localStorage.removeItem("userInfo");
     localStorage.removeItem("sections");
+    localStorage.removeItem("UniversityId");
+    localStorage.removeItem("RoleId");
 });
 onBeforeUnmount(() => {
     authStore.$dispose();
