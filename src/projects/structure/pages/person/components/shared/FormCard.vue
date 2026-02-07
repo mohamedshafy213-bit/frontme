@@ -17,12 +17,17 @@
         </div>
         <!-- Content -->
         <div class="p-6 flex flex-col gap-5 flex-1 relative">
+             <div v-if="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-surface-0/50 dark:bg-surface-900/50 backdrop-blur-sm rounded-b-xl">
+                 <LoadingSpinner />
+            </div>
             <slot></slot>
         </div>
     </div>
 </template>
 
 <script setup>
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
+
 defineProps({
     title: {
         type: String,
@@ -32,5 +37,9 @@ defineProps({
         type: [String, Object, Function],
         default: 'User',
     },
+    loading: {
+        type: Boolean,
+        default: false
+    }
 });
 </script>

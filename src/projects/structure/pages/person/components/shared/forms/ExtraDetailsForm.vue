@@ -59,24 +59,15 @@
                 class="w-full" />
         </div>
 
-        <!-- University -->
-
-
-
-
-
         <!-- Military Status Section -->
         <div class="col-span-1 md:col-span-2 space-y-4 border-t border-surface-200 dark:border-surface-700 pt-4 mt-2">
             <div class="flex items-center gap-2">
-                <Checkbox v-model="isMilitary" :binary="true" inputId="isMilitary" />
+                <Checkbox v-model="person.isMilitary" :binary="true" inputId="isMilitary" />
                 <label for="isMilitary" class="text-sm font-medium text-surface-700 dark:text-surface-300 cursor-pointer">
                     {{ $t("structure.person.isMilitary") || "Is Military" }}
                 </label>
             </div>
-
-
         </div>
-
     </div>
 </template>
 
@@ -85,30 +76,22 @@ import { useForm, useField } from "vee-validate";
 import * as Yup from "yup";
 import { useNationalityStore } from "@/projects/structure/stores/useNationalityStore";
 import { useReligionStore } from "@/projects/structure/stores/useReligionStore";
-
 import { useGovernateStore } from "@/projects/structure/stores/useGovernateStore";
 import { useDistrictStore } from "@/projects/structure/stores/useDistrictStore";
 import { useBatchStore } from "@/projects/structure/stores/useBatchStore";
-
-
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 
-const props = defineProps({
-    person: {
-        type: Object,
-        default: () => ({}),
-    },
+const person = defineModel('person', { 
+    type: Object,
+    default: () => ({})
 });
 
 // Stores
 const nationalityStore = useNationalityStore();
 const religionStore = useReligionStore();
-
 const governateStore = useGovernateStore();
 const districtStore = useDistrictStore();
 const batchStore = useBatchStore();
-
-
 const personStore = usePersonStore();
 
 const { t, locale } = useI18n();
@@ -118,29 +101,17 @@ onMounted(async () => {
     // Fetch lookups if empty
     if (nationalityStore.nationalities.length === 0) nationalityStore.getNationalities();
     if (religionStore.religions.length === 0) religionStore.getReligions();
-
     if (governateStore.governates.length === 0) governateStore.getGovernates();
     if (batchStore.batches.length === 0) batchStore.getBatches();
-
-
-
 });
-
-
-
-
 
 // Validation Schema
 const schema = Yup.object({
     nationalityId: Yup.number().nullable(),
     religionId: Yup.number().nullable(),
-
     governorateId: Yup.number().nullable(),
     districtId: Yup.number().nullable(),
     batchId: Yup.number().nullable(),
-
-    isMilitary: Yup.boolean(),
-
 });
 
 const { validate: formValidate, setValues, values } = useForm({
@@ -150,12 +121,9 @@ const { validate: formValidate, setValues, values } = useForm({
 // Fields
 const { value: nationalityId } = useField("nationalityId");
 const { value: religionId } = useField("religionId");
-
 const { value: governorateId } = useField("governorateId");
 const { value: districtId } = useField("districtId");
 const { value: batchId } = useField("batchId");
-
-const { value: isMilitary } = useField("isMilitary");
 
 
 // Watch Inputs
@@ -169,18 +137,14 @@ const onGovernateChange = async () => {
 };
 
 // Populate
-watch(() => props.person, async (newVal) => {
+watch(person, async (newVal) => {
     if (newVal) {
         setValues({
             nationalityId: newVal.nationalityId,
             religionId: newVal.religionId,
-
             governorateId: newVal.governateId || newVal.governorateId,
             districtId: newVal.districtId,
             batchId: newVal.batchId,
-
-            isMilitary: newVal.isMilitary || false,
-
         });
 
         if (newVal.governateId || newVal.governorateId) {
@@ -197,31 +161,23 @@ const validate = async () => {
 };
 
 const getData = () => {
-
-
     return {
         nationalityId: nationalityId.value,
         religionId: religionId.value,
-
         governateId: governorateId.value,
         districtId: districtId.value,
         batchId: batchId.value,
-
-        isMilitary: isMilitary.value,
-
+        isMilitary: person.value.isMilitary,
     };
 };
 
 const reset = () => {
     nationalityId.value = null;
     religionId.value = null;
-
     governorateId.value = null;
     districtId.value = null;
     batchId.value = null;
-
-    isMilitary.value = false;
-
+    if (person.value) person.value.isMilitary = false;
 };
 
 defineExpose({

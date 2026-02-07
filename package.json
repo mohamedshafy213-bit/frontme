@@ -8,9 +8,9 @@
         "node": "^20.19.0 || >=22.12.0"
     },
     "scripts": {
-        "dev": "vite",
+        "dev": "vite --host",
         "build": "vite build",
-        "preview": "vite preview",
+        "preview": "vite preview --host",
         "build:electron": "vite build --mode electron",
         "electron": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
         "electron-build": "npm run build:electron && npx electron-builder"

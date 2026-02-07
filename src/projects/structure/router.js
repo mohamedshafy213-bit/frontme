@@ -128,5 +128,6 @@ const routes = [
         name: "lookup-qualifications-list",
         component: () => import("./pages/mainData/lookupQualification/LookupQualificationPage.vue"),
     },
+    
 ];
 export default routes;

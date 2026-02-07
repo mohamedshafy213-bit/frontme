@@ -10,7 +10,7 @@
                 </div>
                 <h3 class="text-surface-900 dark:text-surface-100 text-base font-bold tracking-tight">{{ title }}</h3>
             </div>
-            <Button v-if="showEdit" @click="$emit('edit')" variant="text" size="small" rounded
+            <Button v-if="showEdit && !loading" @click="$emit('edit')" variant="text" size="small" rounded
                 class="w-8 h-8 !p-0 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-0 dark:bg-surface-700 shadow-sm border border-surface-200 dark:border-surface-600 text-surface-500 hover:text-primary-600"
                 v-tooltip.top="$t('edit')">
                 <Pencil class="w-4 h-4" />
@@ -18,6 +18,9 @@
         </div>
         <!-- Content -->
         <div class="p-6 flex flex-col gap-5 flex-1 relative">
+            <div v-if="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-surface-0/50 dark:bg-surface-900/50 backdrop-blur-sm rounded-b-xl">
+                 <LoadingSpinner />
+            </div>
             <slot></slot>
         </div>
     </div>
@@ -25,6 +28,7 @@
 
 <script setup>
 import { Pencil } from 'lucide-vue-next';
+import LoadingSpinner from '@/components/LoadingSpinner.vue';
 
 defineProps({
     title: {
@@ -39,6 +43,10 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    loading: {
+        type: Boolean,
+        default: false
+    }
 });
 
 defineEmits(['edit']);
