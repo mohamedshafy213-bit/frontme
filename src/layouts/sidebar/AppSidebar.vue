@@ -22,7 +22,7 @@ const { sidebarState: mobileSidebarState, closeMobile } = useSidebar();
 // Local sidebar state
 const sidebarState = reactive({
     sidebarActive: false,
-    anchored: false,
+    anchored: typeof window !== 'undefined' ? localStorage.getItem('sidebarAnchored') === 'true' : false,
 });
 
 let timeout = null;
@@ -53,6 +53,9 @@ function onMouseLeave() {
 
 function onAnchorToggle() {
     sidebarState.anchored = !sidebarState.anchored;
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('sidebarAnchored', sidebarState.anchored);
+    }
 }
 // Computed for sidebar classes
 const sidebarClass = computed(() => {
