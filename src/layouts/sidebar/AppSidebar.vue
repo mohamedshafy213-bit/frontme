@@ -31,7 +31,20 @@ let collapseTimeout = null;
 
 // Check if we're on mobile using VueUse
 const { width: windowWidth } = useWindowSize();
-const isMobile = computed(() => windowWidth.value <= 1024);
+
+const getOperatingSystem = () => {
+    if (typeof window === 'undefined') return 'unknown';
+    const userAgent = window.navigator.userAgent;
+    if (/Win/i.test(userAgent)) return 'Windows';
+    if (/Mac/i.test(userAgent)) return 'MacOS';
+    if (/Linux/i.test(userAgent)) return 'Linux';
+    if (/Android/i.test(userAgent)) return 'Android';
+    if (/iPhone|iPad|iPod/i.test(userAgent)) return 'iOS';
+    return 'Unknown';
+};
+
+const currentOS = getOperatingSystem();
+const isMobile = computed(() => windowWidth.value <= 1024 || ['Android', 'iOS'].includes(currentOS));
 
 function onMouseEnter() {
     // Only expand on hover if not mobile and not anchored
@@ -96,6 +109,8 @@ watch(isMobile, (newValue) => {
         closeMobile();
     }
 });
+
+
 </script>
 
 <template>
