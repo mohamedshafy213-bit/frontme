@@ -121,15 +121,27 @@ import {
     Droplet,
     Sword,
     Map,
+    CirclePercent,
+    ListFilterPlus,
+    LayersPlus,
     Briefcase,
-    Award
+    Award,
+    BarChart3,
+    Video,
+    Info
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("Video", Video);
+    app.component("Info", Info);
+    app.component("ListFilterPlus", ListFilterPlus);
+    app.component("LayersPlus", LayersPlus);
+    app.component("Layers", Layers);
+    app.component("CirclePercent", CirclePercent);
     app.component("Briefcase", Briefcase);
+    app.component("Award", Award);
     app.component("Map", Map);
     app.component("Sword", Sword);
-    app.component("Award", Award);
     app.component("Camera", Camera);
     app.component("Sun", Sun);
     app.component("Moon", Moon);
@@ -226,7 +238,6 @@ export const importIcons = (app) => {
     app.component("Phone", Phone);
     app.component("Pencil", Pencil);
     app.component("UserX", UserX);
-    app.component("Layers", Layers);
     app.component("Layers2", Layers2);
     app.component("AlertCircle", AlertCircle);
     app.component("ChevronDown", ChevronDown);
@@ -250,4 +261,5 @@ export const importIcons = (app) => {
     app.component("FileSpreadsheet", FileSpreadsheet);
     app.component("FileQuestion", FileQuestion);
     app.component("Droplet", Droplet);
+    app.component("BarChart3", BarChart3);
 };

@@ -151,7 +151,7 @@ const search = ref("");
 // Period type colors and styling
 const getPeriodTypeColor = (periodType) => {
     if (periodType === PeriodType.Lecture) {
-        return '#6366f1'; // indigo
+        return '#2366f1'; // indigo
     } else {
         return '#f59e0b'; // amber/orange
     }
@@ -167,7 +167,7 @@ const getPeriodTypeCardClasses = (periodType) => {
 
 const getPeriodTypeBadgeClasses = (periodType) => {
     if (periodType === PeriodType.Lecture) {
-        return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700';
+        return 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-300 dark:border-blue-700';
     } else {
         return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700';
     }

@@ -72,6 +72,7 @@ declare module 'vue' {
     ToggleSwitch: typeof import('./src/volt/ToggleSwitch.vue')['default']
     Tree: typeof import('./src/volt/Tree.vue')['default']
     TreeSelect: typeof import('./src/volt/TreeSelect.vue')['default']
+    TreeTable: typeof import('./src/volt/TreeTable.vue')['default']
     ViewButton: typeof import('./src/components/viewButton.vue')['default']
     VoiceToText: typeof import('./src/components/voiceToText.vue')['default']
   }

@@ -8,7 +8,7 @@
             class="hidden lg:flex items-center justify-center w-3/5"
         >
             <img
-                src="@/assets/images/login image2.png"
+                src="@/assets/images/login.svg"
                 alt="Login"
                 class="w-full max-h-[90vh] object-contain"
             />
@@ -22,7 +22,7 @@
                 <!-- Header -->
                 <div class="text-center space-y-4 pt-4">
                     <h2
-                        class="text-3xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent"
+                        class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-500 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent"
                     >
                         LMS & SIS
                     </h2>
@@ -112,12 +112,19 @@
                         type="submit"
                         :loading="authStore.loading"
                         :label="$t('sec.login.login')"
-                        class="w-full bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-purple-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
                     >
                     </Button>
                 </form>
             </div>
         </div>
+
+        <RoleSelectPopup
+            v-model:visible="showRoleSelectPopup"
+            :force-select="true"
+            :navigate-on-success="true"
+            redirect-path="/landing"
+        />
     </div>
 </template>
 
@@ -127,18 +134,17 @@ import { useForm } from "vee-validate";
 import * as Yup from "yup";
 import { useAuthStore } from "../../stores/authStore.js";
 import { useI18n } from "vue-i18n";
-import { useRouter } from "vue-router";
 import { useBaseStore } from "@/stores/baseStore";
 import { useToast } from "primevue/usetoast";
-import { apiGet } from "@/utilities/fetchApi";
+import RoleSelectPopup from "@/projects/security/components/RoleSelectPopup.vue";
 
-const router = useRouter();
 const authStore = useAuthStore();
 const baseStore = useBaseStore();
 const toast = useToast();
 const { t } = useI18n();
 const showPassword = ref(false);
 const loginError = ref(null);
+const showRoleSelectPopup = ref(false);
 
 const schema = Yup.object({
     username: Yup.string().required(t("validation.emailRequired")).label(""),
@@ -157,30 +163,7 @@ const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
         await authStore.login(values);
-        
-        // Get universities and roles for the logged-in user
-        try {
-            const response = await apiGet("/sis_api/Person/GetUniversitiesGrouped", {}, false);
-            const universities = response.data.objects || [];
-            
-            // If only one university with one person type, auto-select and route to landing
-            if (universities.length === 1 && universities[0].personTypes?.length === 1) {
-                const university = universities[0];
-                const personType = university.personTypes[0];
-                
-                localStorage.setItem("UniversityId", university.universityId.toString());
-                localStorage.setItem("RoleId", personType.personTypeId.toString());
-                
-                router.push("/landing");
-            } else {
-                // Multiple options, route to role selection page
-                router.push("/role-select");
-            }
-        } catch (apiError) {
-            console.error("Error fetching universities:", apiError);
-            // If API fails, still route to role select page
-            router.push("/role-select");
-        }
+        showRoleSelectPopup.value = true;
     } catch (error) {
         console.error('Login error:', error);
         // Handle Keycloak specific errors
@@ -216,6 +199,8 @@ onBeforeMount(() => {
     localStorage.removeItem("useTotp");
     localStorage.removeItem("userInfo");
     localStorage.removeItem("sections");
+    localStorage.removeItem("UniversityId");
+    localStorage.removeItem("RoleId");
 });
 onBeforeUnmount(() => {
     authStore.$dispose();
@@ -247,7 +232,7 @@ onBeforeUnmount(() => {
 /* Enhanced focus states */
 input:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 /* Smooth transitions */

@@ -1,385 +1,503 @@
 <template>
-    <div class="flex flex-col gap-4 py-4 px-4 w-full h-full overflow-hidden">
-        <div class="flex items-center justify-between bg-white dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 p-4">
-            <div class="flex items-center justify-between w-full gap-4">
-                <div v-if="currentAcademicYear" class="flex items-center gap-2 text">
-                    <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("sis.academicYear.academicYear") }}:
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ currentAcademicYear.title || "-" }}
-                    </span>
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("from") }}
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ formatDate(currentAcademicYear.startDate) || "-" }}
-                    </span>
-                    <span class="text-surface-600 dark:text-surface-400">
-                        {{ $t("to") }}
-                    </span>
-                    <span class="font-semibold text-surface-800 dark:text-surface-200">
-                        {{ formatDate(currentAcademicYear.endDate) || "-" }}
-                    </span>
-                </div>
-                                    <!-- View Switcher Buttons -->
-                <div class="flex items-center justify-center gap-2">
-                        <button
-                            v-for="section in ['section 1', 'section 2']"
-                            :key="section"
-                            @click="currentSection = section"
-                            class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-                            :class="
-                                currentSection === section
-                                    ? 'bg-primary-500/10 dark:bg-primary-500/20 text-primary-600 dark:text-primary-400'
-                                    : 'hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300'
-                            "
-                        >
-                            {{ section }}
-                        </button>
-                    </div>  
+    <div class="flex flex-col gap-4 w-full h-full overflow-hidden">
+        <div class="flex items-center justify-center p-2 rounded-t-xl bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700">
+            <button
+                @click="navigateWeek(-1)"
+                class="flex items-center justify-center w-10 h-10 rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300"
+            >
+                <ChevronLeft class="w-5 h-5 rtl:rotate-180" />
+            </button>
+
+            <div class="text-lg font-semibold text-surface-800 dark:text-surface-200 dir-ltr mx-3">
+                {{ weekTitle }}
+            </div>
+
+            <button
+                @click="navigateWeek(1)"
+                class="flex items-center justify-center w-10 h-10 rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300"
+            >
+                <ChevronRight class="w-5 h-5 rtl:rotate-180" />
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-auto bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 flex flex-col">
+            <div class="overflow-auto flex-1">
+                <table class="w-full text-sm border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="p-3 border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 min-w-32 sticky top-0 start-0 z-20"></th>
+                            <th
+                                v-for="day in weekDays"
+                                :key="day.dateString"
+                                class="p-3 border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 min-w-40 sticky top-0 z-10"
+                            >
+                                <div class="flex flex-col items-center gap-1">
+                                    <span class="font-bold text-surface-700 dark:text-surface-200">{{ day.dayName }}</span>
+                                    <span class="text-xs text-surface-500 dark:text-surface-400">{{ day.formattedDate }}</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="period in periodRows" :key="period.id">
+                            <td class="p-3 border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 font-semibold sticky start-0 z-10 w-32 border-e-2 border-e-primary-500/20 text-center align-middle">
+                                <div class="flex flex-col items-center justify-center w-full h-full">
+                                    <span class="font-bold text-primary-600 dark:text-primary-400 mb-1 text-center leading-tight">
+                                        {{ period.title }}
+                                    </span>
+                                    <span class="text-xs text-surface-500 dark:text-surface-400 font-normal whitespace-nowrap" dir="ltr">
+                                        {{ formatTimeValue(period.startTime) }} - {{ formatTimeValue(period.endTime) }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td
+                                v-for="day in weekDays"
+                                :key="`${day.dateString}-${period.id}`"
+                                class="p-1 border border-surface-200 dark:border-surface-700 transition-colors relative h-24 align-top"
+                                :class="{
+                                    'bg-red-50 dark:bg-red-900/10 cursor-not-allowed': getDayCloseInfo(day).isClosed,
+                                    'hover:bg-surface-50 dark:hover:bg-surface-800': !getDayCloseInfo(day).isClosed,
+                                }"
+                                @click="onPeriodClick(day, getDayPeriod(day.dateString, period.id))"
+                            >
+                                <div v-if="getDayCloseInfo(day).isClosed" class="w-full h-full flex flex-col items-center justify-center gap-1 p-2 opacity-80 select-none" :title="getDayCloseInfo(day).name">
+                                    <span class="bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-md text-center leading-tight">
+                                        {{ getDayCloseInfo(day).name || $t("sis.academicCalendar.closed") }}
+                                    </span>
+                                </div>
+
+                                <div
+                                    v-else-if="isCourseEventPeriod(getDayPeriod(day.dateString, period.id))"
+                                    class="group relative w-full h-full p-2 rounded-lg transition-all flex flex-col gap-1 text-white border-s-4 bg-primary-500 border-primary-700 hover:bg-primary-600 cursor-default overflow-hidden"
+                                    :title="getDayPeriod(day.dateString, period.id).whyNotAvailable || ''"
+                                >
+                                    <span class="text-xs font-bold bg-white/20 px-1.5 py-0.5 rounded w-fit mb-0.5">
+                                        {{ period.title }}
+                                    </span>
+
+                                    <div class="mt-auto flex flex-col gap-0.5 text-xs opacity-90 overflow-hidden">
+                                        <span class="flex items-start gap-1 min-w-0">
+                                            <Users class="w-3 h-3 shrink-0 mt-0.5" />
+                                            <span class="font-semibold shrink-0">الفرقة:</span>
+                                            <span class="min-w-0 break-words line-clamp-2 leading-tight">{{ getCourseCardSection(getDayPeriod(day.dateString, period.id)) }}</span>
+                                        </span>
+
+                                        <span class="flex items-start gap-1 min-w-0">
+                                            <User class="w-3 h-3 shrink-0 mt-0.5" />
+                                            <span class="font-semibold shrink-0">المحاضر:</span>
+                                            <span class="min-w-0 break-words line-clamp-2 leading-tight">{{ getCourseCardInstructor(getDayPeriod(day.dateString, period.id)) }}</span>
+                                        </span>
+
+                                        <span class="flex items-start gap-1 min-w-0">
+                                            <MapPin class="w-3 h-3 shrink-0 mt-0.5" />
+                                            <span class="font-semibold shrink-0">القاعة:</span>
+                                            <span class="min-w-0 break-words line-clamp-2 leading-tight">{{ getCourseCardHall(getDayPeriod(day.dateString, period.id)) }}</span>
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        v-if="getMeetingId(getDayPeriod(day.dateString, period.id))"
+                                        class="absolute top-1 end-1 flex gap-1 z-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto"
+                                    >
+                                        <button
+                                            @click.stop="onEditMeeting(day, getDayPeriod(day.dateString, period.id))"
+                                            class="p-1 bg-white/20 hover:bg-white/40 rounded text-white transition-colors"
+                                            :title="$t('sis.edit')"
+                                        >
+                                            <Pencil class="w-3 h-3" />
+                                        </button>
+                                        <button
+                                            @click.stop="onDeleteMeeting(getDayPeriod(day.dateString, period.id))"
+                                            class="p-1 bg-white/20 hover:bg-red-600/80 rounded text-white transition-colors"
+                                            :title="$t('sis.delete')"
+                                        >
+                                            <Trash class="w-3 h-3" />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div v-else-if="getDayPeriod(day.dateString, period.id)?.isAvailable" class="w-full h-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                    <Plus class="w-6 h-6 text-surface-400 dark:text-surface-600" />
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr v-if="periodRows.length === 0">
+                            <td :colspan="8" class="p-8 text-center text-surface-500">
+                                {{ $t("noData") }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
-        <vue-cal 
-            ref="calendarRef"
-            :views="['week']" 
-            start-week-on-sunday 
-            :special-hours="specialHours"  
-            :time-from="7 * 60" 
-            :time-to="19 * 60" 
-            view="week"
-            :events="events" 
-            :disable-days="disabledDays"
-            @view-change="onViewChange"
+
+        <AddMeetingDialog
+            v-model:visible="showMeetingDialog"
+            :mode="meetingDialogMode"
+            :meeting-id="selectedMeetingId"
+            :period-id="selectedPeriodId"
+            :day-of-week="selectedDayOfWeek"
+            :event-date="selectedEventDate"
+            :initial-teacher-id="selectedTeacherId"
+            :initial-hall-id="selectedHallId"
+            :initial-teacher-name="selectedTeacherName"
+            :initial-hall-name="selectedHallName"
+        />
+
+        <Dialog
+            v-model:visible="showDeleteConfirm"
+            :title="$t('sis.delete')"
+            icon="Trash"
+            :style="{ width: '25rem' }"
         >
-            <template #header="{ view, availableViews }">
-                <div class="flex items-center justify-center w-full gap-4 p-1 rounded-t-xl bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700">
-                    <!-- Navigation and Title -->
-                    <div class="flex items-center w-full justify-center gap-4 flex-1">
-                        <!-- Previous Button -->
-                        <button
-                            @click="view.previous"
-                            class="flex items-center justify-center w-10 h-10 rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300"
-                        >
-                            <ChevronLeft class="w-5 h-5 rtl:rotate-180" />
-                        </button>
+            <div class="flex flex-col gap-4 pt-4">
+                <span class="text-surface-700 dark:text-surface-300 block">
+                    {{ deleteMeetingConfirmText }}
+                </span>
 
-                        <!-- View Title -->
-                        <div 
-                            class="text-lg font-semibold text-surface-800 dark:text-surface-200"
-                            v-html="view.title"
-                        ></div>
-
-                        <!-- Next Button -->
-                        <button
-                            @click="view.next"
-                            class="flex items-center justify-center w-10 h-10 rounded-lg transition-colors hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-700 dark:text-surface-300"
-                        >
-                            <ChevronRight class="w-5 h-5 rtl:rotate-180" />
-                        </button>
-                    </div>
+                <div class="flex justify-end gap-2 mt-4">
+                    <SecondaryButton @click="closeDeleteConfirm" :disabled="deletingMeeting">
+                        {{ $t("cancel") }}
+                    </SecondaryButton>
+                    <Button @click="confirmDeleteMeeting" severity="danger" :loading="deletingMeeting">
+                        {{ $t("delete") }}
+                    </Button>
                 </div>
-            </template>
-            <template #event.week="{ event }">
-    <pre>{{ event }}</pre>
-  </template>
-        </vue-cal>
+            </div>
+        </Dialog>
     </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useAcademicYearStore } from '../../../stores/academicYearStore'
-import { formatDate } from '@/utilities/functions'
-import { HolidayType } from '../../../enums'
+import { computed } from "vue";
+import { useAcademicYearStore } from "../../../stores/academicYearStore";
+import { getCurrentLocale } from "@/i18n";
+import AddMeetingDialog from "./AddMeetingDialog.vue";
+import { useCourseStore } from "../../../stores/courseStore";
 
-const academicYearStore = useAcademicYearStore()
-const { t } = useI18n()
+const courseStore = useCourseStore();
+const academicYearStore = useAcademicYearStore();
+const { t } = useI18n();
+const currentLocale = computed(() => getCurrentLocale());
 
-// Day mapping: 0 = Sunday, 1 = Monday, ..., 6 = Saturday
-const dayMap = {
-    0: 'sun',
-    1: 'mon',
-    2: 'tue',
-    3: 'wed',
-    4: 'thu',
-    5: 'fri',
-    6: 'sat',
-}
-const currentSection = ref('section 1')
-const calendarRef = ref(null)
-const currentViewState = ref(null)
+const selectedSection = computed(() => courseStore.selectedCourseSemesterSection?.id || null);
+const selectedSectionName = computed(() => courseStore.selectedCourseSemesterSection?.sectionName || "-");
+const availablePeriods = ref([]);
 
-// Lecture times (4 lectures per day)
-const lectureTimes = [
-    { start: 8, end: 9.5, title: 'Lecture 1' },   // 8:00 - 9:30
-    { start: 10, end: 11.5, title: 'Lecture 2' },  // 10:00 - 11:30
-    { start: 12, end: 13.5, title: 'Lecture 3' }, // 12:00 - 13:30
-    { start: 14, end: 15.5, title: 'Lecture 4' },  // 14:00 - 15:30
-]
+const showMeetingDialog = ref(false);
+const meetingDialogMode = ref("create");
+const selectedMeetingId = ref(null);
+const selectedPeriodId = ref(null);
+const selectedDayOfWeek = ref(null);
+const selectedEventDate = ref(null);
+const selectedTeacherId = ref(null);
+const selectedHallId = ref(null);
+const selectedTeacherName = ref("");
+const selectedHallName = ref("");
+const showDeleteConfirm = ref(false);
+const deletingMeeting = ref(false);
+const meetingIdToDelete = ref(null);
 
-// Function to generate lecture events for visible days (week view only)
-const generateLectureEvents = (view) => {
-    if (!view) return []
-    
-    const lectureEvents = []
-    let startDate, endDate
-    
-    // Get visible date range for week view
-    if (view.startDate && view.endDate) {
-        startDate = new Date(view.startDate)
-        endDate = new Date(view.endDate)
-    } else if (view.start && view.end) {
-        startDate = new Date(view.start)
-        endDate = new Date(view.end)
-    } else {
-        // Fallback: calculate current week (Sunday to Saturday)
-        const today = new Date()
-        const day = today.getDay()
-        startDate = new Date(today)
-        startDate.setDate(today.getDate() - day)
-        endDate = new Date(startDate)
-        endDate.setDate(startDate.getDate() + 6)
+const recurringOffDays = computed(() => academicYearStore.academicCalendar?.recurringDays || []);
+const deleteMeetingConfirmText = computed(() =>
+    currentLocale.value === "ar"
+        ? "هل أنت متأكد من حذف هذه المحاضرة؟"
+        : "Are you sure you want to delete this meeting?"
+);
+
+const parseLocalDate = (dateValue) => {
+    if (!dateValue) return new Date();
+    if (dateValue instanceof Date) {
+        return new Date(dateValue.getFullYear(), dateValue.getMonth(), dateValue.getDate());
     }
-    
-    // Generate events for each day in the visible range
-    const currentDate = new Date(startDate)
-    // Reset time to start of day for comparison
-    currentDate.setHours(0, 0, 0, 0)
-    endDate.setHours(23, 59, 59, 999)
-    
-    while (currentDate <= endDate) {
-        // Skip disabled days
-        const dayOfWeek = currentDate.getDay()
-        if (disabledDays.includes(dayOfWeek)) {
-            currentDate.setDate(currentDate.getDate() + 1)
-            continue
-        }
-        
-        // Skip recurring closed days
-        const recurringDays = academicYearStore.academicCalendar?.recurringDays || []
-        if (recurringDays.includes(dayOfWeek)) {
-            currentDate.setDate(currentDate.getDate() + 1)
-            continue
-        }
-        
-        // Check if this day is a holiday (closed)
-        const dateStr = formatDate(currentDate, 'yyyy-MM-dd', 'en')
-        const isHoliday = academicYearStore.academicCalendar?.academicCalendarDetails?.some(
-            detail => {
-                if (detail.holidayType === HolidayType.Holiday && detail.academicDate) {
-                    const holidayDate = formatDate(detail.academicDate, 'yyyy-MM-dd', 'en')
-                    return holidayDate === dateStr
-                }
-                return false
-            }
-        )
-        
-        // Only add lectures if not a holiday
-        if (!isHoliday) {
-            // Create 4 lecture events for this day
-            lectureTimes.forEach((lecture) => {
-                const start = new Date(currentDate)
-                const startHour = Math.floor(lecture.start)
-                const startMinute = (lecture.start % 1) * 60
-                start.setHours(startHour, startMinute, 0, 0)
-                
-                const end = new Date(currentDate)
-                const endHour = Math.floor(lecture.end)
-                const endMinute = (lecture.end % 1) * 60
-                end.setHours(endHour, endMinute, 0, 0)
-                
-                lectureEvents.push({
-                    start: start,
-                    end: end,
-                    title: lecture.title,
-                    type: 'openLecture',
-                    section: null,
-                    content: lecture.title
-                })
-            })
-        }
-        
-        // Move to next day
-        currentDate.setDate(currentDate.getDate() + 1)
+    const value = String(dateValue);
+    const dateOnly = value.split("T")[0];
+    const parts = dateOnly.split("-").map(Number);
+    if (parts.length === 3 && parts.every((part) => !Number.isNaN(part))) {
+        return new Date(parts[0], parts[1] - 1, parts[2]);
     }
-    
-    return lectureEvents
-}
+    const fallback = new Date(value);
+    return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate());
+};
 
-// Handle view change to update visible days
-const onViewChange = (view) => {
-    currentViewState.value = view
-}
+const formatLocalDate = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+};
 
-const specialHours = computed(() => {
-    const hours = {}
-    const recurringDays = academicYearStore.academicCalendar?.recurringDays || []
-    
-    recurringDays.forEach(dayNumber => {
-        const dayName = dayMap[dayNumber]
-        if (dayName) {
-            hours[dayName] = {
-                from: 7 * 60,
-                to: 20 * 60,
-                class: 'closed',
-                label: '<strong>Closed</strong>'
+const getStartOfWeek = (date) => {
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - start.getDay());
+    return start;
+};
+
+const currentWeekStart = ref(getStartOfWeek(new Date()));
+
+const weekDays = computed(() => {
+    const days = [];
+    const start = new Date(currentWeekStart.value);
+
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i);
+        days.push({
+            date,
+            dayOfWeek: date.getDay(),
+            dateString: formatLocalDate(date),
+            dayName: date.toLocaleDateString(currentLocale.value === "ar" ? "ar-EG" : "en-US", { weekday: "long" }),
+            formattedDate: date.toLocaleDateString(currentLocale.value === "ar" ? "ar-EG" : "en-US", { day: "numeric", month: "short" }),
+        });
+    }
+
+    return days;
+});
+
+const weekTitle = computed(() => {
+    if (!weekDays.value.length) return "";
+    const first = weekDays.value[0];
+    const last = weekDays.value[weekDays.value.length - 1];
+    const year = first.date.getFullYear();
+    return `${first.formattedDate} - ${last.formattedDate} ${year}`;
+});
+
+const availablePeriodsMap = computed(() => {
+    const map = {};
+    for (const dayData of availablePeriods.value || []) {
+        const parsed = parseLocalDate(dayData.date);
+        map[formatLocalDate(parsed)] = dayData;
+    }
+    return map;
+});
+
+const periodRows = computed(() => {
+    const uniquePeriods = new Map();
+
+    for (const dayData of availablePeriods.value || []) {
+        for (const period of dayData.periods || []) {
+            if (!uniquePeriods.has(period.id)) {
+                uniquePeriods.set(period.id, period);
             }
         }
-    })
-    return hours
-})
-
-const disabledDays = []
-
-// Computed events from academic calendar + lecture events
-const events = computed(() => {
-    const calendarEvents = []
-    const calendar = academicYearStore.academicCalendar
-    
-    // Add holiday events
-    if (calendar?.academicCalendarDetails) {
-        calendar.academicCalendarDetails.forEach(detail => {
-            // Add closed events for holidayType === 2 (Holiday)
-            if (detail.holidayType === HolidayType.Holiday) {
-                const eventDate = new Date(detail.academicDate)
-                const startDate = new Date(eventDate)
-                startDate.setHours(7, 0, 0, 0)
-                const endDate = new Date(eventDate)
-                endDate.setHours(18, 0, 0, 0)
-                
-                calendarEvents.push({
-                    start: startDate,
-                    end: endDate,
-                    title: detail.notes || t('sis.academicCalendar.holiday'),
-                    class: 'closed'
-                })
-            }
-        })
     }
-    
-    // Add lecture events for visible days
-    if (currentViewState.value) {
-        const lectureEvents = generateLectureEvents(currentViewState.value)
-        calendarEvents.push(...lectureEvents)
-    }
-    
-    return calendarEvents
-})
 
-// Use store values
-const currentAcademicYear = computed(() => academicYearStore.currentAcademicYear)
+    return [...uniquePeriods.values()].sort((a, b) => {
+        if ((a.sortOrder || 0) !== (b.sortOrder || 0)) {
+            return (a.sortOrder || 0) - (b.sortOrder || 0);
+        }
+        return String(a.startTime || "").localeCompare(String(b.startTime || ""));
+    });
+});
+
+const getDayData = (dateString) => {
+    return availablePeriodsMap.value[dateString] || null;
+};
+
+const getDayCloseInfo = (day) => {
+    const dayData = getDayData(day.dateString);
+    if (dayData?.isHoliday) {
+        return {
+            isClosed: true,
+            name: dayData.holidayNotes || t("sis.academicCalendar.closed"),
+        };
+    }
+
+    if (recurringOffDays.value.includes(day.dayOfWeek)) {
+        return {
+            isClosed: true,
+            name: t("sis.academicCalendar.closed"),
+        };
+    }
+
+    return { isClosed: false, name: null };
+};
+
+const getDayPeriod = (dateString, periodId) => {
+    const dayData = getDayData(dateString);
+    if (!dayData?.periods?.length) return null;
+    return dayData.periods.find((period) => period.id === periodId) || null;
+};
+
+const toNumberOrNull = (value) => {
+    if (value === null || value === undefined || value === "") return null;
+    const parsed = Number(value);
+    return Number.isNaN(parsed) ? null : parsed;
+};
+
+const getMeetingId = (period) => {
+    return toNumberOrNull(
+        period?.meetingId ??
+            period?.MeetingId ??
+            period?.courseSectionMeetingId ??
+            period?.CourseSectionMeetingId
+    );
+};
+
+const pickFirstValue = (...values) => {
+    for (const value of values) {
+        if (value === null || value === undefined) continue;
+        const text = String(value).trim();
+        if (text) return text;
+    }
+    return "-";
+};
+
+const includesAny = (value, terms) => {
+    const text = String(value || "").toLowerCase();
+    return terms.some((term) => text.includes(term));
+};
+
+const isCourseEventPeriod = (period) => {
+    if (!period) return false;
+    if (getMeetingId(period)) return true;
+    if (period.isAvailable) return false;
+
+    if (period.courseName || period.sectionName || period.instructorName || period.teacherName || period.hallName || period.roomName) {
+        return true;
+    }
+
+    return includesAny(period.whyNotAvailable, [
+        "section",
+        "course section",
+        "already has",
+        "already exists",
+        "القسم",
+        "لهذا القسم",
+    ]);
+};
+
+const getCourseCardSection = (period) => {
+    return pickFirstValue(period?.sectionName, selectedSectionName.value);
+};
+
+const getCourseCardInstructor = (period) => {
+    return pickFirstValue(period?.instructorName, period?.teacherName, period?.instructorFullName);
+};
+
+const getCourseCardHall = (period) => {
+    return pickFirstValue(period?.hallName, period?.roomName, period?.hallTitle, period?.roomTitle);
+};
+
+const formatTimeValue = (timeValue) => {
+    if (!timeValue) return "";
+    const value = String(timeValue);
+    const parts = value.split(":");
+    if (parts.length < 2) return value;
+    return `${parts[0]}:${parts[1]}`;
+};
+
+const onPeriodClick = (day, period) => {
+    if (!period || !period.isAvailable) return;
+    if (getDayCloseInfo(day).isClosed) return;
+
+    meetingDialogMode.value = "create";
+    selectedMeetingId.value = null;
+    selectedPeriodId.value = period.id;
+    selectedDayOfWeek.value = day.dayOfWeek;
+    selectedEventDate.value = new Date(day.date);
+    selectedTeacherId.value = null;
+    selectedHallId.value = null;
+    selectedTeacherName.value = "";
+    selectedHallName.value = "";
+    showMeetingDialog.value = true;
+};
+
+const onEditMeeting = (day, period) => {
+    const meetingId = getMeetingId(period);
+    if (!meetingId) return;
+
+    meetingDialogMode.value = "edit";
+    selectedMeetingId.value = meetingId;
+    selectedPeriodId.value = period.id;
+    selectedDayOfWeek.value = day.dayOfWeek;
+    selectedEventDate.value = new Date(day.date);
+    selectedTeacherId.value = toNumberOrNull(period.courseInstructorId ?? period.CourseInstructorId);
+    selectedHallId.value = toNumberOrNull(period.hallId ?? period.HallId);
+    selectedTeacherName.value = period.instructorName ?? period.InstructorName ?? "";
+    selectedHallName.value = period.hallName ?? period.HallName ?? "";
+    showMeetingDialog.value = true;
+};
+
+const onDeleteMeeting = (period) => {
+    const meetingId = getMeetingId(period);
+    if (!meetingId) return;
+
+    meetingIdToDelete.value = meetingId;
+    showDeleteConfirm.value = true;
+};
+
+const closeDeleteConfirm = () => {
+    showDeleteConfirm.value = false;
+    meetingIdToDelete.value = null;
+};
+
+const confirmDeleteMeeting = async () => {
+    if (!meetingIdToDelete.value) return;
+
+    deletingMeeting.value = true;
+    try {
+        await apiDelete(`/sis_api/CourseSectionMeeting/${meetingIdToDelete.value}`, {}, true);
+        closeDeleteConfirm();
+        await fetchAvailablePeriods();
+    } catch (error) {
+        console.error("Error deleting meeting:", error);
+    } finally {
+        deletingMeeting.value = false;
+    }
+};
 
 const loadAcademicCalendar = async () => {
     try {
-        // Get current academic year (saved to store)
-        await academicYearStore.getCurrentAcademicYear(2)
-        
-        // Get calendar for this academic year (saved to store)
+        await academicYearStore.getCurrentAcademicYear(2);
         if (academicYearStore.currentAcademicYear?.id) {
-            await academicYearStore.getAcademicCalendar(academicYearStore.currentAcademicYear.id)
+            await academicYearStore.getAcademicCalendar(academicYearStore.currentAcademicYear.id);
         }
     } catch (error) {
-        console.error("Error loading academic calendar:", error)
+        console.error("Error loading academic calendar:", error);
     }
-}
+};
 
-// Initialize view state when calendar is ready
+const fetchAvailablePeriods = async () => {
+    if (!selectedSection.value) return;
+
+    try {
+        const startDate = new Date(currentWeekStart.value);
+        const endDate = new Date(startDate);
+        endDate.setDate(startDate.getDate() + 6);
+
+        const periods = await courseStore.getAvailablePeriods(
+            2,
+            selectedSection.value,
+            formatLocalDate(startDate),
+            formatLocalDate(endDate)
+        );
+
+        availablePeriods.value = periods || [];
+    } catch (error) {
+        console.error("Error fetching available periods:", error);
+        availablePeriods.value = [];
+    }
+};
+
+const navigateWeek = async (step) => {
+    const next = new Date(currentWeekStart.value);
+    next.setDate(next.getDate() + (step * 7));
+    currentWeekStart.value = next;
+    await fetchAvailablePeriods();
+};
+
 onMounted(async () => {
-    await loadAcademicCalendar()
-    
-    // Wait for calendar to be ready and get initial view
-    await nextTick()
-    if (calendarRef.value) {
-        // Get initial view from calendar
-        const calendar = calendarRef.value
-        if (calendar.view) {
-            currentViewState.value = calendar.view
-        }
+    await loadAcademicCalendar();
+    await fetchAvailablePeriods();
+});
+
+watch([selectedSection, showMeetingDialog], async () => {
+    if (selectedSection.value) {
+        await fetchAvailablePeriods();
     }
-})
-
-// Watch for section changes to update lecture titles
-watch(currentSection, () => {
-    // Events will automatically update due to computed property
-})
-
+});
 </script>
-
-<style >
-.vuecal {
-    height: 100%;
-    width: 100%;
-}
-
-/* Calendar header styling */
-.vuecal__header {
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-}
-.vuecal__event {color: #fff;border: 1px solid;}
-.vuecal__event.leisure {background-color: #fd9c42d9;}
-.vuecal__event.health {background-color: #57cea9cc;}
-.vuecal__event.sport {background-color: #ff6666d9;}
-.vuecal__event.lunch {
-  background-color: repeating-linear-gradient(45deg, transparent 0 10px, #00000011 10px 20px);
-  border: none;
-}
-.vuecal__event.closed {
-    text-align: center;
-    font-weight: bold;
-    background: #ff000035;
-    color: #ff0000;
-}
-
-.vuecal__event.openLecture {
-    background-color: #6b7280;
-    color: #fff;
-    border: 1px solid #374151;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 0.875rem;
-}
-.vuecal__event.closedLecture {
-    background-color: #ff000035;
-    color: #ff0000;
-    border: 1px solid #ff0000;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 0.875rem;
-}
-.vuecal__event.assignedLecture {
-    background-color: #3b82f6;
-    color: #fff;
-    border: 1px solid #2563eb;
-    border-radius: 4px;
-    padding: 4px 8px;
-    font-size: 0.875rem;
-    font-weight: bold;
-}
-.vuecal__special-hours {
-  text-align: center;
-  &.closed {
-    background: repeating-linear-gradient(
-      45deg,
-      transparent 0,
-      transparent 16px,
-      rgba(255, 100, 100, 0.3) 16px,
-      rgba(255, 150, 150, 0.3) 32px,
-      transparent 32px,
-      transparent 4px
-    );
-    color: #ff5555;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-    font-weight: 600;
-  }
-}
-
-/* Red background for cells with closed events */
-.vuecal__cell:has(.vuecal__event.closed) {
-    background-color: #ff000035 !important;
-}
-
-</style>
