@@ -2,14 +2,8 @@
     <div class="flex flex-col w-full h-full p-4 bg-surface-50/50 dark:bg-surface-950/50">
         <div class="layout-content-container flex flex-col max-w-[1400px] flex-1 w-full mx-auto gap-6">
 
-            <!-- Loading State -->
-            <div v-if="loading" class="flex items-center justify-center h-64">
-                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
-            </div>
-
-            <template v-else>
-                <!-- Profile Header -->
-                <div class="relative z-10">
+            <!-- Profile Header -->
+            <div class="relative z-10">
                     <template v-if="!editingSections.header">
                         <PersonProfileHeader :person="staffData" :status="'active'" :statusLabel="$t('structure.status.active')"
                             :contactLabel="$t('structure.student.emailStudent')" :showEditButton="canEdit"
@@ -46,7 +40,7 @@
                             <!-- Personal Details -->
                             <div class="col-span-1">
                                 <template v-if="!editingSections.personal">
-                                    <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit"
+                                    <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit" :loading="loading"
                                         @edit="startEdit('personal')">
                                         <InfoItem :label="$t('sis.students.birthDate')"
                                             :value="formatDate(staffData.birthdate)" />
@@ -61,7 +55,7 @@
                                     </InfoCard>
                                 </template>
                                 <template v-else>
-                                    <FormCard :title="$t('structure.person.personalData')" :icon="User">
+                                    <FormCard :title="$t('structure.person.personalData')" :icon="User" :loading="loading">
                                         <PersonalDetailsForm ref="personalDataRef" :person="staffData"
                                             :isEdit="isEditMode" />
                                         <div v-if="!isAddMode"
@@ -78,7 +72,7 @@
                             <!-- Contact Details -->
                             <div class="col-span-1">
                                 <template v-if="!editingSections.contact">
-                                    <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone"
+                                    <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone" :loading="loading"
                                         :showEdit="canEdit" @edit="startEdit('contact')">
                                         <InfoItem :label="$t('sis.students.email')" :value="staffData.email"
                                             :href="`mailto:${staffData.email}`" :valueIcon="Mail" />
@@ -88,7 +82,7 @@
                                     </InfoCard>
                                 </template>
                                 <template v-else>
-                                    <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone">
+                                    <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone" :loading="loading">
                                         <ContactDetailsForm ref="contactDataRef" :person="staffData" />
                                         <div v-if="!isAddMode"
                                             class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
@@ -103,7 +97,7 @@
                             <!-- Additional Data -->
                             <div class="col-span-1">
                                 <template v-if="!editingSections.additional">
-                                    <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText"
+                                    <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText" :loading="loading"
                                         :showEdit="canEdit" @edit="startEdit('additional')">
                                         <InfoItem :label="$t('structure.person.nationality')"
                                             :value="locale === 'ar' ? staffData.nationalityNameAr : staffData.nationalityNameEn" />
@@ -120,7 +114,7 @@
                                     </InfoCard>
                                 </template>
                                 <template v-else>
-                                    <FormCard :title="$t('structure.person.additionalData')" :icon="FileText">
+                                    <FormCard :title="$t('structure.person.additionalData')" :icon="FileText" :loading="loading">
                                         <ExtraDetailsForm ref="additionalDataRef" v-model:person="staffData" />
                                         <div v-if="!isAddMode"
                                             class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
@@ -138,7 +132,7 @@
                         <div v-else-if="activeTab === 'military'" key="military" class="grid grid-cols-1">
                              <div class="col-span-1">
                                 <template v-if="!editingSections.military">
-                                    <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText"
+                                    <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText" :loading="loading"
                                         :showEdit="canEdit" @edit="startEdit('military')">
                                         <template v-if="staffData.isMilitary">
                                             <InfoItem :label="$t('structure.person.militaryNumber')"
@@ -154,7 +148,7 @@
                                     </InfoCard>
                                 </template>
                                 <template v-else>
-                                    <FormCard :title="$t('structure.person.militaryData')" :icon="FileText">
+                                    <FormCard :title="$t('structure.person.militaryData')" :icon="FileText" :loading="loading">
                                         <MilitaryDetailsForm ref="militaryDataRef" :modelValue="staffData" @update:modelValue="val => Object.assign(staffData, val)" />
                                         <div v-if="!isAddMode"
                                             class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
@@ -170,13 +164,13 @@
                         <!-- QUALIFICATION TAB -->
                         <div v-else-if="activeTab === 'qualification'" key="qualification" class="animate-fade-in">
                             <template v-if="!editingSections.qualification">
-                                <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :showEdit="canEdit"
+                                <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :showEdit="canEdit" :loading="loading"
                                     @edit="startEdit('qualification')">
                                     <QualificationDataTab :person-id="staffData.id" :person-type="3" :read-only="true" />
                                 </InfoCard>
                             </template>
                             <template v-else>
-                                <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap">
+                                <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :loading="loading">
                                     <QualificationDataTab ref="qualificationDataRef" :person-id="staffData.id" :person-type="3"
                                         :read-only="false" />
                                     <div v-if="!isAddMode"
@@ -205,7 +199,6 @@
                         </Button>
                     </div>
                 </div>
-            </template>
         </div>
     </div>
 </template>
