@@ -223,6 +223,16 @@ export default {
                 isPassing: "Is Passing",
                 passing: "Passing",
                 failing: "Failing",
+                active: "Active",
+                inactive: "Inactive",
+            },
+            academicLevelResult: {
+                academicYear: "Academic Year",
+                selectAcademicLevel: "Select Academic Level",
+                selectAcademicLevelDescription: "Select an academic level from the sidebar to manage iterations, semesters, and enrollments.",
+                filters: {
+                    search: "Search",
+                }
             },
             room: {
                 rooms: "Rooms",
@@ -979,6 +989,16 @@ export default {
                 isPassing: "تقدير ناجح",
                 passing: "ناجح",
                 failing: "راسب",
+                active: "نشط",
+                inactive: "غير نشط",
+            },
+            academicLevelResult: {
+                academicYear: "العام التدريبي",
+                selectAcademicLevel: "اختر المستوى الأكاديمي",
+                selectAcademicLevelDescription: "اختر مستوى أكاديمي من القائمة الجانبية لإدارة الدورات والفصول الدراسية والتسجيلات.",
+                filters: {
+                    search: "بحث",
+                }
             },
             room: {
                 rooms: "القاعات",
