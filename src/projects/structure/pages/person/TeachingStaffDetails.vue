@@ -121,7 +121,7 @@
                                 </template>
                                 <template v-else>
                                     <FormCard :title="$t('structure.person.additionalData')" :icon="FileText">
-                                        <ExtraDetailsForm ref="additionalDataRef" :person="staffData" />
+                                        <ExtraDetailsForm ref="additionalDataRef" v-model:person="staffData" />
                                         <div v-if="!isAddMode"
                                             class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                             <Button variant="text" size="small"
@@ -135,17 +135,22 @@
                         </div>
 
                         <!-- MILITARY TAB -->
-                        <div v-else-if="activeTab === 'military' && staffData.isMilitary" key="military" class="grid grid-cols-1">
+                        <div v-else-if="activeTab === 'military'" key="military" class="grid grid-cols-1">
                              <div class="col-span-1">
                                 <template v-if="!editingSections.military">
                                     <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText"
                                         :showEdit="canEdit" @edit="startEdit('military')">
-                                        <InfoItem :label="$t('structure.person.militaryNumber')"
-                                            :value="staffData.militaryNumber" />
-                                        <InfoItem :label="$t('structure.person.militaryRank')"
-                                            :value="locale === 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
-                                        <InfoItem :label="$t('structure.weapon.weapon')"
-                                            :value="locale === 'ar' ? staffData.weaponNameAr : staffData.weaponNameEn" />
+                                        <template v-if="staffData.isMilitary">
+                                            <InfoItem :label="$t('structure.person.militaryNumber')"
+                                                :value="staffData.militaryNumber" />
+                                            <InfoItem :label="$t('structure.person.militaryRank')"
+                                                :value="locale === 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
+                                            <InfoItem :label="$t('structure.weapon.weapon')"
+                                                :value="locale === 'ar' ? staffData.weaponNameAr : staffData.weaponNameEn" />
+                                        </template>
+                                        <div v-else class="text-surface-500 text-sm italic p-2">
+                                            {{ $t('structure.person.noMilitaryData') }}
+                                        </div>
                                     </InfoCard>
                                 </template>
                                 <template v-else>
@@ -356,7 +361,12 @@ const saveSection = async (section) => {
 
     if (await refComp.validate() > 0) return;
 
-    const sectionData = refComp.getData();
+    let sectionData = refComp.getData();
+
+    // Special handling for military section
+    if (section === 'military') {
+        sectionData = { ...sectionData, isMilitary: true };
+    }
 
     const payload = {
         ...staffData.value,
@@ -381,7 +391,19 @@ const saveSection = async (section) => {
 const saveAll = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
-    if (staffData.value.isMilitary) refs.push('military');
+    
+     // Check if military data should be validated
+    const militaryRef = getRef('military');
+    let shouldValidateMilitary = staffData.value.isMilitary;
+    
+    if (militaryRef && !shouldValidateMilitary) {
+        const mData = militaryRef.getData ? militaryRef.getData() : {};
+        if (mData.militaryNumber || mData.weaponId || mData.militaryRankId) {
+            shouldValidateMilitary = true;
+        }
+    }
+
+    if (shouldValidateMilitary) refs.push('military');
 
     for (const section of refs) {
         const refComp = getRef(section);
@@ -401,6 +423,11 @@ const saveAll = async () => {
         if (refComp) {
             fullData = { ...fullData, ...refComp.getData() };
         }
+    }
+
+    // Force isMilitary true if we validated it (meaning it has data or was already true)
+    if (shouldValidateMilitary) {
+        fullData.isMilitary = true;
     }
 
     try {
@@ -423,7 +450,19 @@ const saveAll = async () => {
 const saveAndAddNew = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
-    if (staffData.value.isMilitary) refs.push('military');
+    
+    // Check if military data should be validated
+    const militaryRef = getRef('military');
+    let shouldValidateMilitary = staffData.value.isMilitary;
+    
+    if (militaryRef && !shouldValidateMilitary) {
+        const mData = militaryRef.getData ? militaryRef.getData() : {};
+        if (mData.militaryNumber || mData.weaponId || mData.militaryRankId) {
+            shouldValidateMilitary = true;
+        }
+    }
+    
+    if (shouldValidateMilitary) refs.push('military');
 
     for (const section of refs) {
         const refComp = getRef(section);
@@ -440,6 +479,10 @@ const saveAndAddNew = async () => {
         if (refComp) {
             fullData = { ...fullData, ...refComp.getData() };
         }
+    }
+
+    if (shouldValidateMilitary) {
+        fullData.isMilitary = true;
     }
 
     try {

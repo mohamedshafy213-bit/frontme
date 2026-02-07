@@ -10,6 +10,8 @@ export default {
                 female: "Female",
             },
             person: {
+                noMilitaryData: "No Military Data Found",
+                noMilitaryDataDescription: "This person has no military data recorded.",
                 title: "Person Management",
                 governate: "Governate",
                 nationality: "Nationality",
@@ -400,6 +402,8 @@ export default {
                 inactive: "Inactive",
             },
             person: {
+                noMilitaryData: "لا يوجد بيانات عسكرية",
+                noMilitaryDataDescription: "لا يوجد بيانات عسكرية لهذا الشخص.",
                 title: "إدارة الأشخاص",
                 governate: "المحافظة",
                 nationality: "الجنسية",
