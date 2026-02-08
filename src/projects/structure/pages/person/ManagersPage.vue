@@ -112,24 +112,12 @@ const managerToDelete = ref(null);
 const checkNationalIdDialogVisible = ref(false);
 
 const managersFiltered = computed(() => {
-    return personStore.managers
-        .filter((manager) => {
-            const searchLower = search.value.toLowerCase();
-            const matchesSearch = (
-                manager.nameAr?.toLowerCase().includes(searchLower) ||
-                manager.nameEn?.toLowerCase().includes(searchLower) ||
-                manager.code?.toLowerCase().includes(searchLower) ||
-                manager.phone?.includes(searchLower) ||
-                manager.nationalId?.includes(searchLower)
-            );
-
-            return matchesSearch;
-        })
-        .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
+    return personStore.managers;
 });
 
-const onPageChange = (newPage) => {
+const onPageChange = async (newPage) => {
     page.value = newPage;
+    await personStore.getManagers(page.value, pageSize.value);
 };
 
 const navigateToAddManager = () => {
@@ -163,7 +151,7 @@ const deleteManager = async (id) => {
 };
 
 onMounted(() => {
-    personStore.getManagers();
+    personStore.getManagers(page.value, pageSize.value);
 });
 
 onUnmounted(() => {
