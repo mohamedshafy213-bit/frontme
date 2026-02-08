@@ -77,6 +77,8 @@ export default {
 
 
             person: {
+                noMilitaryData: "No Military Data Found",
+                noMilitaryDataDescription: "This person has no military data recorded.",
                 title: "Person Management",
                 governate: "Governate",
                 nationality: "Nationality",
@@ -177,6 +179,8 @@ export default {
                 editStudent: "Edit Student",
                 saveStudent: "Save Student",
                 student: "Student",
+                archived: "Archived",
+                current: "Current",
                 enrollmentData: "Enrollment Data",
                 enrollment: "Enrollment",
                 enrollments: "Enrollments",
@@ -213,6 +217,21 @@ export default {
                 statusSuspended: "Suspended",
                 statusGraduated: "Graduated",
                 statusWithdrawn: "Withdrawn",
+                // Accommodation keys
+                militaryAccommodation: "Military Accommodation",
+                administrativeAccommodation: "Administrative Accommodation",
+                selectEnrollmentToViewAccommodation: "Select an enrollment to view accommodation details",
+                battalion: "Battalion",
+                company: "Company",
+                platoon: "Platoon",
+                building: "Building",
+                floor: "Floor",
+                room: "Room",
+                bedNumber: "Bed Number",
+                cupboardNumber: "Cupboard Number",
+                militaryAccommodationUpdated: "Military accommodation updated successfully",
+                administrativeAccommodationUpdated: "Administrative accommodation updated successfully",
+                updateFailed: "Failed to update accommodation",
             },
             teachingStaff: {
                 title: "Teaching Staff Management",
@@ -449,9 +468,8 @@ export default {
                 male: "Male",
                 female: "Female",
             },
-        }
-
-    },
+        },
+      },
     ar: {
         structure: {
             title: "الهيكل التنظيمي",
@@ -526,6 +544,8 @@ export default {
                 Activity: "النشاط",
             },
             person: {
+                noMilitaryData: "لا يوجد بيانات عسكرية",
+                noMilitaryDataDescription: "لا يوجد بيانات عسكرية لهذا الشخص.",
                 title: "إدارة الأشخاص",
                 governate: "المحافظة",
                 nationality: "الجنسية",
@@ -624,6 +644,8 @@ export default {
                 editStudent: "تعديل طالب",
                 saveStudent: "حفظ طالب",
                 student: "طالب",
+                archived: "أرشيف",
+                current: "حالي",
                 enrollmentData: "بيانات التسجيل",
                 enrollment: "تسجيل",
                 enrollments: "التسجيلات",
@@ -633,7 +655,7 @@ export default {
                 noEnrollmentsDescription: "هذا الطالب ليس له تسجيلات في مستويات أكاديمية.",
                 academicLevel: "المستوى الأكاديمي",
                 academicLevelIteration: "السنة/الفصل الدراسي",
-                section: "الشعبة",
+                section: "المجموعة",
                 isCurrent: "التسجيل الحالي",
                 academicLevelRequired: "المستوى الأكاديمي مطلوب",
                 academicLevelIterationRequired: "السنة/الفصل الدراسي مطلوب",
@@ -660,6 +682,21 @@ export default {
                 statusSuspended: "موقوف",
                 statusGraduated: "متخرج",
                 statusWithdrawn: "منسحب",
+                // Accommodation keys
+                militaryAccommodation: "التسكن العسكري",
+                administrativeAccommodation: "التسكن الإداري",
+                selectEnrollmentToViewAccommodation: "اختر تسجيلاً لعرض تفاصيل السكن",
+                battalion: "الكتيبة",
+                company: "السرية",
+                platoon: "الفصيلة",
+                building: "المبنى",
+                floor: "الدور",
+                room: "الغرفة",
+                bedNumber: "رقم السرير",
+                cupboardNumber: "رقم الدولاب",
+                militaryAccommodationUpdated: "تم تحديث التسكن العسكري بنجاح",
+                administrativeAccommodationUpdated: "تم تحديث التسكن الإداري بنجاح",
+                updateFailed: "فشل تحديث السكن",
             },
             teachingStaff: {
                 title: "إدارة هيئة التدريس",
@@ -891,5 +928,6 @@ export default {
             editing: "جار التحرير",
         },
     },
+    
 
-};
+}

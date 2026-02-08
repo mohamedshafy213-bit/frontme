@@ -77,6 +77,13 @@
                     </div>
                 </div>
             </Popover>
+
+            <RoleSelectPopup
+                v-model:visible="showRoleSelectPopup"
+                :force-select="false"
+                :navigate-on-success="true"
+                redirect-path="/landing"
+            />
         </div>
     </div>
 </template>
@@ -91,11 +98,13 @@ import { getCurrentLocale } from "@/i18n";
 import { useRouter } from "vue-router";
 import { useSidebar } from "./sidebar/useSidebar";
 import { useBaseStore } from "@/stores/baseStore";
+import RoleSelectPopup from "@/projects/security/components/RoleSelectPopup.vue";
 
 const router = useRouter();
 const { toggleMobile } = useSidebar();
 const baseStore = useBaseStore();
 const userMenuRef = ref(null);
+const showRoleSelectPopup = ref(false);
 
 // Get user full name from localStorage
 const userFullName = computed(() => {
@@ -109,7 +118,10 @@ const toggleUserMenu = (event) => {
 };
 
 const switchRole = () => {
-    router.push("/role-select");
+    if (userMenuRef.value?.hide) {
+        userMenuRef.value.hide();
+    }
+    showRoleSelectPopup.value = true;
 };
 
 const logout = async () => {
@@ -360,7 +372,7 @@ onUnmounted(() => {
     background-color: var(--p-content-hover-background);
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1024px) {
     .mobile-menu-btn {
         display: flex;
     }

@@ -7,6 +7,12 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
         availableAcademicLevels: [],
         iterations: [],
         sections: [],
+        buildings: [],
+        floors: [],
+        rooms: [],
+        battalions: [],
+        companies: [],
+        platoons: [],
         loading: false,
         levelsLoading: false,
         iterationsLoading: false,
@@ -129,6 +135,16 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
                     academicLevelIterationId: enrollment.academicLevelIterationId,
                     sectionId: enrollment.sectionId || null,
                     isCurrent: enrollment.isCurrent ?? true,
+                    // Administrative Accommodation
+                    buildingId: enrollment.buildingId || null,
+                    floorId: enrollment.floorId || null,
+                    roomId: enrollment.roomId || null,
+                    bedNumber: enrollment.bedNumber || null,
+                    cupboardNumber: enrollment.cupboardNumber || null,
+                    // Military Accommodation
+                    battalionId: enrollment.battalionId || null,
+                    companyId: enrollment.companyId || null,
+                    platoonId: enrollment.platoonId || null,
                 };
                 const response = await apiPost("sis_api/StudentEnrollment", payload);
                 // Refresh enrollments list
@@ -156,6 +172,16 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
                     academicLevelIterationId: enrollment.academicLevelIterationId,
                     sectionId: enrollment.sectionId || null,
                     isCurrent: enrollment.isCurrent ?? true,
+                    // Administrative Accommodation
+                    buildingId: enrollment.buildingId || null,
+                    floorId: enrollment.floorId || null,
+                    roomId: enrollment.roomId || null,
+                    bedNumber: enrollment.bedNumber || null,
+                    cupboardNumber: enrollment.cupboardNumber || null,
+                    // Military Accommodation
+                    battalionId: enrollment.battalionId || null,
+                    companyId: enrollment.companyId || null,
+                    platoonId: enrollment.platoonId || null,
                 };
                 const response = await apiPut("sis_api/StudentEnrollment", payload);
                 // Refresh enrollments list
@@ -192,6 +218,96 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
         },
 
         /**
+         * Get buildings
+         * POST /Building
+         */
+        async getBuildings() {
+            try {
+                const response = await apiGet("sis_api/Building");
+                this.buildings = response.data.objects || response.data || [];
+                return this.buildings;
+            } catch (error) {
+                console.error("Error fetching buildings:", error);
+                this.buildings = [];
+            }
+        },
+
+        /**
+         * Get floors by building ID
+         * GET /Floor/GetByBuildingId/{buildingId}
+         */
+        async getFloors(buildingId) {
+            try {
+                const response = await apiGet(`sis_api/Floor/GetByBuildingId/${buildingId}`);
+                this.floors = response.data.objects || response.data || [];
+                return this.floors;
+            } catch (error) {
+                console.error("Error fetching floors:", error);
+                this.floors = [];
+            }
+        },
+
+        /**
+         * Get rooms by floor ID
+         * GET /Room/GetByFloorId/{floorId}
+         */
+        async getRooms(floorId) {
+            try {
+                const response = await apiGet(`sis_api/Room/GetByFloorId/${floorId}`);
+                this.rooms = response.data.objects || response.data || [];
+                return this.rooms;
+            } catch (error) {
+                console.error("Error fetching rooms:", error);
+                this.rooms = [];
+            }
+        },
+
+        /**
+         * Get battalions
+         * GET /Battalion
+         */
+        async getBattalions() {
+            try {
+                const response = await apiGet("sis_api/Battalion");
+                this.battalions = response.data.objects || response.data || [];
+                return this.battalions;
+            } catch (error) {
+                console.error("Error fetching battalions:", error);
+                this.battalions = [];
+            }
+        },
+
+        /**
+         * Get companies by battalion ID
+         * GET /Company/GetByBattalionId/{battalionId}
+         */
+        async getCompanies(battalionId) {
+            try {
+                const response = await apiGet(`sis_api/Company/GetByBattalionId/${battalionId}`);
+                this.companies = response.data.objects || response.data || [];
+                return this.companies;
+            } catch (error) {
+                console.error("Error fetching companies:", error);
+                this.companies = [];
+            }
+        },
+
+        /**
+         * Get platoons by company ID
+         * GET /Platoon/GetByCompanyId/{companyId}
+         */
+        async getPlatoons(companyId) {
+            try {
+                const response = await apiGet(`sis_api/Platoon/GetByCompanyId/${companyId}`);
+                this.platoons = response.data.objects || response.data || [];
+                return this.platoons;
+            } catch (error) {
+                console.error("Error fetching platoons:", error);
+                this.platoons = [];
+            }
+        },
+
+        /**
          * Clear enrollments state
          */
         clearEnrollments() {
@@ -199,6 +315,12 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
             this.availableAcademicLevels = [];
             this.iterations = [];
             this.sections = [];
+            this.buildings = [];
+            this.floors = [];
+            this.rooms = [];
+            this.battalions = [];
+            this.companies = [];
+            this.platoons = [];
         },
 
         /**

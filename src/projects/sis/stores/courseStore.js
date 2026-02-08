@@ -253,6 +253,25 @@ export const useCourseStore = defineStore("course", {
                 throw error;
             }
         },
+        async getTodayMeetings(dateOnly) {
+            try {
+                // Send date string directly as body since API expects [FromBody] DateOnly
+                // Use apiClient directly to set Content-Type header for string body
+                const response = await apiClient.post(
+                    "/sis_api/CourseSectionMeeting/GetTodayMeetings",
+                    dateOnly,
+                    {
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+                return response.data.objects || response.data || [];
+            } catch (error) {
+                console.error("Error fetching today's meetings:", error);
+                throw error;
+            }
+        },
         // Course Degree Division APIs
         async getDegreeDivisionsByCourseId(courseId) {
             this.degreeDivisionsLoading = true;
