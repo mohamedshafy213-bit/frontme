@@ -248,6 +248,7 @@ export default {
                 inactive: "Inactive",
                 expandAll: "Expand All",
                 collapseAll: "Collapse All",
+                SelectFromList: "Select From List",
             },
             gradeScaleItem: {
                 gradeScaleItem: "Grade Scale Item",

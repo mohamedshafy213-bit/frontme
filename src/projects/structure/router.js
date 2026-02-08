@@ -128,6 +128,11 @@ const routes = [
         name: "lookup-qualifications-list",
         component: () => import("./pages/mainData/lookupQualification/LookupQualificationPage.vue"),
     },
-    
+    {
+        path: "/hierarchy/housing",
+        name: "housing",
+        component: () => import("./pages/housing/HousingPage.vue"),
+    },
+
 ];
 export default routes;
