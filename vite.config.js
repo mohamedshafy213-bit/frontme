@@ -44,30 +44,43 @@ export default defineConfig({
         //     shared: ["vue", "vue-router","pinia", "lucide-vue-next", "axios"],
         //   }),
         VitePWA({ 
-            registerType: 'autoUpdate',      
-            devOptions: {
-            enabled: true
-          },
-          manifest: {
-            name: "MSDC-SIS",
-            short_name: "MSDC-SIS",
-            description: "MSDC-SIS",
-            theme_color: "#000000",
-            background_color: "#000000",
-            display: "standalone",
-            icons: [
-                {
-                    src: "/favicon/android-chrome-192x192.png",
-                    sizes: "192x192",
-                    type: "image/png"
-                },
-            ]
-          },
-          workbox: {
-            maximumFileSizeToCacheInBytes: 5242880,
-          }
+            registerType: 'autoUpdate',
+            includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'safari-pinned-tab.svg'],
+            manifest: {
+                name: "MSDC-SIS",
+                short_name: "MSDC-SIS",
+                description: "MSDC-SIS",
+                theme_color: "#000000",
+                // display: "standalone",
+                // orientation: "any",
+                icons: [
+                    {
+                      src: "android-chrome-192x192.png",
+                      sizes: "192x192",
+                      type: "image/png",
+                    },
+                    {
+                      src: "android-chrome-512x512.png",
+                      sizes: "512x512",
+                      type: "image/png",
+                    },
+                  ],
+            },
+              devOptions: {
+                enabled: false,
+                type: 'module',
+              },
         })
     ],
+    server: {
+        host: true, // Allow all hosts
+    },
+    preview: {
+        host: true, // Allow all hosts in preview mode
+        allowedHosts: [
+            'c77e-62-117-33-69.ngrok-free.app'
+        ],
+    },
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),

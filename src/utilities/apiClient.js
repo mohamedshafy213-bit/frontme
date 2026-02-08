@@ -136,6 +136,7 @@ apiClient.interceptors.response.use(
                         return apiClient(originalRequest);
                     }
                 } catch (refreshErr) {
+                    location.replace("/login");
                     console.warn("Silent refresh failed", refreshErr);
                 }
             }

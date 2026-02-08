@@ -19,7 +19,7 @@
             </Button>
         </div>
 
-        <!-- Qualifications Table -->
+        <!-- Qualifications Timeline -->
         <div v-else>
             <div v-if="!readOnly" class="flex justify-end mb-4">
                 <Button @click="openAddDialog" class="gap-2" :disabled="!props.personId">
@@ -28,44 +28,53 @@
                 </Button>
             </div>
 
-            <DataTable :value="qualifications" class="w-full" :loading="loading">
-                <Column field="collegeName" :header="$t('structure.person.college')">
-                    <template #body="{ data }">
-                        {{ localedName(data, 'collegeName') || '-' }}
-                    </template>
-                </Column>
-                <Column field="qualificationName" :header="$t('structure.person.qualification')">
-                    <template #body="{ data }">
-                        {{ localedName(data, 'qualificationName') || '-' }}
-                    </template>
-                </Column>
-                <Column field="qualificationDate" :header="$t('structure.person.qualificationDate')">
-                    <template #body="{ data }">
-                        {{ formatDate(data.qualificationDate) || '-' }}
-                    </template>
-                </Column>
-                 <Column field="isCurrent" :header="$t('structure.student.isCurrent')" headerClass="w-32"
-                    bodyClass="w-32">
-                    <template #body="{ data }">
-                        <span v-if="data.isCurrent"
-                            class="px-2 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full text-xs font-medium">
-                            {{ $t("yes") }}
-                        </span>
-                        <span v-else
-                            class="px-2 py-1 bg-surface-100 text-surface-600 dark:bg-surface-800 dark:text-surface-400 rounded-full text-xs font-medium">
-                            {{ $t("no") }}
-                        </span>
-                    </template>
-                </Column>
-                <Column v-if="!readOnly" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
-                    <template #body="{ data }">
-                        <EditButton @click="openEditDialog(data)" />
-                        <DeleteButtonPrompt :itemType="$t('structure.person.qualification')"
-                            :itemName="localedName(data, 'qualificationName')"
-                            :confirm="() => deleteQualification(data.id)" />
-                    </template>
-                </Column>
-            </DataTable>
+            <Timeline :value="sortedQualifications" align="left" class="w-full">
+                <template #marker="slotProps">
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-2 border-primary bg-surface-0 dark:bg-surface-900 z-10 shadow-sm">
+                        <GraduationCap class="w-4 h-4 text-primary" />
+                    </div>
+                </template>
+                <template #content="slotProps">
+                    <div class="flex flex-col gap-2 pb-8">
+                        <!-- Date (Always English) -->
+                         <div v-if="slotProps.item.qualificationDate" class="text-surface-500 dark:text-surface-400 text-sm font-medium">
+                            {{ new Date(slotProps.item.qualificationDate).toLocaleDateString('en-GB') }}
+                        </div>
+
+                        <div class="card p-4 border border-surface-200 dark:border-surface-700 rounded-lg bg-surface-0 dark:bg-surface-900 shadow-sm hover:shadow-md transition-shadow duration-200 group relative">
+                            <!-- Actions (Absolute positioned) -->
+                             <div v-if="!readOnly" class="absolute top-2 end-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                 <Button icon="pi" text rounded severity="secondary" @click="openEditDialog(slotProps.item)" class="w-8 h-8 !p-0">
+                                    <Pencil class="w-4 h-4" />
+                                 </Button>
+                                 <Button icon="pi" text rounded severity="danger" @click="deleteQualification(slotProps.item.id)" class="w-8 h-8 !p-0">
+                                    <Trash class="w-4 h-4" />
+                                 </Button>
+                             </div>
+
+                            <div class="flex flex-col gap-1">
+                                 <div class="flex items-center gap-2">
+                                    <span class="font-bold text-lg text-surface-900 dark:text-surface-0">
+                                        {{ localedName(slotProps.item, 'qualificationName') }}
+                                    </span>
+                                    <span v-if="slotProps.item.isCurrent"
+                                        class="px-2 py-0.5 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded text-xs font-medium">
+                                        {{ $t("structure.student.current") }}
+                                    </span>
+                                 </div>
+                                
+                                <div class="text-surface-600 dark:text-surface-300 font-medium">
+                                    {{ localedName(slotProps.item, 'collegeName') }}
+                                </div>
+
+                                <div v-if="slotProps.item.notes" class="mt-2 text-sm text-surface-500 dark:text-surface-400 bg-surface-50 dark:bg-surface-800 p-2 rounded">
+                                    {{ slotProps.item.notes }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </Timeline>
         </div>
 
         <!-- Add/Edit Dialog -->
@@ -78,14 +87,9 @@
                     <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                         {{ $t("structure.person.college") }}
                     </label>
-                    <Select v-model="formData.collegeId" :options="colleges" optionLabel="nameAr" optionValue="id"
+                    <Select v-model="formData.collegeId" :options="colleges" optionLabel="label" optionValue="id"
                         :placeholder="$t('structure.person.college')" :invalid="!!formErrors.collegeId"
                         :loading="collegesLoading" filter />
-                        <!-- Note: optionLabel should be dynamic based on locale, but Select usually handles one. 
-                             Usually we use a computed property or custom template for bilingual options.
-                             For now using nameAr as a fallback, or better, assuming options have nameAr/nameEn.
-                             Let's improve this rendering in script.
-                        -->
                     <small v-if="formErrors.collegeId" class="text-red-500">
                         {{ formErrors.collegeId }}
                     </small>
@@ -96,7 +100,7 @@
                     <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                         {{ $t("structure.person.qualification") }}
                     </label>
-                    <Select v-model="formData.qualificationId" :options="lookupQualifications" optionLabel="nameAr"
+                    <Select v-model="formData.qualificationId" :options="lookupQualifications" optionLabel="label"
                         optionValue="id" :placeholder="$t('structure.person.qualification')"
                         :invalid="!!formErrors.qualificationId" :loading="lookupQualificationsLoading" filter />
                     <small v-if="formErrors.qualificationId" class="text-red-500">
@@ -186,6 +190,15 @@ const formErrors = ref({});
 
 // Computed
 const qualifications = computed(() => personQualificationStore.qualifications);
+const sortedQualifications = computed(() => {
+    return [...qualifications.value].sort((a, b) => {
+        // Sort by date descending (newest first)
+        const dateA = new Date(a.qualificationDate || 0);
+        const dateB = new Date(b.qualificationDate || 0);
+        return dateB - dateA;
+    });
+});
+
 const loading = computed(() => personQualificationStore.loading);
 
 const colleges = computed(() => lookupCollegeStore.lookupColleges.map(c => ({

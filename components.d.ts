@@ -68,6 +68,7 @@ declare module 'vue' {
     Textarea: typeof import('./src/volt/Textarea.vue')['default']
     TextareaValid: typeof import('./src/components/validationFields/TextareaValid.vue')['default']
     ThemeSwitch: typeof import('./src/components/themeSwitch.vue')['default']
+    Timeline: typeof import('./src/volt/Timeline.vue')['default']
     Toast: typeof import('./src/volt/Toast.vue')['default']
     ToggleSwitch: typeof import('./src/volt/ToggleSwitch.vue')['default']
     Tree: typeof import('./src/volt/Tree.vue')['default']
