@@ -20,6 +20,8 @@ export const useCourseStore = defineStore("course", {
         selectedCourseSemesterSection: null,
         semestersLoading: false,
         sectionsLoading: false,
+        studentEnrollments: [],
+        studentEnrollmentsLoading: false,
     }),
     actions: {
         async getCourses() {
@@ -253,6 +255,25 @@ export const useCourseStore = defineStore("course", {
                 throw error;
             }
         },
+        async getTodayMeetings(dateOnly) {
+            try {
+                // Send date string directly as body since API expects [FromBody] DateOnly
+                // Use apiClient directly to set Content-Type header for string body
+                const response = await apiClient.post(
+                    "/sis_api/CourseSectionMeeting/GetTodayMeetings",
+                    dateOnly,
+                    {
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+                return response.data.objects || response.data || [];
+            } catch (error) {
+                console.error("Error fetching today's meetings:", error);
+                throw error;
+            }
+        },
         // Course Degree Division APIs
         async getDegreeDivisionsByCourseId(courseId) {
             this.degreeDivisionsLoading = true;
@@ -288,6 +309,44 @@ export const useCourseStore = defineStore("course", {
                 }
             } catch (error) {
                 console.error("Error deleting course degree division:", error);
+                throw error;
+            }
+        },
+        // Student Course Enrollment APIs
+        async getStudentEnrollmentsBySection(courseSemesterSectionId) {
+            this.studentEnrollmentsLoading = true;
+            try {
+                const response = await apiGet(`/sis_api/StudentCourseEnrollment/GetByCourseSemesterSectionId/${courseSemesterSectionId}`);
+                this.studentEnrollments = response.data.objects || response.data || [];
+                return this.studentEnrollments;
+            } catch (error) {
+                console.error("Error fetching student enrollments:", error);
+                this.studentEnrollments = [];
+                throw error;
+            } finally {
+                this.studentEnrollmentsLoading = false;
+            }
+        },
+        async createStudentEnrollment(payload) {
+            try {
+                const response = await apiPost("/sis_api/StudentCourseEnrollment", payload, true);
+                if (payload.courseSemesterSectionId) {
+                    await this.getStudentEnrollmentsBySection(payload.courseSemesterSectionId);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error creating student enrollment:", error);
+                throw error;
+            }
+        },
+        async deleteStudentEnrollment(id, courseSemesterSectionId) {
+            try {
+                await apiDelete(`/sis_api/StudentCourseEnrollment/${id}`, {}, true);
+                if (courseSemesterSectionId) {
+                    await this.getStudentEnrollmentsBySection(courseSemesterSectionId);
+                }
+            } catch (error) {
+                console.error("Error deleting student enrollment:", error);
                 throw error;
             }
         },

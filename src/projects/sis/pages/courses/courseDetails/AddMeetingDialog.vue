@@ -63,6 +63,14 @@
                 </div>
             </div>
 
+            <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                <CheckboxValid name="isRecurringHoliday" />
+                <div class="flex flex-col">
+                    <label for="isRecurringHoliday" class="font-medium">{{ t("sis.academicCalendar.recurringHoliday") }}</label>
+                    <span class="text-xs text-surface-500">{{ t("sis.academicCalendar.recurringHolidayHint") }}</span>
+                </div>
+            </div>
+
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting">
                     {{ submitting ? t("loading") : submitLabel }}
@@ -234,6 +242,7 @@ const fetchAvailableHalls = async () => {
 const schema = yup.object().shape({
     teacherId: yup.number().required(),
     hallId: yup.number().required(),
+    isRecurringHoliday: yup.boolean(),
 });
 
 const { handleSubmit, resetForm, setFieldValue } = useForm({
@@ -241,6 +250,7 @@ const { handleSubmit, resetForm, setFieldValue } = useForm({
     initialValues: {
         teacherId: null,
         hallId: null,
+        isRecurringHoliday: false,
     },
 });
 
@@ -281,11 +291,13 @@ const applyInitialSelections = () => {
     if (isEditMode.value) {
         setFieldValue("teacherId", toNumberOrNull(props.initialTeacherId));
         setFieldValue("hallId", toNumberOrNull(props.initialHallId));
+        setFieldValue("isRecurringHoliday", false);
         return;
     }
 
     setFieldValue("teacherId", null);
     setFieldValue("hallId", null);
+    setFieldValue("isRecurringHoliday", false);
 };
 
 const onSubmit = handleSubmit(
@@ -305,6 +317,7 @@ const onSubmit = handleSubmit(
                 courseInstructorId: values.teacherId,
                 periodId: parseInt(props.periodId),
                 meetingDate: meetingDate,
+                isRecurringHoliday: values.isRecurringHoliday || false,
             };
 
             if (isEditMode.value) {
@@ -341,6 +354,7 @@ const closeDialog = () => {
             teacherId: null,
             hallId: null,
             courseSemesterSectionId: null,
+            isRecurringHoliday: false,
         },
     });
 };
@@ -361,6 +375,7 @@ watch(visible, async (newValue) => {
                 teacherId: null,
                 hallId: null,
                 courseSemesterSectionId: null,
+                isRecurringHoliday: false,
             },
         });
         // Clear data
