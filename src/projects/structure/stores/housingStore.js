@@ -1,11 +1,14 @@
+import { CloudCog } from "lucide-vue-next";
 import { defineStore } from "pinia";
 
 export const useBuildingStore = defineStore("building", {
+
     state: () => ({
         buildings: [],
-       
+        floors: [],
+        rooms: [],
         loading: false,
-        
+
     }),
     actions: {
         async getBuildings() {
@@ -20,7 +23,17 @@ export const useBuildingStore = defineStore("building", {
                 this.loading = false;
             }
         },
-       
+
+        async deleteBuilding(id, softDelete = true) {
+            try {
+                const response = await apiDelete(`/sis_api/Building/${id}`);
+                await this.getBuildings();
+                return response.data;
+            } catch (error) {
+                console.error("Error deleting building:", error);
+                throw error;
+            }
+        },
         async createBuilding(building) {
             try {
                 const response = await apiPost("/sis_api/Building", building);
@@ -41,21 +54,23 @@ export const useBuildingStore = defineStore("building", {
                 throw error;
             }
         },
-        async deleteBuilding(id, softDelete = true) {
-            try {
-                const response = await apiDelete(`/sis_api/Building/${id}`);
-                await this.getBuildings();
-                return response.data;
-            } catch (error) {
-                console.error("Error deleting building:", error);
-                throw error;
-            }
-        },
+
         // GradeScaleItem CRUD operations
-        async getFloors(BuildingId) {
+        async getFloors(buildingId) {
             try {
-                const response = await apiGet(`/sis_api/Floor/GetByBuildingId/${BuildingId}`);
-                return response.data.data || response.data || [];
+                debugger
+                const response = await apiGet(`/sis_api/Floor/GetByBuildingId/${buildingId}`);
+
+                const floors =
+                    response.data.objects ??
+                    response.data.data ??
+                    [];
+                const building = this.buildings.find(b => b.id === buildingId);
+                if (building) {
+                    building.floor = floors;
+                }
+
+                return floors;
             } catch (error) {
                 console.error("Error fetching floors:", error);
                 throw error;
@@ -88,16 +103,26 @@ export const useBuildingStore = defineStore("building", {
                 throw error;
             }
         },
-        async getRooms(FloorId ) {
+        //crud rooms
+        async getRooms(FloorId) {
             try {
                 const response = await apiGet(`/sis_api/Room/GetByFloorId/${FloorId}`);
-                return response.data.data || response.data || [];
+                const rooms = response.data.objects ??
+                    response.data.data ??
+                    [];
+                const building = this.buildings.find(
+                    b => b.floor?.some(x => x.id === FloorId)
+                );
+                if (building) {
+                    var floor = building.floor.find(b => b.id === FloorId);
+                    floor.rooms = rooms;
+                }
             } catch (error) {
                 console.error("Error fetching rooms:", error);
                 throw error;
             }
         },
-          async createRoom(room) {
+        async createRoom(room) {
             try {
                 const response = await apiPost("/sis_api/Room", room);
                 return response.data;

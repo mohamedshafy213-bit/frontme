@@ -1,3 +1,5 @@
+import { Activity, University } from "lucide-vue-next";
+
 export default {
     en: {
         structure: {
@@ -26,7 +28,9 @@ export default {
                 inactive: "Inactive",
                 nameAr: "Name (Arabic)",
                 nameEn: "Name (English)",
+                universityId: "Universtiy ID",
                 code: "Code",
+                Activity: "Activity",
             },
             Floor: {
                 Floors: "Floors",
@@ -44,6 +48,9 @@ export default {
                 nameEn: "Name (English)",
                 code: "Code",
                 description: "Description",
+                Activity: "Activity",
+
+
             },
 
             room: {
@@ -65,6 +72,7 @@ export default {
                 nameEn: "Name (English)",
                 code: "Code",
                 description: "Description",
+                isActive: "Is Active",
             },
 
 
@@ -472,7 +480,9 @@ export default {
                 nameAr: "الاسم بالعربية",
                 nameEn: "الاسم بالإنجليزية",
                 code: "الكود",
+                universityId: "رقم الجامعة",
                 description: "الوصف",
+                Activity: "النشاط",
             },
 
             Floor: {
@@ -491,6 +501,7 @@ export default {
                 nameEn: "الاسم بالإنجليزية",
                 code: "الكود",
                 description: "الوصف",
+                Activity: "النشاط",
             },
 
             room: {
@@ -506,17 +517,14 @@ export default {
                 title: "اسم العنبر",
                 capacity: "السعة",
                 isAvailable: "الحالة",
-                available: "متاح", 
+                available: "متاح",
                 unavailable: "غير متاح",
                 nameAr: "الاسم بالعربية",
                 nameEn: "الاسم بالإنجليزية",
                 code: "الكود",
                 description: "الوصف",
-            status: {
-                active: "Active",
-                inactive: "Inactive",
+                Activity: "النشاط",
             },
-        },
             person: {
                 title: "إدارة الأشخاص",
                 governate: "المحافظة",
@@ -883,5 +891,5 @@ export default {
             editing: "جار التحرير",
         },
     },
-    
+
 };

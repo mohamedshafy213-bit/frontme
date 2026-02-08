@@ -3,8 +3,7 @@
         <div class="flex gap-2 items-center">
             <SearchField v-model="search" />
             <div class="flex gap-2 grow justify-end">
-                <Button class="p-2! text-sm gap-2" @click="addBuildingDialogVisible = true"
-                    aria-label="Add Building">
+                <Button class="p-2! text-sm gap-2" @click="addBuildingDialogVisible = true" aria-label="Add Building">
                     <Scale class="w-4 h-4" />
                     <span class="font-semibold">
                         {{ $t("structure.housing.addBuilding") }}
@@ -26,81 +25,101 @@
             </div>
         </div>
         <DataTable v-else class="w-full h-full" :value="buildingsFiltered" v-model:expandedRows="expandedRows"
-            dataKey="id" @rowExpand="onRowExpand">
+            dataKey="id" @rowExpand="onRowExpand" paginator :rows="3">
+ >
             <Column expander style="width: 4rem" />
-            <Column field="title" :header="$t('structure.housing.title')"></Column>
-
+            <Column field="code" :header="$t('structure.housing.code')" sortable></Column>
+            <Column field="nameEn" :header="$t('structure.housing.nameEn')"></Column>
+            <Column field="nameAr" :header="$t('structure.housing.nameAr')"></Column>
+            <Column field="description" :header="$t('structure.housing.description')"></Column>
+            <Column field="isActive" :header="$t('structure.housing.Activity')"></Column>
+            <template #body="{ data }">
+                <span class="px-2 py-1 rounded-full text-xs font-semibold" :class="data.isActive
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-red-100 text-red-800'">
+                    {{ data.isActive ? $t('structure.housing.active') : $t('structure.housing.inactive') }}
+                </span>
+            </template>
             <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
                 <template #body="{ data }">
                     <EditButton @click="editBuilding(data)" />
                     <DeleteButtonPrompt :itemType="$t('structure.housing.building')" :itemName="data.code"
-                        :confirm="() => housingStore.deleteBuilding(data.id)" />
+                        :confirm="() => deleteBuilding(data.id)" />
                 </template>
             </Column>
             <template #expansion="slotProps">
                 <div class="p-4 bg-white dark:bg-surface-900 rounded-b-2xl">
-                    <div class="flex justify-between items-center mb-4">
+                    <div class="flex justify-between items-center mb-2">
                         <h5 class="text-lg font-semibold dark:text-white">
-                            {{ $t('structure.Floors.itemsFor') }} {{ slotProps.data.code }}
+                            {{ $t('structure.Floor.itemsFor') }} {{ slotProps.data.code }}
                         </h5>
                         <Button class="p-2! text-sm gap-2" @click="openAddFloorDialog(slotProps.data)"
                             aria-label="Add Grade Scale Item">
                             <Plus class="w-4 h-4" />
                             <span class="font-semibold">
-                                {{ $t("structure.Floors.addFloor") }}
+                                {{ $t("structure.Floor.addFloor") }}
                             </span>
                         </Button>
                     </div>
-                    <div v-if="housingStore.loading" class="flex items-center justify-center py-8">
+                    <div v-if="buildingStore.loading" class="flex items-center justify-center py-8">
                         <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600"></div>
                     </div>
+                    
                     <div v-else-if="!slotProps.data.floor || slotProps.data.floor.length === 0"
                         class="flex flex-col gap-2 items-center py-8 text-surface-500">
                         <OctagonX class="w-8 h-8" />
-                        <span>{{ $t('structure.Floors.noFloors') }}</span>
+                        <span>{{ $t('structure.Floor.noFloors') }}</span>
                     </div>
+
                     <DataTable v-else :value="slotProps.data.floor" class="p-datatable-sm"
-                        v-model:expandedRows="expandedRows2"  dataKey="id">
+                        v-model:expandedRows="expandedRows2" dataKey="id"  @row-expand="onRowExpand2">
                         <Column expander style="width: 4rem" />
-                        <Column field="code" :header="$t('structure.Floors.title')" sortable></Column>
+                        <Column field="code" :header="$t('structure.Floor.code')" sortable></Column>
+                        <Column field="nameAr" :header="$t('structure.Floor.nameEn')"></Column>
+                        <Column field="nameEn" :header="$t('structure.Floor.nameAr')"></Column>
+                        <Column field="description" :header="$t('structure.Floor.description')"></Column>
+                        <Column field="isActive" :header="$t('structure.Floor.Activity')"></Column>
                         <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
                             <template #body="{ data }">
                                 <EditButton @click="editFloor(data, slotProps.data)" />
-                                <DeleteButtonPrompt :itemType="$t('structure.Floors.Floor')"
-                                    :itemName="data.code"
+                                <DeleteButtonPrompt :itemType="$t('structure.Floor.Floor')" :itemName="data.code"
                                     :confirm="() => deleteFloor(data.id, slotProps.data.id)" />
                             </template>
                         </Column>
                         <template #expansion="slotProps">
                             <div class="p-4 bg-white dark:bg-surface-900 rounded-b-2xl">
-                                <div class="flex justify-between items-center mb-4">
+                                <div class="flex justify-between items-center mb-1">
                                     <h5 class="text-lg font-semibold dark:text-white">
-                                        {{ $t('structure.rooms.itemsFor') }} {{ slotProps.data.title }}
+                                        {{ $t('structure.room.itemsFor') }} {{ slotProps.data.code }}
                                     </h5>
                                     <Button class="p-2! text-sm gap-2" @click="openAddRoomDialog(slotProps.data)"
                                         aria-label="Add Room">
                                         <Plus class="w-4 h-4" />
                                         <span class="font-semibold">
-                                            {{ $t("structure.rooms.addRoom") }}
+                                            {{ $t("structure.room.addRoom") }}
+                                            
                                         </span>
                                     </Button>
                                 </div>
-                                <div v-if="housingStore.loading" class="flex items-center justify-center py-8">
+                                <div v-if="buildingStore.loading" class="flex items-center justify-center py-8">
                                     <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600"></div>
                                 </div>
                                 <div v-else-if="!slotProps.data.rooms || slotProps.data.rooms.length === 0"
                                     class="flex flex-col gap-2 items-center py-8 text-surface-500">
                                     <OctagonX class="w-8 h-8" />
-                                    <span>{{ $t('structure.rooms.noRooms') }}</span>
+                                    <span>{{ $t('structure.room.noRooms') }}</span>
                                 </div>
-                                <DataTable v-else :value="slotProps.data.rooms" class="p-datatable-sm">
-                                    <Column field="title" :header="$t('structure.rooms.title')" sortable></Column>
+                                <DataTable v-else :value="slotProps.data.rooms" class="p-datatable-sm " paginator :rows="3">
+
+                                    <Column field="code" :header="$t('structure.room.code')" sortable></Column>
+                                    <Column field="title" :header="$t('structure.room.title')"></Column>
+                                    <Column field="isActive" :header="$t('structure.room.Activity')"></Column>
                                     <Column field="actions" :header="$t('actions')" headerClass="w-24"
                                         bodyClass="w-24 !p-0 !px-3">
                                         <template #body="{ data }">
                                             <EditButton @click="editRoom(data, slotProps.data)" />
-                                            <DeleteButtonPrompt :itemType="$t('structure.rooms.room')"
-                                                :itemName="data.title"
+                                            <DeleteButtonPrompt :itemType="$t('structure.room.room')"
+                                                :itemName="data.code"
                                                 :confirm="() => deleteRoom(data.id, slotProps.data.id)" />
                                         </template>
                                     </Column>
@@ -112,8 +131,8 @@
                 </div>
             </template>
         </DataTable>
-        <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
-            :totalItems="buildingStore.buildings.length" @page-change="onPageChange" />
+        <!-- <Paginator class="justify-self-end" :currentPage="page" :itemsPerPage="pageSize"
+            :totalItems="buildingStore.buildings.length" @page-change="onPageChange" /> -->
         <AddBuildingDialog v-model:visible="addBuildingDialogVisible" v-model:editData="editedBuilding" />
         <AddFloorDialog v-model:visible="addFloorDialogVisible" v-model:editData="editedFloor"
             :buildingId="selectedBuildingId" @saved="onFloorSaved" />
@@ -133,7 +152,6 @@ import { useBuildingStore } from "../../stores/housingStore";
 
 const { t } = useI18n();
 const buildingStore = useBuildingStore();
-
 const addBuildingDialogVisible = ref(false);
 const addFloorDialogVisible = ref(false);
 const addRoomDialogVisible = ref(false);
@@ -153,73 +171,90 @@ const expandedRows = ref({});
 const expandedRows2 = ref({});
 
 const buildingsFiltered = computed(() => {
-  return buildingStore.buildings
-    .filter((b) => b.code?.toLowerCase().includes(search.value.toLowerCase()))
-    .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
+    return buildingStore.buildings
+        .filter((b) => {
+            const searchLower = search.value.toLowerCase();
+            return (
+                b.code?.toLowerCase().includes(searchLower) ||
+                b.description?.toLowerCase().includes(searchLower)
+            );
+        })
+        .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
 });
-
 const onPageChange = (event) => (page.value = event);
 
 const editBuilding = (data) => {
-  editedBuilding.value = data;
-  addBuildingDialogVisible.value = true;
+    editedBuilding.value = data;
+    addBuildingDialogVisible.value = true;
+};
+const deleteBuilding = async (itemId) => {
+    await buildingStore.deleteBuilding(itemId);
 };
 
+
 const openAddFloorDialog = (building) => {
-  selectedBuildingId.value = building.id;
-  editedFloor.value = null;
-  addFloorDialogVisible.value = true;
+    
+    selectedBuildingId.value = building.id;
+    editedFloor.value = null;
+    addFloorDialogVisible.value = true;
 };
 
 const editFloor = (item, building) => {
-  selectedBuildingId.value = building.id;
-  editedFloor.value = item;
-  addFloorDialogVisible.value = true;
+    selectedBuildingId.value = building.id;
+    editedFloor.value = item;
+    addFloorDialogVisible.value = true;
 };
 
 const deleteFloor = async (itemId, buildingId) => {
-  await buildingStore.deleteFloor(itemId);
-  await buildingStore.getBuildingFloors(buildingId);
+    await buildingStore.deleteFloor(itemId);
+    await buildingStore.getFloors(buildingId);
 };
 
 const onFloorSaved = async (buildingId) => {
-  await buildingStore.getBuildingFloors(buildingId);
+    debugger
+    await buildingStore.getFloors(buildingId.buildingId);
 };
-
+//room
 const openAddRoomDialog = (floor) => {
-  selectedBuildingId.value = floor.buildingId;
-  selectedFloorId.value = floor.id;
-  editedRoom.value = null;
-  addRoomDialogVisible.value = true;
+    selectedBuildingId.value = floor.buildingId;
+    selectedFloorId.value = floor.id;
+    editedRoom.value = null;
+    addRoomDialogVisible.value = true;
 };
 
 const editRoom = (item, floor) => {
-  selectedBuildingId.value = floor.buildingId;
-  selectedFloorId.value = floor.id;
-  editedRoom.value = item;
-  addRoomDialogVisible.value = true;
+    selectedBuildingId.value = floor.buildingId;
+    selectedFloorId.value = floor.id;
+    editedRoom.value = item;
+    addRoomDialogVisible.value = true;
 };
 
 const deleteRoom = async (itemId) => {
-  await buildingStore.deleteRoom(itemId);
-  await buildingStore.getBuildingFloors(selectedBuildingId.value);
+    await buildingStore.deleteRoom(itemId);
+    await buildingStore.getRooms(floorId);
 };
 
-const onRoomSaved = async () => {
-  await buildingStore.getBuildingFloors(selectedBuildingId.value);
+const onRoomSaved = async (floorId) => { 
+    await buildingStore.getRooms(floorId);
 };
 
 const onRowExpand = async (event) => {
-  const building = event?.data;
-  if (building?.id) await buildingStore.getBuildingFloors(building.id);
+  
+    const building = event?.data;
+    if (building?.id) await buildingStore.getFloors(building.id);
+};
+const onRowExpand2 = async (event) => {
+
+    const floor = event?.data;
+    if (floor?.id) await buildingStore.getRooms(floor.id);
 };
 
 onMounted(() => {
-  buildingStore.getBuildings();
+    buildingStore.getBuildings();
 });
 
 onUnmounted(() => {
-  buildingStore.$dispose();
+    buildingStore.$dispose();
 });
 
 </script>

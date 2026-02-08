@@ -42,6 +42,7 @@ declare module 'vue' {
     InputText: typeof import('./src/volt/InputText.vue')['default']
     InputTextValid: typeof import('./src/components/validationFields/InputTextValid.vue')['default']
     InterruptTimelineDialog: typeof import('./src/components/InterruptTimelineDialog.vue')['default']
+    Listbox: typeof import('./src/volt/Listbox.vue')['default']
     LoadingSection: typeof import('./src/components/loadingSection.vue')['default']
     LoadingSpinner: typeof import('./src/components/LoadingSpinner.vue')['default']
     MultiSelect: typeof import('./src/volt/MultiSelect.vue')['default']

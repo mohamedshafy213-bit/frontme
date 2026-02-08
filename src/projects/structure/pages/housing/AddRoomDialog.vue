@@ -1,27 +1,24 @@
 <template>
     <Dialog v-model:visible="visible" :title="isEdit
-        ? t('structure.room.editroom')
-        : t('structure.room.addroom')
+        ? t('structure.room.editRoom')
+        : t('structure.room.addRoom')
         " :subtitle="isEdit
-            ? t('structure.room.editroomSubtitle')
-            : t('structure.room.addroomSubtitle')
+            ? t('structure.room.editRoomSubtitle')
+            : t('structure.room.addRoomSubtitle')
             " icon="Scale">
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1 w-full">
                 <label for="code">{{ t("structure.room.code") }}</label>
-                <TextareaValid name="code" />
+                <InputTextValid name="code" />
             </div>
             <div class="flex flex-col gap-1 w-full">
-                <label for="nameAr">{{ t("structure.room.nameAr") }}</label>
-                <InputTextValid name="nameAr" />
+                <label for="title">{{ t("structure.room.title") }}</label>
+                <InputTextValid name="title" />
             </div>
+
             <div class="flex flex-col gap-1 w-full">
-                <label for="nameEn">{{ t("structure.room.nameEn") }}</label>
-                <InputTextValid name="nameEn" />
-            </div>
-            <div class="flex flex-col gap-1 w-full">
-                <label for="description">{{ t("structure.room.description") }}</label>
-                <TextareaValid name="description" />
+                <label for="capacity">{{ t("structure.room.capacity") }}</label>
+                <InputTextValid name="capacity" />
             </div>
             <div class="flex flex-row gap-2 w-full items-center">
                 <CheckboxValid name="isActive" />
@@ -42,10 +39,14 @@ import { useBuildingStore } from "../../stores/housingStore";
 import * as yup from "yup";
 
 const props = defineProps({
-    roomId: {
+    buildingId: {
         type: Number,
         default: null,
     },
+    floorId: {
+        type: Number,
+        default: null,
+    }
 });
 
 const emit = defineEmits(["saved"]);
@@ -57,22 +58,30 @@ const editData = defineModel("editData");
 const isEdit = computed(() => editData.value != null);
 
 const schema = yup.object().shape({
-    title: yup.number().required().min(1)
+    code: yup.string().required().min(1),
+    title: yup.string().required().min(1),
+    capacity: yup.number(),
+    isActive: yup.boolean(),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
-        code: 1,
-
+        code: "",
+        capacity: "",
+        title: "",
+        isActive: true,
     },
 });
 
 const onSubmit = handleSubmit(
     async (values) => {
         const payload = {
-            RoomId: props.RoomId,
+            floorId: props.floorId,
             code: values.code,
+            title: values.title,
+            capacity: values.capacity,
+            isActive: values.isActive,
         };
 
         try {
@@ -83,6 +92,7 @@ const onSubmit = handleSubmit(
                 await buildingStore.createRoom(payload);
             }
             emit("saved", props.floorId);
+            
             visible.value = false;
         } catch (error) {
             console.error("Error saving Room", error);

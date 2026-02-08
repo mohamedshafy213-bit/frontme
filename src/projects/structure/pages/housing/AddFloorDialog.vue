@@ -1,6 +1,6 @@
 <template>
     <Dialog v-model:visible="visible" :title="isEdit
-        ? t('structure.floor.editfloor')
+        ? t('structure.Floor.editfloor')
         : t('structure.Floor.addFloor')
         " :subtitle="isEdit
             ? t('structure.Floor.editFloorSubtitle')
@@ -9,7 +9,7 @@
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1 w-full">
                 <label for="code">{{ t("structure.Floor.code") }}</label>
-                <TextareaValid name="code" />
+                <InputTextValid name="code" />
             </div>
             <div class="flex flex-col gap-1 w-full">
                 <label for="nameAr">{{ t("structure.Floor.nameAr") }}</label>
@@ -25,12 +25,12 @@
             </div>
             <div class="flex flex-row gap-2 w-full items-center">
                 <CheckboxValid name="isActive" />
-                <label for="isActive">{{ t("structure.Floor.isActive") }}</label>
+                <label for="isActive">{{ t("structure.Floor.Activity") }}</label>
             </div>
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
                     isEdit ? t("edit") : t("add")
-                    }}</Button>
+                }}</Button>
                 <SecondaryButton @click="visible = false" class="w-full max-w-40">{{ t("cancel") }}</SecondaryButton>
             </div>
         </div>
@@ -42,10 +42,14 @@ import { useBuildingStore } from "../../stores/housingStore";
 import * as yup from "yup";
 
 const props = defineProps({
-    floorId: {
+    buildingId: {
         type: Number,
         default: null,
     },
+    floorId: {
+        type: Number,
+        default: null,
+    }
 });
 
 const emit = defineEmits(["saved"]);
@@ -57,33 +61,49 @@ const editData = defineModel("editData");
 const isEdit = computed(() => editData.value != null);
 
 const schema = yup.object().shape({
-    title: yup.number().required().min(1)
+    code: yup.string().required().min(1),
+    nameAr: yup.string().required().min(1),
+    nameEn: yup.string().required().min(1),
+    description: yup.string().nullable(),
+    isActive: yup.boolean(),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
-        code: 1,
-
+        code: "",
+        nameAr: "",
+        nameEn: "",
+        description: "",
+        isActive: true,
     },
 });
 
 const onSubmit = handleSubmit(
     async (values) => {
+        debugger
         const payload = {
-            BuildingId: props.BuildingId,
+            BuildingId: props.buildingId,
             code: values.code,
+            nameAr: values.nameAr,
+            nameEn: values.nameEn,
+            description: values.description || null,
+            isActive: values.isActive,
         };
 
         try {
+            var response;
             if (editData.value != null) {
-                payload.id = editData.value.id;
+                response = payload.id = editData.value.id;
                 await buildingStore.updateFloor(payload);
             } else {
-                await buildingStore.createFloor(payload);
+                response = await buildingStore.createFloor(payload);
             }
-            emit("saved", props.floorId);
-            visible.value = false;
+            emit("saved", {
+                buildingId: props.buildingId,
+                floorId: response.singleObject.id,
+            });
+             visible.value = false;
         } catch (error) {
             console.error("Error saving floor", error);
         }

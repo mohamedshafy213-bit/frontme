@@ -1,15 +1,20 @@
 <template>
-    <Dialog v-model:visible="visible" :title="isEdit
+    <Dialog v-model:visible="visible" :code="isEdit
         ? t('structure.housing.editBuilding')
         : t('structure.housing.addBuilding')
         " :subtitle="isEdit
+        
             ? t('structure.housing.editBuildingSubtitle')
             : t('structure.housing.addBuildingSubtitle')
             " icon="Scale">
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1 w-full">
                 <label for="code">{{ t("structure.housing.code") }}</label>
-                <TextareaValid name="code" />
+                <InputTextValid name="code" />
+            </div>
+            <div class="flex flex-col gap-1 w-full">
+                <label for="universityId">{{ t("structure.housing.universityId") }}</label>
+                <InputTextValid name="universityId" />
             </div>
             <div class="flex flex-col gap-1 w-full">
                 <label for="nameAr">{{ t("structure.housing.nameAr") }}</label>
@@ -49,7 +54,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["saved"]);
-
 const buildingStore = useBuildingStore();
 const { t } = useI18n();
 const visible = defineModel("visible");
@@ -57,26 +61,41 @@ const editData = defineModel("editData");
 const isEdit = computed(() => editData.value != null);
 
 const schema = yup.object().shape({
-    title: yup.number().required().min(1)
+    code: yup.string().required().min(1),
+    nameAr: yup.string().required().min(1),
+    nameEn: yup.string().required().min(1),
+    description: yup.string().nullable(),
+    isActive: yup.boolean(),
+    universityId: yup.number().required().min(1),
 });
 
 const { handleSubmit, setValues, resetForm } = useForm({
     validationSchema: schema,
     initialValues: {
-        code: 1,
-
+        code: "",
+        nameAr: "",
+        nameEn: "",
+        description: "",
+        isActive: true,
+        universityId: null,
     },
 });
 
 const onSubmit = handleSubmit(
     async (values) => {
         const payload = {
-            BuildingId: props.BuildingId,
+
             code: values.code,
+            nameAr: values.nameAr,
+            nameEn: values.nameEn,
+            description: values.description,
+            isActive: values.isActive,
+            universityId: 2,
         };
 
         try {
             if (editData.value != null) {
+                debugger
                 payload.id = editData.value.id;
                 await buildingStore.updateBuilding(payload);
             } else {
@@ -96,7 +115,7 @@ const onSubmit = handleSubmit(
 watch(visible, (newVisible) => {
     if (newVisible && isEdit.value) {
         setValues({
-            title: editData.value.code,
+            code: editData.value.code,
         });
     } else if (newVisible) {
         resetForm();
