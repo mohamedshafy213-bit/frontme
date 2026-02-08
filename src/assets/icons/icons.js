@@ -129,11 +129,15 @@ import {
     BarChart3,
     Video,
     Info,
-    Activity
+    Activity,
+    FileUp,
+    Paperclip
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
     app.component("Activity", Activity);
+    app.component("Paperclip", Paperclip);
+    app.component("FileUp", FileUp);
     app.component("Video", Video);
     app.component("Info", Info);
     app.component("ListFilterPlus", ListFilterPlus);
