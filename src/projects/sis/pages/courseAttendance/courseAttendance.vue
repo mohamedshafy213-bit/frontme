@@ -105,7 +105,6 @@
                     </div>
                 </div>
                 <DataTable v-else class="w-full h-full" :value="attendance">
-                    <Column field="studentCode" :header="$t('sis.courseAttendance.studentCode') || 'Student Code'"></Column>
                     <Column field="studentName" :header="$t('sis.courseAttendance.studentName') || 'Student Name'"></Column>
                     <Column field="attendanceStatus" :header="$t('sis.courseAttendance.attendanceStatus') || 'Status'">
                         <template #body="{ data }">
@@ -120,7 +119,7 @@
                                 />
                                 <div v-if="!data.isPresent" class="flex gap-2 items-center flex-wrap">
                                     <Select
-                                        v-model="data.absenceStatusId"
+                                        v-model="data.attendanceCodeId"
                                         :options="absenceStatusOptions"
                                         optionLabel="name"
                                         optionValue="id"
@@ -133,8 +132,8 @@
                         </template>
                     </Column>
                     <Column field="attendanceDate" :header="$t('sis.courseAttendance.attendanceDate') || 'Date'">
-                        <template #body="{ data }">
-                            {{ data.attendanceDate || data.date || "-" }}
+                        <template #body>
+                            {{ courseDetails?.date || "-" }}
                         </template>
                     </Column>
                     <Column field="notes" :header="$t('sis.courseAttendance.notes') || 'Notes'">
@@ -193,19 +192,23 @@ const attendanceToggleOptions = computed(() => [
     },
 ]);
 
-// Absence status options (only with is_presence = false)
+// Absence status options (only with isPresence = false or is_presence = false)
 const absenceStatusOptions = computed(() => {
-    return courseAttendanceStore.absenceStatuses.filter(status => !status.is_presence);
+    return courseAttendanceStore.absenceStatuses.filter(status => 
+        (status.isPresence === false || status.is_presence === false) && 
+        status.isPresence !== true && 
+        status.is_presence !== true
+    );
 });
 
-// Get courseId from route params
-const courseId = computed(() => route.params.id || route.params.courseId);
+// Get courseSectionMeetingId from route params (route uses courseId but it's actually courseSectionMeetingId)
+const courseSectionMeetingId = computed(() => route.params.id || route.params.courseId || route.params.courseSectionMeetingId);
 
 // Fetch course details
 const fetchCourseDetails = async () => {
-    if (!courseId.value) return;
+    if (!courseSectionMeetingId.value) return;
     try {
-        const details = await courseAttendanceStore.getCourseAttendanceDetails(courseId.value);
+        const details = await courseAttendanceStore.getCourseAttendanceDetails(courseSectionMeetingId.value);
         courseDetails.value = details;
     } catch (error) {
         console.error("Error fetching course details:", error);
@@ -215,11 +218,14 @@ const fetchCourseDetails = async () => {
 
 // Load attendance data
 const loadAttendance = async () => {
-    if (!courseId.value) return;
+    if (!courseSectionMeetingId.value || !courseDetails.value?.courseId) return;
     
     try {
-        await courseAttendanceStore.getCourseAttendance(courseId.value);
         await courseAttendanceStore.getAbsenceStatuses();
+        await courseAttendanceStore.createAttendancePeriodsForAllStudentEnrollments(
+            courseSectionMeetingId.value,
+            courseDetails.value.courseId
+        );
         // Reset changes tracking
         hasChanges.value = false;
         changedStudents.value.clear();
@@ -228,19 +234,24 @@ const loadAttendance = async () => {
     }
 };
 
+// Get default presence attendance code
+const defaultPresenceCode = computed(() => {
+    return courseAttendanceStore.absenceStatuses.find(status => status.isPresence === true || status.is_presence === true);
+});
+
 // Toggle attendance status
 const toggleAttendanceStatus = (student, isPresent) => {
     student.isPresent = isPresent;
     student.isAbsent = !isPresent;
     student.attendanceStatus = isPresent ? "Present" : "Absent";
     
-    // If toggled to present, clear absence status
+    // If toggled to present, set to default presence code
     if (isPresent) {
-        student.absenceStatusId = null;
+        student.attendanceCodeId = defaultPresenceCode.value?.id || null;
     } else {
         // Initialize absenceStatusId if not set
-        if (!student.absenceStatusId && absenceStatusOptions.value.length > 0) {
-            student.absenceStatusId = absenceStatusOptions.value[0].id;
+        if (!student.attendanceCodeId && absenceStatusOptions.value.length > 0) {
+            student.attendanceCodeId = absenceStatusOptions.value[0].id;
         }
     }
     
@@ -255,21 +266,25 @@ const markAsChanged = (student) => {
 
 // Save all attendance
 const saveAllAttendance = async () => {
-    if (!courseId.value || !hasChanges.value) return;
+    if (!courseSectionMeetingId.value || !hasChanges.value) return;
     
     savingAll.value = true;
     try {
         const studentsToSave = attendance.value.filter(s => changedStudents.value.has(s.id));
         
         for (const student of studentsToSave) {
-            const attendanceData = {
-                attendanceStatus: student.attendanceStatus,
-                isPresent: student.isPresent,
-                isAbsent: student.isAbsent,
-                absenceStatusId: student.absenceStatusId || null,
-            };
+            // Ensure attendanceCodeId is set
+            if (!student.attendanceCodeId) {
+                if (student.isPresent && defaultPresenceCode.value) {
+                    student.attendanceCodeId = defaultPresenceCode.value.id;
+                } else if (!student.isPresent && absenceStatusOptions.value.length > 0) {
+                    student.attendanceCodeId = absenceStatusOptions.value[0].id;
+                }
+            }
             
-            await courseAttendanceStore.saveStudentAttendance(courseId.value, student.id, attendanceData);
+            if (student.attendanceCodeId) {
+                await courseAttendanceStore.updateAttendanceStatus(student.id, student.attendanceCodeId);
+            }
         }
         
         // Reset changes tracking
@@ -285,7 +300,7 @@ const openVirtualClassroom = () => {
     window.open("https://www.isd-sis.mil/classroom/?Participant=Alice&Room=TeamMeeting&isCreator=true", "_blank");
 }
 // Watch for route changes
-watch(() => route.params.id || route.params.courseId, (newId) => {
+watch(() => route.params.id || route.params.courseId || route.params.courseSectionMeetingId, (newId) => {
     if (newId) {
         fetchCourseDetails();
         courseAttendanceStore.attendance = [];
@@ -295,7 +310,7 @@ watch(() => route.params.id || route.params.courseId, (newId) => {
 }, { immediate: true });
 
 onMounted(() => {
-    if (courseId.value) {
+    if (courseSectionMeetingId.value) {
         fetchCourseDetails();
     }
 });
