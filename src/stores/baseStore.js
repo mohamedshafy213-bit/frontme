@@ -120,6 +120,24 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Scale",
                                 to: "/sis/grade-scales",
                             },
+                            {
+                                nameEn: "Fitness Exercises",
+                                nameAr: "تمارين اللياقة",
+                                icon: "Award",
+                                to: "/sis/fitness-exercises",
+                            },
+                            {
+                                nameEn: "Fitness Exercise Evaluations",
+                                nameAr: "تقييم تمارين اللياقة",
+                                icon: "Activity",
+                                to: "/sis/fitness-exercise-evaluations",
+                            },
+                            {
+                                nameEn: "Fitness Age Stages",
+                                nameAr: "المراحل السنية لاختبارات اللياقة",
+                                icon: "Activity",
+                                to: "/sis/fitness-age-stages",
+                            },
 
                         ],
                     },
