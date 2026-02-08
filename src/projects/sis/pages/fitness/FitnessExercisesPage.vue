@@ -34,7 +34,7 @@
                                     :class="[
                                         'gap-2 rounded-lg border-none px-3 py-2 text-sm font-semibold',
                                         viewMode === 'grid'
-                                            ? '!bg-emerald-500 !text-white'
+                                            ? '!bg-primary-500 !text-white'
                                             : '!bg-transparent !text-surface-500 hover:!bg-surface-100 dark:hover:!bg-surface-800',
                                     ]"
                                     @click="viewMode = 'grid'"
@@ -46,7 +46,7 @@
                                     :class="[
                                         'gap-2 rounded-lg border-none px-3 py-2 text-sm font-semibold',
                                         viewMode === 'table'
-                                            ? '!bg-emerald-500 !text-white'
+                                            ? '!bg-primary-500 !text-white'
                                             : '!bg-transparent !text-surface-500 hover:!bg-surface-100 dark:hover:!bg-surface-800',
                                     ]"
                                     @click="viewMode = 'table'"
@@ -56,7 +56,7 @@
                                 </Button>
                             </div>
 
-                            <Button class="gap-2 rounded-xl !bg-emerald-500 !px-4 !py-2.5 !font-semibold !text-white hover:!bg-emerald-600" @click="openCreateDialog">
+                            <Button severity="primary" class="gap-2 rounded-xl !px-4 !py-2.5 !font-semibold" @click="openCreateDialog">
                                 <Plus class="h-4 w-4" />
                                 <span>{{ $t("sis.fitness.addExercise") }}</span>
                             </Button>
@@ -147,7 +147,7 @@
                                 </span>
                             </div>
                             <div class="flex items-center gap-1">
-                                <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-surface-100 hover:!text-emerald-600 dark:hover:!bg-surface-800" @click="openEditDialog(exercise)">
+                                <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-surface-100 hover:!text-primary-600 dark:hover:!bg-surface-800" @click="openEditDialog(exercise)">
                                     <Pencil class="h-5 w-5" />
                                 </Button>
                                 <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-red-50 hover:!text-red-600 dark:hover:!bg-red-900/20" @click="openDeleteDialog(exercise)">
@@ -217,7 +217,7 @@
                         <Column :header="$t('actions')" style="width: 8rem">
                             <template #body="{ data }">
                                 <div class="flex items-center gap-1">
-                                    <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-surface-100 hover:!text-emerald-600 dark:hover:!bg-surface-800" @click="openEditDialog(data)">
+                                    <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-surface-100 hover:!text-primary-600 dark:hover:!bg-surface-800" @click="openEditDialog(data)">
                                         <Pencil class="h-5 w-5" />
                                     </Button>
                                     <Button class="!h-10 !w-10 !rounded-lg !border-none !bg-transparent !text-surface-500 hover:!bg-red-50 hover:!text-red-600 dark:hover:!bg-red-900/20" @click="openDeleteDialog(data)">
@@ -306,7 +306,7 @@
 
                 <div class="flex justify-end gap-2 pt-2">
                     <Button type="button" severity="secondary" :label="$t('sis.fitness.cancel')" @click="dialogVisible = false" />
-                    <Button type="submit" :loading="saveLoading" class="!bg-emerald-500 !border-emerald-500 hover:!bg-emerald-600" :label="$t('sis.fitness.save')" />
+                    <Button type="submit" :loading="saveLoading" severity="primary" :label="$t('sis.fitness.save')" />
                 </div>
             </form>
         </Dialog>

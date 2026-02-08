@@ -59,37 +59,69 @@
                     </div>
 
                     <div class="relative space-y-8 pl-4 before:absolute before:left-[21px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-200 dark:before:bg-slate-700">
-                        <!-- Timeline Item (Active) -->
-                        <div class="relative pl-8">
-                            <!-- Dot -->
-                            <div class="absolute left-[13px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-900/30 animate-pulse"></div>
-                            
-                            <div class="flex flex-col">
-                                <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">09:00 AM - 10:30 AM</span>
-                                <div class="bg-surface-50 dark:bg-slate-800/50 rounded-xl p-4 border border-surface-200 dark:border-slate-700 transition hover:shadow-md cursor-pointer group">
-                                    <div class="flex justify-between items-start mb-2">
-                                        <h3 class="font-bold text-surface-900 dark:text-white group-hover:text-primary-500 transition-colors">CS101: Intro to CS</h3>
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">LIVE</span>
-                                    </div>
-                                    <p class="text-sm text-surface-500 dark:text-surface-400 mb-3">Room 302 • 45 Students</p>
-                                    <button class="w-full py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium transition-colors">
-                                        {{ $t('sis.professorDashboard.startClass') }}
-                                    </button>
-                                </div>
-                            </div>
+                        
+                        <!-- Loading State -->
+                        <div v-if="loadingSchedule" class="flex items-center justify-center py-8">
+                            <span class="text-surface-500 dark:text-surface-400">Loading schedule...</span>
                         </div>
 
-                         <!-- Timeline Item (Upcoming) -->
-                        <div class="relative pl-8">
+                        <!-- Empty State -->
+                        <div v-else-if="schedule.length === 0" class="flex items-center justify-center py-8 relative pl-8">
+                            <span class="text-surface-500 dark:text-surface-400">No lectures scheduled for today</span>
+                        </div>
+
+                        <!-- Dynamic Timeline Items -->
+                        <div v-else v-for="(item, index) in schedule" :key="item.id" class="relative pl-8">
                             <!-- Dot -->
-                            <div class="absolute left-[15px] top-1.5 w-3 h-3 rounded-full bg-surface-300 dark:bg-slate-600"></div>
+                            <div 
+                                class="absolute left-[13px] top-1.5 w-4 h-4 rounded-full border-2 ring-4 ring-surface-0 dark:ring-surface-900 transition-all duration-300"
+                                :class="[
+                                    item.status === 'live' 
+                                        ? 'bg-emerald-500 border-emerald-500 ring-emerald-100 dark:ring-emerald-900/30 animate-pulse left-[13px]' 
+                                        : 'bg-surface-300 dark:bg-slate-600 border-surface-300 dark:border-slate-600 left-[15px] !w-3 !h-3'
+                                ]"
+                            ></div>
                             
                             <div class="flex flex-col">
-                                <span class="text-xs font-mono font-bold text-surface-500 mb-1">11:00 AM - 12:30 PM</span>
-                                <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-surface-100 dark:border-slate-800/50 transition hover:border-surface-300 dark:hover:border-slate-600">
-                                    <h3 class="font-bold text-surface-900 dark:text-white">MATH202: Calculus II</h3>
-                                    <p class="text-sm text-surface-500 dark:text-surface-400">Lab A • 32 Students</p>
-                                    <button class="mt-3 w-full py-2 rounded-lg bg-surface-100 hover:bg-surface-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-surface-700 dark:text-surface-300 text-sm font-medium transition-colors border border-surface-200 dark:border-slate-700">
+                                <span class="text-xs font-mono font-bold mb-1" :class="item.status === 'live' ? 'text-emerald-600 dark:text-emerald-400' : 'text-surface-500'">
+                                    {{ item.startTime }} - {{ item.endTime }}
+                                </span>
+                                <div 
+                                    class="rounded-xl p-4 border transition hover:shadow-md cursor-pointer group"
+                                    :class="[
+                                        item.status === 'live' 
+                                            ? 'bg-surface-50 dark:bg-slate-800/50 border-surface-200 dark:border-slate-700' 
+                                            : 'bg-white dark:bg-slate-900 border-surface-100 dark:border-slate-800/50 hover:border-surface-300 dark:hover:border-slate-600'
+                                    ]"
+                                >
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-surface-900 dark:text-white group-hover:text-primary-500 transition-colors">{{ item.courseName }}</h3>
+                                        <span 
+                                            v-if="item.status === 'live'" 
+                                            class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                                        >
+                                            LIVE
+                                        </span>
+                                        <span 
+                                            v-else 
+                                            class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-100 text-surface-600 dark:bg-surface-800 dark:text-surface-400"
+                                        >
+                                            {{ getLocalizedStatus(item) }}
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-surface-500 dark:text-surface-400 mb-3">{{ item.room }}</p>
+                                    
+                                    <button 
+                                        v-if="item.status === 'live'"
+                                        @click="router.push(`/sis/course-attendance/${item.id}`)"
+                                        class="w-full py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium transition-colors"
+                                    >
+                                        {{ $t('sis.professorDashboard.startClass') }}
+                                    </button>
+                                     <button 
+                                        v-else-if="item.status === 'upcoming'"
+                                        class="mt-3 w-full py-2 rounded-lg bg-surface-100 hover:bg-surface-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-surface-700 dark:text-surface-300 text-sm font-medium transition-colors border border-surface-200 dark:border-slate-700"
+                                    >
                                         {{ $t('sis.professorDashboard.prepare') }}
                                     </button>
                                 </div>
@@ -155,8 +187,10 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
+import { useCourseStore } from "@/projects/sis/stores/courseStore";
 import { 
     BookOpen, 
     Calendar, 
@@ -167,11 +201,16 @@ import {
     ArrowRight
 } from 'lucide-vue-next';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const router = useRouter();
+const courseStore = useCourseStore();
 
 const currentDate = computed(() => {
-    return new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date().toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 });
+
+const schedule = ref([]);
+const loadingSchedule = ref(false);
 
 const quickActions = [
     { label: 'sis.professorDashboard.takeAttendance', icon: CheckSquare },
@@ -214,5 +253,59 @@ const activeCourses = ref([
         students: 18
     }
 ]);
+
+// --- Schedule Logic ---
+
+const formatDateOnly = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
+
+const getStatusType = (statusAr, statusEn) => {
+    if (statusAr === 'ملغاة' || statusEn === 'Cancelled') return 'cancelled';
+    if (statusAr === 'جارية' || statusEn === 'Ongoing') return 'live';
+    if (statusAr === 'منتهية' || statusEn === 'Ended') return 'completed';
+    return 'upcoming';
+};
+
+const getLocalizedStatus = (item) => {
+    return locale.value === 'ar' ? (item.statusAr || '') : (item.statusEn || '');
+};
+
+const mapMeetingToSchedule = (meeting) => {
+    const status = getStatusType(meeting.statusAr, meeting.statusEn);
+    return {
+        id: meeting.id,
+        courseName: meeting.courseName || '',
+        instructor: meeting.instructorName || '', // Maybe not needed for professor, but good to have
+        room: meeting.hallName || '',
+        startTime: meeting.meetingStart || '',
+        endTime: meeting.meetingEnd || '',
+        status: status,
+        statusAr: meeting.statusAr,
+        statusEn: meeting.statusEn,
+        studentsCount: 0 // API might not verify this yet, placeholder
+    };
+};
+
+const fetchTodaySchedule = async () => {
+    loadingSchedule.value = true;
+    try {
+        const dateOnly = formatDateOnly(new Date());
+        const meetings = await courseStore.getTodayMeetings(dateOnly);
+        schedule.value = meetings.map(mapMeetingToSchedule);
+    } catch (error) {
+        console.error("Error fetching schedule:", error);
+        schedule.value = [];
+    } finally {
+        loadingSchedule.value = false;
+    }
+};
+
+onMounted(() => {
+    fetchTodaySchedule();
+});
 
 </script>

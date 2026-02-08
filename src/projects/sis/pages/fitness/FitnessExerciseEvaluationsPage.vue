@@ -17,7 +17,7 @@
                                 {{ $t("sis.fitness.evaluationPageSubtitle") }}
                             </p>
                         </div>
-                        <Button class="gap-2 rounded-xl !bg-emerald-500 !px-4 !py-2.5 !font-semibold !text-white hover:!bg-emerald-600" @click="openCreateDialog">
+                        <Button severity="primary" class="gap-2 rounded-xl !px-4 !py-2.5 !font-semibold" @click="openCreateDialog">
                             <Plus class="h-4 w-4" />
                             <span>{{ $t("sis.fitness.addEvaluation") }}</span>
                         </Button>
@@ -87,7 +87,7 @@
                             />
                         </div>
                         <div class="flex items-end gap-2">
-                            <Button class="flex-1 gap-2 !bg-emerald-500 !border-emerald-500 hover:!bg-emerald-600" @click="applyFilters">
+                            <Button severity="primary" class="flex-1 gap-2" @click="applyFilters">
                                 <Search class="h-4 w-4" />
                                 <span>{{ $t("sis.fitness.searchAction") }}</span>
                             </Button>
@@ -327,7 +327,7 @@
 
                 <div class="flex justify-end gap-2 pt-2">
                     <Button type="button" severity="secondary" :label="$t('sis.fitness.cancel')" @click="dialogVisible = false" />
-                    <Button type="submit" :loading="saveLoading" class="!bg-emerald-500 !border-emerald-500 hover:!bg-emerald-600" :label="$t('sis.fitness.save')" />
+                    <Button type="submit" :loading="saveLoading" severity="primary" :label="$t('sis.fitness.save')" />
                 </div>
             </form>
         </Dialog>
