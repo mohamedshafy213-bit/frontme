@@ -46,7 +46,7 @@
                                         {{ period.title }}
                                     </span>
                                     <span class="text-xs text-surface-500 dark:text-surface-400 font-normal whitespace-nowrap" dir="ltr">
-                                        {{ formatTimeValue(period.startTime) }} - {{ formatTimeValue(period.endTime) }}
+                                        {{ formatTime(period.startTime) }} - {{ formatTime(period.endTime) }}
                                     </span>
                                 </div>
                             </td>
@@ -56,7 +56,7 @@
                                 :key="`${day.dateString}-${period.id}`"
                                 class="p-1 border border-surface-200 dark:border-surface-700 transition-colors relative h-24 align-top"
                                 :class="{
-                                    'bg-red-50 dark:bg-red-900/10 cursor-not-allowed': getDayCloseInfo(day).isClosed,
+                                    'bg-red-50 dark:bg-red-900/10 cursor-not-allowed': getDayCloseInfo(day).isClosed || isUnavailablePeriod(getDayPeriod(day.dateString, period.id)),
                                     'hover:bg-surface-50 dark:hover:bg-surface-800': !getDayCloseInfo(day).isClosed,
                                 }"
                                 @click="onPeriodClick(day, getDayPeriod(day.dateString, period.id))"
@@ -64,6 +64,16 @@
                                 <div v-if="getDayCloseInfo(day).isClosed" class="w-full h-full flex flex-col items-center justify-center gap-1 p-2 opacity-80 select-none" :title="getDayCloseInfo(day).name">
                                     <span class="bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-md text-center leading-tight">
                                         {{ getDayCloseInfo(day).name || $t("sis.academicCalendar.closed") }}
+                                    </span>
+                                </div>
+
+                                <div
+                                    v-else-if="isUnavailablePeriod(getDayPeriod(day.dateString, period.id))"
+                                    class="w-full h-full flex flex-col items-center justify-center gap-1 p-2 opacity-80 select-none bg-red-50 dark:bg-red-900/10"
+                                    :title="getDayPeriod(day.dateString, period.id)?.whyNotAvailable || ''"
+                                >
+                                    <span class="bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-md text-center leading-tight">
+                                        {{ getDayPeriod(day.dateString, period.id)?.whyNotAvailable || $t("sis.academicCalendar.closed") }}
                                     </span>
                                 </div>
 
@@ -86,7 +96,12 @@
                                         <span class="flex items-start gap-1 min-w-0">
                                             <User class="w-3 h-3 shrink-0 mt-0.5" />
                                             <span class="font-semibold shrink-0">المحاضر:</span>
-                                            <span class="min-w-0 break-words line-clamp-2 leading-tight">{{ getCourseCardInstructor(getDayPeriod(day.dateString, period.id)) }}</span>
+                                            <span 
+                                                class="min-w-0 max-w-20 truncate leading-tight" 
+                                                v-tooltip.top="getCourseCardInstructor(getDayPeriod(day.dateString, period.id))"
+                                            >
+                                                {{ getCourseCardInstructor(getDayPeriod(day.dateString, period.id)) }}
+                                            </span>
                                         </span>
 
                                         <span class="flex items-start gap-1 min-w-0">
@@ -118,7 +133,7 @@
                                 </div>
 
                                 <div v-else-if="getDayPeriod(day.dateString, period.id)?.isAvailable" class="w-full h-full flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                                    <Plus class="w-6 h-6 text-surface-400 dark:text-surface-600" />
+                                    <Plus class="w-8 h-8 text-surface-500 dark:text-surface-400" />
                                 </div>
                             </td>
                         </tr>
@@ -134,34 +149,34 @@
         </div>
 
         <AddMeetingDialog
-            v-model:visible="showMeetingDialog"
-            :mode="meetingDialogMode"
-            :meeting-id="selectedMeetingId"
-            :period-id="selectedPeriodId"
-            :day-of-week="selectedDayOfWeek"
-            :event-date="selectedEventDate"
-            :initial-teacher-id="selectedTeacherId"
-            :initial-hall-id="selectedHallId"
-            :initial-teacher-name="selectedTeacherName"
-            :initial-hall-name="selectedHallName"
+            v-model:visible="meetingDialog.visible"
+            :mode="meetingDialog.mode"
+            :meeting-id="meetingDialog.meetingId"
+            :period-id="meetingDialog.periodId"
+            :day-of-week="meetingDialog.dayOfWeek"
+            :event-date="meetingDialog.eventDate"
+            :initial-teacher-id="meetingDialog.teacherId"
+            :initial-hall-id="meetingDialog.hallId"
+            :initial-teacher-name="meetingDialog.teacherName"
+            :initial-hall-name="meetingDialog.hallName"
         />
 
         <Dialog
-            v-model:visible="showDeleteConfirm"
+            v-model:visible="deleteDialog.visible"
             :title="$t('sis.delete')"
             icon="Trash"
             :style="{ width: '25rem' }"
         >
             <div class="flex flex-col gap-4 pt-4">
                 <span class="text-surface-700 dark:text-surface-300 block">
-                    {{ deleteMeetingConfirmText }}
+                    {{ currentLocale === 'ar' ? 'هل أنت متأكد من حذف هذه المحاضرة؟' : 'Are you sure you want to delete this meeting?' }}
                 </span>
 
                 <div class="flex justify-end gap-2 mt-4">
-                    <SecondaryButton @click="closeDeleteConfirm" :disabled="deletingMeeting">
+                    <SecondaryButton @click="deleteDialog.visible = false" :disabled="deleteDialog.loading">
                         {{ $t("cancel") }}
                     </SecondaryButton>
-                    <Button @click="confirmDeleteMeeting" severity="danger" :loading="deletingMeeting">
+                    <Button @click="confirmDeleteMeeting" severity="danger" :loading="deleteDialog.loading">
                         {{ $t("delete") }}
                     </Button>
                 </div>
@@ -172,75 +187,78 @@
 
 <script setup>
 import { computed } from "vue";
-import { useAcademicYearStore } from "../../../stores/academicYearStore";
 import { getCurrentLocale } from "@/i18n";
 import AddMeetingDialog from "./AddMeetingDialog.vue";
 import { useCourseStore } from "../../../stores/courseStore";
 
 const courseStore = useCourseStore();
-const academicYearStore = useAcademicYearStore();
 const { t } = useI18n();
 const currentLocale = computed(() => getCurrentLocale());
 
+// Computed properties
 const selectedSection = computed(() => courseStore.selectedCourseSemesterSection?.id || null);
 const selectedSectionName = computed(() => courseStore.selectedCourseSemesterSection?.sectionName || "-");
+
+// State
 const availablePeriods = ref([]);
-
-const showMeetingDialog = ref(false);
-const meetingDialogMode = ref("create");
-const selectedMeetingId = ref(null);
-const selectedPeriodId = ref(null);
-const selectedDayOfWeek = ref(null);
-const selectedEventDate = ref(null);
-const selectedTeacherId = ref(null);
-const selectedHallId = ref(null);
-const selectedTeacherName = ref("");
-const selectedHallName = ref("");
-const showDeleteConfirm = ref(false);
-const deletingMeeting = ref(false);
-const meetingIdToDelete = ref(null);
-
-const recurringOffDays = computed(() => academicYearStore.academicCalendar?.recurringDays || []);
-const deleteMeetingConfirmText = computed(() =>
-    currentLocale.value === "ar"
-        ? "هل أنت متأكد من حذف هذه المحاضرة؟"
-        : "Are you sure you want to delete this meeting?"
-);
-
-const parseLocalDate = (dateValue) => {
-    if (!dateValue) return new Date();
-    if (dateValue instanceof Date) {
-        return new Date(dateValue.getFullYear(), dateValue.getMonth(), dateValue.getDate());
-    }
-    const value = String(dateValue);
-    const dateOnly = value.split("T")[0];
-    const parts = dateOnly.split("-").map(Number);
-    if (parts.length === 3 && parts.every((part) => !Number.isNaN(part))) {
-        return new Date(parts[0], parts[1] - 1, parts[2]);
-    }
-    const fallback = new Date(value);
-    return new Date(fallback.getFullYear(), fallback.getMonth(), fallback.getDate());
+const getStartOfWeek = (date = new Date()) => {
+    const start = new Date(date);
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - start.getDay());
+    return start;
 };
+const currentWeekStart = ref(getStartOfWeek());
 
-const formatLocalDate = (date) => {
+const meetingDialog = ref({
+    visible: false,
+    mode: "create",
+    meetingId: null,
+    periodId: null,
+    dayOfWeek: null,
+    eventDate: null,
+    teacherId: null,
+    hallId: null,
+    teacherName: "",
+    hallName: "",
+});
+
+const deleteDialog = ref({
+    visible: false,
+    meetingId: null,
+    loading: false,
+});
+
+// Helper functions
+const formatDate = (date) => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
 };
 
-const getStartOfWeek = (date) => {
-    const start = new Date(date);
-    start.setHours(0, 0, 0, 0);
-    start.setDate(start.getDate() - start.getDay());
-    return start;
+const formatTime = (timeValue) => {
+    if (!timeValue) return "";
+    const parts = String(timeValue).split(":");
+    return parts.length >= 2 ? `${parts[0]}:${parts[1]}` : timeValue;
 };
 
-const currentWeekStart = ref(getStartOfWeek(new Date()));
+const getMeetingId = (period) => {
+    const id = period?.meetingId ?? period?.MeetingId ?? period?.courseSectionMeetingId ?? period?.CourseSectionMeetingId;
+    return id ? Number(id) : null;
+};
 
+const pickValue = (...values) => {
+    for (const value of values) {
+        if (value != null && String(value).trim()) return String(value).trim();
+    }
+    return "-";
+};
+
+// Computed properties
 const weekDays = computed(() => {
     const days = [];
     const start = new Date(currentWeekStart.value);
+    const locale = currentLocale.value === "ar" ? "ar-EG" : "en-US";
 
     for (let i = 0; i < 7; i++) {
         const date = new Date(start);
@@ -248,205 +266,116 @@ const weekDays = computed(() => {
         days.push({
             date,
             dayOfWeek: date.getDay(),
-            dateString: formatLocalDate(date),
-            dayName: date.toLocaleDateString(currentLocale.value === "ar" ? "ar-EG" : "en-US", { weekday: "long" }),
-            formattedDate: date.toLocaleDateString(currentLocale.value === "ar" ? "ar-EG" : "en-US", { day: "numeric", month: "short" }),
+            dateString: formatDate(date),
+            dayName: date.toLocaleDateString(locale, { weekday: "long" }),
+            formattedDate: date.toLocaleDateString(locale, { day: "numeric", month: "short" }),
         });
     }
-
     return days;
 });
 
 const weekTitle = computed(() => {
     if (!weekDays.value.length) return "";
-    const first = weekDays.value[0];
-    const last = weekDays.value[weekDays.value.length - 1];
-    const year = first.date.getFullYear();
-    return `${first.formattedDate} - ${last.formattedDate} ${year}`;
+    const { formattedDate: first } = weekDays.value[0];
+    const { formattedDate: last, date } = weekDays.value[6];
+    return `${first} - ${last} ${date.getFullYear()}`;
 });
 
 const availablePeriodsMap = computed(() => {
     const map = {};
     for (const dayData of availablePeriods.value || []) {
-        const parsed = parseLocalDate(dayData.date);
-        map[formatLocalDate(parsed)] = dayData;
+        map[dayData.date] = dayData;
     }
     return map;
 });
 
-const periodRows = computed(() => {
-    const uniquePeriods = availablePeriods.value[0]?.periods || [];
-    return uniquePeriods || [];
-});
+const periodRows = computed(() => availablePeriods.value[0]?.periods || []);
 
-const getDayData = (dateString) => {
-    return availablePeriodsMap.value[dateString] || null;
-};
-
-const getDayCloseInfo = (day) => {
-    const dayData = getDayData(day.dateString);
-    if (dayData?.isHoliday) {
-        return {
-            isClosed: true,
-            name: dayData.holidayNotes || t("sis.academicCalendar.closed"),
-        };
-    }
-
-    if (recurringOffDays.value.includes(day.dayOfWeek)) {
-        return {
-            isClosed: true,
-            name: t("sis.academicCalendar.closed"),
-        };
-    }
-
-    return { isClosed: false, name: null };
-};
-
-const getDayPeriod = (dateString, periodId) => {
-    const dayData = getDayData(dateString);
-    if (!dayData?.periods?.length) return null;
-    return dayData.periods.find((period) => period.id === periodId) || null;
-};
-
-const toNumberOrNull = (value) => {
-    if (value === null || value === undefined || value === "") return null;
-    const parsed = Number(value);
-    return Number.isNaN(parsed) ? null : parsed;
-};
-
-const getMeetingId = (period) => {
-    return toNumberOrNull(
-        period?.meetingId ??
-            period?.MeetingId ??
-            period?.courseSectionMeetingId ??
-            period?.CourseSectionMeetingId
-    );
-};
-
-const pickFirstValue = (...values) => {
-    for (const value of values) {
-        if (value === null || value === undefined) continue;
-        const text = String(value).trim();
-        if (text) return text;
-    }
-    return "-";
-};
-
-const includesAny = (value, terms) => {
-    const text = String(value || "").toLowerCase();
-    return terms.some((term) => text.includes(term));
+// Period state checks
+const isUnavailablePeriod = (period) => {
+    return period && !period.isAvailable && !period.reservedWithCourseSemsterSection;
 };
 
 const isCourseEventPeriod = (period) => {
     if (!period) return false;
-    if (getMeetingId(period)) return true;
-    if (period.isAvailable) return false;
-
-    if (period.courseName || period.sectionName || period.instructorName || period.teacherName || period.hallName || period.roomName) {
-        return true;
-    }
-
-    return includesAny(period.whyNotAvailable, [
-        "section",
-        "course section",
-        "already has",
-        "already exists",
-        "القسم",
-        "لهذا القسم",
-    ]);
+    return !!(
+        getMeetingId(period) ||
+        period.reservedWithCourseSemsterSection ||
+        period.courseName ||
+        period.sectionName ||
+        period.instructorName ||
+        period.teacherName ||
+        period.hallName ||
+        period.roomName
+    );
 };
 
-const getCourseCardSection = (period) => {
-    return pickFirstValue(period?.sectionName, selectedSectionName.value);
+// Data getters
+const getDayData = (dateString) => availablePeriodsMap.value[dateString] || null;
+
+const getDayCloseInfo = (day) => {
+    const dayData = getDayData(day.dateString);
+    return dayData?.isHoliday
+        ? { isClosed: true, name: dayData.holidayNotes || t("sis.academicCalendar.closed") }
+        : { isClosed: false, name: null };
 };
 
-const getCourseCardInstructor = (period) => {
-    return pickFirstValue(period?.instructorName, period?.teacherName, period?.instructorFullName);
+const getDayPeriod = (dateString, periodId) => {
+    return getDayData(dateString)?.periods?.find((p) => p.id === periodId) || null;
 };
 
-const getCourseCardHall = (period) => {
-    return pickFirstValue(period?.hallName, period?.roomName, period?.hallTitle, period?.roomTitle);
-};
+const getCourseCardSection = (period) => pickValue(period?.sectionName, selectedSectionName.value);
+const getCourseCardInstructor = (period) => pickValue(period?.instructorName, period?.teacherName, period?.instructorFullName);
+const getCourseCardHall = (period) => pickValue(period?.hallName, period?.roomName, period?.hallTitle, period?.roomTitle);
 
-const formatTimeValue = (timeValue) => {
-    if (!timeValue) return "";
-    const value = String(timeValue);
-    const parts = value.split(":");
-    if (parts.length < 2) return value;
-    return `${parts[0]}:${parts[1]}`;
+// Event handlers
+const openMeetingDialog = (mode, day, period = null) => {
+    meetingDialog.value = {
+        visible: true,
+        mode,
+        meetingId: period ? getMeetingId(period) : null,
+        periodId: period?.id || null,
+        dayOfWeek: day.dayOfWeek,
+        eventDate: new Date(day.date),
+        teacherId: period ? Number(period.courseInstructorId ?? period.CourseInstructorId) || null : null,
+        hallId: period ? Number(period.hallId ?? period.HallId) || null : null,
+        teacherName: period ? (period.instructorName ?? period.InstructorName ?? "") : "",
+        hallName: period ? (period.hallName ?? period.HallName ?? "") : "",
+    };
 };
 
 const onPeriodClick = (day, period) => {
-    if (!period || !period.isAvailable) return;
-    if (getDayCloseInfo(day).isClosed) return;
-
-    meetingDialogMode.value = "create";
-    selectedMeetingId.value = null;
-    selectedPeriodId.value = period.id;
-    selectedDayOfWeek.value = day.dayOfWeek;
-    selectedEventDate.value = new Date(day.date);
-    selectedTeacherId.value = null;
-    selectedHallId.value = null;
-    selectedTeacherName.value = "";
-    selectedHallName.value = "";
-    showMeetingDialog.value = true;
+    if (!period?.isAvailable || getDayCloseInfo(day).isClosed) return;
+    openMeetingDialog("create", day, period);
 };
 
 const onEditMeeting = (day, period) => {
-    const meetingId = getMeetingId(period);
-    if (!meetingId) return;
-
-    meetingDialogMode.value = "edit";
-    selectedMeetingId.value = meetingId;
-    selectedPeriodId.value = period.id;
-    selectedDayOfWeek.value = day.dayOfWeek;
-    selectedEventDate.value = new Date(day.date);
-    selectedTeacherId.value = toNumberOrNull(period.courseInstructorId ?? period.CourseInstructorId);
-    selectedHallId.value = toNumberOrNull(period.hallId ?? period.HallId);
-    selectedTeacherName.value = period.instructorName ?? period.InstructorName ?? "";
-    selectedHallName.value = period.hallName ?? period.HallName ?? "";
-    showMeetingDialog.value = true;
+    if (!getMeetingId(period)) return;
+    openMeetingDialog("edit", day, period);
 };
 
 const onDeleteMeeting = (period) => {
     const meetingId = getMeetingId(period);
     if (!meetingId) return;
-
-    meetingIdToDelete.value = meetingId;
-    showDeleteConfirm.value = true;
-};
-
-const closeDeleteConfirm = () => {
-    showDeleteConfirm.value = false;
-    meetingIdToDelete.value = null;
+    deleteDialog.value = { visible: true, meetingId, loading: false };
 };
 
 const confirmDeleteMeeting = async () => {
-    if (!meetingIdToDelete.value) return;
+    if (!deleteDialog.value.meetingId) return;
 
-    deletingMeeting.value = true;
+    deleteDialog.value.loading = true;
     try {
-        await apiDelete(`/sis_api/CourseSectionMeeting/${meetingIdToDelete.value}`, {}, true);
-        closeDeleteConfirm();
+        await apiDelete(`/sis_api/CourseSectionMeeting/${deleteDialog.value.meetingId}`, {}, true);
+        deleteDialog.value = { visible: false, meetingId: null, loading: false };
         await fetchAvailablePeriods();
     } catch (error) {
         console.error("Error deleting meeting:", error);
     } finally {
-        deletingMeeting.value = false;
+        deleteDialog.value.loading = false;
     }
 };
 
-const loadAcademicCalendar = async () => {
-    try {
-        await academicYearStore.getCurrentAcademicYear(2);
-        if (academicYearStore.currentAcademicYear?.id) {
-            await academicYearStore.getAcademicCalendar(academicYearStore.currentAcademicYear.id);
-        }
-    } catch (error) {
-        console.error("Error loading academic calendar:", error);
-    }
-};
-
+// API calls
 const fetchAvailablePeriods = async () => {
     if (!selectedSection.value) return;
 
@@ -455,13 +384,7 @@ const fetchAvailablePeriods = async () => {
         const endDate = new Date(startDate);
         endDate.setDate(startDate.getDate() + 6);
 
-        const periods = await courseStore.getAvailablePeriods(
-            2,
-            selectedSection.value,
-            formatLocalDate(startDate),
-            formatLocalDate(endDate)
-        );
-
+        const periods = await courseStore.getAvailablePeriods(2, selectedSection.value, formatDate(startDate), formatDate(endDate));
         availablePeriods.value = periods || [];
     } catch (error) {
         console.error("Error fetching available periods:", error);
@@ -471,19 +394,15 @@ const fetchAvailablePeriods = async () => {
 
 const navigateWeek = async (step) => {
     const next = new Date(currentWeekStart.value);
-    next.setDate(next.getDate() + (step * 7));
+    next.setDate(next.getDate() + step * 7);
     currentWeekStart.value = next;
     await fetchAvailablePeriods();
 };
 
-onMounted(async () => {
-    await loadAcademicCalendar();
-    await fetchAvailablePeriods();
-});
+// Lifecycle
+onMounted(() => fetchAvailablePeriods());
 
-watch([selectedSection, showMeetingDialog], async () => {
-    if (selectedSection.value) {
-        await fetchAvailablePeriods();
-    }
+watch([selectedSection, () => meetingDialog.value.visible], () => {
+    if (selectedSection.value) fetchAvailablePeriods();
 });
 </script>

@@ -55,31 +55,19 @@
 
             <!-- Section (Group) -->
             <div class="flex flex-col gap-1 min-w-48">
-                <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">
                     {{ $t("sis.section.section") }}
                 </label>
                 <Select
                     v-model="selectedSectionId"
-                    :options="store.sections"
+                    :options="availableSections"
                     optionLabel="name"
                     optionValue="id"
                     :placeholder="$t('sis.section.select')"
-                    :disabled="!selectedAcademicLevelId"
+                    :disabled="!semesterCalendar"
                     class="w-full"
-                    @change="onSectionChange"
                 />
             </div>
-
-            <!-- Load Button -->
-            <Button
-                @click="loadSchedule"
-                :disabled="!canLoad"
-                :loading="store.loading"
-                class="h-10"
-            >
-                <Search class="w-4 h-4 me-2" />
-                {{ $t("search") }}
-            </Button>
 
             <!-- View Toggle -->
             <div class="flex items-center gap-2 ms-auto">
@@ -147,7 +135,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(period, index) in store.sortedPeriods" :key="period.id">
+                    <tr v-for="(period, index) in displayPeriods" :key="period.id">
                         <!-- Period Label Column -->
                         <td class="p-3 border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 font-semibold sticky start-0 z-10 w-32 border-e-2 border-e-primary-500/20 text-center align-middle">
                             <div class="flex flex-col items-center justify-center w-full h-full">
@@ -227,7 +215,7 @@
                         </td>
                     </tr>
                     
-                     <tr v-if="store.sortedPeriods.length === 0">
+                     <tr v-if="displayPeriods.length === 0">
                         <td :colspan="8" class="p-8 text-center text-surface-500">
                              {{ $t('noData') }}
                         </td>
@@ -422,7 +410,10 @@ const currentLocale = computed(() => locale.value === "ar" ? "ar" : "en");
 const selectedAcademicYearId = ref(null);
 const selectedAcademicLevelId = ref(null);
 const selectedSemesterId = ref(null);
-const selectedSectionId = ref(null);
+const selectedSectionId = ref(null); // Kept for dialog compatibility, but not required for filtering
+
+// Semester calendar data
+const semesterCalendar = ref(null);
 
 // Loading states
 const loadingAcademicYears = ref(false);
@@ -461,8 +452,145 @@ const explicitHolidays = computed(() => {
         }, {});
 });
 
+// Helper to format time from HH:mm:ss to HH:mm
+const formatTimeDisplay = (timeString) => {
+    if (!timeString) return "";
+    return timeString.substring(0, 5); // Take first 5 characters (HH:mm)
+};
+
+// Extract available sections from semester calendar
+const availableSections = computed(() => {
+    if (!semesterCalendar.value?.singleObject?.calendarDays) return [];
+    
+    const sectionsMap = new Map();
+    const calendarDays = semesterCalendar.value.singleObject.calendarDays;
+    
+    calendarDays.forEach(day => {
+        if (!day.periods) return;
+        
+        day.periods.forEach(period => {
+            if (!period.sectionMeetings) return;
+            
+            period.sectionMeetings.forEach(meeting => {
+                if (!meeting.isCancelled && !sectionsMap.has(meeting.sectionId)) {
+                    sectionsMap.set(meeting.sectionId, {
+                        id: meeting.sectionId,
+                        name: meeting.sectionName,
+                    });
+                }
+            });
+        });
+    });
+    
+    return Array.from(sectionsMap.values()).sort((a, b) => 
+        (a.name || "").localeCompare(b.name || "")
+    );
+});
+
+// Process semester calendar meetings for selected section
+const semesterCalendarMeetings = computed(() => {
+    if (!semesterCalendar.value?.singleObject?.calendarDays || !selectedSectionId.value) return [];
+    
+    const meetings = [];
+    const calendarDays = semesterCalendar.value.singleObject.calendarDays;
+    
+    calendarDays.forEach(day => {
+        if (!day.periods) return;
+        
+        day.periods.forEach(period => {
+            if (!period.sectionMeetings) return;
+            
+            // Filter meetings for selected section
+            const sectionMeetings = period.sectionMeetings.filter(
+                meeting => meeting.sectionId === selectedSectionId.value && !meeting.isCancelled
+            );
+            
+            sectionMeetings.forEach(meeting => {
+                meetings.push({
+                    id: meeting.meetingId,
+                    meetingDate: day.date,
+                    periodId: period.periodId,
+                    courseId: meeting.courseSemesterSectionId,
+                    courseName: meeting.courseName,
+                    courseCode: meeting.courseCode,
+                    sectionName: meeting.sectionName,
+                    instructorName: meeting.instructorName,
+                    hallName: meeting.hallName,
+                    startTime: formatTimeDisplay(period.startTime),
+                    endTime: formatTimeDisplay(period.endTime),
+                    eventType: 1, // Course type
+                    // Additional fields for compatibility
+                    courseInstructorId: meeting.courseInstructorId,
+                    hallId: meeting.hallId,
+                });
+            });
+        });
+    });
+    
+    return meetings;
+});
+
+// Extract periods from semester calendar
+const semesterCalendarPeriods = computed(() => {
+    if (!semesterCalendar.value?.singleObject?.calendarDays) return [];
+    
+    const periodsMap = new Map();
+    const calendarDays = semesterCalendar.value.singleObject.calendarDays;
+    
+    calendarDays.forEach(day => {
+        if (!day.periods) return;
+        
+        day.periods.forEach(period => {
+            if (period.periodType === 1 && !periodsMap.has(period.periodId)) {
+                periodsMap.set(period.periodId, {
+                    id: period.periodId,
+                    name: period.title,
+                    title: period.title,
+                    startTime: formatTimeDisplay(period.startTime),
+                    endTime: formatTimeDisplay(period.endTime),
+                    sortOrder: period.sortOrder,
+                    periodType: period.periodType,
+                });
+            }
+        });
+    });
+    
+    return Array.from(periodsMap.values()).sort((a, b) => {
+        const timeA = a.startTime || "00:00";
+        const timeB = b.startTime || "00:00";
+        if (timeA !== timeB) return timeA.localeCompare(timeB);
+        return (a.sortOrder || 0) - (b.sortOrder || 0);
+    });
+});
+
+// Extract holiday info from semester calendar
+const semesterCalendarHolidays = computed(() => {
+    if (!semesterCalendar.value?.singleObject?.calendarDays) return {};
+    
+    const holidays = {};
+    const calendarDays = semesterCalendar.value.singleObject.calendarDays;
+    
+    calendarDays.forEach(day => {
+        if (day.isHoliday) {
+            holidays[day.date] = {
+                isHoliday: true,
+                name: day.holidayNotes || t('sis.academicCalendar.holiday'),
+                isRecurringHoliday: day.isRecurringHoliday,
+                holidayType: day.holidayType,
+            };
+        }
+    });
+    
+    return holidays;
+});
+
 const getHolidayInfo = (dateString) => {
-    // Check explicit holiday
+    // First check semester calendar holidays
+    if (semesterCalendarHolidays.value[dateString]) {
+        return semesterCalendarHolidays.value[dateString];
+    }
+    
+    // Check explicit holiday from academic calendar
     if (explicitHolidays.value[dateString]) {
         return { isHoliday: true, name: explicitHolidays.value[dateString] };
     }
@@ -520,10 +648,18 @@ const weekDays = computed(() => {
     return days;
 });
 
-// Helper to find event for custom grid
+// Combined periods for display (semester calendar periods take priority)
+const displayPeriods = computed(() => {
+    if (semesterCalendarPeriods.value.length > 0) {
+        return semesterCalendarPeriods.value;
+    }
+    return store.sortedPeriods;
+});
+
+// Helper to find event for custom grid (only uses semester calendar meetings)
 const getEvent = (date, periodId) => {
-    return store.scheduledEvents.find(e => 
-        e.meetingDate.split("T")[0] === date && 
+    return semesterCalendarMeetings.value.find(e => 
+        e.meetingDate === date && 
         e.periodId === periodId
     );
 };
@@ -609,20 +745,26 @@ const navigateMonth = async (step) => {
     const toDate = formatLocalDate(new Date(year, month + 1, 0));
     
     store.setCalendarDateRange(fromDate, toDate);
-    await Promise.all([
-        store.getAvailablePeriods(),
-        store.getScheduledEvents(),
-    ]);
+    
+    // Refetch semester calendar with new date range
+    if (selectedSemesterId.value) {
+        try {
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+        } catch (error) {
+            console.error("Failed to reload semester calendar on month navigation:", error);
+        }
+    }
 };
 
-// Get all events for a specific date (month view)
+// Get all events for a specific date (month view) - only uses semester calendar meetings
 const getEventsForDate = (dateString) => {
-    return store.scheduledEvents.filter(e => e.meetingDate.split("T")[0] === dateString);
+    return semesterCalendarMeetings.value.filter(e => e.meetingDate === dateString);
 };
 
 // Get period name for event
 const getEventPeriodName = (event) => {
-    const period = store.sortedPeriods.find(p => p.id === event.periodId);
+    const period = displayPeriods.value.find(p => p.id === event.periodId);
     return period?.name || period?.title || '';
 };
 
@@ -679,10 +821,16 @@ const navigateWeek = async (step) => {
     const toDate = formatLocalDate(newEnd);
     
     store.setCalendarDateRange(fromDate, toDate);
-    await Promise.all([
-        store.getAvailablePeriods(),
-        store.getScheduledEvents(),
-    ]);
+    
+    // Refetch semester calendar with new date range
+    if (selectedSemesterId.value) {
+        try {
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+        } catch (error) {
+            console.error("Failed to reload semester calendar on month navigation:", error);
+        }
+    }
 };
 
 const weekTitle = computed(() => {
@@ -736,7 +884,38 @@ const confirmDelete = async () => {
     deleting.value = true;
     try {
         await store.deleteGroupSchedule(eventToDelete.value.id);
-        await store.loadScheduleData();
+        
+        // Refetch semester calendar to get updated meetings
+        if (selectedSemesterId.value) {
+            try {
+                const today = new Date();
+                let fromDate, toDate;
+                
+                if (currentView.value === "week") {
+                    const startOfWeek = new Date(today);
+                    const day = today.getDay();
+                    const diff = today.getDate() - day;
+                    startOfWeek.setDate(diff);
+                    
+                    const endOfWeek = new Date(startOfWeek);
+                    endOfWeek.setDate(startOfWeek.getDate() + 6);
+                    
+                    fromDate = formatLocalDate(startOfWeek);
+                    toDate = formatLocalDate(endOfWeek);
+                } else {
+                    const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                    const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                    fromDate = formatLocalDate(startOfMonth);
+                    toDate = formatLocalDate(endOfMonth);
+                }
+                
+                const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+                semesterCalendar.value = calendarData;
+            } catch (error) {
+                console.error("Failed to reload semester calendar after delete:", error);
+            }
+        }
+        
         showDeleteConfirm.value = false;
         eventToDelete.value = null;
     } catch (error) {
@@ -746,16 +925,8 @@ const confirmDelete = async () => {
     }
 };
 
-// Computed
-const canLoad = computed(() => {
-    return selectedAcademicYearId.value && 
-           selectedAcademicLevelId.value && 
-           selectedSemesterId.value &&
-           selectedSectionId.value;
-});
-
 const selectedSectionName = computed(() => {
-    const section = store.sections.find(s => s.id === selectedSectionId.value);
+    const section = availableSections.value.find(s => s.id === selectedSectionId.value);
     return section?.name || "";
 });
 
@@ -765,6 +936,7 @@ const onAcademicYearChange = async () => {
     selectedSemesterId.value = null;
     selectedSectionId.value = null;
     scheduleLoaded.value = false;
+    semesterCalendar.value = null;
     
     if (selectedAcademicYearId.value) {
         // Fetch Calendar
@@ -785,54 +957,63 @@ const onAcademicLevelChange = async () => {
     selectedSemesterId.value = null;
     selectedSectionId.value = null;
     scheduleLoaded.value = false;
+    semesterCalendar.value = null;
     
     if (selectedAcademicLevelId.value && selectedAcademicYearId.value) {
-        await Promise.all([
-            store.getSections(selectedAcademicLevelId.value, selectedAcademicYearId.value),
-            store.getSemesters(selectedAcademicYearId.value, selectedAcademicLevelId.value)
-        ]);
+        await store.getSemesters(selectedAcademicYearId.value, selectedAcademicLevelId.value);
     }
 };
 
 const onSemesterChange = async () => {
     scheduleLoaded.value = false;
-};
-
-const onSectionChange = () => {
-    scheduleLoaded.value = false;
-    store.selectedSectionId = selectedSectionId.value;
-};
-
-// Load schedule data
-const loadSchedule = async () => {
-    if (!canLoad.value) return;
+    semesterCalendar.value = null;
+    selectedSectionId.value = null; // Reset section when semester changes
     
-    // Set date range based on current view
-    const today = new Date();
-    let fromDate, toDate;
-    
-    if (currentView.value === "week") {
-        const startOfWeek = new Date(today);
-        const day = today.getDay(); // 0 is Sunday
-        const diff = today.getDate() - day; // Adjust to Sunday
-        startOfWeek.setDate(diff);
-        
-        const endOfWeek = new Date(startOfWeek);
-        endOfWeek.setDate(startOfWeek.getDate() + 6);
-        
-        fromDate = startOfWeek.toISOString().split("T")[0];
-        toDate = endOfWeek.toISOString().split("T")[0];
+    if (selectedSemesterId.value) {
+        try {
+            // Calculate date range based on current view
+            const today = new Date();
+            let fromDate, toDate;
+            
+            if (currentView.value === "week") {
+                const startOfWeek = new Date(today);
+                const day = today.getDay(); // 0 is Sunday
+                const diff = today.getDate() - day; // Adjust to Sunday
+                startOfWeek.setDate(diff);
+                
+                const endOfWeek = new Date(startOfWeek);
+                endOfWeek.setDate(startOfWeek.getDate() + 6);
+                
+                fromDate = formatLocalDate(startOfWeek);
+                toDate = formatLocalDate(endOfWeek);
+            } else {
+                const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                fromDate = formatLocalDate(startOfMonth);
+                toDate = formatLocalDate(endOfMonth);
+            }
+            
+            store.setCalendarDateRange(fromDate, toDate);
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+            
+            // Auto-select first section if available
+            if (availableSections.value.length > 0 && !selectedSectionId.value) {
+                selectedSectionId.value = availableSections.value[0].id;
+            }
+            
+            scheduleLoaded.value = true;
+        } catch (error) {
+            console.error("Failed to load semester calendar:", error);
+            semesterCalendar.value = null;
+            scheduleLoaded.value = false;
+        }
     } else {
-        const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-        const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-        fromDate = startOfMonth.toISOString().split("T")[0];
-        toDate = endOfMonth.toISOString().split("T")[0];
+        scheduleLoaded.value = false;
     }
-    
-    store.setCalendarDateRange(fromDate, toDate);
-    await store.loadScheduleData();
-    scheduleLoaded.value = true;
 };
+
+// Section change handler - no action needed, filtering happens automatically via computed property
 
 // VueCal Event Handlers (Month View)
 const onEventClick = (event) => {
@@ -853,14 +1034,49 @@ const onViewChange = async (view) => {
     const toDate = endDate.toISOString().split("T")[0];
     
     store.setCalendarDateRange(fromDate, toDate);
-    await Promise.all([
-        store.getAvailablePeriods(),
-        store.getScheduledEvents(),
-    ]);
+    
+    // Refetch semester calendar with new date range
+    if (selectedSemesterId.value) {
+        try {
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+        } catch (error) {
+            console.error("Failed to reload semester calendar on month navigation:", error);
+        }
+    }
 };
 
 const onScheduleSaved = async () => {
-    await store.loadScheduleData();
+    // Refetch semester calendar to get updated meetings
+    if (selectedSemesterId.value) {
+        try {
+            const today = new Date();
+            let fromDate, toDate;
+            
+            if (currentView.value === "week") {
+                const startOfWeek = new Date(today);
+                const day = today.getDay();
+                const diff = today.getDate() - day;
+                startOfWeek.setDate(diff);
+                
+                const endOfWeek = new Date(startOfWeek);
+                endOfWeek.setDate(startOfWeek.getDate() + 6);
+                
+                fromDate = formatLocalDate(startOfWeek);
+                toDate = formatLocalDate(endOfWeek);
+            } else {
+                const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                fromDate = formatLocalDate(startOfMonth);
+                toDate = formatLocalDate(endOfMonth);
+            }
+            
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+        } catch (error) {
+            console.error("Failed to reload semester calendar after save:", error);
+        }
+    }
 };
 
 // Initialize
@@ -868,7 +1084,6 @@ onMounted(async () => {
     loadingAcademicYears.value = true;
     try {
         await Promise.all([
-            store.getUniversities(),
             store.getAcademicYears(),
             store.getAcademicLevels(),
         ]);
@@ -884,8 +1099,36 @@ onMounted(async () => {
 
 // Watch currentView to reload data
 watch(currentView, async (newView) => {
-    if (scheduleLoaded.value) {
-        await loadSchedule();
+    // If semester is selected, refetch calendar with new date range
+    if (selectedSemesterId.value) {
+        try {
+            const today = new Date();
+            let fromDate, toDate;
+            
+            if (newView === "week") {
+                const startOfWeek = new Date(today);
+                const day = today.getDay(); // 0 is Sunday
+                const diff = today.getDate() - day; // Adjust to Sunday
+                startOfWeek.setDate(diff);
+                
+                const endOfWeek = new Date(startOfWeek);
+                endOfWeek.setDate(startOfWeek.getDate() + 6);
+                
+                fromDate = formatLocalDate(startOfWeek);
+                toDate = formatLocalDate(endOfWeek);
+            } else {
+                const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                fromDate = formatLocalDate(startOfMonth);
+                toDate = formatLocalDate(endOfMonth);
+            }
+            
+            store.setCalendarDateRange(fromDate, toDate);
+            const calendarData = await store.getSemesterCalendar(selectedSemesterId.value, fromDate, toDate);
+            semesterCalendar.value = calendarData;
+        } catch (error) {
+            console.error("Failed to reload semester calendar on view change:", error);
+        }
     }
 });
 

@@ -157,14 +157,18 @@ html.dark {
     height: 1rem;
 }
 
-@media screen and (max-width: 1024px) {
-    .app-sidebar .mobile-close-btn {
-        display: flex;
-    }
-    
-    .app-sidebar .layout-sidebar-anchor {
-        display: none !important;
-    }
+/* Mobile close button - controlled by JS classes */
+.app-sidebar .mobile-close-btn {
+    display: none;
+}
+
+.app-sidebar .mobile-close-btn.mobile-close-btn-visible {
+    display: flex;
+}
+
+/* Anchor button - controlled by JS classes */
+.app-sidebar .layout-sidebar-anchor.layout-sidebar-anchor-hidden {
+    display: none !important;
 }
 
 /* ============================================
@@ -503,100 +507,98 @@ html.dark {
 }
 
 /* ============================================
-   MOBILE STYLES
+   MOBILE STYLES - Controlled by JS classes
    ============================================ */
-@media screen and (max-width: 1024px) {
-    .app-sidebar-container {
-        position: fixed;
-        top: 0;
-        inset-inline-start: 0;
-        height: 100vh;
-        z-index: 999;
-        transform: translateX(-100%);
-        transition: transform var(--sidebar-layout-transition);
-    }
-    
-    [dir="rtl"] .app-sidebar-container {
-        transform: translateX(100%);
-    }
-    
-    .app-sidebar-container.mobile-open {
-        transform: translateX(0);
-    }
-    
-    .app-sidebar {
-        border-radius: 0;
-        height: 100vh;
-        width: 18rem;
-    }
-    
-    .app-sidebar.sidebar-expanded {
-        width: 18rem;
-    }
-    
-    .app-sidebar .sidebar-controls {
-        flex-direction: row;
-        opacity: 1;
-    }
-    
-    /* Always show expanded state on mobile when open */
-    .app-sidebar-container.mobile-open .app-sidebar {
-        width: 18rem;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-menu-container {
-        overflow: auto;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .sidebar-header {
-        padding: 1rem 2rem;
-        justify-content: space-between;
-        flex-direction: row;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .app-logo-normal {
-        display: inline;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .app-logo-small {
-        display: none;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-sidebar-anchor {
-        display: block;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text {
-        opacity: 1;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text > span {
-        display: inline;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a {
-        width: auto;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a .layout-submenu-toggler {
-        display: block;
-    }
-    
-    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a span,
-    .app-sidebar-container.mobile-open .app-sidebar .layout-menu ul a .layout-menuitem-text {
-        opacity: 1;
-    }
-    
-    .sidebar-mask {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 998;
-        width: 100%;
-        height: 100%;
-        background-color: var(--sidebar-maskbg);
-        animation: sidebar-fadein var(--sidebar-layout-transition);
-    }
+.app-sidebar-container.is-mobile {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    height: 100vh;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform var(--sidebar-layout-transition);
+}
+
+[dir="rtl"] .app-sidebar-container.is-mobile {
+    transform: translateX(100%);
+}
+
+.app-sidebar-container.is-mobile.mobile-open {
+    transform: translateX(0);
+}
+
+.app-sidebar-container.is-mobile .app-sidebar {
+    border-radius: 0;
+    height: 100vh;
+    width: 18rem;
+}
+
+.app-sidebar-container.is-mobile .app-sidebar.sidebar-expanded {
+    width: 18rem;
+}
+
+.app-sidebar-container.is-mobile .app-sidebar .sidebar-controls {
+    flex-direction: row;
+    opacity: 1;
+}
+
+/* Always show expanded state on mobile when open */
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar {
+    width: 18rem;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-menu-container {
+    overflow: auto;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .sidebar-header {
+    padding: 1rem 2rem;
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .app-logo-normal {
+    display: inline;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .app-logo-small {
+    display: none;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-sidebar-anchor {
+    display: block;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text {
+    opacity: 1;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-root-menuitem > .layout-menuitem-root-text > span {
+    display: inline;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-menu ul a {
+    width: auto;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-menu ul a .layout-submenu-toggler {
+    display: block;
+}
+
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-menu ul a span,
+.app-sidebar-container.is-mobile.mobile-open .app-sidebar .layout-menu ul a .layout-menuitem-text {
+    opacity: 1;
+}
+
+.sidebar-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 998;
+    width: 100%;
+    height: 100%;
+    background-color: var(--sidebar-maskbg);
+    animation: sidebar-fadein var(--sidebar-layout-transition);
 }
 
 /* ============================================
