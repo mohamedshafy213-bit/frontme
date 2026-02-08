@@ -404,7 +404,7 @@ const viewTabs = computed(() => [
     { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: studentData.value.isMilitary },
     { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
     { id: 'enrollment', label: t('structure.student.enrollments'), icon: Layers },
-    { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
+    // { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
 
 ]);
 

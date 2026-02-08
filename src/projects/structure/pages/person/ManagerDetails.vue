@@ -287,7 +287,7 @@ const viewTabs = computed(() => {
     ];
     if (!isAddMode.value) {
         tabs.push({ id: 'jobHistory', label: t('structure.manager.jobHistory'), icon: Briefcase });
-        tabs.push({ id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip });
+        // tabs.push({ id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip });
     }
     return tabs;
 });

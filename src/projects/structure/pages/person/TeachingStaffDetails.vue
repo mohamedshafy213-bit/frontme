@@ -124,7 +124,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('additional')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('additional')">{{ $t('save')
-                                            }}</Button>
+                                        }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -280,7 +280,7 @@ const viewTabs = computed(() => {
         { id: 'overview', label: t('structure.student.mainData'), icon: User },
         { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: staffData.value.isMilitary },
         { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
-        { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
+        // { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
     ];
     return tabs;
 });
