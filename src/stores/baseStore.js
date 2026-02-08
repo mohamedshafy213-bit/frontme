@@ -327,6 +327,19 @@ export const useBaseStore = defineStore("base", {
                 nameAr: "دورات الموارد البشرية",
                 icon: "BriefcaseBusiness",
                 items: [
+                    {
+                        nameEn: "Punishment Types",
+                        nameAr: "أنواع العقوبات",
+                        icon: "AlertOctagon",
+                        to: "/hr-cycles/lookup-action-code",
+                    },
+                    {
+                        nameEn: "Completion Types",
+                        nameAr: "أنواع التمامات",
+                        icon: "CheckCircle",
+                        to: "/hr-cycles/lookup-cycle-category",
+                    },
+
                     // Category 1: Leave Request Management
                     {
                         nameEn: "Leave Request Management",
@@ -425,6 +438,11 @@ export const useBaseStore = defineStore("base", {
                         icon: "BriefcaseBusiness",
                         to: "/hr-cycles/jobs",
                     },
+                    // Lookups
+                   
+                           
+                        
+                    
                 ],
             },
             {

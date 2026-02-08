@@ -98,6 +98,19 @@ const routes = [
         component: () => import("./pages/HiringJobs/index.vue"),
         meta: { title: "وظائف التوظيف" },
     },
+    // Lookups
+    {
+        path: "lookup-cycle-category",
+        name: "lookup-cycle-category",
+        component: () => import("./pages/lookups/cycleCategory/CycleCategoryPage.vue"),
+        meta: { title: "فئات الدورات" },
+    },
+    {
+        path: "lookup-action-code",
+        name: "lookup-action-code",
+        component: () => import("./pages/lookups/actionCode/ActionCodePage.vue"),
+        meta: { title: "أكواد الإجراءات" },
+    },
 
 ];
 export default routes;

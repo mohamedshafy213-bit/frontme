@@ -732,6 +732,72 @@
                 </div>
               </div>
             </div>
+
+            <!-- Attendance Deduction Section -->
+            <div v-if="cycleCategoryData" class="bg-slate-50 p-4 rounded-lg">
+              <h3 class="text-lg font-semibold text-slate-800 mb-4">
+                حسبة الحضور
+              </h3>
+              <div class="bg-white p-4 rounded-lg border border-slate-200">
+                <div class="space-y-3">
+                  <!-- Total Attendance Points -->
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm font-medium text-slate-700">
+                      درجة الحضور الحالية:
+                    </span>
+                    <span class="text-lg font-bold text-slate-800">
+                      100
+                    </span>
+                  </div>
+
+                  <!-- Deduction Per Day -->
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm font-medium text-slate-700">
+                      درجات الخصم لليوم الواحد:
+                    </span>
+                    <span class="text-lg font-bold text-blue-600">
+                      {{ cycleCategoryData.DEGREE || 0 }}
+                    </span>
+                  </div>
+
+                  <!-- Total Deduction -->
+                  <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                    <span class="text-sm font-medium text-slate-700">
+                      إجمالي درجات الخصم ({{ categoryId === 3 ? 1 : calculatedDays }} يوم):
+                    </span>
+                    <span class="text-lg font-bold text-orange-600">
+                      {{ totalAttendanceDeduction }}
+                    </span>
+                  </div>
+
+                  <!-- Remaining Points -->
+                  <div class="flex justify-between items-center pt-2 border-t-2 border-slate-300">
+                    <span class="text-sm font-semibold text-slate-800">
+                      الباقي من درجات الحضور:
+                    </span>
+                    <span 
+                      class="text-xl font-bold"
+                      :class="remainingAttendancePoints >= 0 ? 'text-green-600' : 'text-red-600'"
+                    >
+                      {{ remainingAttendancePoints }}
+                    </span>
+                  </div>
+
+                  <!-- Warning if remaining is negative -->
+                  <div 
+                    v-if="remainingAttendancePoints < 0"
+                    class="mt-3 p-3 bg-red-50 rounded-lg border border-red-200"
+                  >
+                    <div class="flex items-center gap-2">
+                      <AlertCircle class="w-4 h-4 text-red-600" />
+                      <span class="text-sm text-red-800 font-medium">
+                        عدد أيام الإجازة يتجاوز الحد المسموح به للحضور
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </form>
@@ -835,6 +901,8 @@ const employeeAgazaBalance = ref(null); // New: Store employee agaza balance dat
 // Leave for Student feature
 const isLoadingPersons = ref(false);
 const personsList = ref([]);
+const cycleCategoryData = ref(null);
+const isLoadingCycleCategory = ref(false);
 const emit = defineEmits(["success", "fetchEmployees", "closeDialog", "refresh", "update:modelValue"]);
 
 // Form data
@@ -946,6 +1014,20 @@ const showLeaveForStudentOption = computed(() => {
   return [1, 2, 3].includes(categoryId.value);
 });
 
+// Computed: Total attendance deduction
+const totalAttendanceDeduction = computed(() => {
+  if (!cycleCategoryData.value || !cycleCategoryData.value.DEGREE) return 0;
+  // For category 3 (clinic), always use 1 day
+  const daysToUse = categoryId.value === 3 ? 1 : (calculatedDays.value || 0);
+  return daysToUse * (cycleCategoryData.value.DEGREE || 0);
+});
+
+// Computed: Remaining attendance points
+const remainingAttendancePoints = computed(() => {
+  const totalAttendance = 100;
+  return totalAttendance - totalAttendanceDeduction.value;
+});
+
 // Function to fetch persons list for Leave for Student feature
 const fetchPersonsList = async (search = "") => {
   // If we already have data and no search query, don't refetch (unless we want to support search)
@@ -961,6 +1043,22 @@ const fetchPersonsList = async (search = "") => {
     personsList.value = [];
   } finally {
     isLoadingPersons.value = false;
+  }
+};
+
+// Function to fetch cycle category data
+const fetchCycleCategory = async () => {
+  if (!categoryId.value) return;
+  
+  isLoadingCycleCategory.value = true;
+  try {
+    const response = await apiGet(`hrcycles_api/hrcycles_api/CycleCategory/GetCycleCategoryById/${categoryId.value}`);
+    cycleCategoryData.value = response.data.singleObject || response.data || null;
+  } catch (error) {
+    console.error("Error fetching cycle category:", error);
+    cycleCategoryData.value = null;
+  } finally {
+    isLoadingCycleCategory.value = false;
   }
 };
 
@@ -1577,6 +1675,7 @@ const resetForm = () => {
   leaveTypeNotFound.value = false; // Reset flag
   employeeAgazaBalance.value = null; // Reset agaza balance data
   isLoadingEditData.value = false; // Reset edit data loading flag
+  cycleCategoryData.value = null; // Reset cycle category data
 };
 
 // ENHANCED: Load edit data from props with automatic balance loading
@@ -1767,6 +1866,9 @@ const loadEditData = async () => {
 
 const loadReferenceData = async () => {
   try {
+    // Fetch cycle category data for attendance calculation
+    await fetchCycleCategory();
+    
     // Get EMP_SERIAL based on mode
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     let empSerial;
