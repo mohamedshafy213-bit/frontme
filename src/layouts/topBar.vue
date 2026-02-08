@@ -3,6 +3,7 @@
         <!-- Mobile Menu Button (only on small screens) -->
         <button
             class="mobile-menu-btn"
+            :class="{ 'mobile-menu-btn-visible': isMobile }"
             @click="toggleSidebar"
             type="button"
             aria-label="Toggle sidebar"
@@ -99,7 +100,12 @@ import { useRouter } from "vue-router";
 import { useSidebar } from "./sidebar/useSidebar";
 import { useBaseStore } from "@/stores/baseStore";
 import RoleSelectPopup from "@/projects/security/components/RoleSelectPopup.vue";
-
+const props = defineProps({
+    isMobile: {
+        type: Boolean,
+        default: false,
+    },
+});
 const router = useRouter();
 const { toggleMobile } = useSidebar();
 const baseStore = useBaseStore();
@@ -372,9 +378,7 @@ onUnmounted(() => {
     background-color: var(--p-content-hover-background);
 }
 
-@media screen and (max-width: 1024px) {
-    .mobile-menu-btn {
-        display: flex;
-    }
+.mobile-menu-btn-visible {
+    display: flex;
 }
 </style>

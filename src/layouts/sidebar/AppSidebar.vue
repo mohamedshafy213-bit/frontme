@@ -1,16 +1,19 @@
 <script setup>
-import { useDark, useWindowSize } from "@vueuse/core";
-import { getCurrentLocale, setLocale } from "@/i18n";
+import { useDark } from "@vueuse/core";
+import { getCurrentLocale } from "@/i18n";
 import AppSubMenuSimple from "./AppSubMenuSimple.vue";
 import { useBaseStore } from "@/stores/baseStore";
 import { useSidebar } from "./useSidebar";
 
 // Use project's existing dark mode system
-const isDark = useDark();
-
+const props = defineProps({
+    isMobile: {
+        type: Boolean,
+        default: false,
+    },
+});
 // Use project's existing locale/RTL system
 const currentLocale = ref(getCurrentLocale());
-const isRTL = computed(() => currentLocale.value === "ar");
 
 // Get menu model from store
 const baseStore = useBaseStore();
@@ -30,25 +33,10 @@ let expandTimeout = null;
 let collapseTimeout = null;
 
 // Check if we're on mobile using VueUse
-const { width: windowWidth } = useWindowSize();
-
-const getOperatingSystem = () => {
-    if (typeof window === 'undefined') return 'unknown';
-    const userAgent = window.navigator.userAgent;
-    if (/Win/i.test(userAgent)) return 'Windows';
-    if (/Android/i.test(userAgent)) return 'Android';
-    if (/Mac/i.test(userAgent)) return 'MacOS';
-    if (/Linux/i.test(userAgent)) return 'Linux';    
-    if (/iPhone|iPad|iPod/i.test(userAgent)) return 'iOS';
-    return 'Unknown';
-};
-
-const currentOS = getOperatingSystem();
-const isMobile = computed(() => windowWidth.value <= 1024 || ['Android', 'iOS'].includes(currentOS));
 
 function onMouseEnter() {
     // Only expand on hover if not mobile and not anchored
-    if (!isMobile.value && !sidebarState.anchored) {
+    if (!props.isMobile && !sidebarState.anchored) {
         // Cancel any pending collapse
         if (collapseTimeout) {
             clearTimeout(collapseTimeout);
@@ -72,7 +60,7 @@ function onMouseLeave() {
     }
 
     // Only collapse on mouse leave if not mobile and not anchored
-    if (!isMobile.value && !sidebarState.anchored) {
+    if (!props.isMobile && !sidebarState.anchored) {
         if (!collapseTimeout) {
             collapseTimeout = setTimeout(() => (sidebarState.sidebarActive = false), 300);
         }
@@ -92,19 +80,19 @@ function onAnchorToggle() {
 
 // Computed for sidebar classes
 const sidebarClass = computed(() => {
-    const isExpanded = isMobile.value 
+    const isExpanded = props.isMobile 
         ? mobileSidebarState.mobileOpen 
         : sidebarState.sidebarActive || sidebarState.anchored;
     
     return {
         "sidebar-expanded": isExpanded,
         "sidebar-anchored": sidebarState.anchored,
-        "mobile-open": isMobile.value && mobileSidebarState.mobileOpen,
+        "mobile-open": props.isMobile && mobileSidebarState.mobileOpen,
     };
 });
 
 // Auto-close mobile menu on desktop transition
-watch(isMobile, (newValue) => {
+watch(props.isMobile, (newValue) => {
     if (!newValue && mobileSidebarState.mobileOpen) {
         closeMobile();
     }
@@ -122,7 +110,13 @@ watch(isMobile, (newValue) => {
         aria-hidden="true"
     ></div>
     
-    <div class="app-sidebar-container" :class="{ 'mobile-open': isMobile && mobileSidebarState.mobileOpen }">
+    <div 
+        class="app-sidebar-container" 
+        :class="{ 
+            'is-mobile': isMobile,
+            'mobile-open': isMobile && mobileSidebarState.mobileOpen 
+        }"
+    >
         <aside
             class="app-sidebar"
             :class="sidebarClass"
@@ -131,7 +125,6 @@ watch(isMobile, (newValue) => {
             aria-label="Main Sidebar"
             :aria-expanded="isMobile ? mobileSidebarState.mobileOpen : sidebarState.sidebarActive || sidebarState.anchored"
         >
-        {{ currentOS }}
             <!-- Header with Logo -->
             <div class="sidebar-header">
                 <router-link to="/" class="app-logo" aria-label="Go to Homepage">
