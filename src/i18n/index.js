@@ -3,6 +3,7 @@ import constants from "./constants";
 import securityTranslations from "@/projects/security/translations/secTranslations";
 import structureTranslations from "@/projects/structure/translations/structureTranslations";
 import sisTranslations from "@/projects/sis/translations/sisTranslations";
+import hrCyclesTranslations from "@/projects/hr_cycles/translations/hrCyclesTranslations";
 
 // Get saved locale from localStorage or default to 'ar'
 const savedLocale = localStorage.getItem("selectedLocale") || "ar";
@@ -20,12 +21,14 @@ const i18n = createI18n({
             ...securityTranslations.en,
             ...structureTranslations.en,
             ...sisTranslations.en,
+            ...hrCyclesTranslations.en,
         },
         ar: {
             ...constants.ar,
             ...securityTranslations.ar,
             ...structureTranslations.ar,
             ...sisTranslations.ar,
+            ...hrCyclesTranslations.ar,
         },
     },
 });

@@ -243,7 +243,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableCourses(sectionId) {
             this.coursesLoading = true;
             try {
-                const response = await apiPost("/sis_api/GroupSchedule/GetAvailableCourses", {
+                const response = await apiPost("/CourseSectionMeeting/GetAvailableCourses", {
                     sectionId: sectionId || this.selectedSectionId,
                 }, false);
                 this.availableCourses = response.data?.objects || [];
@@ -260,7 +260,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableInstructors(courseId, periodId, meetingDate) {
             this.instructorsLoading = true;
             try {
-                const response = await apiPost("/sis_api/GroupSchedule/GetAvailableInstructors", {
+                const response = await apiPost("/CourseSectionMeeting/GetAvailableInstructors", {
                     courseId,
                     periodId,
                     meetingDate,
@@ -279,7 +279,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableHalls(periodId, meetingDate) {
             this.hallsLoading = true;
             try {
-                const response = await apiPost("/sis_api/GroupSchedule/GetAvailableHalls", {
+                const response = await apiPost("/CourseSectionMeeting/GetAvailableHalls", {
                     periodId,
                     meetingDate,
                 }, false);
@@ -320,6 +320,20 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
                 return response.data;
             } catch (error) {
                 console.error("Error deleting schedule:", error);
+                throw error;
+            }
+        },
+
+        async getSemesterCalendar(semesterId, fromDate, toDate) {
+            try {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetSemesterCalendar", {
+                    semesterId: semesterId,
+                    fromDate: fromDate,
+                    toDate: toDate,
+                }, false);
+                return response.data;
+            } catch (error) {
+                console.error("Error fetching semester calendar:", error);
                 throw error;
             }
         },
