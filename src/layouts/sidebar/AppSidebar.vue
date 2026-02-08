@@ -143,8 +143,8 @@ watch(isMobile, (newValue) => {
 
                 <!-- Mobile Close Button -->
                 <button
-                    v-if="isMobile"
                     class="mobile-close-btn"
+                    :class="{ 'mobile-close-btn-visible': isMobile }"
                     type="button"
                     @click="closeMobile"
                     title="Close sidebar"
@@ -155,8 +155,8 @@ watch(isMobile, (newValue) => {
 
                 <!-- Anchor/Pin button (desktop only) -->
                 <button
-                    v-if="!isMobile"
                     class="layout-sidebar-anchor"
+                    :class="{ 'layout-sidebar-anchor-hidden': isMobile }"
                     type="button"
                     @click="onAnchorToggle"
                     :title="sidebarState.anchored ? 'Unpin sidebar' : 'Pin sidebar'"

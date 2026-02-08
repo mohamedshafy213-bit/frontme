@@ -79,31 +79,8 @@
                 >
                     <!-- Top Section: Academic Year and Course Semester Section Selector -->
                     <div class="flex justify-between gap-4 p-4 bg-surface-50 dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700">
-                        <!-- Academic Year Indicator -->
-                        <div v-if="currentAcademicYear" class="flex items-center gap-2">
-                            <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
-                            <span class="text-surface-600 dark:text-surface-400">
-                                {{ $t("sis.academicYear.academicYear") }}:
-                            </span>
-                            <span class="font-semibold text-surface-800 dark:text-surface-200">
-                                {{ currentAcademicYear.title || "-" }}
-                            </span>
-                            <span class="text-surface-600 dark:text-surface-400">
-                                {{ $t("from") }}
-                            </span>
-                            <span class="font-semibold text-surface-800 dark:text-surface-200">
-                                {{ formatDate(currentAcademicYear.startDate) || "-" }}
-                            </span>
-                            <span class="text-surface-600 dark:text-surface-400">
-                                {{ $t("to") }}
-                            </span>
-                            <span class="font-semibold text-surface-800 dark:text-surface-200">
-                                {{ formatDate(currentAcademicYear.endDate) || "-" }}
-                            </span>
-                        </div>
-
-                        <!-- Course Semester Section Selector -->
-                        <div
+                                                <!-- Course Semester Section Selector -->
+                                                <div
                             v-if="courseSemesterSections.length > 0"
                             class="flex items-center gap-2"
                         >
@@ -125,6 +102,28 @@
                                     {{ section.sectionName }}
                                 </button>
                             </div>
+                        </div>
+                        <!-- Academic Year Indicator -->
+                        <div v-if="currentAcademicYear" class="flex items-center gap-2">
+                            <Calendar class="w-4 h-4 text-surface-600 dark:text-surface-400" />
+                            <span class="text-surface-600 dark:text-surface-400">
+                                {{ $t("sis.academicYear.academicYear") }}:
+                            </span>
+                            <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                {{ currentAcademicYear.title || "-" }}
+                            </span>
+                            <span class="text-surface-600 dark:text-surface-400">
+                                {{ $t("from") }}
+                            </span>
+                            <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                {{ formatDate(currentAcademicYear.startDate) || "-" }}
+                            </span>
+                            <span class="text-surface-600 dark:text-surface-400">
+                                {{ $t("to") }}
+                            </span>
+                            <span class="font-semibold text-surface-800 dark:text-surface-200">
+                                {{ formatDate(currentAcademicYear.endDate) || "-" }}
+                            </span>
                         </div>
                     </div>
 

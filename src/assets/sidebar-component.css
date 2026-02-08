@@ -157,14 +157,18 @@ html.dark {
     height: 1rem;
 }
 
-@media screen and (max-width: 1024px) {
-    .app-sidebar .mobile-close-btn {
-        display: flex;
-    }
-    
-    .app-sidebar .layout-sidebar-anchor {
-        display: none !important;
-    }
+/* Mobile close button - controlled by JS classes */
+.app-sidebar .mobile-close-btn {
+    display: none;
+}
+
+.app-sidebar .mobile-close-btn.mobile-close-btn-visible {
+    display: flex;
+}
+
+/* Anchor button - controlled by JS classes */
+.app-sidebar .layout-sidebar-anchor.layout-sidebar-anchor-hidden {
+    display: none !important;
 }
 
 /* ============================================
