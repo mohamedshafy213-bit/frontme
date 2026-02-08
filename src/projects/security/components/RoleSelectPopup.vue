@@ -230,7 +230,20 @@ const selectRole = async (universityId, personTypeId) => {
         emit("update:visible", false);
 
         if (props.navigateOnSuccess && router.currentRoute.value.path !== props.redirectPath) {
-            router.push(props.redirectPath);
+            debugger
+            const university = universities.value.find((u) => u.universityId === universityId);
+            const personType = university?.personTypes.find((pt) => pt.personTypeId === personTypeId);
+            const roleName = personType ? getDisplayRoleName(personType.personTypeName).toLowerCase() : "";
+            
+            if (roleName === 'student') {
+                router.push('/sis/student-landing-page');
+            } else if (roleName === 'teacher' || roleName === 'faculty' || roleName === 'professor') {
+                 router.push('/sis/professor-landing-page');
+            } else if (roleName === 'staff' || roleName === 'admin' || roleName === 'administrator' || roleName === 'employee') {
+                 router.push('/sis/admin-landing-page');
+            } else {
+                router.push(props.redirectPath);
+            }
         }
     } catch (error) {
         console.error("Error selecting role:", error);

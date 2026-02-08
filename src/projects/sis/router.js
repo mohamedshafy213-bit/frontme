@@ -25,6 +25,21 @@ const routes = [
         component: () => import("./pages/dashboard/StudentDashboard.vue"),
     },
     {
+        path: "student-landing-page",
+        name: "Student Landing Page",
+        component: () => import("./pages/dashboard/StudentLandingPage.vue"),
+    },
+    {
+        path: "professor-landing-page",
+        name: "Professor Landing Page",
+        component: () => import("./pages/dashboard/ProfessorLandingPage.vue"),
+    },
+    {
+        path: "admin-landing-page",
+        name: "Admin Landing Page",
+        component: () => import("./pages/dashboard/AdminLandingPage.vue"),
+    },
+    {
         path: "academic-years",
         name: "Academic Years",
         component: () => import("./pages/academicYears/academicYearsPage.vue"),
