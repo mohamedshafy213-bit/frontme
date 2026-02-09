@@ -47,7 +47,7 @@
                     <DeleteButtonPrompt
                         :itemType="$t('sis.academicLevel.semester')"
                         :itemName="data.title"
-                        :confirm="() => academicLevelStore.deleteSemester(data.id, props.iterationId)"
+                        :confirm="() => academicLevelStore.deleteSemester(data.id, props.iteration.id)"
                     />
                 </template>
             </Column>
@@ -68,11 +68,19 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div class="flex flex-col gap-1 w-full">
                         <label for="startDate" class="required">{{ $t("sis.academicLevel.startDate") }}</label>
-                        <DatePickerValid name="startDate" />
+                        <DatePickerValid 
+                            name="startDate" 
+                            :minDate="iterationMinDate"
+                            :maxDate="iterationMaxDate"
+                        />
                     </div>
                     <div class="flex flex-col gap-1 w-full">
                         <label for="endDate" class="required">{{ $t("sis.academicLevel.endDate") }}</label>
-                        <DatePickerValid name="endDate" />
+                        <DatePickerValid 
+                            name="endDate" 
+                            :minDate="iterationMinDate"
+                            :maxDate="iterationMaxDate"
+                        />
                     </div>
                 </div>
 
@@ -90,7 +98,7 @@
         </Dialog>
         <CourseSemesterSelection
             v-model:visible="courseSemesterSelectionVisible"
-            :iteration-id="props.iterationId"
+            :iteration-id="props.iteration.id"
             :semester-id="selectedSemesterId"
         />
     </div>
@@ -103,8 +111,8 @@ import * as yup from "yup";
 import CourseSemesterSelection from "./components/courseSemesterSelection.vue";
 
 const props = defineProps({
-    iterationId: {
-        type: [String, Number],
+    iteration: {
+        type: Object,
         required: true,
     },
     visible: {
@@ -153,10 +161,41 @@ const toDateOnly = (date) => {
     return `${year}-${month}-${day}`;
 };
 
-const schema = yup.object().shape({
-    title: yup.string().required(),
-    startDate: yup.date().required(),
-    endDate: yup.date().required().min(yup.ref('startDate'), t('sis.academicLevel.endDateAfterStart')),
+// Computed properties for iteration date range
+const iterationMinDate = computed(() => {
+    if (!props.iteration?.startDate) return null;
+    return fromDateOnly(props.iteration.startDate);
+});
+
+const iterationMaxDate = computed(() => {
+    if (!props.iteration?.endDate) return null;
+    return fromDateOnly(props.iteration.endDate);
+});
+
+// Dynamic schema that validates against iteration date range
+const schema = computed(() => {
+    let startDateSchema = yup.date().required();
+    let endDateSchema = yup.date().required();
+    
+    // Add min/max validation only if iteration dates are available
+    if (iterationMinDate.value) {
+        startDateSchema = startDateSchema.min(iterationMinDate.value, t('sis.academicLevel.startDateMustBeWithinIteration'));
+        endDateSchema = endDateSchema.min(iterationMinDate.value, t('sis.academicLevel.endDateMustBeWithinIteration'));
+    }
+    
+    if (iterationMaxDate.value) {
+        startDateSchema = startDateSchema.max(iterationMaxDate.value, t('sis.academicLevel.startDateMustBeWithinIteration'));
+        endDateSchema = endDateSchema.max(iterationMaxDate.value, t('sis.academicLevel.endDateMustBeWithinIteration'));
+    }
+    
+    // End date must be after start date
+    endDateSchema = endDateSchema.min(yup.ref('startDate'), t('sis.academicLevel.endDateAfterStart'));
+    
+    return yup.object().shape({
+        title: yup.string().required(),
+        startDate: startDateSchema,
+        endDate: endDateSchema,
+    });
 });
 
 const { handleSubmit, resetForm } = useForm({
@@ -206,7 +245,7 @@ const onSubmit = handleSubmit(
             sortOrder: sortOrder,
             academicYearId: parseInt(academicYearId, 10),
             academicLevelId: parseInt(academicLevelId, 10),
-            academicLevelIterationId: parseInt(props.iterationId, 10),
+            academicLevelIterationId: parseInt(props.iteration.id, 10),
         };
 
         // Add id if editing
@@ -280,9 +319,9 @@ watch(visible, (newValue) => {
     }
 });
 
-// Watch for iterationId changes and fetch semesters
+// Watch for iteration changes and fetch semesters
 watch(
-    () => props.iterationId,
+    () => props.iteration?.id,
     (newId) => {
         if (newId) {
             academicLevelStore.getSemesters(newId);

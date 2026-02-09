@@ -61,7 +61,7 @@
                                     <!-- Semesters Content -->
                                     <Semesters
                                         v-if="activeTab === 'semesters'"
-                                        :iteration-id="iter.id"
+                                        :iteration="iter"
                                         v-model:visible="addSemesterDialogVisible"
                                         :headless="true" 
                                     />

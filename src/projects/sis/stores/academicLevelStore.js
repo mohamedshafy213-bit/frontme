@@ -171,6 +171,19 @@ export const useAcademicLevelStore = defineStore("academicLevel", {
                 throw error;
             }
         },
+        async deleteIteration(id) {
+            try {
+                const response = await apiDelete(`/sis_api/AcademicLevelIteration/${id}`);
+                // Refresh iterations for the current level
+                if (this.selectedLevel) {
+                    await this.getIterations(this.selectedLevel.key);
+                }
+                return response.data;
+            } catch (error) {
+                console.error("Error deleting iteration:", error);
+                throw error;
+            }
+        },
         async getSections(academicLevelIterationId) {
             this.sectionsLoading = true;
             try {

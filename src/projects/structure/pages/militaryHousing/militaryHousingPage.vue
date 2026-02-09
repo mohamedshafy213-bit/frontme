@@ -40,13 +40,13 @@
 
   <!-- NEW -->
   
-  <Column field="code" :header="t('structure.militaryHousing.battalionCode')" sortable />
-  <Column field="nameAr" :header="t('structure.militaryHousing.battalionName')" sortable />
-  <Column field="nameEn" :header="t('structure.militaryHousing.battalionName')+'(EN)'" sortable />
+  <Column field="code" :header="t('code')" sortable />
+  <Column field="nameAr" :header="t('nameAr')" sortable />
+  <Column field="nameEn" :header="t('nameEn')" sortable />
 
-  <!-- NEW -->
-  <Column field="description" :header="t('structure.common.description')" />
-
+  <!-- NEW 
+  <Column field="description" :header="t('description')" />
+-->
   <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
     <template #body="{ data }">
       <span
@@ -111,13 +111,13 @@
 
         <!-- NEW -->
         
-        <Column field="code" :header="t('structure.militaryHousing.companyCode')" sortable />
-        <Column field="nameAr" :header="t('structure.militaryHousing.companyName')" sortable />
-        <Column field="nameEn" :header="t('structure.militaryHousing.companyName')+' (EN)'" sortable />
+        <Column field="code" :header="t('code')" sortable />
+        <Column field="nameAr" :header="t('nameAr')" sortable />
+        <Column field="nameEn" :header="t('nameEn')" sortable />
 
-        <!-- NEW -->
+        <!-- NEW 
         <Column field="description" :header="t('structure.common.description')" />
-
+-->
         <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
           <template #body="{ data }">
             <span
@@ -176,13 +176,13 @@
             <DataTable v-else :value="platoonsOf(company.id)" class="p-datatable-sm" dataKey="id">
               <!-- NEW -->
               
-              <Column field="code" :header="t('structure.militaryHousing.platoonCode')" sortable />
-              <Column field="nameAr" :header="t('structure.militaryHousing.platoonName')" sortable />
-              <Column field="nameEn" :header="t('structure.militaryHousing.platoonName')+' (EN)'" sortable />
+              <Column field="code" :header="t('code')" sortable />
+              <Column field="nameAr" :header="t('nameAr')" sortable />
+              <Column field="nameEn" :header="t('nameEn')" sortable />
 
-              <!-- NEW -->
+              <!-- NEW 
               <Column field="description" :header="t('structure.common.description')" />
-
+-->
               <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
                 <template #body="{ data }">
                   <span
