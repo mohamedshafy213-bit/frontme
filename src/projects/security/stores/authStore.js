@@ -75,7 +75,7 @@ export const useAuthStore = defineStore("auth", {
                 if (payload) {
                     // Get emp_serial from USER_CODE (uppercase) or other possible claim names
                     const empSerial = payload.USER_CODE || payload.user_code || payload.emp_serial || payload.sub;
-                    
+
                     const userInfo = {
                         EMP_SERIAL: empSerial,
                         emp_serial: empSerial,
@@ -150,7 +150,7 @@ export const useAuthStore = defineStore("auth", {
         // Logout from Keycloak
         async logout() {
             const refreshToken = localStorage.getItem("refreshToken");
-            
+
             if (refreshToken) {
                 const url = `${KEYCLOAK_CONFIG.baseUrl}/realms/${KEYCLOAK_CONFIG.realm}/protocol/openid-connect/logout`;
 
@@ -190,7 +190,7 @@ export const useAuthStore = defineStore("auth", {
             };
             await apiPost("/auth/totp/login", data, false)
                 .then(async (response) => {
-                    debugger;
+                    ;
                     localStorage.setItem("accessToken", response.data.access_token);
                     localStorage.setItem("token", response.data.access_token);
 

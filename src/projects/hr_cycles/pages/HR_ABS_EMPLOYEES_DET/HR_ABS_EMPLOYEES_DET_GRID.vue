@@ -2,16 +2,12 @@
   <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-1">
     <div class="">
       <!-- Top Bar with Logo and Actions -->
-      <div
-        class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden"
-      >
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden">
         <div class="p-2">
           <div class="flex items-center justify-between gap-6">
             <!-- Logo Section -->
             <div class="flex items-center gap-3">
-              <div
-                class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center"
-              >
+              <div class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center">
                 <Users class="w-5 h-5 text-blue-600" />
               </div>
               <div>
@@ -25,11 +21,8 @@
             </div>
             <!-- Refresh Button -->
             <div class="flex items-center gap-2">
-              <Button
-                @click="loadData"
-                :loading="hrAbsEmployeesDetStore.isLoading"
-                class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2"
-              >
+              <Button @click="loadData" :loading="hrAbsEmployeesDetStore.isLoading"
+                class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2">
                 <Clock class="w-4 h-4" />
                 <span>تحديث البيانات</span>
               </Button>
@@ -39,9 +32,7 @@
       </div>
 
       <!-- Search and Filter Section -->
-      <div
-        class="bg-white rounded-xl shadow-sm border border-slate-200 mb-1 overflow-hidden"
-      >
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 mb-1 overflow-hidden">
         <div class="p-2">
           <div class="w-1/4 gap-2">
             <!-- Search by Employee Name -->
@@ -50,21 +41,16 @@
                 البحث عن الموظف
               </label>
               <div class="relative">
-                <InputText
-                  v-model="searchQuery"
-                  placeholder="البحث باسم الموظف..."
+                <InputText v-model="searchQuery" placeholder="البحث باسم الموظف..."
                   class="w-full h-10 text-sm px-4 pr-10 bg-slate-50 border-2 border-slate-300 focus:bg-white focus:border-blue-500 rounded-xl transition-all duration-200"
-                  @input="filterData"
-                />
-                <div
-                  class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"
-                >
+                  @input="filterData" />
+                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">
                   <Search class="w-4 h-4" />
                 </div>
               </div>
             </div>
 
-          
+
           </div>
         </div>
       </div>
@@ -84,9 +70,7 @@
         <div class="overflow-hidden">
           <!-- Loading State -->
           <div v-if="hrAbsEmployeesDetStore.isLoading" class="text-center py-16">
-            <div
-              class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6"
-            >
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
               <Clock class="w-12 h-12 text-blue-600 animate-spin" />
             </div>
             <h3 class="text-xl font-semibold text-slate-800 mb-3">
@@ -96,9 +80,7 @@
 
           <!-- Error State -->
           <div v-else-if="hrAbsEmployeesDetStore.error" class="text-center py-16">
-            <div
-              class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6"
-            >
+            <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
               <TriangleAlert class="w-12 h-12 text-red-600" />
             </div>
             <h3 class="text-xl font-semibold text-slate-800 mb-3">
@@ -107,31 +89,17 @@
             <p class="text-slate-500 text-base mb-4">
               {{ hrAbsEmployeesDetStore.error }}
             </p>
-            <Button
-              @click="loadData"
-              class="bg-blue-600 hover:bg-blue-700 text-white"
-            >
+            <Button @click="loadData" class="bg-blue-600 hover:bg-blue-700 text-white">
               إعادة المحاولة
             </Button>
           </div>
 
           <!-- Data Table -->
-          <DataTable
-            v-else
-            :value="paginatedData"
-            dataKey="REQ_STEP_APPROVAL_ID"
-            class="modern-table m-2"
-            :scrollable="true"
-            scrollHeight="600px"
-            :sortable="true"
-            sortField="ACT__DATE"
-            :sort-order="-1"
-          >
+          <DataTable v-else :value="paginatedData" dataKey="REQ_STEP_APPROVAL_ID" class="modern-table m-2"
+            :scrollable="true" scrollHeight="600px" :sortable="true" sortField="ACT__DATE" :sort-order="-1">
             <template #empty>
               <div class="text-center py-16">
-                <div
-                  class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6"
-                >
+                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Users class="w-12 h-12 text-slate-400" />
                 </div>
                 <h3 class="text-xl font-semibold text-slate-700 mb-3">
@@ -144,27 +112,14 @@
             </template>
 
             <!-- Employee Column -->
-            <Column
-              field="EMP_REQUEST_APPROVAL_NAME"
-              :header="'طالب ' + CATEGORY_NAME"
-              :sortable="true"
-              class="min-w-[250px]"
-              frozen
-            >
+            <Column field="EMP_REQUEST_APPROVAL_NAME" :header="'طالب ' + CATEGORY_NAME" :sortable="true"
+              class="min-w-[250px]" frozen>
               <template #body="slotProps">
                 <div class="flex items-center gap-3">
-                  <img 
-                    v-if="slotProps.data.PROFILE_PIC" 
-                    :src="slotProps.data.PROFILE_PIC" 
-                    class="w-10 h-10 rounded-full object-cover border-2 border-slate-200"
-                    alt="صورة الموظف"
-                  />
-                  <img 
-                    v-else 
-                    src="@/assets/images/emptyUser.jpg" 
-                    class="w-10 h-10 rounded-full object-cover border-2 border-slate-200"
-                    alt="صورة افتراضية"
-                  />
+                  <img v-if="slotProps.data.PROFILE_PIC" :src="slotProps.data.PROFILE_PIC"
+                    class="w-10 h-10 rounded-full object-cover border-2 border-slate-200" alt="صورة الموظف" />
+                  <img v-else src="@/assets/images/emptyUser.jpg"
+                    class="w-10 h-10 rounded-full object-cover border-2 border-slate-200" alt="صورة افتراضية" />
                   <div>
                     <span class="font-semibold text-slate-800 block">
                       {{ slotProps.data.EMP_REQUEST_APPROVAL_NAME }}
@@ -175,11 +130,7 @@
             </Column>
 
             <!-- Request Type/Department Column -->
-            <Column
-              :header="CATEGORY_ID === 1 ? 'نوع الطلب' : 'الجهة'"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
+            <Column :header="CATEGORY_ID === 1 ? 'نوع الطلب' : 'الجهة'" :sortable="true" class="min-w-[150px]">
               <template #body="slotProps">
                 <div v-if="CATEGORY_ID === 1" class="font-medium text-slate-700">
                   {{ slotProps.data.ABS_TYPE_NAME }}
@@ -194,12 +145,7 @@
             </Column>
 
             <!-- Request Date -->
-            <Column
-              field="ACT__DATE"
-              header="تاريخ الطلب"
-              :sortable="true"
-              class="min-w-[120px]"
-            >
+            <Column field="ACT__DATE" header="تاريخ الطلب" :sortable="true" class="min-w-[120px]">
               <template #body="slotProps">
                 <span class="text-sm font-medium text-slate-700">
                   {{ new Date(slotProps.data.ACT__DATE).toLocaleDateString() }}
@@ -208,12 +154,7 @@
             </Column>
 
             <!-- From Date -->
-            <Column
-              field="FROM__DATE"
-              header="من تاريخ"
-              :sortable="true"
-              class="min-w-[120px]"
-            >
+            <Column field="FROM__DATE" header="من تاريخ" :sortable="true" class="min-w-[120px]">
               <template #body="slotProps">
                 <span class="text-sm font-medium text-slate-700">
                   {{ new Date(slotProps.data.FROM__DATE).toLocaleDateString() }}
@@ -222,12 +163,7 @@
             </Column>
 
             <!-- To Date -->
-            <Column
-              field="TO__DATE"
-              header="إلى تاريخ"
-              :sortable="true"
-              class="min-w-[120px]"
-            >
+            <Column field="TO__DATE" header="إلى تاريخ" :sortable="true" class="min-w-[120px]">
               <template #body="slotProps">
                 <span class="text-sm font-medium text-slate-700">
                   {{ new Date(slotProps.data.TO__DATE).toLocaleDateString() }}
@@ -236,18 +172,9 @@
             </Column>
 
             <!-- Days Count -->
-            <Column
-              field="DAYS_NO"
-              header="عدد الأيام"
-              :sortable="true"
-              class="min-w-[100px]"
-            >
+            <Column field="DAYS_NO" header="عدد الأيام" :sortable="true" class="min-w-[100px]">
               <template #body="slotProps">
-                <Tag 
-                  :value="formatDaysDuration(slotProps.data.DAYS_NO)"
-                  severity="info"
-                  class="text-xs"
-                />
+                <Tag :value="formatDaysDuration(slotProps.data.DAYS_NO)" severity="info" class="text-xs" />
               </template>
             </Column>
 
@@ -255,39 +182,23 @@
             <Column header="الإجراءات" :sortable="false" style="width: 15%;">
               <template #body="slotProps">
                 <div class="flex gap-2">
-                  <Button
-                    @click="showConfirmDialog(slotProps.data, 1)"
-                    size="small"
-                    outlined
-                    v-tooltip.top="'تصديق'"
+                  <Button @click="showConfirmDialog(slotProps.data, 1)" size="small" outlined v-tooltip.top="'تصديق'"
                     class="bg-green-600 !border-green-600 hover:bg-green-100 !text-green-600 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
-                    :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]"
-                  >
+                    :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]">
                     <CheckCircle class="w-5 h-5" />
                     <span>تصديق</span>
                   </Button>
 
-                  <Button
-                    @click="showConfirmDialog(slotProps.data, 0)"
-                    size="small"
-                    outlined
-                    v-tooltip.top="'رفض'"
+                  <Button @click="showConfirmDialog(slotProps.data, 0)" size="small" outlined v-tooltip.top="'رفض'"
                     class="bg-red-600 hover:bg-red-100 !text-red-600 !border-red-600 px-3 py-1 rounded-lg transition-colors flex items-center gap-1"
-                    :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]"
-                  >
+                    :loading="approvingRequests[slotProps.data.REQ_STEP_APPROVAL_ID]">
                     <X class="w-5 h-5" />
                     <span>رفض</span>
                   </Button>
 
-                  <Button
-                    v-if="slotProps.data.is_last === true"
-                    @click="printQararnaebhayaa(slotProps.data)"
-                    size="small"
-                    outlined
-                    severity="info"
-                    v-tooltip.top="'طباعة'"
-                    class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors"
-                  >
+                  <Button v-if="slotProps.data.is_last === true" @click="printQararnaebhayaa(slotProps.data)"
+                    size="small" outlined severity="info" v-tooltip.top="'طباعة'"
+                    class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors">
                     <Download class="w-5 h-5" />
                   </Button>
                 </div>
@@ -297,18 +208,9 @@
 
           <!-- Pagination -->
           <div class="p-4 border-t border-slate-100">
-            <Paginator
-              :current-page="currentPage"
-              :items-per-page="itemsPerPage"
-              :total-items="filteredData.length"
-              :previous-text="'السابق'"
-              :next-text="'التالي'"
-              :page-text="'صفحة'"
-              :of-text="'من'"
-              :total-text="'إجمالي'"
-              :item-text="'طلب'"
-              @page-change="handlePageChange"
-            />
+            <Paginator :current-page="currentPage" :items-per-page="itemsPerPage" :total-items="filteredData.length"
+              :previous-text="'السابق'" :next-text="'التالي'" :page-text="'صفحة'" :of-text="'من'" :total-text="'إجمالي'"
+              :item-text="'طلب'" @page-change="handlePageChange" />
           </div>
         </div>
       </div>
@@ -316,13 +218,8 @@
   </div>
 
   <!-- Confirm Dialog -->
-  <ConfirmDetDialog
-    v-model:visible="confirmDialogVisible"
-    :ResponseType="responseType"
-    :employeeName="selectedRequest?.EMP_REQUEST_APPROVAL_NAME"
-    @confirm="handleConfirm"
-    @cancel="closeConfirmDialog"
-  />
+  <ConfirmDetDialog v-model:visible="confirmDialogVisible" :ResponseType="responseType"
+    :employeeName="selectedRequest?.EMP_REQUEST_APPROVAL_NAME" @confirm="handleConfirm" @cancel="closeConfirmDialog" />
 </template>
 
 <script setup>
@@ -367,20 +264,20 @@ const CATEGORY_NAME = computed(() => {
 
 const filteredData = computed(() => {
   let data = hrAbsEmployeesDetStore.getFilteredHrAbsEmployeesDetData()
-  
+
   // Filter by search query
   if (searchQuery.value) {
-    data = data.filter(item => 
+    data = data.filter(item =>
       item.EMP_REQUEST_APPROVAL_NAME?.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
   }
-  
+
   // Filter by status (if implemented in your data)
   if (selectedStatus.value) {
     // Add status filtering logic based on your data structure
     // data = data.filter(item => item.status === selectedStatus.value)
   }
-  
+
   return data
 })
 
@@ -444,11 +341,11 @@ const formatDaysDuration = (totalDays) => {
 const approveRequest = async (data, decision, notes = null) => {
   const requestId = data.REQ_STEP_APPROVAL_ID
   approvingRequests.value[requestId] = true
-  
+
   try {
     const result = await hrAbsEmployeesDetStore.approveRequest(data, decision, CATEGORY_ID.value, notes)
-   
-    
+
+
   } catch (error) {
 
   } finally {
@@ -470,21 +367,22 @@ const closeConfirmDialog = () => {
 }
 
 const printQararnaebhayaa = (rowData) => {
-  try { debugger;
+  try {
+    ;
     const requestId = rowData.REQUEST_ID;
     // Try common field names for employee ID
     const empId = rowData.EMP_SERIAL || rowData.emp_serial || rowData.EMP_EMP_SERIAL || rowData.employeeSerial || rowData.employeeId;
-    
+
     if (!requestId) {
       console.error("Missing request ID");
       return;
     }
-    
+
     if (!empId) {
       console.error("Missing employee ID");
       return;
     }
-    
+
     // Call store method to print qararnaebhayaa report
     hrAbsEmployeesDetStore.qararnaebhayaa(requestId, empId);
   } catch (error) {
@@ -568,5 +466,3 @@ onMounted(async () => {
   pointer-events: none;
 }
 </style>
-
-

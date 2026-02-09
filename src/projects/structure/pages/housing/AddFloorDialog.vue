@@ -30,7 +30,7 @@
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
                     isEdit ? t("edit") : t("add")
-                }}</Button>
+                    }}</Button>
                 <SecondaryButton @click="visible = false" class="w-full max-w-40">{{ t("cancel") }}</SecondaryButton>
             </div>
         </div>
@@ -81,7 +81,7 @@ const { handleSubmit, setValues, resetForm } = useForm({
 
 const onSubmit = handleSubmit(
     async (values) => {
-        debugger
+
         const payload = {
             BuildingId: props.buildingId,
             code: values.code,
@@ -103,7 +103,7 @@ const onSubmit = handleSubmit(
                 buildingId: props.buildingId,
                 floorId: response.singleObject.id,
             });
-             visible.value = false;
+            visible.value = false;
         } catch (error) {
             console.error("Error saving floor", error);
         }

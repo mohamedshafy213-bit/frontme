@@ -1,32 +1,22 @@
 <template>
-    <div
-        v-if="visible"
-        class="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-        @click="handleBackdropClick"
-    >
-        <div
-            class="relative w-full max-w-md sm:max-w-lg rounded-2xl bg-white dark:bg-surface-900 shadow-2xl border border-surface-200 dark:border-surface-700 p-5 sm:p-6"
-            @click.stop
-        >
-            <button
-                v-if="!forceSelect"
-                type="button"
+    <div v-if="visible" class="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+        @click="handleBackdropClick">
+        <div class="relative w-full max-w-md sm:max-w-lg rounded-2xl bg-white dark:bg-surface-900 shadow-2xl border border-surface-200 dark:border-surface-700 p-5 sm:p-6"
+            @click.stop>
+            <button v-if="!forceSelect" type="button"
                 class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-200 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors z-10"
-                @click="closePopup"
-                aria-label="Close role select popup"
-            >
+                @click="closePopup" aria-label="Close role select popup">
                 <X class="w-5 h-5 mx-auto" />
             </button>
 
             <div class="text-center space-y-3 mb-5">
-                <button
-                    type="button"
+                <button type="button"
                     class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 shadow-lg cursor-default"
-                    disabled
-                >
+                    disabled>
                     <User class="w-10 h-10 text-white" />
                 </button>
-                <h1 class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent">
+                <h1
+                    class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-violet-600 to-purple-600 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent">
                     {{ $t("sec.roleSelect.title") || "Select Your Role" }}
                 </h1>
                 <p class="text-sm sm:text-base text-surface-600 dark:text-surface-300">
@@ -42,14 +32,12 @@
             </div>
 
             <div v-else class="space-y-4 max-h-[60vh] overflow-y-auto pe-1">
-                <div
-                    v-for="university in universities"
-                    :key="university.universityId"
-                    class="bg-surface-50 dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 p-4"
-                >
+                <div v-for="university in universities" :key="university.universityId"
+                    class="bg-surface-50 dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 p-4">
                     <div class="mb-4 pb-4 border-b border-surface-200 dark:border-surface-700">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center">
                                 <GraduationCap class="w-5 h-5 text-white" />
                             </div>
                             <h3 class="text-xl font-bold text-surface-900 dark:text-white">
@@ -59,23 +47,22 @@
                     </div>
 
                     <div class="space-y-3">
-                        <div
-                            v-for="personType in university.personTypes"
-                            :key="personType.personTypeId"
+                        <div v-for="personType in university.personTypes" :key="personType.personTypeId"
                             @click="selectRole(university.universityId, personType.personTypeId)"
                             class="group relative bg-white dark:bg-surface-700 rounded-lg border border-surface-200 dark:border-surface-600 p-4 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 cursor-pointer hover:border-violet-500 dark:hover:border-violet-400"
-                            :class="{ 'opacity-60 pointer-events-none': selecting }"
-                        >
+                            :class="{ 'opacity-60 pointer-events-none': selecting }">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                                    <div
+                                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
                                         <Users class="w-4 h-4 text-white" />
                                     </div>
                                     <span class="font-semibold text-surface-900 dark:text-white">
                                         {{ getDisplayRoleName(personType.personTypeName) }}
                                     </span>
                                 </div>
-                                <ArrowRight class="w-5 h-5 text-surface-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors" />
+                                <ArrowRight
+                                    class="w-5 h-5 text-surface-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors" />
                             </div>
                         </div>
                     </div>
@@ -230,17 +217,17 @@ const selectRole = async (universityId, personTypeId) => {
         emit("update:visible", false);
 
         if (props.navigateOnSuccess && router.currentRoute.value.path !== props.redirectPath) {
-            debugger
+
             const university = universities.value.find((u) => u.universityId === universityId);
             const personType = university?.personTypes.find((pt) => pt.personTypeId === personTypeId);
             const roleName = personType ? getDisplayRoleName(personType.personTypeName).toLowerCase() : "";
-            
+
             if (roleName === 'student') {
                 router.push('/sis/student-landing-page');
             } else if (roleName === 'teacher' || roleName === 'faculty' || roleName === 'professor') {
-                 router.push('/sis/professor-landing-page');
+                router.push('/sis/professor-landing-page');
             } else if (roleName === 'staff' || roleName === 'admin' || roleName === 'administrator' || roleName === 'employee') {
-                 router.push('/sis/admin-landing-page');
+                router.push('/sis/admin-landing-page');
             } else {
                 router.push(props.redirectPath);
             }

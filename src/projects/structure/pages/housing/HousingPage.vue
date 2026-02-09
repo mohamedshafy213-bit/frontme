@@ -26,7 +26,7 @@
         </div>
         <DataTable v-else class="w-full h-full" :value="buildingsFiltered" v-model:expandedRows="expandedRows"
             dataKey="id" @rowExpand="onRowExpand" paginator :rows="3">
- >
+            >
             <Column expander style="width: 4rem" />
             <Column field="code" :header="$t('structure.housing.code')" sortable></Column>
             <Column field="nameEn" :header="$t('structure.housing.nameEn')"></Column>
@@ -64,7 +64,7 @@
                     <div v-if="buildingStore.loading" class="flex items-center justify-center py-8">
                         <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600"></div>
                     </div>
-                    
+
                     <div v-else-if="!slotProps.data.floor || slotProps.data.floor.length === 0"
                         class="flex flex-col gap-2 items-center py-8 text-surface-500">
                         <OctagonX class="w-8 h-8" />
@@ -72,7 +72,7 @@
                     </div>
 
                     <DataTable v-else :value="slotProps.data.floor" class="p-datatable-sm"
-                        v-model:expandedRows="expandedRows2" dataKey="id"  @row-expand="onRowExpand2">
+                        v-model:expandedRows="expandedRows2" dataKey="id" @row-expand="onRowExpand2">
                         <Column expander style="width: 4rem" />
                         <Column field="code" :header="$t('structure.Floor.code')" sortable></Column>
                         <Column field="nameAr" :header="$t('structure.Floor.nameEn')"></Column>
@@ -97,7 +97,7 @@
                                         <Plus class="w-4 h-4" />
                                         <span class="font-semibold">
                                             {{ $t("structure.room.addRoom") }}
-                                            
+
                                         </span>
                                     </Button>
                                 </div>
@@ -109,7 +109,8 @@
                                     <OctagonX class="w-8 h-8" />
                                     <span>{{ $t('structure.room.noRooms') }}</span>
                                 </div>
-                                <DataTable v-else :value="slotProps.data.rooms" class="p-datatable-sm " paginator :rows="3">
+                                <DataTable v-else :value="slotProps.data.rooms" class="p-datatable-sm " paginator
+                                    :rows="3">
 
                                     <Column field="code" :header="$t('structure.room.code')" sortable></Column>
                                     <Column field="title" :header="$t('structure.room.title')"></Column>
@@ -193,7 +194,7 @@ const deleteBuilding = async (itemId) => {
 
 
 const openAddFloorDialog = (building) => {
-    
+
     selectedBuildingId.value = building.id;
     editedFloor.value = null;
     addFloorDialogVisible.value = true;
@@ -211,7 +212,7 @@ const deleteFloor = async (itemId, buildingId) => {
 };
 
 const onFloorSaved = async (buildingId) => {
-    debugger
+
     await buildingStore.getFloors(buildingId.buildingId);
 };
 //room
@@ -234,12 +235,12 @@ const deleteRoom = async (itemId) => {
     await buildingStore.getRooms(floorId);
 };
 
-const onRoomSaved = async (floorId) => { 
+const onRoomSaved = async (floorId) => {
     await buildingStore.getRooms(floorId);
 };
 
 const onRowExpand = async (event) => {
-  
+
     const building = event?.data;
     if (building?.id) await buildingStore.getFloors(building.id);
 };

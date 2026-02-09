@@ -3,20 +3,21 @@
     <template #header> <font-awesome-icon class="px-2" :icon="icons" size="lg" />
 
       <span class="font-bold">{{ computedHeader }}</span><span class="px-1 font-bold text-[#EEB715]">{{ wordsHeader
-        }}</span></template>
+      }}</span></template>
     <div v-if="dialogType == 0 || dialogType == 1" class="flex flex-col gap-6 pt-4">
       <div class="flex lg:!flex-row  flex-col-reverse gap-y-3 justify-between items-center w-full gap-3">
         <div class="w-full lg:!w-2/6 flex ">
-          <label for="name" class="font-bold text-end w-full">   {{ $t('sec.modules.applicationName') }}   </label>
+          <label for="name" class="font-bold text-end w-full"> {{ $t('sec.modules.applicationName') }} </label>
         </div>
         <div class="w-full flex-col items-center  flex lg:!w-4/5 ">
-          <InputText v-model="Module_N" background-color: #F2F2F2; id="name" :placeholder="namePlaceholder" class="w-full text-right bg-gray-200" />
-            <small id="password-help" class="!h-0 pt-1 text-danger-500 w-full text-right text-xs">{{
-                    errors.Module_N
-                }}</small>
+          <InputText v-model="Module_N" background-color: #F2F2F2; id="name" :placeholder="namePlaceholder"
+            class="w-full text-right bg-gray-200" />
+          <small id="password-help" class="!h-0 pt-1 text-danger-500 w-full text-right text-xs">{{
+            errors.Module_N
+          }}</small>
 
         </div>
-        
+
       </div>
 
       <!-- Brand Selection -->
@@ -38,8 +39,8 @@
           </div>
 
 
-          <Dropdown v-model="selectedIcon" :options="iconOptions" optionLabel="name" 
-            style="background-color: #F2F2F2;" class="mt-2 w-full lg:!w-4/6 text-right h-10">
+          <Dropdown v-model="selectedIcon" :options="iconOptions" optionLabel="name" style="background-color: #F2F2F2;"
+            class="mt-2 w-full lg:!w-4/6 text-right h-10">
 
             <!-- Selected Value Display -->
             <template #value="slotProps">
@@ -70,13 +71,15 @@
 
       <!-- Buttons -->
       <div class="flex justify-center gap-4 mt-4">
-        
-        <Button dir="ltr" :label="dialogType === 0 ? $t('sec.common.add') : $t('sec.common.save')" :icon="dialogType === 0 ? 'pi pi-plus' : 'pi pi-save'"
+
+        <Button dir="ltr" :label="dialogType === 0 ? $t('sec.common.add') : $t('sec.common.save')"
+          :icon="dialogType === 0 ? 'pi pi-plus' : 'pi pi-save'"
           class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 duration-300 h-10"
-          @click="dialogType == 0 ?submitModuleDataAdd(): submitModuleDataEdit()"></Button>
-        <Button :label="$t('sec.common.cancel')" class="!bg-gray-400 text-black px-6 py-2 rounded-md hover:bg-gray-500 duration-300 h-10"
+          @click="dialogType == 0 ? submitModuleDataAdd() : submitModuleDataEdit()"></Button>
+        <Button :label="$t('sec.common.cancel')"
+          class="!bg-gray-400 text-black px-6 py-2 rounded-md hover:bg-gray-500 duration-300 h-10"
           @click="closeDialog" />
-        
+
       </div>
     </div>
     <div v-if="dialogType == 2" class=" text-center  font-bold text-xl pt-4">
@@ -101,8 +104,7 @@
       </DataTable>
 
     </div>
-    <div v-if="dialogType == 2" class=" flex text-center font-bold text-Sm pt-4 justify-between items-center gap-3"
-      >
+    <div v-if="dialogType == 2" class=" flex text-center font-bold text-Sm pt-4 justify-between items-center gap-3">
       <p class="style-font text-sm">{{ $t('sec.modules.subApplicationName') }}</p>
       <div class="w-full lg:!w-3/4">
         <InputText background-color: #F2F2F2; :placeholder="computedPlaceholder" v-model="serviceName"
@@ -152,29 +154,29 @@ const props = defineProps({
 import * as Yup from "yup";
 import { useForm, useField, validate } from "vee-validate";
 const schema = Yup.object({
-    Module_N: Yup.string().required(t('sec.modules.applicationNameRequired')).min(3, t('sec.modules.applicationNameMinLength')),
+  Module_N: Yup.string().required(t('sec.modules.applicationNameRequired')).min(3, t('sec.modules.applicationNameMinLength')),
 
 });
 const { handleSubmit, resetForm, errors } = useForm({
-    validationSchema: schema,
+  validationSchema: schema,
 });
 const { value: Module_N } = useField('Module_N');
 const submitModuleDataAdd = handleSubmit((value) => {
-    addFromForm(Module_N, selectedIcon, selectedColor) 
-    console.log(value);
-    return Object.keys(errors.value).length;
+  addFromForm(Module_N, selectedIcon, selectedColor)
+  console.log(value);
+  return Object.keys(errors.value).length;
 });
 const submitModuleDataEdit = handleSubmit((value) => {
-    editFromForm(Module_N, selectedIcon, selectedColor) 
-    console.log(value);
-    return Object.keys(errors.value).length;
+  editFromForm(Module_N, selectedIcon, selectedColor)
+  console.log(value);
+  return Object.keys(errors.value).length;
 });
 
 const modulesStore = UseModulesStore();
 const servicesForModules = ref([]);
 const computedHeader = computed(() => dialogType.value == 0 ? t('sec.modules.addNewApplication') : dialogType.value == 1 ? t('sec.modules.editApplication') : t('sec.modules.addNewSubApplication'));
 const wordsHeader = computed(() => dialogType.value == 0 ? "" : dialogType.value == 1 ? props.editdata?.moduleName : props.editdata?.moduleName);
-const icons = computed(() => dialogType.value == 0 ?  ['fas', 'plus'] : dialogType.value == 1 ? ['fas', 'pen-to-square'] :  ['fas', 'gear']);
+const icons = computed(() => dialogType.value == 0 ? ['fas', 'plus'] : dialogType.value == 1 ? ['fas', 'pen-to-square'] : ['fas', 'gear']);
 
 
 const selectedColor = ref(props.editdata?.color || "#000000");
@@ -228,16 +230,16 @@ const iconOptions = ref([
 
 onMounted(async () => {
 
-  
+
   console.log("Edit Data:", props.editdata);
-  if (dialogType.value === 1 && props.editdata?.color&& props.editdata?.icon) {
+  if (dialogType.value === 1 && props.editdata?.color && props.editdata?.icon) {
     Module_N.value = props.editdata.moduleName;
     selectedColor.value = props.editdata.color;
     const matchingIcon = iconOptions.value.find(icon => icon.class === props.editdata.icon);
     selectedIcon.value = matchingIcon || { name: "Folder", class: "pi pi-folder" };
   }
   else {
-    selectedIcon.value=  { name: "Folder", class: "pi pi-folder" }
+    selectedIcon.value = { name: "Folder", class: "pi pi-folder" }
 
     selectedColor.value = "#000000";
   }
@@ -288,7 +290,7 @@ const removeService = (serviceId) => {
   }
 }
 const addService = (serviceName1) => {
-  debugger
+
   if (!serviceName1.trim()) {
     console.error("Service name is required!");
     return;
@@ -301,9 +303,9 @@ const addService = (serviceName1) => {
 
   console.log("Adding service:", newService);
   const success = modulesStore.addServiceModule(newService);
-  
+
   if (success) {
-  serviceName.value = '';
+    serviceName.value = '';
   }
   else {
     alert(t('sec.modules.failedToAddSubApplication'));
