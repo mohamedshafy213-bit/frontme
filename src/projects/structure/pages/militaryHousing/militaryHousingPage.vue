@@ -63,7 +63,7 @@
 
   <Column
     field="actions"
-    :header="t('structure.common.actions')"
+    :header="t('actions')"
     headerClass="w-24"
     bodyClass="w-24 !p-0 !px-3"
   >
@@ -82,7 +82,7 @@
     <div class="p-4 bg-white dark:bg-surface-900 rounded-b-2xl">
       <div class="flex justify-between items-center mb-4">
         <h5 class="text-lg font-semibold dark:text-white">
-          {{ t("structure.militaryHousing.companies") }} -{{  t("structure.militaryHousing.battalion1") }} {{ battalion.nameAr }}
+          {{ t("structure.militaryHousing.companies") }} - {{ battalion.nameAr }}
         </h5>
 
         <Button class="p-2! text-sm gap-2" @click="openAddCompanyDialog(battalion)">
@@ -137,7 +137,7 @@
 
         <Column
           field="actions"
-          :header="t('structure.common.actions')"
+          :header="t('actions')"
           headerClass="w-24"
           bodyClass="w-24 !p-0 !px-3"
         >
@@ -156,7 +156,7 @@
           <div class="p-3 bg-surface-50 dark:bg-surface-900 rounded-xl">
             <div class="flex justify-between items-center mb-4">
               <h6 class="text-base font-semibold dark:text-white">
-                {{ t("structure.militaryHousing.platoons") }} -{{  t("structure.militaryHousing.company1") }} {{ company.nameAr }}
+                {{ t("structure.militaryHousing.platoons") }} - {{ company.nameAr }}
               </h6>
 
               <Button class="p-2! text-sm gap-2" @click="openAddPlatoonDialog(company)">
@@ -202,7 +202,7 @@
 
               <Column
                 field="actions"
-                :header="t('structure.common.actions')"
+                :header="t('actions')"
                 headerClass="w-24"
                 bodyClass="w-24 !p-0 !px-3"
               >
