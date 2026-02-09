@@ -118,12 +118,12 @@
                         <Column field="title" :header="$t('sis.gradeScaleItem.title')" sortable></Column>
                         <Column field="minPercent" :header="$t('sis.gradeScaleItem.minPercent')" sortable>
                             <template #body="{ data }">
-                                {{ data.minPercent }}%
+                                {{ data.minPercent }}{{slotProps.data.type === 'percentage' ? '%' : ''}}
                             </template>
                         </Column>
                         <Column field="maxPercent" :header="$t('sis.gradeScaleItem.maxPercent')" sortable>
                             <template #body="{ data }">
-                                {{ data.maxPercent }}%
+                                {{ data.maxPercent }}{{slotProps.data.type === 'percentage' ? '%' : ''}}
                             </template>
                         </Column>
                         <Column

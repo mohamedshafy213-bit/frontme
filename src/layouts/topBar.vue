@@ -34,7 +34,7 @@
                 </div>
                 <span class="time-text">{{ currentTime }}</span>
             </div> -->
-
+            <span class=" text-surface-700 dark:text-surface-300">معهد ضباط صف المعلمين</span>
             <!-- Language Selector -->
             <I18nSwitch />
             <ThemeSwitch />

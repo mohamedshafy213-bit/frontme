@@ -102,7 +102,7 @@ html.dark {
 
 .app-sidebar .app-logo-normal {
     display: none;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--sidebar-logo-color);
     white-space: nowrap;
