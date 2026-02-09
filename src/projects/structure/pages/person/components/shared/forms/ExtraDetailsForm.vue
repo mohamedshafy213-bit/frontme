@@ -140,7 +140,6 @@ const onGovernateChange = async () => {
 // Populate
 watch(person, async (newVal) => {
     if (newVal) {
-        debugger
         setValues({
             nationalityId: newVal.nationalityId,
             religionId: newVal.religionId,
