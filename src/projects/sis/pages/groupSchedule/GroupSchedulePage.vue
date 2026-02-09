@@ -64,7 +64,8 @@
                     optionLabel="name"
                     optionValue="id"
                     :placeholder="$t('sis.section.select')"
-                    :disabled="!semesterCalendar"
+                    :disabled="!selectedSemesterId || loadingSections"
+                    :loading="loadingSections"
                     class="w-full"
                 />
             </div>
@@ -359,39 +360,27 @@
         />
 
         <!-- Delete Confirmation Dialog -->
-        <Dialog 
-            v-model:visible="showDeleteConfirm" 
-            :title="$t('sis.delete')"
-            icon="Trash"
-            :style="{ width: '25rem' }"
-        >
-            <div class="flex flex-col gap-4 pt-4">
-                <span class="text-surface-700 dark:text-surface-300 block">
-                    {{ $t('sis.groupSchedule.deleteConfirm') }}
-                </span>
-                
-                <div class="flex justify-end gap-2 mt-4">
-                    <SecondaryButton @click="showDeleteConfirm = false" :disabled="deleting">
-                        {{ $t('sis.cancel') }}
-                    </SecondaryButton>
-                    <Button @click="confirmDelete" severity="danger" :loading="deleting" label="Delete">
-                        {{ $t('sis.delete') }}
-                    </Button>
-                </div>
-            </div>
-        </Dialog>
+        <DeleteDialog 
+            v-model="showDeleteConfirm" 
+            :itemType="deleteItemType"
+            :itemName="deleteItemName"
+            :confirm="confirmDelete"
+        />
     </div>
 </template>
 
 <script setup>
 import { useGroupScheduleStore } from "@/projects/sis/stores/groupScheduleStore";
 import { useAcademicYearStore } from "@/projects/sis/stores/academicYearStore";
+import { useAcademicLevelStore } from "@/projects/sis/stores/academicLevelStore";
 import { useDark } from "@vueuse/core";
 import GroupScheduleDialog from "./GroupScheduleDialog.vue";
+import DeleteDialog from "@/components/DeleteDialog.vue";
 import { HolidayType } from "@/projects/sis/enums";
 
 const store = useGroupScheduleStore();
 const academicYearStore = useAcademicYearStore();
+const academicLevelStore = useAcademicLevelStore();
 const { t, locale } = useI18n();
 const isDarkMode = useDark();
 
@@ -417,6 +406,7 @@ const semesterCalendar = ref(null);
 
 // Loading states
 const loadingAcademicYears = ref(false);
+const loadingSections = ref(false);
 
 // Calendar state
 const calendarRef = ref(null);
@@ -433,7 +423,13 @@ const selectedEventData = ref(null);
 // Delete Confirmation State
 const showDeleteConfirm = ref(false);
 const eventToDelete = ref(null);
-const deleting = ref(false);
+
+// Computed properties for delete dialog
+const deleteItemType = computed(() => t('sis.groupSchedule.meeting'));
+const deleteItemName = computed(() => {
+    if (!eventToDelete.value) return "";
+    return eventToDelete.value.courseName || t('sis.groupSchedule.meeting');
+});
 
 // Computed Holiday Data
 const academicCalendar = computed(() => academicYearStore.academicCalendar);
@@ -458,34 +454,8 @@ const formatTimeDisplay = (timeString) => {
     return timeString.substring(0, 5); // Take first 5 characters (HH:mm)
 };
 
-// Extract available sections from semester calendar
-const availableSections = computed(() => {
-    if (!semesterCalendar.value?.singleObject?.calendarDays) return [];
-    
-    const sectionsMap = new Map();
-    const calendarDays = semesterCalendar.value.singleObject.calendarDays;
-    
-    calendarDays.forEach(day => {
-        if (!day.periods) return;
-        
-        day.periods.forEach(period => {
-            if (!period.sectionMeetings) return;
-            
-            period.sectionMeetings.forEach(meeting => {
-                if (!meeting.isCancelled && !sectionsMap.has(meeting.sectionId)) {
-                    sectionsMap.set(meeting.sectionId, {
-                        id: meeting.sectionId,
-                        name: meeting.sectionName,
-                    });
-                }
-            });
-        });
-    });
-    
-    return Array.from(sectionsMap.values()).sort((a, b) => 
-        (a.name || "").localeCompare(b.name || "")
-    );
-});
+// Available sections (fetched from academicLevelStore)
+const availableSections = ref([]);
 
 // Process semester calendar meetings for selected section
 const semesterCalendarMeetings = computed(() => {
@@ -891,7 +861,6 @@ const onDeleteEvent = (event) => {
 const confirmDelete = async () => {
     if (!eventToDelete.value) return;
     
-    deleting.value = true;
     try {
         await store.deleteGroupSchedule(eventToDelete.value.id);
         
@@ -926,12 +895,10 @@ const confirmDelete = async () => {
             }
         }
         
-        showDeleteConfirm.value = false;
         eventToDelete.value = null;
     } catch (error) {
         console.error("Delete failed", error);
-    } finally {
-        deleting.value = false;
+        throw error; // Re-throw so DeleteDialog can handle it
     }
 };
 
@@ -947,6 +914,7 @@ const onAcademicYearChange = async () => {
     selectedSectionId.value = null;
     scheduleLoaded.value = false;
     semesterCalendar.value = null;
+    availableSections.value = [];
     
     if (selectedAcademicYearId.value) {
         // Fetch Calendar
@@ -968,6 +936,7 @@ const onAcademicLevelChange = async () => {
     selectedSectionId.value = null;
     scheduleLoaded.value = false;
     semesterCalendar.value = null;
+    availableSections.value = [];
     
     if (selectedAcademicLevelId.value && selectedAcademicYearId.value) {
         await store.getSemesters(selectedAcademicYearId.value, selectedAcademicLevelId.value);
@@ -978,9 +947,32 @@ const onSemesterChange = async () => {
     scheduleLoaded.value = false;
     semesterCalendar.value = null;
     selectedSectionId.value = null; // Reset section when semester changes
+    availableSections.value = []; // Clear sections
     
     if (selectedSemesterId.value) {
         try {
+            // Get the selected semester to find academicLevelIterationId
+            const selectedSemester = store.semesters.find(s => s.id === selectedSemesterId.value);
+            
+            if (selectedSemester?.academicLevelIterationId) {
+                // Fetch sections using academicLevelStore
+                loadingSections.value = true;
+                try {
+                    const sections = await academicLevelStore.getSections(selectedSemester.academicLevelIterationId);
+                    availableSections.value = sections.map(section => ({
+                        id: section.id,
+                        name: section.name,
+                    })).sort((a, b) => 
+                        (a.name || "").localeCompare(b.name || "")
+                    );
+                } catch (error) {
+                    console.error("Failed to load sections:", error);
+                    availableSections.value = [];
+                } finally {
+                    loadingSections.value = false;
+                }
+            }
+            
             // Calculate date range based on current view
             const today = new Date();
             let fromDate, toDate;

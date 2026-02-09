@@ -24,10 +24,12 @@ export const useCourseStore = defineStore("course", {
         studentEnrollmentsLoading: false,
     }),
     actions: {
-        async getCourses() {
+        async getCourses(courseStatus = 1) {
             this.loading = true;
             try {
-                const response = await apiGet("/sis_api/Course");
+                const response = await apiPost("/sis_api/Course/ByFilter", {
+                    courseStatus: courseStatus,
+                }, false);
                 this.courses = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching courses:", error);
@@ -122,7 +124,7 @@ export const useCourseStore = defineStore("course", {
         async getAcademicLevelsByCourseId(courseId) {
             this.academicLevelsLoading = true;
             try {
-                const response = await apiGet(`/sis_api/AcademicLevelCourse/GetByCourseId/${courseId}`);
+                const response = await apiGet(`/sis_api/AcademicLevelCourse/GetByCourseId/${courseId}`,{},false);
                 this.academicLevels = response.data.objects || response.data || [];
                 return this.academicLevels;
             } catch (error) {
@@ -182,7 +184,7 @@ export const useCourseStore = defineStore("course", {
                 const response = await apiPost("/sis_api/Person/FindByUniversityAndPersonType", {
                     universityId: universityId,
                     personType: personType,
-                });
+                }, false);
                 this.persons = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching persons:", error);
@@ -291,7 +293,7 @@ export const useCourseStore = defineStore("course", {
         },
         async createCourseDegreeDivision(payload, refresh = true) {
             try {
-                const response = await apiPost("/sis_api/CourseDegreeDevisionCourse", payload, true);
+                const response = await apiPost("/sis_api/CourseDegreeDevisionCourse", payload, false);
                 if (refresh) {
                     await this.getDegreeDivisionsByCourseId(payload.courseId);
                 }
@@ -303,7 +305,7 @@ export const useCourseStore = defineStore("course", {
         },
         async deleteCourseDegreeDivision(id, courseId, refresh = true) {
             try {
-                await apiDelete(`/sis_api/CourseDegreeDevisionCourse/${id}`, {}, true);
+                await apiDelete(`/sis_api/CourseDegreeDevisionCourse/${id}`, {}, false);
                 if (refresh) {
                     await this.getDegreeDivisionsByCourseId(courseId);
                 }

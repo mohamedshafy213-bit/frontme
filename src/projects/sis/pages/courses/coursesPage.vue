@@ -245,8 +245,17 @@ const viewCourseDetails = (data) => {
     }
 };
 
+const fetchCourses = () => {
+    const courseStatus = currentCourses.value ? 3 : 1;
+    courseStore.getCourses(courseStatus);
+};
+
 onMounted(() => {
-    courseStore.getCourses();
+    fetchCourses();
+});
+
+watch(() => route.path, () => {
+    fetchCourses();
 });
 
 </script>

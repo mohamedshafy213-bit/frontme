@@ -296,7 +296,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
 
         async createSchedule(payload) {
             try {
-                const response = await apiPost("/sis_api/GroupSchedule", payload);
+                const response = await apiPost("/sis_api/CourseSectionMeeting/CreateWithCourseId", payload);
                 return response.data;
             } catch (error) {
                 console.error("Error creating schedule:", error);
@@ -306,7 +306,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
 
         async updateGroupSchedule(payload) {
             try {
-                const response = await apiPut("/sis_api/GroupSchedule", payload, true);
+                const response = await apiPut("/sis_api/CourseSectionMeeting/UpdateWithCourseId", payload, true);
                 return response.data;
             } catch (error) {
                 console.error("Error updating schedule:", error);
@@ -316,7 +316,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
 
         async deleteGroupSchedule(id) {
             try {
-                const response = await apiDelete(`/sis_api/GroupSchedule/${id}`, {}, true);
+                const response = await apiDelete(`/sis_api/CourseSectionMeeting/${id}`, {}, true);
                 return response.data;
             } catch (error) {
                 console.error("Error deleting schedule:", error);

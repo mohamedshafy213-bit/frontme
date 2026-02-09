@@ -49,7 +49,7 @@
                 </template>
             </Column>
             <Column field="maxValue" :header="$t('sis.gradeScale.maxValue')"></Column>
-            <Column field="isDefault" :header="$t('sis.gradeScale.isDefault')">
+       <!--     <Column field="isDefault" :header="$t('sis.gradeScale.isDefault')">
                 <template #body="{ data }">
                     <span
                         v-if="data.isDefault"
@@ -64,7 +64,7 @@
                         {{ $t("sis.gradeScale.notDefault") }}
                     </span>
                 </template>
-            </Column>
+            </Column> -->
             <Column
                 field="actions"
                 :header="$t('actions')"

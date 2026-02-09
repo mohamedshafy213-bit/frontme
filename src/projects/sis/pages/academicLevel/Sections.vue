@@ -155,15 +155,18 @@ const onSubmit = handleSubmit(
             name: values.name,
             capacity: values.capacity ? Number(values.capacity) : null,
             sortOrder: Number(values.sortOrder) || 0,
-            universityId: 2,
-            academicYearId: parseInt(academicYearId, 10),
-            academicLevelId: parseInt(academicLevelId, 10),
+            
             academicLevelIterationId: parseInt(props.iterationId, 10),
         };
 
         // Add id if editing
         if (isEditMode.value && editingSection.value) {
             payload.id = editingSection.value.id;
+        }
+        else {
+            payload.universityId = 2;
+            payload.academicYearId = parseInt(academicYearId, 10);
+            payload.academicLevelId = parseInt(academicLevelId, 10);
         }
 
         try {

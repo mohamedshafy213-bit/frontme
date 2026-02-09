@@ -63,9 +63,9 @@
                         {{ data.nationalId || "-" }}
                     </template>
                 </Column>
-                <Column field="personId" :header="$t('sis.person.name')">
+                <Column field="fullName" :header="$t('sis.person.name')">
                     <template #body="{ data }">
-                        {{ getStudentName(data) }}
+                        {{ data.fullName || "-" }}
                     </template>
                 </Column>
                 <Column field="mobile" :header="$t('sis.person.mobile')">

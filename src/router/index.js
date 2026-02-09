@@ -127,6 +127,9 @@ router.beforeEach(async (to, from, next) => {
     // }
 
     // next("/no-access");
+    if (to.path === "/") {
+        next("/sis/lecture-schedule");
+    }        
     next();
 });
 export default router;

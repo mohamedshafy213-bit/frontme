@@ -320,13 +320,13 @@ const onSubmit = async () => {
     try {
         const payload = {
             id: props.eventId, // Only for update
-            sectionId: props.sectionId,
+            courseSemesterSectionId: props.sectionId,
             courseId: form.value.eventType === 1 ? form.value.courseId : 0,
             hallId: form.value.hallId,
             courseInstructorId: form.value.courseInstructorId,
             periodId: effectivePeriodId.value,
             meetingDate: props.meetingDate,
-            eventType: form.value.eventType,
+            //eventType: form.value.eventType,
         };
         
         let result;
