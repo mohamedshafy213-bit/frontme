@@ -1,5 +1,6 @@
 <template>
-    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-4">
+    <div
+        class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-4">
         <div class="flex flex-col md:flex-row gap-4 items-start">
             <!-- Photo Upload Section -->
             <div class="flex flex-col items-center gap-2 shrink-0">
@@ -49,9 +50,10 @@
                         :invalid="!!errors.lastName" class="w-full" />
                     <small class="text-red-500 text-xs">{{ errors.lastName }}</small>
                 </div>
-                
+
                 <!-- Action Buttons (if showActions is true) -->
-                <div v-if="showActions" class="md:col-span-3 flex justify-end gap-3 mt-2 pt-2 border-t border-surface-100 dark:border-surface-800">
+                <div v-if="showActions"
+                    class="md:col-span-3 flex justify-end gap-3 mt-2 pt-2 border-t border-surface-100 dark:border-surface-800">
                     <Button variant="text" size="small" @click="$emit('cancel')">{{ $t('cancel') }}</Button>
                     <Button size="small" @click="$emit('save')">{{ $t('save') }}</Button>
                 </div>
@@ -96,6 +98,8 @@ const { value: middleName } = useField("middleName");
 const { value: lastName } = useField("lastName");
 const imageUrl = ref("");
 
+const imageFile = ref(null);
+
 // Watch for person prop
 watch(() => props.person, (newPerson) => {
     if (newPerson && Object.keys(newPerson).length > 0) {
@@ -105,6 +109,7 @@ watch(() => props.person, (newPerson) => {
             lastName: newPerson.lastName,
         });
         imageUrl.value = newPerson.imageUrl || "";
+        imageFile.value = null; // Reset file on new person load
     }
 }, { immediate: true, deep: true });
 
@@ -112,6 +117,7 @@ watch(() => props.person, (newPerson) => {
 const handleFileUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
+        imageFile.value = file; // Store raw file
         const reader = new FileReader();
         reader.onload = (e) => {
             imageUrl.value = e.target.result;
@@ -131,12 +137,14 @@ const getData = () => {
         middleName: middleName.value,
         lastName: lastName.value,
         imageUrl: imageUrl.value,
+        imageFile: imageFile.value, // Return raw file
     };
 };
 
 const reset = () => {
     resetForm();
     imageUrl.value = "";
+    imageFile.value = null;
 };
 
 defineExpose({

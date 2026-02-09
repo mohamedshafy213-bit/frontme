@@ -392,6 +392,17 @@ const saveSection = async (section) => {
 
     try {
         await personStore.updatePerson(payload);
+
+        // Handle Image Upload if Header section
+        if (section === 'header' && sectionData.imageFile) {
+            try {
+                await personStore.uploadImage(payload.id, sectionData.imageFile);
+            } catch (imgError) {
+                console.error("Image upload failed", imgError);
+                toast.add({ severity: "warn", summary: "Warning", detail: "Person updated but image upload failed", life: 5000 });
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Updated successfully", life: 3000 });
         managerData.value = payload;
         editingSections.value[section] = false;
@@ -450,6 +461,18 @@ const saveAll = async () => {
 
         if (newId || response.data?.id) {
             const id = newId || response.data.id;
+
+            // Handle Image Upload
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(id, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+
             toast.add({ severity: "success", summary: "Success", detail: "Manager added", life: 3000 });
             router.push(`/structure/managers/view/${id}`);
         } else {
@@ -501,7 +524,23 @@ const saveAndAddNew = async () => {
     }
 
     try {
-        await personStore.addPerson(fullData);
+        const response = await personStore.addPerson(fullData);
+
+        const newId = response.data?.singleObject?.id || response.data?.id;
+
+        // Handle Image Upload
+        if (newId) {
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(newId, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Manager added", life: 3000 });
 
         managerData.value = { personType: PersonType.Manager };

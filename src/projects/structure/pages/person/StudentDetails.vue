@@ -120,7 +120,7 @@
                                     <div v-if="!isAddMode"
                                         class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                         <Button variant="text" size="small" @click="cancelEdit('extra')">{{ $t('cancel')
-                                            }}</Button>
+                                        }}</Button>
                                         <Button size="small" @click="saveSection('extra')">{{
                                             $t('save') }}</Button>
                                     </div>
@@ -247,7 +247,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('adminAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('adminAccom')">{{ $t('save')
-                                            }}</Button>
+                                        }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -281,7 +281,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('militaryAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('militaryAccom')">{{ $t('save')
-                                            }}</Button>
+                                        }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -561,6 +561,17 @@ const saveSection = async (section) => {
 
     try {
         await personStore.updatePerson(payload);
+
+        // Handle Image Upload if Header section
+        if (section === 'header' && sectionData.imageFile) {
+            try {
+                await personStore.uploadImage(payload.id, sectionData.imageFile);
+            } catch (imgError) {
+                console.error("Image upload failed", imgError);
+                toast.add({ severity: "warn", summary: "Warning", detail: "Person updated but image upload failed", life: 5000 });
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Updated successfully", life: 3000 });
         studentData.value = payload;
         editingSections.value[section] = false;
@@ -618,6 +629,18 @@ const saveAll = async () => {
         const newId = response.data?.singleObject?.id;
 
         if (newId) {
+
+            // Handle Image Upload
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(newId, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+
             toast.add({ severity: "success", summary: "Success", detail: "Student added", life: 3000 });
             router.push(`/structure/students/view/${newId}`);
         } else {
@@ -669,7 +692,23 @@ const saveAndAddNew = async () => {
     }
 
     try {
-        await personStore.addPerson(fullData);
+        const response = await personStore.addPerson(fullData);
+
+        const newId = response.data?.singleObject?.id || response.data?.id;
+
+        // Handle Image Upload
+        if (newId) {
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(newId, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Student added", life: 3000 });
 
         studentData.value = { personType: PersonType.Student };
