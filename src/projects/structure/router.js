@@ -129,7 +129,7 @@ const routes = [
         component: () => import("./pages/mainData/lookupQualification/LookupQualificationPage.vue"),
     },
     {
-        path: "/hierarchy/housing",
+        path: "housing",
         name: "housing",
         component: () => import("./pages/housing/HousingPage.vue"),
     },

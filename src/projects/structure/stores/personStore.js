@@ -176,8 +176,7 @@ export const usePersonStore = defineStore("person", {
 
             this[loadingKey] = true;
             try {
-                const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
-                    universityId: 2,
+                const response = await apiPost("sis_api/Person/FindByUniversityAndPersonTypePaginated", {
                     personType: personType,
                     page: page,
                     pageSize: pageSize
@@ -434,10 +433,10 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 const formData = new FormData();
-                formData.append("id", personId);
+                //formData.append("id", personId);
                 formData.append("file", file);
 
-                const response = await apiPost("sis_api/Person/UploadImage", formData);
+                const response = await apiPost(`sis_api/Person/UploadProfilePhoto/${personId}`, formData);
                 return response;
             } catch (error) {
                 console.error("Error uploading image:", error);
@@ -458,7 +457,7 @@ export const usePersonStore = defineStore("person", {
                 // Given the swagger definition "/Person/GetImage/{id}", it's a GET. 
                 // Let's assume standard behavior for now.
                 const response = await apiGet(`sis_api/Person/GetImage/${personId}`, {}, false);
-                return response; 
+                return response;
             } catch (error) {
                 console.error("Error getting person image:", error);
                 // Don't throw, just return null so UI can show placeholder

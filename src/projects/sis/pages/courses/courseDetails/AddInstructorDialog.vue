@@ -1,24 +1,14 @@
 <template>
-    <Dialog
-        v-model:visible="visible"
-        :title="$t('sis.course.addInstructor')"
-        :subtitle="$t('sis.course.addInstructorSubtitle')"
-        icon="UserPlus"
-    >
+    <Dialog v-model:visible="visible" :title="$t('sis.course.addInstructor')"
+        :subtitle="$t('sis.course.addInstructorSubtitle')" icon="UserPlus">
         <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1 w-full">
                 <label for="instructor" class="required">{{ $t("sis.course.instructor") }}</label>
-                <SelectValid
-                    name="instructor"
-                    :options="filteredPersons"
-                    optionLabel="firstName"
-                    optionValue="id"
-                    :placeholder="$t('sis.course.selectInstructor')"
-                    :disabled="loadingInstructors"
-                >
+                <SelectValid name="instructor" :options="filteredPersons" optionLabel="firstName" optionValue="id"
+                    :placeholder="$t('sis.course.selectInstructor')" :disabled="loadingInstructors">
                     <template #option="{ option }">
                         <div class="flex items-center gap-2">
-                            <!-- <img :src="option.imageUrl" :alt="option.name" class="w-6 h-6 rounded-full" /> -->
+                            <!-- <img :src="option.imagePath" :alt="option.name" class="w-6 h-6 rounded-full" /> -->
                             <span>{{ getFullName(option) }}</span>
                         </div>
                     </template>
@@ -103,13 +93,13 @@ const closeDialog = () => {
 const fetchInstructors = async () => {
     loadingInstructors.value = true;
     try {
-        
+
         const universityId = 2; // Default university ID - adjust as needed
         await courseStore.findPersonsByUniversityAndType(
             universityId,
             PersonType.TeachingStaff
         );
-        
+
     } catch (error) {
         console.error("Error fetching instructors:", error);
         availableInstructors.value = [];
@@ -134,6 +124,4 @@ watch(visible, (newValue) => {
 });
 </script>
 
-<style scoped>
-</style>
-
+<style scoped></style>
