@@ -63,7 +63,8 @@
         <div class="col-span-1 md:col-span-2 space-y-4 border-t border-surface-200 dark:border-surface-700 pt-4 mt-2">
             <div class="flex items-center gap-2">
                 <Checkbox v-model="person.isMilitary" :binary="true" inputId="isMilitary" />
-                <label for="isMilitary" class="text-sm font-medium text-surface-700 dark:text-surface-300 cursor-pointer">
+                <label for="isMilitary"
+                    class="text-sm font-medium text-surface-700 dark:text-surface-300 cursor-pointer">
                     {{ $t("structure.person.isMilitary") || "Is Military" }}
                 </label>
             </div>
@@ -81,7 +82,7 @@ import { useDistrictStore } from "@/projects/structure/stores/useDistrictStore";
 import { useBatchStore } from "@/projects/structure/stores/useBatchStore";
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 
-const person = defineModel('person', { 
+const person = defineModel('person', {
     type: Object,
     default: () => ({})
 });
@@ -139,6 +140,7 @@ const onGovernateChange = async () => {
 // Populate
 watch(person, async (newVal) => {
     if (newVal) {
+        debugger
         setValues({
             nationalityId: newVal.nationalityId,
             religionId: newVal.religionId,
@@ -148,8 +150,8 @@ watch(person, async (newVal) => {
         });
 
         if (newVal.governateId || newVal.governorateId) {
-             await districtStore.getDistrictsByGovernate(newVal.governateId || newVal.governorateId);
-             districtId.value = newVal.districtId;
+            await districtStore.getDistrictsByGovernate(newVal.governateId || newVal.governorateId);
+            districtId.value = newVal.districtId;
         }
     }
 }, { immediate: true, deep: true });
