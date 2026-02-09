@@ -154,6 +154,21 @@ const routes = [
         name: "Group Schedule",
         component: () => import("./pages/groupSchedule/GroupSchedulePage.vue"),
     },
+    {
+        path: "fitness-age-stages",
+        name: "Fitness Age Stages",
+        component: () => import("./pages/fitness/FitnessAgeStagesPage.vue"),
+    },
+    {
+        path: "fitness-exercises",
+        name: "Fitness Exercises",
+        component: () => import("./pages/fitness/FitnessExercisesPage.vue"),
+    },
+    {
+        path: "fitness-exercise-evaluations",
+        name: "Fitness Exercise Evaluations",
+        component: () => import("./pages/fitness/FitnessExerciseEvaluationsPage.vue"),
+    },
 ];
 
 export default routes;

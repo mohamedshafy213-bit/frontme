@@ -178,12 +178,14 @@ export const usePersonStore = defineStore("person", {
             try {
                 const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
                     universityId: 2,
-                    personType: personType
+                    personType: personType,
+                    page: page,
+                    pageSize: pageSize
                 }, false);
 
-                if (response.data.objects) {
+                if (response.data.objects.results) {
                     // Map the API objects to the structure expected by the UI
-                    const mappedPeople = response.data.objects.map(p => {
+                    const mappedPeople = response.data.objects.results.map(p => {
                         // Construct full name
                         const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
 
@@ -204,7 +206,7 @@ export const usePersonStore = defineStore("person", {
                     });
 
                     this[dataKey] = mappedPeople;
-                    this[countKey] = mappedPeople.length;
+                    this[countKey] = response.data.objects.totalCount || 0;
 
                     return mappedPeople;
                 } else {

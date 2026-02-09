@@ -2,12 +2,12 @@
     <div class="main-layout">
         <!-- Sidebar on the left -->
         <div class="sidebar-wrapper">
-            <AppSidebar />
+            <AppSidebar :isMobile="isMobile" />
         </div>
         
         <!-- Main content area with TopBar and router-view -->
         <div class="content-area">
-            <TopBar />
+            <TopBar :isMobile="isMobile" />
             <div class="content-scroll">
                 <router-view />
             </div>
@@ -16,8 +16,25 @@
 </template>
 
 <script setup>
+import { useWindowSize } from "@vueuse/core";
 import TopBar from "./topBar.vue";
 import AppSidebar from "./sidebar/AppSidebar.vue";
+const { width: windowWidth } = useWindowSize();
+
+const getOperatingSystem = () => {
+    if (typeof window === 'undefined') return 'unknown';
+    const userAgent = window.navigator.userAgent;
+    if (/Win/i.test(userAgent)) return 'Windows';
+    if (/Android/i.test(userAgent)) return 'Android';
+    if (/Mac/i.test(userAgent)) return 'MacOS';
+    if (/Linux/i.test(userAgent)) return 'Linux';    
+    if (/iPhone|iPad|iPod/i.test(userAgent)) return 'iOS';
+    return 'Unknown';
+};
+
+const currentOS = getOperatingSystem();
+const isMobile = computed(() => windowWidth.value <= 1024 || ['Android', 'iOS'].includes(currentOS));
+
 </script>
 
 <style scoped>

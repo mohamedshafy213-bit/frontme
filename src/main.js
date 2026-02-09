@@ -9,6 +9,8 @@ import ToastService from "primevue/toastservice";
 import Tooltip from 'primevue/tooltip';
 import { importIcons } from "@/assets/icons/icons.js";
 import Column from "primevue/column";
+import Tag from "primevue/tag";
+import ProgressSpinner from "primevue/progressspinner";
 import { VueCal } from 'vue-cal'
 import 'vue-cal/style'
 // Initialize document direction based on saved locale
@@ -18,6 +20,8 @@ document.documentElement.setAttribute("dir", isRTL ? "rtl" : "ltr");
 
 const app = createApp(App);
 app.component("Column", Column);
+app.component("Tag", Tag);
+app.component("ProgressSpinner", ProgressSpinner);
 app.directive("tooltip", Tooltip);
 app.component("VueCal", VueCal);
 importIcons(app);

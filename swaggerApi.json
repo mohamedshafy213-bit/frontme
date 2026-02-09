@@ -2798,6 +2798,54 @@
         }
       }
     },
+    "/CourseSectionMeeting/GetSemesterCalendar": {
+      "post": {
+        "tags": [
+          "CourseSectionMeeting"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetSemesterCalendarRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetSemesterCalendarRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetSemesterCalendarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SemesterCalendarResultDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SemesterCalendarResultDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SemesterCalendarResultDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/CourseType": {
       "get": {
         "tags": [
@@ -3117,6 +3165,372 @@
       "delete": {
         "tags": [
           "FinalGrade"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/age-stages": {
+      "get": {
+        "tags": [
+          "FitnessAgeStage"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FitnessAgeStage"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FitnessAgeStage"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessAgeStageUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/age-stages/{id}": {
+      "get": {
+        "tags": [
+          "FitnessAgeStage"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FitnessAgeStage"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/exercises": {
+      "get": {
+        "tags": [
+          "FitnessExercise"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FitnessExercise"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FitnessExercise"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/exercises/{id}": {
+      "get": {
+        "tags": [
+          "FitnessExercise"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FitnessExercise"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/exercise-evaluations": {
+      "get": {
+        "tags": [
+          "FitnessExerciseEvaluation"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FitnessExerciseEvaluation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FitnessExerciseEvaluation"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupFitnessExerciseEvaluationUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fitness/exercise-evaluations/{id}": {
+      "get": {
+        "tags": [
+          "FitnessExerciseEvaluation"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FitnessExerciseEvaluation"
         ],
         "parameters": [
           {
@@ -5284,6 +5698,76 @@
         }
       }
     },
+    "/Person": {
+      "get": {
+        "tags": [
+          "Person"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Person"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/Person/CheckNationalId/{nationalId}": {
       "get": {
         "tags": [
@@ -5353,17 +5837,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
+                  "$ref": "#/components/schemas/PersonDtoListOfPagedObjectsResponseModel"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
+                  "$ref": "#/components/schemas/PersonDtoListOfPagedObjectsResponseModel"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
+                  "$ref": "#/components/schemas/PersonDtoListOfPagedObjectsResponseModel"
                 }
               }
             }
@@ -5477,178 +5961,21 @@
         }
       }
     },
-    "/Person/CreateWithImage": {
+    "/Person/UploadProfilePhoto/{id}": {
       "post": {
         "tags": [
           "Person"
         ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "NationalId": {
-                    "type": "string"
-                  },
-                  "FirstName": {
-                    "type": "string"
-                  },
-                  "MiddleName": {
-                    "type": "string"
-                  },
-                  "LastName": {
-                    "type": "string"
-                  },
-                  "Gender": {
-                    "$ref": "#/components/schemas/Gender"
-                  },
-                  "Birthdate": {
-                    "type": "string",
-                    "format": "date"
-                  },
-                  "Email": {
-                    "type": "string"
-                  },
-                  "Mobile": {
-                    "type": "string"
-                  },
-                  "Address": {
-                    "type": "string"
-                  },
-                  "MilitaryRankId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "BatchId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "DistrictId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "GovernateId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "NationalityId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "ReligionId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "BloodTypeId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "WeaponId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "IsMilitary": {
-                    "type": "boolean"
-                  },
-                  "MilitaryNumber": {
-                    "type": "string"
-                  },
-                  "PersonType": {
-                    "$ref": "#/components/schemas/PersonType"
-                  },
-                  "UniversityId": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "file": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                }
-              },
-              "encoding": {
-                "NationalId": {
-                  "style": "form"
-                },
-                "FirstName": {
-                  "style": "form"
-                },
-                "MiddleName": {
-                  "style": "form"
-                },
-                "LastName": {
-                  "style": "form"
-                },
-                "Gender": {
-                  "style": "form"
-                },
-                "Birthdate": {
-                  "style": "form"
-                },
-                "Email": {
-                  "style": "form"
-                },
-                "Mobile": {
-                  "style": "form"
-                },
-                "Address": {
-                  "style": "form"
-                },
-                "MilitaryRankId": {
-                  "style": "form"
-                },
-                "BatchId": {
-                  "style": "form"
-                },
-                "DistrictId": {
-                  "style": "form"
-                },
-                "GovernateId": {
-                  "style": "form"
-                },
-                "NationalityId": {
-                  "style": "form"
-                },
-                "ReligionId": {
-                  "style": "form"
-                },
-                "BloodTypeId": {
-                  "style": "form"
-                },
-                "WeaponId": {
-                  "style": "form"
-                },
-                "IsMilitary": {
-                  "style": "form"
-                },
-                "MilitaryNumber": {
-                  "style": "form"
-                },
-                "PersonType": {
-                  "style": "form"
-                },
-                "UniversityId": {
-                  "style": "form"
-                },
-                "file": {
-                  "style": "form"
-                }
-              }
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/Person/UploadImage": {
-      "post": {
-        "tags": [
-          "Person"
         ],
         "requestBody": {
           "content": {
@@ -5656,21 +5983,14 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "integer",
-                    "format": "int32"
-                  },
-                  "file": {
+                  "File": {
                     "type": "string",
                     "format": "binary"
                   }
                 }
               },
               "encoding": {
-                "id": {
-                  "style": "form"
-                },
-                "file": {
+                "File": {
                   "style": "form"
                 }
               }
@@ -5707,10 +6027,91 @@
         }
       }
     },
-    "/Person": {
+    "/PersonUniversityAttachment/personUniversity/{personUniversityId}": {
       "get": {
         "tags": [
-          "Person"
+          "PersonUniversityAttachment"
+        ],
+        "parameters": [
+          {
+            "name": "personUniversityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/PersonUniversityAttachment/AddPersonUniversityAttachment": {
+      "post": {
+        "tags": [
+          "PersonUniversityAttachment"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "AttachmentId": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "PersonUniversityId": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "IsPdf": {
+                    "type": "boolean"
+                  },
+                  "extension": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "AttachmentId": {
+                  "style": "form"
+                },
+                "PersonUniversityId": {
+                  "style": "form"
+                },
+                "IsPdf": {
+                  "style": "form"
+                },
+                "extension": {
+                  "style": "form"
+                },
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/PersonUniversityAttachment": {
+      "get": {
+        "tags": [
+          "PersonUniversityAttachment"
         ],
         "responses": {
           "200": {
@@ -5720,23 +6121,23 @@
       },
       "post": {
         "tags": [
-          "Person"
+          "PersonUniversityAttachment"
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonCreateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentCreateDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonCreateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentCreateDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonCreateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentCreateDto"
               }
             }
           }
@@ -5749,27 +6150,58 @@
       },
       "put": {
         "tags": [
-          "Person"
+          "PersonUniversityAttachment"
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonUpdateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentUpdateDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonUpdateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentUpdateDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PersonUpdateDto"
+                "$ref": "#/components/schemas/PersonUniversityAttachmentUpdateDto"
               }
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/PersonUniversityAttachment/{id}": {
+      "delete": {
+        "tags": [
+          "PersonUniversityAttachment"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -9902,6 +10334,18 @@
           },
           "personType": {
             "$ref": "#/components/schemas/PersonType"
+          },
+          "page": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -10327,6 +10771,34 @@
           "universityId": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetSemesterCalendarRequest": {
+        "type": "object",
+        "properties": {
+          "semesterId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sectionIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "fromDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "toDate": {
+            "type": "string",
+            "format": "date",
             "nullable": true
           }
         },
@@ -11030,6 +11502,262 @@
         },
         "additionalProperties": false
       },
+      "LookupFitnessAgeStageCreateDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "minAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupFitnessAgeStageUpdateDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "minAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupFitnessExerciseCreateDto": {
+        "type": "object",
+        "properties": {
+          "degreeDivisionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "unitNameAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "unitNameEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxDegree": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupFitnessExerciseEvaluationCreateDto": {
+        "type": "object",
+        "properties": {
+          "universityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ageStageId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "exerciseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degreeValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "percentageValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupFitnessExerciseEvaluationUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "universityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ageStageId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "exerciseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degreeValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "percentageValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupFitnessExerciseUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degreeDivisionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "unitNameAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "unitNameEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxDegree": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "LookupGovernateCreateDto": {
         "type": "object",
         "properties": {
@@ -11372,7 +12100,7 @@
           },
           "objects": {
             "type": "array",
-            "items": { },
+            "items": {},
             "nullable": true
           }
         },
@@ -11838,7 +12566,7 @@
         },
         "additionalProperties": false
       },
-      "PersonDtoListOfObjectsResponseModel": {
+      "PersonDtoListOfPagedObjectsResponseModel": {
         "type": "object",
         "properties": {
           "errorCode": {
@@ -11857,6 +12585,31 @@
             "nullable": true
           },
           "objects": {
+            "$ref": "#/components/schemas/PersonDtoPagedResult"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonDtoPagedResult": {
+        "type": "object",
+        "properties": {
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PersonDto"
@@ -11947,6 +12700,51 @@
           "personTypeName": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonUniversityAttachmentCreateDto": {
+        "type": "object",
+        "properties": {
+          "attachmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isPdf": {
+            "type": "boolean"
+          },
+          "extension": {
+            "type": "string",
+            "nullable": true
+          },
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonUniversityAttachmentUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isExist": {
+            "type": "boolean"
+          },
+          "isPdf": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -12855,6 +13653,194 @@
         },
         "additionalProperties": false
       },
+      "SemesterCalendarDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "dayOfWeek": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "isHoliday": {
+            "type": "boolean"
+          },
+          "isRecurringHoliday": {
+            "type": "boolean"
+          },
+          "holidayType": {
+            "$ref": "#/components/schemas/HolidayType"
+          },
+          "holidayNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "periods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SemesterCalendarPeriodDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SemesterCalendarPeriodDto": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time"
+          },
+          "lengthMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "periodType": {
+            "$ref": "#/components/schemas/PeriodType"
+          },
+          "sectionMeetings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SemesterCalendarSectionMeetingDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SemesterCalendarResultDto": {
+        "type": "object",
+        "properties": {
+          "semesterId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "semesterTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "academicLevelIterationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicLevelIterationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "calendarDays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SemesterCalendarDayDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SemesterCalendarResultDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/SemesterCalendarResultDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SemesterCalendarSectionMeetingDto": {
+        "type": "object",
+        "properties": {
+          "meetingId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseSemesterSectionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sectionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseInstructorId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "hallId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseName": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "sectionName": {
+            "type": "string",
+            "nullable": true
+          },
+          "instructorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "hallName": {
+            "type": "string",
+            "nullable": true
+          },
+          "isCancelled": {
+            "type": "boolean"
+          },
+          "cancelReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "SemesterCreateDto": {
         "type": "object",
         "properties": {
@@ -13122,6 +14108,10 @@
             "format": "int32"
           },
           "nationalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "fullName": {
             "type": "string",
             "nullable": true
           },
@@ -13886,7 +14876,7 @@
   },
   "security": [
     {
-      "Bearer": [ ]
+      "Bearer": []
     }
   ]
 }

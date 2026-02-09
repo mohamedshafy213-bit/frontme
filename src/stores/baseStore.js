@@ -120,6 +120,24 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Scale",
                                 to: "/sis/grade-scales",
                             },
+                            {
+                                nameEn: "Fitness Exercises",
+                                nameAr: "تمارين اللياقة",
+                                icon: "Award",
+                                to: "/sis/fitness-exercises",
+                            },
+                            {
+                                nameEn: "Fitness Exercise Evaluations",
+                                nameAr: "تقييم تمارين اللياقة",
+                                icon: "Activity",
+                                to: "/sis/fitness-exercise-evaluations",
+                            },
+                            {
+                                nameEn: "Fitness Age Stages",
+                                nameAr: "المراحل السنية لاختبارات اللياقة",
+                                icon: "Activity",
+                                to: "/sis/fitness-age-stages",
+                            },
 
                         ],
                     },
@@ -327,6 +345,19 @@ export const useBaseStore = defineStore("base", {
                 nameAr: "دورات الموارد البشرية",
                 icon: "BriefcaseBusiness",
                 items: [
+                    {
+                        nameEn: "Punishment Types",
+                        nameAr: "أنواع العقوبات",
+                        icon: "AlertOctagon",
+                        to: "/hr-cycles/lookup-action-code",
+                    },
+                    {
+                        nameEn: "Completion Types",
+                        nameAr: "أنواع التمامات",
+                        icon: "CheckCircle",
+                        to: "/hr-cycles/lookup-cycle-category",
+                    },
+
                     // Category 1: Leave Request Management
                     {
                         nameEn: "Leave Request Management",
@@ -425,6 +456,11 @@ export const useBaseStore = defineStore("base", {
                         icon: "BriefcaseBusiness",
                         to: "/hr-cycles/jobs",
                     },
+                    // Lookups
+                   
+                           
+                        
+                    
                 ],
             },
             {

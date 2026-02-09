@@ -10,14 +10,16 @@
             <div v-for="i in 10" :key="i"
                 class="flex flex-col items-center p-6 bg-surface-0 dark:bg-surface-900 rounded-2xl border border-surface-200 dark:border-surface-700 shadow-sm h-full">
                 <!-- Avatar Skeleton -->
-                <div class="w-24 h-24 rounded-full bg-surface-100 dark:bg-surface-800 animate-pulse mb-5 p-1 ring-1 ring-surface-200 dark:ring-surface-700"></div>
-                
+                <div
+                    class="w-24 h-24 rounded-full bg-surface-100 dark:bg-surface-800 animate-pulse mb-5 p-1 ring-1 ring-surface-200 dark:ring-surface-700">
+                </div>
+
                 <!-- Name Skeleton -->
                 <div class="h-4 w-3/4 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full mb-3"></div>
-                
+
                 <!-- Code Skeleton -->
                 <div class="h-3 w-1/3 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full mb-6"></div>
-                
+
                 <!-- Details Skeleton (left aligned) -->
                 <div class="w-full space-y-3">
                     <div class="flex items-center gap-3">
@@ -28,7 +30,7 @@
                         <div class="w-6 h-6 rounded bg-surface-100 dark:bg-surface-800 animate-pulse shrink-0"></div>
                         <div class="h-3 w-3/4 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full"></div>
                     </div>
-                     <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3">
                         <div class="w-6 h-6 rounded bg-surface-100 dark:bg-surface-800 animate-pulse shrink-0"></div>
                         <div class="h-3 w-1/2 bg-surface-100 dark:bg-surface-800 animate-pulse rounded-full"></div>
                     </div>
@@ -59,27 +61,27 @@
         <div v-else-if="viewType === 'card'"
             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             <template v-for="staff in teachingStaffFiltered" :key="staff.id">
-                <PersonCard :person="staff"
-                    @view="viewTeachingStaff" @edit="editTeachingStaff" @delete="confirmDeleteTeachingStaff" />
+                <PersonCard :person="staff" @view="viewTeachingStaff" @edit="editTeachingStaff"
+                    @delete="confirmDeleteTeachingStaff" />
             </template>
         </div>
 
         <!-- Grid/Table View -->
         <DataTable v-else class="w-full h-full" :value="teachingStaffFiltered">
             <Column field="code" :header="$t('structure.person.nationalId')">
-                </Column>
+            </Column>
             <Column field="nameAr" :header="$t('structure.person.name')"></Column>
 
             <Column field="phone" :header="$t('structure.person.phone')"></Column>
             <Column field="genderName" :header="$t('structure.person.gender')"></Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-32" bodyClass="w-32 !p-0 !px-3">
-                    <template #body="{ data }">
+                <template #body="{ data }">
                     <EditButton @click="editTeachingStaff(data)" />
                     <DeleteButtonPrompt :itemType="$t('structure.teachingStaff.teachingStaff')" :itemName="data.nameAr"
                         :confirm="() => deleteTeachingStaff(data.id)" />
-                    </template>
-                </Column>
-            </DataTable>
+                </template>
+            </Column>
+        </DataTable>
 
         <!-- Paginator -->
         <Paginator class="justify-self-end mt-auto" :currentPage="page" :itemsPerPage="pageSize"
@@ -89,15 +91,15 @@
         <Dialog v-model:visible="deleteDialogVisible" :header="$t('structure.person.deleteConfirmTitle')" :modal="true"
             class="w-96">
             <p class="text-surface-600 dark:text-surface-400">
-                    {{ $t("structure.person.deleteConfirmMessage", { name: teachingStaffToDelete?.nameAr }) }}
-                </p>
+                {{ $t("structure.person.deleteConfirmMessage", { name: teachingStaffToDelete?.nameAr }) }}
+            </p>
             <template #footer>
                 <Button variant="text" @click="deleteDialogVisible = false">
-                        {{ $t("cancel") }}
-                    </Button>
+                    {{ $t("cancel") }}
+                </Button>
                 <Button severity="danger" @click="deleteTeachingStaff(teachingStaffToDelete?.id)">
-                        {{ $t("delete") }}
-                    </Button>
+                    {{ $t("delete") }}
+                </Button>
             </template>
         </Dialog>
 
@@ -126,25 +128,12 @@ const teachingStaffToDelete = ref(null);
 const checkNationalIdDialogVisible = ref(false);
 
 const teachingStaffFiltered = computed(() => {
-    return personStore.teachingStaff
-        .filter((staff) => {
-            const searchLower = search.value.toLowerCase();
-            const matchesSearch = (
-                staff.nameAr?.toLowerCase().includes(searchLower) ||
-                staff.nameEn?.toLowerCase().includes(searchLower) ||
-                staff.code?.toLowerCase().includes(searchLower) ||
-                staff.phone?.includes(searchLower) ||
-                staff.nationalId?.includes(searchLower) ||
-                staff.email?.toLowerCase().includes(searchLower)
-            );
-
-            return matchesSearch;
-        })
-        .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
+    return personStore.teachingStaff;
 });
 
-const onPageChange = (newPage) => {
+const onPageChange = async (newPage) => {
     page.value = newPage;
+    await personStore.getTeachingStaff(page.value, pageSize.value);
 };
 
 const navigateToAddTeachingStaff = () => {
@@ -177,7 +166,7 @@ const deleteTeachingStaff = async (id) => {
 };
 
 onMounted(() => {
-    personStore.getTeachingStaff();
+    personStore.getTeachingStaff(page.value, pageSize.value);
 });
 
 onUnmounted(() => {
