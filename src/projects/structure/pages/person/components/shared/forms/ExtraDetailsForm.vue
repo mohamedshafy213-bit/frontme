@@ -97,15 +97,6 @@ const personStore = usePersonStore();
 
 const { t, locale } = useI18n();
 
-// Initialize Data
-onMounted(async () => {
-    // Fetch lookups if empty
-    if (nationalityStore.nationalities.length === 0) nationalityStore.getNationalities();
-    if (religionStore.religions.length === 0) religionStore.getReligions();
-    if (governateStore.governates.length === 0) governateStore.getGovernates();
-    if (batchStore.batches.length === 0) batchStore.getBatches();
-});
-
 // Validation Schema
 const schema = Yup.object({
     nationalityId: Yup.number().nullable(),
@@ -126,6 +117,35 @@ const { value: governorateId } = useField("governorateId");
 const { value: districtId } = useField("districtId");
 const { value: batchId } = useField("batchId");
 
+// Populate form from person data
+const populateForm = async () => {
+    if (!person.value) return;
+
+    setValues({
+        nationalityId: person.value.nationalityId,
+        religionId: person.value.religionId,
+        governorateId: person.value.governateId || person.value.governorateId,
+        districtId: person.value.districtId,
+        batchId: person.value.batchId,
+    });
+
+    if (person.value.governateId || person.value.governorateId) {
+        await districtStore.getDistrictsByGovernate(person.value.governateId || person.value.governorateId);
+        districtId.value = person.value.districtId;
+    }
+};
+
+// Initialize Data
+onMounted(async () => {
+    // Fetch lookups if empty
+    if (nationalityStore.nationalities.length === 0) nationalityStore.getNationalities();
+    if (religionStore.religions.length === 0) religionStore.getReligions();
+    if (governateStore.governates.length === 0) governateStore.getGovernates();
+    if (batchStore.batches.length === 0) batchStore.getBatches();
+
+    // Initial population
+    await populateForm();
+});
 
 // Watch Inputs
 const onGovernateChange = async () => {
@@ -137,24 +157,12 @@ const onGovernateChange = async () => {
     }
 };
 
-// Populate
-watch(person, async (newVal) => {
-    if (newVal) {
-        setValues({
-            nationalityId: newVal.nationalityId,
-            religionId: newVal.religionId,
-            governorateId: newVal.governateId || newVal.governorateId,
-            districtId: newVal.districtId,
-            batchId: newVal.batchId,
-        });
-
-        if (newVal.governateId || newVal.governorateId) {
-            await districtStore.getDistrictsByGovernate(newVal.governateId || newVal.governorateId);
-            districtId.value = newVal.districtId;
-        }
+// Populate when person ID changes (loading a different record)
+watch(() => person.value?.id, async (newId, oldId) => {
+    if (newId !== oldId && newId !== undefined) {
+        await populateForm();
     }
-}, { immediate: true, deep: true });
-
+});
 
 const validate = async () => {
     const result = await formValidate();
