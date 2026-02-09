@@ -67,8 +67,8 @@ export const useBaseStore = defineStore("base", {
                         to: "/sis/academic-levels-configuration",
                     },
                     {
-                        nameEn: "Calendar",
-                        nameAr: "التقويم ",
+                        nameEn: "Schedual",
+                        nameAr: "الجدول الدراسي",
                         icon: "CalendarDays",
                         to: "/sis/group-schedule",
                     },
@@ -109,8 +109,8 @@ export const useBaseStore = defineStore("base", {
                                 to: "/sis/course-types",
                             },
                             {
-                                nameEn: "Degree Divisions",
-                                nameAr: "تقسيم الدرجات",
+                                nameEn: "Event Types",
+                                nameAr: "نوع الحدث",
                                 icon: "CirclePercent",
                                 to: "/sis/degree-divisions",
                             },

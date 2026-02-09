@@ -796,13 +796,23 @@ const getMonthEventTooltip = (event) => {
 };
 
 // Handle day click in month view (opens dialog without period)
-const onMonthDayClick = (day) => {
+const onMonthDayClick = async (day) => {
     if (day.isHoliday || !day.isCurrentMonth) return;
     
     selectedMeetingDate.value = day.dateString;
     selectedPeriodId.value = null; // No period - user will select in dialog
     selectedEventId.value = null;
     selectedEventData.value = null;
+
+    // Fetch available periods for the selected date
+    if (selectedSectionId.value) {
+        try {
+            await store.getAvailablePeriods(selectedSectionId.value, day.dateString, day.dateString);
+        } catch (error) {
+            console.error("Failed to fetch available periods:", error);
+        }
+    }
+    
     showScheduleDialog.value = true;
 };
 

@@ -205,7 +205,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailablePeriods(sectionId, fromDate, toDate) {
             this.periodsLoading = true;
             try {
-                const response = await apiPost("/sis_api/GroupSchedule/GetAvailablePeriods", {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetAvailablePeriods", {
                     sectionId: sectionId || this.selectedSectionId,
                     fromDate: fromDate || this.calendarFromDate,
                     toDate: toDate || this.calendarToDate,
@@ -224,7 +224,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getScheduledEvents(sectionId, fromDate, toDate) {
             this.eventsLoading = true;
             try {
-                const response = await apiPost("/sis_api/GroupSchedule/GetScheduledEvents", {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetScheduledEvents", {
                     sectionId: sectionId || this.selectedSectionId,
                     fromDate: fromDate || this.calendarFromDate,
                     toDate: toDate || this.calendarToDate,
@@ -243,7 +243,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableCourses(sectionId) {
             this.coursesLoading = true;
             try {
-                const response = await apiPost("/CourseSectionMeeting/GetAvailableCourses", {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetAvailableCourses", {
                     sectionId: sectionId || this.selectedSectionId,
                 }, false);
                 this.availableCourses = response.data?.objects || [];
@@ -260,7 +260,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableInstructors(courseId, periodId, meetingDate) {
             this.instructorsLoading = true;
             try {
-                const response = await apiPost("/CourseSectionMeeting/GetAvailableInstructors", {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetAvailableInstructors", {
                     courseId,
                     periodId,
                     meetingDate,
@@ -279,7 +279,7 @@ export const useGroupScheduleStore = defineStore("groupSchedule", {
         async getAvailableHalls(periodId, meetingDate) {
             this.hallsLoading = true;
             try {
-                const response = await apiPost("/CourseSectionMeeting/GetAvailableHalls", {
+                const response = await apiPost("/sis_api/CourseSectionMeeting/GetAvailableHalls", {
                     periodId,
                     meetingDate,
                 }, false);

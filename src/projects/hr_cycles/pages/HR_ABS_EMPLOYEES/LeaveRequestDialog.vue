@@ -1036,7 +1036,7 @@ const fetchPersonsList = async (search = "") => {
   
   isLoadingPersons.value = true;
   try {
-    const response = await apiGet(`/hrcycles_api/HR_ABS_EMPLOYEES/GetPersons`, { search });
+    const response = await apiGet(`/hrcycles_apihrcycles_api/HR_ABS_EMPLOYEES/GetPersons`, { search });
     personsList.value = response.data || [];
   } catch (error) {
     console.error("Error fetching persons list:", error);
