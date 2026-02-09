@@ -1,42 +1,42 @@
 <template>
   <Dialog
     v-model:visible="visible"
-    :title="isEdit ? t('militaryHousing.editCompany') : t('militaryHousing.addCompany')"
-    :subtitle="isEdit ? t('militaryHousing.editCompanySubtitle') : t('militaryHousing.addCompanySubtitle')"
+    :title="isEdit ? t('structure.militaryHousing.editCompany') : t('structure.militaryHousing.addCompany')"
+    :subtitle="isEdit ? t('structure.militaryHousing.editCompanySubtitle') : t('structure.militaryHousing.addCompanySubtitle')"
     icon="Building2"
     >
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-1 w-full">
-        <label>{{ t("militaryHousing.companyCode") }}</label>
+        <label>{{ t("structure.militaryHousing.companyCode") }}</label>
         <InputTextValid name="code" :disabled="isEdit"/>
       </div>
       <div class="flex flex-col gap-1 w-full">
-        <label class="required">{{ t("militaryHousing.companyName") }} (AR)</label>
+        <label class="required">{{ t("structure.militaryHousing.companyName") }} (AR)</label>
         <InputTextValid name="nameAr" />
       </div>
 
       <div class="flex flex-col gap-1 w-full">
-        <label>{{ t("militaryHousing.companyName") }} (EN)</label>
+        <label>{{ t("structure.militaryHousing.companyName") }} (EN)</label>
         <InputTextValid name="nameEn" />
       </div>
 
 
       <div class="flex flex-col gap-1 w-full">
-        <label>{{ t("militaryHousing.companyDescription") }}</label>
+        <label>{{ t("structure.militaryHousing.companyDescription") }}</label>
         <TextareaValid name="description" />
       </div>
 
       <div class="flex flex-row gap-2 w-full items-center">
         <CheckboxValid name="isActive" />
-        <label>{{ t("militaryHousing.isActive") }}</label>
+        <label>{{ t("structure.militaryHousing.isActive") }}</label>
       </div>
 
       <div class="flex flex-row items-center justify-center gap-3 w-full">
         <Button @click="onSubmit()" class="w-full max-w-40">
-          {{ isEdit ? t("militaryHousing.edit") : t("militaryHousing.add") }}
+          {{ isEdit ? t("structure.militaryHousing.edit") : t("structure.militaryHousing.add") }}
         </Button>
         <SecondaryButton @click="visible = false" class="w-full max-w-40">
-          {{ t("militaryHousing.cancel") }}
+          {{ t("structure.militaryHousing.cancel") }}
         </SecondaryButton>
       </div>
     </div>

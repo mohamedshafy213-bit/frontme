@@ -5,7 +5,7 @@
       <div class="flex gap-2 grow justify-end">
         <Button class="p-2! text-sm gap-2" @click="addBattalionDialogVisible = true">
           <Shield class="w-4 h-4" />
-          <span class="font-semibold">{{ t("militaryHousing.addBattalion") }}</span>
+          <span class="font-semibold">{{ t("structure.militaryHousing.addBattalion") }}</span>
         </Button>
       </div>
     </div>
@@ -19,10 +19,10 @@
       <div class="flex flex-col gap-4 items-center">
         <OctagonX class="w-10 h-10 text-surface-500" />
         <h1 class="text-2xl font-bold dark:text-white">
-          {{ t("militaryHousing.noBattalions") }}
+          {{ t("structure.militaryHousing.noBattalions") }}
         </h1>
         <p class="text-sm text-surface-500 dark:text-surface-400">
-          {{ t("militaryHousing.noBattalionsDescription") }}
+          {{ t("structure.militaryHousing.noBattalionsDescription") }}
         </p>
       </div>
     </div>
@@ -40,37 +40,37 @@
 
   <!-- NEW -->
   
-  <Column field="code" :header="t('militaryHousing.battalionCode')" sortable />
-  <Column field="nameAr" :header="t('militaryHousing.battalionName')" sortable />
-  <Column field="nameEn" :header="t('militaryHousing.battalionName')+'(EN)'" sortable />
+  <Column field="code" :header="t('structure.militaryHousing.battalionCode')" sortable />
+  <Column field="nameAr" :header="t('structure.militaryHousing.battalionName')" sortable />
+  <Column field="nameEn" :header="t('structure.militaryHousing.battalionName')+'(EN)'" sortable />
 
   <!-- NEW -->
-  <Column field="description" :header="t('description')" />
+  <Column field="description" :header="t('structure.common.description')" />
 
-  <Column field="isActive" :header="t('militaryHousing.isActive')">
+  <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
     <template #body="{ data }">
       <span
         v-if="data.isActive"
         class="text-green-600 bg-green-600/10 px-2 py-1 rounded-md"
       >
-        {{ t("militaryHousing.active") }}
+        {{ t("structure.militaryHousing.active") }}
       </span>
       <span v-else class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md">
-        {{ t("militaryHousing.inactive") }}
+        {{ t("structure.militaryHousing.inactive") }}
       </span>
     </template>
   </Column>
 
   <Column
     field="actions"
-    :header="t('actions')"
+    :header="t('structure.common.actions')"
     headerClass="w-24"
     bodyClass="w-24 !p-0 !px-3"
   >
     <template #body="{ data }">
       <EditButton @click="editBattalion(data)" />
       <DeleteButtonPrompt
-        :itemType="t('militaryHousing.battalion')"
+        :itemType="t('structure.militaryHousing.battalion')"
         :itemName="data.nameAr"
         :confirm="() => store.deleteBattalion(data.id)"
       />
@@ -82,12 +82,12 @@
     <div class="p-4 bg-white dark:bg-surface-900 rounded-b-2xl">
       <div class="flex justify-between items-center mb-4">
         <h5 class="text-lg font-semibold dark:text-white">
-          {{ t("militaryHousing.companies") }} -{{  t("militaryHousing.battalion1") }} {{ battalion.nameAr }}
+          {{ t("structure.militaryHousing.companies") }} -{{  t("structure.militaryHousing.battalion1") }} {{ battalion.nameAr }}
         </h5>
 
         <Button class="p-2! text-sm gap-2" @click="openAddCompanyDialog(battalion)">
           <Plus class="w-4 h-4" />
-          <span class="font-semibold">{{ t("militaryHousing.addCompany") }}</span>
+          <span class="font-semibold">{{ t("structure.militaryHousing.addCompany") }}</span>
         </Button>
       </div>
 
@@ -96,7 +96,7 @@
         class="flex flex-col gap-2 items-center py-8 text-surface-500"
       >
         <OctagonX class="w-8 h-8" />
-        <span>{{ t("militaryHousing.noCompanies") }}</span>
+        <span>{{ t("structure.militaryHousing.noCompanies") }}</span>
       </div>
 
       <DataTable
@@ -111,40 +111,40 @@
 
         <!-- NEW -->
         
-        <Column field="code" :header="t('militaryHousing.companyCode')" sortable />
-        <Column field="nameAr" :header="t('militaryHousing.companyName')" sortable />
-        <Column field="nameEn" :header="t('militaryHousing.companyName')+' (EN)'" sortable />
+        <Column field="code" :header="t('structure.militaryHousing.companyCode')" sortable />
+        <Column field="nameAr" :header="t('structure.militaryHousing.companyName')" sortable />
+        <Column field="nameEn" :header="t('structure.militaryHousing.companyName')+' (EN)'" sortable />
 
         <!-- NEW -->
-        <Column field="description" :header="t('description')" />
+        <Column field="description" :header="t('structure.common.description')" />
 
-        <Column field="isActive" :header="t('militaryHousing.isActive')">
+        <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
           <template #body="{ data }">
             <span
               v-if="data.isActive"
               class="text-green-600 bg-green-600/10 px-2 py-1 rounded-md"
             >
-              {{ t("militaryHousing.active") }}
+              {{ t("structure.militaryHousing.active") }}
             </span>
             <span
               v-else
               class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
             >
-              {{ t("militaryHousing.inactive") }}
+              {{ t("structure.militaryHousing.inactive") }}
             </span>
           </template>
         </Column>
 
         <Column
           field="actions"
-          :header="t('actions')"
+          :header="t('structure.common.actions')"
           headerClass="w-24"
           bodyClass="w-24 !p-0 !px-3"
         >
           <template #body="{ data: company }">
             <EditButton @click="editCompany(company, battalion)" />
             <DeleteButtonPrompt
-              :itemType="t('militaryHousing.company')"
+              :itemType="t('structure.militaryHousing.company')"
               :itemName="company.nameAr"
               :confirm="() => deleteCompany(company.id, battalion.id)"
             />
@@ -156,12 +156,12 @@
           <div class="p-3 bg-surface-50 dark:bg-surface-900 rounded-xl">
             <div class="flex justify-between items-center mb-4">
               <h6 class="text-base font-semibold dark:text-white">
-                {{ t("militaryHousing.platoons") }} -{{  t("militaryHousing.company1") }} {{ company.nameAr }}
+                {{ t("structure.militaryHousing.platoons") }} -{{  t("structure.militaryHousing.company1") }} {{ company.nameAr }}
               </h6>
 
               <Button class="p-2! text-sm gap-2" @click="openAddPlatoonDialog(company)">
                 <Plus class="w-4 h-4" />
-                <span class="font-semibold">{{ t("militaryHousing.addPlatoon") }}</span>
+                <span class="font-semibold">{{ t("structure.militaryHousing.addPlatoon") }}</span>
               </Button>
             </div>
 
@@ -170,46 +170,46 @@
               class="flex flex-col gap-2 items-center py-6 text-surface-500"
             >
               <OctagonX class="w-8 h-8" />
-              <span>{{ t("militaryHousing.noPlatoons") }}</span>
+              <span>{{ t("structure.militaryHousing.noPlatoons") }}</span>
             </div>
 
             <DataTable v-else :value="platoonsOf(company.id)" class="p-datatable-sm" dataKey="id">
               <!-- NEW -->
               
-              <Column field="code" :header="t('militaryHousing.platoonCode')" sortable />
-              <Column field="nameAr" :header="t('militaryHousing.platoonName')" sortable />
-              <Column field="nameEn" :header="t('militaryHousing.platoonName')+' (EN)'" sortable />
+              <Column field="code" :header="t('structure.militaryHousing.platoonCode')" sortable />
+              <Column field="nameAr" :header="t('structure.militaryHousing.platoonName')" sortable />
+              <Column field="nameEn" :header="t('structure.militaryHousing.platoonName')+' (EN)'" sortable />
 
               <!-- NEW -->
-              <Column field="description" :header="t('description')" />
+              <Column field="description" :header="t('structure.common.description')" />
 
-              <Column field="isActive" :header="t('militaryHousing.isActive')">
+              <Column field="isActive" :header="t('structure.militaryHousing.isActive')">
                 <template #body="{ data }">
                   <span
                     v-if="data.isActive"
                     class="text-green-600 bg-green-600/10 px-2 py-1 rounded-md"
                   >
-                    {{ t("militaryHousing.active") }}
+                    {{ t("structure.militaryHousing.active") }}
                   </span>
                   <span
                     v-else
                     class="text-surface-500 bg-surface-500/10 px-2 py-1 rounded-md"
                   >
-                    {{ t("militaryHousing.inactive") }}
+                    {{ t("structure.militaryHousing.inactive") }}
                   </span>
                 </template>
               </Column>
 
               <Column
                 field="actions"
-                :header="t('actions')"
+                :header="t('structure.common.actions')"
                 headerClass="w-24"
                 bodyClass="w-24 !p-0 !px-3"
               >
                 <template #body="{ data: platoon }">
                   <EditButton @click="editPlatoon(platoon, company)" />
                   <DeleteButtonPrompt
-                    :itemType="t('militaryHousing.platoon')"
+                    :itemType="t('structure.militaryHousing.platoon')"
                     :itemName="platoon.nameAr"
                     :confirm="() => deletePlatoon(platoon.id, company.id)"
                   />
