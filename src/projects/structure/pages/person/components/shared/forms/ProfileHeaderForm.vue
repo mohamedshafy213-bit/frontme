@@ -4,20 +4,7 @@
         <div class="flex flex-col md:flex-row gap-4 items-start">
             <!-- Photo Upload Section -->
             <div class="flex flex-col items-center gap-2 shrink-0">
-                <div class="relative group">
-                    <div
-                        class="bg-surface-50 dark:bg-surface-800 rounded-full h-16 w-16 md:h-20 md:w-20 flex items-center justify-center border-2 border-dashed border-surface-300 dark:border-surface-600 overflow-hidden relative">
-                        <img v-if="imagePath" :src="imagePath" alt="Photo" class="w-full h-full object-cover" />
-                        <Camera v-else class="w-8 h-8 text-surface-400" />
-                        <input accept="image/*" ref="fileInput"
-                            class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" type="file"
-                            @change="handleFileUpload" />
-                    </div>
-                    <div
-                        class="absolute bottom-0 end-0 bg-primary-500 text-white rounded-full p-1 shadow-md border-2 border-white dark:border-surface-900">
-                        <Pencil class="w-3 h-3" />
-                    </div>
-                </div>
+                <ProfilePictureUpload v-model="profilePicture" />
                 <span class="text-xs font-medium text-surface-500">{{ $t('structure.person.uploadPhoto') }}</span>
             </div>
 
@@ -63,9 +50,10 @@
 </template>
 
 <script setup>
-import { Camera, Pencil } from 'lucide-vue-next';
+import { Pencil } from 'lucide-vue-next';
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
+import ProfilePictureUpload from "@/components/ProfilePictureUpload.vue";
 
 const props = defineProps({
     person: {
@@ -79,8 +67,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['save', 'cancel']);
-
-const fileInput = ref(null);
 
 // Validation Schema
 const schema = Yup.object({
@@ -96,9 +82,8 @@ const { resetForm, errors, setValues, validate: formValidate } = useForm({
 const { value: firstName } = useField("firstName");
 const { value: middleName } = useField("middleName");
 const { value: lastName } = useField("lastName");
-const imagePath = ref("");
 
-const imageFile = ref(null);
+const profilePicture = ref(null);
 
 // Watch for person prop
 watch(() => props.person, (newPerson) => {
@@ -108,23 +93,9 @@ watch(() => props.person, (newPerson) => {
             middleName: newPerson.middleName,
             lastName: newPerson.lastName,
         });
-        imagePath.value = newPerson.imagePath || "";
-        imageFile.value = null; // Reset file on new person load
+        profilePicture.value = newPerson.imagePath || "";
     }
 }, { immediate: true, deep: true });
-
-// File upload
-const handleFileUpload = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-        imageFile.value = file; // Store raw file
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            imagePath.value = e.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-};
 
 const validate = async () => {
     const result = await formValidate();
@@ -132,19 +103,22 @@ const validate = async () => {
 };
 
 const getData = () => {
-    return {
+    const data = {
         firstName: firstName.value,
         middleName: middleName.value,
         lastName: lastName.value,
-        imagePath: imagePath.value,
-        imageFile: imageFile.value, // Return raw file
     };
+
+    if (profilePicture.value instanceof File) {
+        data.imageFile = profilePicture.value;
+    }
+
+    return data;
 };
 
 const reset = () => {
     resetForm();
-    imagePath.value = "";
-    imageFile.value = null;
+    profilePicture.value = null;
 };
 
 defineExpose({

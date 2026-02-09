@@ -35,6 +35,7 @@
         "tailwindcss-primeui": "^0.6.1",
         "vee-validate": "^4.15.1",
         "vue": "^3.5.24",
+        "vue-advanced-cropper": "^2.8.9",
         "vue-cal": "^5.0.1-rc.34",
         "vue-chartjs": "^5.3.3",
         "vue-i18n": "^11.1.11",
