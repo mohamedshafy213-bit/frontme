@@ -174,7 +174,8 @@ const toggleIterationExpand = (id) => {
     } else {
         expandedIterationId.value = id; // Expand new
         // Ideally fetch data here if lazy loading needed
-        // academicLevelStore.getCourseAssignmentStatus(id);
+        academicLevelStore.getCourseAssignmentStatus(id);
+        academicLevelStore.getStudentsByIteration(id);
     }
 };
 
