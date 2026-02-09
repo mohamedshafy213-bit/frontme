@@ -241,8 +241,9 @@ watch(nationalId, (newVal) => {
 const religionId = ref(null);
 const bloodTypeId = ref(null);
 const maritalStatusId = ref(null);
-const governorateId = ref(null);
+    const governorateId = ref(null);
 const imageUrl = ref("");
+const imageFile = ref(null);
 
 // Watch for errors to emit count
 watch(errors, () => {
@@ -279,9 +280,10 @@ const triggerFileInput = () => {
     fileInput.value?.click();
 };
 
-const handleFileUpload = (event) => {
+    const handleFileUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
+        imageFile.value = file;
         const reader = new FileReader();
         reader.onload = (e) => {
             imageUrl.value = e.target.result;
@@ -322,6 +324,7 @@ const getData = () => {
         militaryRankId: militaryRankId.value,
         address: address.value,
         imageUrl: imageUrl.value,
+        imageFile: imageFile.value,
     };
 };
 
@@ -338,6 +341,7 @@ const reset = () => {
     governorateId.value = null;
     address.value = "";
     imageUrl.value = "";
+    imageFile.value = null;
 };
 
 defineExpose({

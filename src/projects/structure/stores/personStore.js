@@ -426,5 +426,42 @@ export const usePersonStore = defineStore("person", {
                 this.loading = false;
             }
         },
+
+        // Upload Person Image
+        async uploadImage(personId, file) {
+            this.loading = true;
+            try {
+                const formData = new FormData();
+                formData.append("id", personId);
+                formData.append("file", file);
+
+                const response = await apiPost("sis_api/Person/UploadImage", formData);
+                return response;
+            } catch (error) {
+                console.error("Error uploading image:", error);
+                throw error;
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        // Get Person Image
+        async getPersonImage(personId) {
+            try {
+                // This might return a blob or a URL depending on API, assuming it returns the image URL or base64 in a response structure based on swagger
+                // Swagger says it returns OK, so likely it returns the image file directly or a URL. 
+                // If it returns the file directly, we might need a different handling in fetchApi or here.
+                // For now, let's assume it might be used as a src URL if the API serves it directly ?? 
+                // Or maybe we use this to fetch and create a local blob URL.
+                // Given the swagger definition "/Person/GetImage/{id}", it's a GET. 
+                // Let's assume standard behavior for now.
+                const response = await apiGet(`sis_api/Person/GetImage/${personId}`, {}, false);
+                return response; 
+            } catch (error) {
+                console.error("Error getting person image:", error);
+                // Don't throw, just return null so UI can show placeholder
+                return null;
+            }
+        }
     },
 });
