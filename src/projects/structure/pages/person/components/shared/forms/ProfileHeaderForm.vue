@@ -7,7 +7,7 @@
                 <div class="relative group">
                     <div
                         class="bg-surface-50 dark:bg-surface-800 rounded-full h-16 w-16 md:h-20 md:w-20 flex items-center justify-center border-2 border-dashed border-surface-300 dark:border-surface-600 overflow-hidden relative">
-                        <img v-if="imageUrl" :src="imageUrl" alt="Photo" class="w-full h-full object-cover" />
+                        <img v-if="imagePath" :src="imagePath" alt="Photo" class="w-full h-full object-cover" />
                         <Camera v-else class="w-8 h-8 text-surface-400" />
                         <input accept="image/*" ref="fileInput"
                             class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" type="file"
@@ -96,7 +96,7 @@ const { resetForm, errors, setValues, validate: formValidate } = useForm({
 const { value: firstName } = useField("firstName");
 const { value: middleName } = useField("middleName");
 const { value: lastName } = useField("lastName");
-const imageUrl = ref("");
+const imagePath = ref("");
 
 const imageFile = ref(null);
 
@@ -108,7 +108,7 @@ watch(() => props.person, (newPerson) => {
             middleName: newPerson.middleName,
             lastName: newPerson.lastName,
         });
-        imageUrl.value = newPerson.imageUrl || "";
+        imagePath.value = newPerson.imagePath || "";
         imageFile.value = null; // Reset file on new person load
     }
 }, { immediate: true, deep: true });
@@ -120,7 +120,7 @@ const handleFileUpload = (event) => {
         imageFile.value = file; // Store raw file
         const reader = new FileReader();
         reader.onload = (e) => {
-            imageUrl.value = e.target.result;
+            imagePath.value = e.target.result;
         };
         reader.readAsDataURL(file);
     }
@@ -136,14 +136,14 @@ const getData = () => {
         firstName: firstName.value,
         middleName: middleName.value,
         lastName: lastName.value,
-        imageUrl: imageUrl.value,
+        imagePath: imagePath.value,
         imageFile: imageFile.value, // Return raw file
     };
 };
 
 const reset = () => {
     resetForm();
-    imageUrl.value = "";
+    imagePath.value = "";
     imageFile.value = null;
 };
 
