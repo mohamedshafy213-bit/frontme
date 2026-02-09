@@ -32,52 +32,65 @@ export const useBaseStore = defineStore("base", {
         // SIS Menu Model - Using actual routes and Lucide icons with bilingual support
         menuModel: [
             {
+                nameEn: "stucture",
+                nameAr: "الهيكل المؤسسي و الاكاديمي",
+                icon: "Building2",
+                items: [
+                    {
+                        nameEn: "Hierarchy",
+                        nameAr: "الهيكل المؤسسي",
+                        icon: "Building",
+                        to: "/structure/hierarchy",
+                    },
+                    {
+                        nameEn: "Academic Level",
+                        nameAr: "المستوى الأكاديمي",
+                        icon: "Layers",
+                        to: "/sis/academic-levels",
+                    },
+                    {
+                        nameEn: "Academic Level Configuration",
+                        nameAr: "توزيع المستوى الأكاديمي",
+                        icon: "LayersPlus",
+                        to: "/sis/academic-levels-configuration",
+                    },
+                ],
+            },
+            {
                 nameEn: "SIS",
-                nameAr: "نظام معلومات الطلاب",
+                nameAr: "ادارة العملية التعليمية",
                 icon: "GraduationCap",
                 items: [
                     {
-                        nameEn: "Dashboard",
-                        nameAr: "لوحة التحكم",
-                        icon: "LayoutGrid",
-                        to: "/sis/dashboard",
-                    },
-                    {
-                        nameEn: "Academic Years",
-                        nameAr: "الأعوام التدريبية",
+                        nameEn: "Academic Year",
+                        nameAr: "العام التدريبي / السنة الدراسية",
                         icon: "CalendarCog",
                         to: "/sis/academic-years",
                     },
                     {
                         nameEn: "Periods",
-                        nameAr: "الفترات",
+                        nameAr: "المحاضرات و الطوابير",
                         icon: "Clock",
                         to: "/sis/periods",
                     },
-                    {
-                        nameEn: "Academic Levels",
-                        nameAr: "المستويات الأكاديمية",
-                        icon: "Layers",
-                        to: "/sis/academic-levels",
-                    },
-                    {
-                        nameEn: "Academic Levels Configuration",
-                        nameAr: "تسكين المستويات الأكاديمية",
-                        icon: "LayersPlus",
-                        to: "/sis/academic-levels-configuration",
-                    },
-                    {
-                        nameEn: "Schedual",
-                        nameAr: "الجدول الدراسي",
-                        icon: "CalendarDays",
-                        to: "/sis/group-schedule",
-                    },
-                    
                     {
                         nameEn: "Rooms",
                         nameAr: "القاعات",
                         icon: "DoorOpen",
                         to: "/sis/rooms",
+                    },
+                ],
+            },
+            {
+                nameEn: "SIS",
+                nameAr: "تخطيط التعليم",
+                icon: "GraduationCap",
+                items: [
+                    {
+                        nameEn: "Schedual",
+                        nameAr: "الجدول الدراسي",
+                        icon: "CalendarDays",
+                        to: "/sis/group-schedule",
                     },
                     {
                         nameEn: "Courses Management",
@@ -109,8 +122,8 @@ export const useBaseStore = defineStore("base", {
                                 to: "/sis/course-types",
                             },
                             {
-                                nameEn: "Event Types",
-                                nameAr: "نوع الحدث",
+                                nameEn: "Academic Activities",
+                                nameAr: "الانشطة الدراسية",
                                 icon: "CirclePercent",
                                 to: "/sis/degree-divisions",
                             },
@@ -141,93 +154,13 @@ export const useBaseStore = defineStore("base", {
 
                         ],
                     },
-                    // {
-                    //     nameEn: "Enrollment Types",
-                    //     nameAr: "أنواع التسجيل",
-                    //     icon: "ClipboardList",
-                    //     to: "/sis/enrollment-types",
-                    // },
-                    // {
-                    //     nameEn: "Sections",
-                    //     nameAr: "المجموعات",
-                    //     icon: "Users",
-                    //     to: "/sis/sections",
-                    // },
-                    {
-                        nameEn: "Lecture Schedule",
-                        nameAr: "جدول المحاضرات اليومي",
-                        icon: "Clock",
-                        to: "/sis/lecture-schedule",
-                    },
-                    {
-                        nameEn: "Academic Level Results",
-                        nameAr: "نتائج المستوى الأكاديمي",
-                        icon: "FileSpreadsheet",
-                        items: [
-                            {
-                                nameEn: "Academic Level Results",
-                                nameAr: "نتائج المستوى الأكاديمي",
-                                icon: "FileSpreadsheet",
-                                to: "/sis/academic-level-results",
-                            },
-                            {
-                                nameEn: "Course Grade Analysis",
-                                nameAr: "النتيجة النهائية (تحليل المواد)",
-                                icon: "FileText",
-                                to: "/sis/course-grade-analysis",
-                            },
-                            {
-                                nameEn: "Exam Results Analysis",
-                                nameAr: "إحصائية إجمالية للنتيجة",
-                                icon: "BarChart3",
-                                to: "/sis/exam-results-analysis",
-                            },
-                        ],
-                    },
                 ],
             },
             {
-                nameEn: "Structure",
-                nameAr: "الهيكل",
-                icon: "Building2",
+                nameEn: "personnel",
+                nameAr: "اعدادات المستخدمين",
+                icon: "Users",
                 items: [
-                    {
-                        nameEn: "Hierarchy",
-                        nameAr: "التسلسل الهرمي",
-                        icon: "Building",
-                        to: "/structure/hierarchy",
-                    },
-                    {
-                        nameEn: "Jobs",
-                        nameAr: "الوظائف",
-                        icon: "BriefcaseBusiness",
-                        to: "/structure/jobs",
-                    },
-                    {
-                        nameEn: "personnel",
-                        nameAr: "الاشخاص",
-                        icon: "Users",
-                        items: [
-                            {
-                                nameEn: "Managers",
-                                nameAr: "المديرين",
-                                icon: "UserCheck",
-                                to: "/structure/managers",
-                            },
-                            {
-                                nameEn: "Students",
-                                nameAr: "الطلاب",
-                                icon: "GraduationCap",
-                                to: "/structure/students",
-                            },
-                            {
-                                nameEn: "Teaching Staff",
-                                nameAr: "أعضاء هيئة التدريس",
-                                icon: "BookUser",
-                                to: "/structure/teaching-staff",
-                            }
-                        ],
-                    },
                     {
                         nameEn: "Main Data",
                         nameAr: "البيانات الأساسية",
@@ -287,62 +220,168 @@ export const useBaseStore = defineStore("base", {
                                 icon: "Award",
                                 to: "/structure/lookup-qualifications",
                             },
+                            {
+                                nameEn: "Jobs",
+                                nameAr: "الوظائف",
+                                icon: "BriefcaseBusiness",
+                                to: "/structure/jobs",
+                            },
+                            {
+                                nameEn: "Military Housing",
+                                nameAr: "التسكين العسكري",
+                                icon: "Shield",
+                                to: "/structure/militaryHousing",
+                            },
+                            {
+                                nameEn: "Housing",
+                                nameAr: "التسكين الاداري",
+                                icon: "Building",
+                                to: "/structure/housing",
+                            },
                         ],
                     },
+                    {
+                        nameEn: "Managers",
+                        nameAr: "المديرين",
+                        icon: "UserCheck",
+                        to: "/structure/managers",
+                    },
+                    {
+                        nameEn: "Students",
+                        nameAr: "الطلاب",
+                        icon: "GraduationCap",
+                        to: "/structure/students",
+                    },
+                    {
+                        nameEn: "Teaching Staff",
+                        nameAr: "أعضاء هيئة التدريس",
+                        icon: "BookUser",
+                        to: "/structure/teaching-staff",
+                    },
+
                 ],
             },
             {
-                nameEn: "Security",
-                nameAr: "الأمان",
-                icon: "Shield",
+                nameEn: "Lecture Schedule",
+                nameAr: " المحاضرات اليومي",
+                icon: "Clock",
                 items: [
                     {
-                        nameEn: "Users",
-                        nameAr: "المستخدمون",
-                        icon: "Users",
-                        to: "/sec/users",
-                    },
-                    {
-                        nameEn: "Groups",
-                        nameAr: "المجموعات",
-                        icon: "ShieldUser",
-                        to: "/sec/groups",
-                    },
-                    {
-                        nameEn: "Groups Management",
-                        nameAr: "إدارة المجموعات",
-                        icon: "UserCog",
-                        to: "/sec/groups-manage",
-                    },
-                    {
-                        nameEn: "Modules",
-                        nameAr: "الوحدات",
-                        icon: "LayoutGrid",
-                        to: "/sec/modules",
-                    },
-                    {
-                        nameEn: "Pages",
-                        nameAr: "الصفحات",
-                        icon: "FileText",
-                        to: "/sec/Pages",
-                    },
-                    {
-                        nameEn: "Page Permissions",
-                        nameAr: "صلاحيات الصفحات",
-                        icon: "FileLock",
-                        to: "/sec/PagesPermissions",
-                    },
-                    {
-                        nameEn: "Assign Services",
-                        nameAr: "تعيين الخدمات",
-                        icon: "FileCog",
-                        to: "/sec/assignServices",
+                        nameEn: "Lecture Schedule",
+                        nameAr: " المحاضرات اليومي",
+                        icon: "Clock",
+                        to: "/sis/lecture-schedule",
                     },
                 ],
             },
             {
+                nameEn: "Academic Level Results",
+                nameAr: "التقييم و النتائج",
+                icon: "FileSpreadsheet",
+                items: [
+                    {
+                        nameEn: "Academic Level Results",
+                        nameAr: "نتائج المستوى الأكاديمي",
+                        icon: "FileSpreadsheet",
+                        to: "/sis/academic-level-results",
+                    },
+                    {
+                        nameEn: "Course Grade Analysis",
+                        nameAr: "النتيجة النهائية (تحليل المواد)",
+                        icon: "FileText",
+                        to: "/sis/course-grade-analysis",
+                    },
+                    {
+                        nameEn: "Exam Results Analysis",
+                        nameAr: "إحصائية إجمالية للنتيجة",
+                        icon: "BarChart3",
+                        to: "/sis/exam-results-analysis",
+                    },
+                ],
+            },
+           // {
+           //     nameEn: "SIS",
+           //     nameAr: "ادارة العملية التعليمية",
+           //     icon: "GraduationCap",
+           //     items: [
+                 //   {
+                 //       nameEn: "Dashboard",
+                 //       nameAr: "لوحة التحكم",
+                 //       icon: "LayoutGrid",
+                 //       to: "/sis/dashboard",
+                 //   },
+
+
+                    
+
+                    // {
+                    //     nameEn: "Enrollment Types",
+                    //     nameAr: "أنواع التسجيل",
+                    //     icon: "ClipboardList",
+                    //     to: "/sis/enrollment-types",
+                    // },
+                    // {
+                    //     nameEn: "Sections",
+                    //     nameAr: "المجموعات",
+                    //     icon: "Users",
+                    //     to: "/sis/sections",
+                    // },
+
+                   
+                //],
+            //},
+         //   {
+           //     nameEn: "Security",
+           //     nameAr: "الأمان",
+           //     icon: "Shield",
+           //     items: [
+           //            {
+           //             nameEn: "Users",
+           //             nameAr: "المستخدمون",
+           //             icon: "Users",
+           //             to: "/sec/users",
+           //         },
+           //         {
+           //             nameEn: "Groups",
+           //             nameAr: "المجموعات",
+           //             icon: "ShieldUser",
+           //             to: "/sec/groups",
+           //         },
+           //         {
+           //             nameEn: "Groups Management",
+           //             nameAr: "إدارة المجموعات",
+           //             icon: "UserCog",
+           //             to: "/sec/groups-manage",
+           //         },
+           //         {
+           //             nameEn: "Modules",
+           //             nameAr: "الوحدات",
+           //             icon: "LayoutGrid",
+           //             to: "/sec/modules",
+           //         },
+           //         {
+          //              nameEn: "Pages",
+          //              nameAr: "الصفحات",
+          //              icon: "FileText",
+          //              to: "/sec/Pages",
+          //          },
+          //          {
+          //              nameEn: "Page Permissions",
+          //              nameAr: "صلاحيات الصفحات",
+          //              icon: "FileLock",
+          //              to: "/sec/PagesPermissions",
+          //          },
+          //          {
+          //              nameEn: "Assign Services",
+          //              nameAr: "تعيين الخدمات",
+          //              icon: "FileCog",
+          //              to: "/sec/assignServices",
+          //          },
+                //],
+            //},
+            {
                 nameEn: "HR Cycles",
-                nameAr: "دورات الموارد البشرية",
+                nameAr: "الانضباط و المواظبة",
                 icon: "BriefcaseBusiness",
                 items: [
                     {
@@ -463,19 +502,19 @@ export const useBaseStore = defineStore("base", {
                     
                 ],
             },
-            {
-                nameEn: "Settings",
-                nameAr: "الإعدادات",
-                icon: "Settings",
-                items: [
-                    {
-                        nameEn: "User Settings",
-                        nameAr: "إعدادات المستخدم",
-                        icon: "UserCog",
-                        to: "/user/settings",
-                    },
-                ],
-            },
+            // {
+            //     nameEn: "Settings",
+            //     nameAr: "الإعدادات",
+            //     icon: "Settings",
+            //     items: [
+            //         {
+            //             nameEn: "User Settings",
+            //             nameAr: "إعدادات المستخدم",
+            //             icon: "UserCog",
+            //             to: "/user/settings",
+            //         },
+            //     ],
+            // },
         ],
     }),
     actions: {

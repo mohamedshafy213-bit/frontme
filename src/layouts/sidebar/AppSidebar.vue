@@ -129,9 +129,9 @@ watch(props.isMobile, (newValue) => {
             <div class="sidebar-header">
                 <router-link to="/" class="app-logo" aria-label="Go to Homepage">
                     <!-- Full Logo (shown when expanded) -->
-                    <span class="app-logo-normal">MSDC-SIS</span>
+                    <span class="app-logo-normal">نظام ادارة شئون الدارسين</span>
                     <!-- Small Logo (shown when collapsed) -->
-                    <span class="app-logo-small">MSDC</span>
+                    <span class="app-logo-small">SIS</span>
                 </router-link>
 
                 <!-- Mobile Close Button -->
