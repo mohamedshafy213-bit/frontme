@@ -85,17 +85,29 @@ const { value: lastName } = useField("lastName");
 
 const profilePicture = ref(null);
 
-// Watch for person prop
-watch(() => props.person, (newPerson) => {
-    if (newPerson && Object.keys(newPerson).length > 0) {
+// Populate form from person data
+const populateForm = () => {
+    if (props.person && Object.keys(props.person).length > 0) {
         setValues({
-            firstName: newPerson.firstName,
-            middleName: newPerson.middleName,
-            lastName: newPerson.lastName,
+            firstName: props.person.firstName,
+            middleName: props.person.middleName,
+            lastName: props.person.lastName,
         });
-        profilePicture.value = newPerson.imagePath || "";
+        profilePicture.value = props.person.imagePath || "";
     }
-}, { immediate: true, deep: true });
+};
+
+// Initial population on mount
+onMounted(() => {
+    populateForm();
+});
+
+// Populate when person ID changes (loading a different record)
+watch(() => props.person?.id, (newId, oldId) => {
+    if (newId !== oldId && newId !== undefined) {
+        populateForm();
+    }
+});
 
 const validate = async () => {
     const result = await formValidate();

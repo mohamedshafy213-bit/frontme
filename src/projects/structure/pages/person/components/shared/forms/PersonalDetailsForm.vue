@@ -16,18 +16,16 @@
         </div>
         <!-- Birth Date -->
         <div class="flex flex-col gap-1.5">
-            <label
-                class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400 required">
+            <label class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400 required">
                 {{ $t("sis.students.birthDate") }}
             </label>
-            <DatePicker v-model="birthDate" :placeholder="$t('sis.students.birthDate')" dateFormat="yy/mm/dd"
-                showIcon :invalid="!!errors.birthDate" :disabled="isBirthDateDerived || isEdit" />
+            <DatePicker v-model="birthDate" :placeholder="$t('sis.students.birthDate')" dateFormat="yy/mm/dd" showIcon
+                :invalid="!!errors.birthDate" :disabled="isBirthDateDerived || isEdit" />
             <small class="text-red-500 text-xs">{{ errors.birthDate }}</small>
         </div>
         <!-- Gender -->
         <div class="flex flex-col gap-1.5">
-            <label
-                class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400 required">
+            <label class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400 required">
                 {{ $t("sis.students.gender") }}
             </label>
             <Select v-model="genderId" :options="personStore.genders" optionLabel="name" optionValue="id"
@@ -36,7 +34,7 @@
             <small class="text-red-500 text-xs">{{ errors.genderId }}</small>
 
         </div>
-        
+
         <!-- Blood Type -->
         <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold uppercase tracking-wide text-surface-500 dark:text-surface-400">
@@ -76,9 +74,7 @@ const props = defineProps({
 const personStore = usePersonStore();
 const bloodTypeStore = useBloodTypeStore();
 
-onMounted(() => {
-    if (bloodTypeStore.bloodTypes.length === 0) bloodTypeStore.getBloodTypes();
-});
+
 
 const schema = Yup.object({
     nationalId: Yup.string()
@@ -141,19 +137,31 @@ watch(nationalId, (newVal) => {
     }, 500);
 });
 
-// Watch Prop
-watch(() => props.person, (newPerson) => {
-    if (newPerson && Object.keys(newPerson).length > 0) {
+// Populate form from person data
+const populateForm = () => {
+    if (props.person && Object.keys(props.person).length > 0) {
         setValues({
-            nationalId: newPerson.nationalId,
-            genderId: newPerson.gender || newPerson.genderId,
-            bloodTypeId: newPerson.bloodTypeId,
-
+            nationalId: props.person.nationalId,
+            genderId: props.person.gender || props.person.genderId,
+            bloodTypeId: props.person.bloodTypeId,
         });
-        const bDate = newPerson.birthdate || newPerson.birthDate;
+        const bDate = props.person.birthdate || props.person.birthDate;
         birthDate.value = bDate ? new Date(bDate) : null;
     }
-}, { immediate: true, deep: true });
+};
+
+// Initial population on mount  
+onMounted(() => {
+    if (bloodTypeStore.bloodTypes.length === 0) bloodTypeStore.getBloodTypes();
+    populateForm();
+});
+
+// Populate when person ID changes (loading a different record)
+watch(() => props.person?.id, (newId, oldId) => {
+    if (newId !== oldId && newId !== undefined) {
+        populateForm();
+    }
+});
 
 
 const validate = async () => {

@@ -120,7 +120,7 @@
                                     <div v-if="!isAddMode"
                                         class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                         <Button variant="text" size="small" @click="cancelEdit('extra')">{{ $t('cancel')
-                                        }}</Button>
+                                            }}</Button>
                                         <Button size="small" @click="saveSection('extra')">{{
                                             $t('save') }}</Button>
                                     </div>
@@ -247,7 +247,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('adminAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('adminAccom')">{{ $t('save')
-                                        }}</Button>
+                                            }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -281,7 +281,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('militaryAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('militaryAccom')">{{ $t('save')
-                                        }}</Button>
+                                            }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -358,7 +358,7 @@ const Paperclip = resolveComponent('Paperclip');
 
 // State
 const loading = ref(true);
-const studentData = ref({ personType: PersonType.Student });
+const studentData = ref({ personType: PersonType.Student, isMilitary: true });
 const activeTab = ref('overview');
 const isAddMode = computed(() => route.meta.mode === 'add');
 const isEditMode = computed(() => !!route.params.personId);

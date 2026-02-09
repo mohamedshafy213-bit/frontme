@@ -56,16 +56,28 @@ const { value: mobile } = useField("mobile");
 const { value: email } = useField("email");
 const { value: address } = useField("address");
 
-// Watch Prop
-watch(() => props.person, (newPerson) => {
-    if (newPerson && Object.keys(newPerson).length > 0) {
+// Populate form from person data
+const populateForm = () => {
+    if (props.person && Object.keys(props.person).length > 0) {
         setValues({
-            mobile: newPerson.mobile,
-            email: newPerson.email,
-            address: newPerson.address || "",
+            mobile: props.person.mobile,
+            email: props.person.email,
+            address: props.person.address || "",
         });
     }
-}, { immediate: true, deep: true });
+};
+
+// Initial population on mount
+onMounted(() => {
+    populateForm();
+});
+
+// Populate when person ID changes (loading a different record)
+watch(() => props.person?.id, (newId, oldId) => {
+    if (newId !== oldId && newId !== undefined) {
+        populateForm();
+    }
+});
 
 
 const validate = async () => {
