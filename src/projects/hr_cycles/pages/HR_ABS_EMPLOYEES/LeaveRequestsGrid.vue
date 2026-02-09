@@ -1,478 +1,322 @@
   <template>
-  <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-1">
-    <div class="">
-      <!-- Top Bar with Logo and Actions -->
-      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden">
-        <div class="p-2">
-          <div class="flex items-center justify-between gap-6">
-            <!-- Logo Section -->
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center">
-                <Calendar class="w-5 h-5 text-blue-600" />
+    <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-1">
+      <div class="">
+        <!-- Top Bar with Logo and Actions -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden">
+          <div class="p-2">
+            <div class="flex items-center justify-between gap-6">
+              <!-- Logo Section -->
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-6 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <Calendar class="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                  <h1 class="text-base font-bold text-slate-800">
+                    {{ pageTitle }}
+                  </h1>
+                  <p class="text-slate-600 text-xs">
+                    {{ pageDescription }}
+                  </p>
+                </div>
               </div>
+              <!-- Add Button -->
+              <div class="flex items-center gap-2">
+                <Button @click="openAddDialog"
+                  class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2">
+                  <Plus class="w-4 h-4" />
+                  <span>{{ addButtonText }}</span>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 mb-1 overflow-hidden">
+          <div class="p-2">
+            <div class="flex w-full gap-5 justify-between">
+              <!-- Leave Type Filter -->
+              <div v-if="categoryId == 1" class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  نوع الاجازة/الاذن
+                </label>
+                <Select v-model="selectedLeaveType" :options="leaveTypes" optionLabel="AGAZA_N"
+                  placeholder="اختر نوع الإجازة/الاذن..." class="w-full" :showClear="true" />
+              </div>
+
+              <!-- Department Filter -->
+              <div v-if="categoryId == 2" class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  الجهة
+                </label>
+                <TreeSelect v-model="selectedDepartment" :scrollHeight="'300px'" selection-mode="single"
+                  :options="lookupData.departments" placeholder="اختر الجهة..." class="w-full" />
+              </div>
+
+              <!-- Clinic Filter -->
+              <div v-if="categoryId == 3" class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  العيادة
+                </label>
+                <Select v-model="selectedClinic" :options="clinics" optionLabel="CLINIC_NAME"
+                  placeholder="اختر العيادة..." class="w-full" :showClear="true" />
+              </div>
+
+              <!-- From Date Filter -->
+              <div class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  تاريخ البداية
+                </label>
+                <DatePicker v-model="filterFromDate" showButtonBar showIcon iconDisplay="input" dateFormat="yy/mm/dd"
+                  class="w-full" placeholder="اختر تاريخ البداية..." />
+              </div>
+
+              <!-- To Date Filter -->
+              <div class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  تاريخ النهاية
+                </label>
+                <DatePicker v-model="filterToDate" :minDate="filterFromDate || null" showButtonBar showIcon
+                  iconDisplay="input" dateFormat="yy/mm/dd" class="w-full" placeholder="اختر تاريخ النهاية..." />
+              </div>
+
+              <!-- Status Filter -->
+              <div class="flex w-full flex-col">
+                <label class="text-sm font-semibold text-slate-800 mb-2">
+                  حالة التصديق
+                </label>
+                <Select v-model="selectedStatus" :options="leaveStatuses" optionLabel="AGAZA_STATUS_NAME"
+                  optionValue="ID" placeholder="اختر الحالة..." class="w-full" :showClear="true" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leave Requests Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex-1">
+          <div class="px-3 py-1 border-b border-slate-100">
+            <div class="flex items-center justify-between">
               <div>
-                <h1 class="text-base font-bold text-slate-800">
-                  {{ pageTitle }}
-                </h1>
-                <p class="text-slate-600 text-xs">
-                  {{ pageDescription }}
+                <p class="text-sm text-slate-600">
+                  عدد السجلات: {{ filteredData.length }}
                 </p>
               </div>
             </div>
-            <!-- Add Button -->
-            <div class="flex items-center gap-2">
-              <Button
-             @click="openAddDialog"
-                class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2"
-              >
-                <Plus class="w-4 h-4" />
-                <span>{{ addButtonText }}</span>
-              </Button>
-            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Search and Filter Section -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 mb-1 overflow-hidden">
-        <div class="p-2">
-          <div class="flex w-full gap-5 justify-between">
-            <!-- Leave Type Filter -->
-            <div v-if="categoryId == 1" class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                نوع الاجازة/الاذن
-              </label>
-              <Select
-                v-model="selectedLeaveType"
-                :options="leaveTypes"
-                optionLabel="AGAZA_N"
-                placeholder="اختر نوع الإجازة/الاذن..."
-                class="w-full"
-                :showClear="true"
-              />
+          <!-- Loading State -->
+          <div v-if="isLoadingGridData" class="text-center py-16">
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Clock class="w-12 h-12 text-blue-600 animate-spin" />
             </div>
-
-            <!-- Department Filter -->
-            <div v-if="categoryId == 2" class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                الجهة
-              </label>
-              <TreeSelect
-                v-model="selectedDepartment"
-                :scrollHeight="'300px'"
-                selection-mode="single"
-                :options="lookupData.departments"
-                placeholder="اختر الجهة..."
-                class="w-full"
-              />
-            </div>
-
-            <!-- Clinic Filter -->
-            <div v-if="categoryId == 3" class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                العيادة
-              </label>
-              <Select
-                v-model="selectedClinic"
-                :options="clinics"
-                optionLabel="CLINIC_NAME"
-                placeholder="اختر العيادة..."
-                class="w-full"
-                :showClear="true"
-              />
-            </div>
-
-            <!-- From Date Filter -->
-            <div class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                تاريخ البداية
-              </label>
-              <DatePicker
-                v-model="filterFromDate"
-                showButtonBar
-                showIcon
-                iconDisplay="input"
-                dateFormat="yy/mm/dd"
-                class="w-full"
-                placeholder="اختر تاريخ البداية..."
-              />
-            </div>
-
-            <!-- To Date Filter -->
-            <div class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                تاريخ النهاية
-              </label>
-              <DatePicker
-                v-model="filterToDate"
-                :minDate="filterFromDate || null"
-                showButtonBar
-                showIcon
-                iconDisplay="input"
-                dateFormat="yy/mm/dd"
-                class="w-full"
-                placeholder="اختر تاريخ النهاية..."
-              />
-            </div>
-
-            <!-- Status Filter -->
-            <div class="flex w-full flex-col">
-              <label class="text-sm font-semibold text-slate-800 mb-2">
-                حالة التصديق
-              </label>
-              <Select
-                v-model="selectedStatus"
-                :options="leaveStatuses"
-                optionLabel="AGAZA_STATUS_NAME"
-                optionValue="ID"
-                placeholder="اختر الحالة..."
-                class="w-full"
-                :showClear="true"
-              />
-            </div>
+            <h3 class="text-xl font-semibold text-slate-800 mb-3">
+              جاري تحميل البيانات...
+            </h3>
+            <p class="text-slate-500 text-base">
+              يرجى الانتظار بينما نقوم بتحميل طلبات الإجازات/الاذونات
+            </p>
           </div>
-        </div>
-      </div>
 
-      <!-- Leave Requests Table -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex-1">
-        <div class="px-3 py-1 border-b border-slate-100">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-sm text-slate-600">
-                عدد السجلات: {{ filteredData.length }}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Loading State -->
-        <div v-if="isLoadingGridData" class="text-center py-16">
-          <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Clock class="w-12 h-12 text-blue-600 animate-spin" />
-          </div>
-          <h3 class="text-xl font-semibold text-slate-800 mb-3">
-            جاري تحميل البيانات...
-          </h3>
-          <p class="text-slate-500 text-base">
-            يرجى الانتظار بينما نقوم بتحميل طلبات الإجازات/الاذونات
-          </p>
-        </div>
-
-        <div v-else class="overflow-hidden">
-          <!-- Data Table -->
-          <DataTable
-            ref="dataTable"
-            :value="paginatedData"
-            dataKey="requestId"
-            class="modern-table m-2"
-            :scrollable="true"
-            scrollHeight="600px"
-            selection-mode="single"
-            v-model:selection="selectedRequest"
-          >
-            <template #empty>
-              <div class="text-center py-16">
-                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Calendar class="w-12 h-12 text-slate-400" />
+          <div v-else class="overflow-hidden">
+            <!-- Data Table -->
+            <DataTable ref="dataTable" :value="paginatedData" dataKey="requestId" class="modern-table m-2"
+              :scrollable="true" scrollHeight="600px" selection-mode="single" v-model:selection="selectedRequest">
+              <template #empty>
+                <div class="text-center py-16">
+                  <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Calendar class="w-12 h-12 text-slate-400" />
+                  </div>
+                  <h3 class="text-xl font-semibold text-slate-700 mb-3">
+                    لا توجد طلبات إجازات/اذونات
+                  </h3>
+                  <p class="text-slate-500 text-base">
+                    لم يتم العثور على طلبات إجازات/اذونات مطابقة للبحث
+                  </p>
                 </div>
-                <h3 class="text-xl font-semibold text-slate-700 mb-3">
-                  لا توجد طلبات إجازات/اذونات
-                </h3>
-                <p class="text-slate-500 text-base">
-                  لم يتم العثور على طلبات إجازات/اذونات مطابقة للبحث
-                </p>
-              </div>
-            </template>
+              </template>
 
-            <!-- Leave Type Column -->
-            <Column
-              field="leaveTypeName"
-              header="نوع الطلب"
-              :sortable="true"
-              
-            >
-              <template #body="slotProps">
-                <div class="flex items-center gap-2">
-                  <div class="w-4 h-4 bg-blue-500 rounded-full ml-3"></div>
-                  <span class="font-semibold text-slate-800">
-                    {{ slotProps.data.leaveTypeName }}
+              <!-- Leave Type Column -->
+              <Column field="leaveTypeName" header="نوع الطلب" :sortable="true">
+                <template #body="slotProps">
+                  <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 bg-blue-500 rounded-full ml-3"></div>
+                    <span class="font-semibold text-slate-800">
+                      {{ slotProps.data.leaveTypeName }}
+                    </span>
+
+                  </div>
+                </template>
+              </Column>
+
+              <!-- Request Type (Personal / Student) -->
+              <Column field="isForStudent" header="النوع" :sortable="true" class="min-w-[120px]">
+                <template #body="slotProps">
+                  <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-purple-100 text-purple-700 text-xs font-medium">
+                      <User class="w-3 h-3 mr-1" />
+                      طالب
+                    </span>
+                  </div>
+                  <div v-else class="flex items-center gap-2 text-xs text-slate-500">
+                    <span
+                      class="inline-flex items-center px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs font-medium">
+                      شخصي
+                    </span>
+                  </div>
+                </template>
+              </Column>
+
+              <!-- Student Name Column -->
+              <Column field="studentName" header="اسم الطالب" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
+                  <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
+                    <User class="w-4 h-4 text-blue-500" />
+                    <span class="text-slate-700 font-medium">
+                      {{ slotProps.data.studentName || '---' }}
+                    </span>
+                  </div>
+                  <div v-else class="text-slate-400 text-sm">
+                    -
+                  </div>
+                </template>
+              </Column>
+              <!-- Clinic Column (only for categoryId == 3) -->
+              <Column v-if="categoryId == 3" field="clinicName" header="العيادة" :sortable="true">
+                <template #body="slotProps">
+                  <div class="flex items-center">
+                    <Building class="w-4 h-4 text-blue-500 ml-2" />
+                    <span class="text-slate-700">{{ slotProps.data.clinicName }}</span>
+                  </div>
+                </template>
+              </Column>
+
+              <!-- Request Date -->
+              <Column field="requestDate" header="تاريخ الطلب" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
+                  <span class="text-slate-700">
+                    {{ formatDisplayDate(slotProps.data.requestDate) }}
                   </span>
-         
-                </div>
-              </template>
-            </Column>
+                </template>
+              </Column>
 
-            <!-- Request Type (Personal / Student) -->
-            <Column
-              field="isForStudent"
-              header="النوع"
-              :sortable="true"
-              class="min-w-[120px]"
-            >
-              <template #body="slotProps">
-                <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
-                  <span class="inline-flex items-center px-2 py-1 rounded bg-purple-100 text-purple-700 text-xs font-medium">
-                    <User class="w-3 h-3 mr-1" />
-                    طالب
-                  </span>
-                </div>
-                <div v-else class="flex items-center gap-2 text-xs text-slate-500">
-                  <span class="inline-flex items-center px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs font-medium">
-                    شخصي
-                  </span>
-                </div>
-              </template>
-            </Column>
+              <!-- From Date -->
+              <Column field="fromDate" header="من تاريخ" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
+                  <span class="text-slate-700">{{ slotProps.data.fromDate }}</span>
+                </template>
+              </Column>
 
-            <!-- Student Name Column -->
-            <Column
-              field="studentName"
-              header="اسم الطالب"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <div v-if="slotProps.data.isForStudent" class="flex items-center gap-2">
-                  <User class="w-4 h-4 text-blue-500" />
-                  <span class="text-slate-700 font-medium">
-                    {{ slotProps.data.studentName || '---' }}
-                  </span>
-                </div>
-                <div v-else class="text-slate-400 text-sm">
-                  -
-                </div>
-              </template>
-            </Column>
-   <!-- Clinic Column (only for categoryId == 3) -->
-   <Column
-              v-if="categoryId == 3"
-              field="clinicName"
-              header="العيادة"
-              :sortable="true"
-            >
-              <template #body="slotProps">
-                <div class="flex items-center">
-                  <Building class="w-4 h-4 text-blue-500 ml-2" />
-                  <span class="text-slate-700">{{ slotProps.data.clinicName }}</span>
-                </div>
-              </template>
-            </Column>
+              <!-- To Date -->
+              <Column field="toDate" header="إلي تاريخ" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
+                  <span class="text-slate-700">{{ slotProps.data.toDate }}</span>
+                </template>
+              </Column>
 
-            <!-- Request Date -->
-            <Column
-              field="requestDate"
-              header="تاريخ الطلب"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span class="text-slate-700">
-                  {{ formatDisplayDate(slotProps.data.requestDate) }}
-                </span>
-              </template>
-            </Column>
-
-            <!-- From Date -->
-            <Column
-              field="fromDate"
-              header="من تاريخ"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span class="text-slate-700">{{ slotProps.data.fromDate }}</span>
-              </template>
-            </Column>
-
-            <!-- To Date -->
-            <Column
-              field="toDate"
-              header="إلي تاريخ"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span class="text-slate-700">{{ slotProps.data.toDate }}</span>
-              </template>
-            </Column>
-
-            <!-- Days Count -->
-            <Column
-              field="daysCount"
-              header="المدة المطلوبة"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-                  {{ formatDaysToYMD(slotProps.data.daysCount) }}
-                </span>
-              </template>
-            </Column>
-
-            <!-- Department Column (only for categoryId == 2) -->
-            <Column
-              v-if="categoryId == 2"
-              field="departmentName"
-              header="الجهه"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span class="text-slate-700">{{ slotProps.data.departmentName }}</span>
-              </template>
-            </Column>
-
-         
-            <!-- Current Status -->
-            <Column
-              field="status"
-              header="الحالة الحالية"
-              :sortable="true"
-              class="min-w-[150px]"
-            >
-              <template #body="slotProps">
-                <span
-                  :class="`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getCurrentStatusClass(slotProps.data)}`"
-                >
-                  {{ getCurrentStatusName(slotProps.data) }}
-                </span>
-              </template>
-            </Column>
-
-            <!-- Approval Status -->
-            <Column
-              field="approvalStatus"
-              header="مراحل  التصديق"
-              :sortable="true"
-              class="min-w-[120px]"
-            >
-              <template #body="slotProps">
-                <div class="flex items-center justify-center">
+              <!-- Days Count -->
+              <Column field="daysCount" header="المدة المطلوبة" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
                   <span
-                    v-if="slotProps.data.approvalStatus == 1"
-                    :class="`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${getStatusClass(slotProps.data)}`"
-                    @click="openTimeline(slotProps.data)"
-                  >
-                    <CheckCircle class="w-4 h-4 mr-1" />
-                    موافق
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                    {{ formatDaysToYMD(slotProps.data.daysCount) }}
                   </span>
-                  <Button
-                    v-else
-                    class="bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full border-0"
-                    @click="openTimeline(slotProps.data)"
-                    size="small"
-                  >
-                    <AlertCircle class="w-4 h-4" />
-                  </Button>
-                </div>
-              </template>
-            </Column>
+                </template>
+              </Column>
 
-            <!-- Actions Column -->
-            <Column header="الإجراءات" :sortable="false" style="width: 200px">
-              <template #body="slotProps">
-                <div class="flex gap-2 justify-center">
-                  <Button
-                    @click="printReport(slotProps.data)"
-                    size="small"
-                    outlined
-                    severity="success"
-                    v-tooltip.top="'طباعة'"
-                    class="bg-green-50 hover:bg-green-100 text-green-700 px-3 py-1 rounded-lg transition-colors"
-                  >
-                    <Download class="w-5 h-5" />
-                  </Button>
+              <!-- Department Column (only for categoryId == 2) -->
+              <Column v-if="categoryId == 2" field="departmentName" header="الجهه" :sortable="true"
+                class="min-w-[150px]">
+                <template #body="slotProps">
+                  <span class="text-slate-700">{{ slotProps.data.departmentName }}</span>
+                </template>
+              </Column>
 
-                  <Button
-                    v-if="(slotProps.data.status === 5 || slotProps.data.status === 3) && slotProps.data.isSpecial === true && isEndDatePassed(slotProps.data.toDate, slotProps.data.timeNow)"
-                    @click="printWorkReturnReport(slotProps.data)"
-                    size="small"
-                    outlined
-                    severity="info"
-                    v-tooltip.top="'تقرير استلام العمل'"
-                    class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors"
-                  >
-                    <File class="w-5 h-5" />
-                  </Button>
 
-                  <Button
-                    v-if="slotProps.data.status == 0"
-                    @click="editRequest(slotProps.data)"
-                    size="small"
-                    outlined
-                    v-tooltip.top="'تعديل'"
-                    class="bg-blue-600 hover:bg-blue-100 text-blue px-3 py-1 rounded-lg transition-colors"
-                  >
-                    <Pencil class="w-5 h-5" />
-                  </Button>
+              <!-- Current Status -->
+              <Column field="status" header="الحالة الحالية" :sortable="true" class="min-w-[150px]">
+                <template #body="slotProps">
+                  <span
+                    :class="`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getCurrentStatusClass(slotProps.data)}`">
+                    {{ getCurrentStatusName(slotProps.data) }}
+                  </span>
+                </template>
+              </Column>
 
-                  <Button
-                    v-if="slotProps.data.status == 0"
-                    @click="showDeleteConfirmation(slotProps.data)"
-                    size="small"
-                    outlined
-                    v-tooltip.top="'حذف'"
-                    class="!bg-red-50 !border !border-red-300 hover:bg-red-100 px-3 py-1 rounded-lg transition-colors"
-                  >
-                    <Trash class="w-5 h-5 text-red-600" />
-                  </Button>
-                </div>
-              </template>
-            </Column>
-          </DataTable>
+              <!-- Approval Status -->
+              <Column field="approvalStatus" header="مراحل  التصديق" :sortable="true" class="min-w-[120px]">
+                <template #body="slotProps">
+                  <div class="flex items-center justify-center">
+                    <span v-if="slotProps.data.approvalStatus == 1"
+                      :class="`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium cursor-pointer ${getStatusClass(slotProps.data)}`"
+                      @click="openTimeline(slotProps.data)">
+                      <CheckCircle class="w-4 h-4 mr-1" />
+                      موافق
+                    </span>
+                    <Button v-else class="bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full border-0"
+                      @click="openTimeline(slotProps.data)" size="small">
+                      <AlertCircle class="w-4 h-4" />
+                    </Button>
+                  </div>
+                </template>
+              </Column>
 
-          <!-- Custom Paginator -->
-          <Paginator
-            :current-page="currentPage"
-            :items-per-page="itemsPerPage"
-            :total-items="filteredData.length"
-            :previous-text="'السابق'"
-            :next-text="'التالي'"
-            :page-text="'صفحة'"
-            :of-text="'من'"
-            :total-text="'إجمالي'"
-            :item-text="'طلب'"
-            @page-change="handlePageChange"
-          />
+              <!-- Actions Column -->
+              <Column header="الإجراءات" :sortable="false" style="width: 200px">
+                <template #body="slotProps">
+                  <div class="flex gap-2 justify-center">
+                    <Button @click="printReport(slotProps.data)" size="small" outlined severity="success"
+                      v-tooltip.top="'طباعة'"
+                      class="bg-green-50 hover:bg-green-100 text-green-700 px-3 py-1 rounded-lg transition-colors">
+                      <Download class="w-5 h-5" />
+                    </Button>
+
+                    <Button
+                      v-if="(slotProps.data.status === 5 || slotProps.data.status === 3) && slotProps.data.isSpecial === true && isEndDatePassed(slotProps.data.toDate, slotProps.data.timeNow)"
+                      @click="printWorkReturnReport(slotProps.data)" size="small" outlined severity="info"
+                      v-tooltip.top="'تقرير استلام العمل'"
+                      class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded-lg transition-colors">
+                      <File class="w-5 h-5" />
+                    </Button>
+
+                    <Button v-if="slotProps.data.status == 0" @click="editRequest(slotProps.data)" size="small" outlined
+                      v-tooltip.top="'تعديل'"
+                      class="bg-blue-600 hover:bg-blue-100 text-blue px-3 py-1 rounded-lg transition-colors">
+                      <Pencil class="w-5 h-5" />
+                    </Button>
+
+                    <Button v-if="slotProps.data.status == 0" @click="showDeleteConfirmation(slotProps.data)"
+                      size="small" outlined v-tooltip.top="'حذف'"
+                      class="!bg-red-50 !border !border-red-300 hover:bg-red-100 px-3 py-1 rounded-lg transition-colors">
+                      <Trash class="w-5 h-5 text-red-600" />
+                    </Button>
+                  </div>
+                </template>
+              </Column>
+            </DataTable>
+
+            <!-- Custom Paginator -->
+            <Paginator :current-page="currentPage" :items-per-page="itemsPerPage" :total-items="filteredData.length"
+              :previous-text="'السابق'" :next-text="'التالي'" :page-text="'صفحة'" :of-text="'من'" :total-text="'إجمالي'"
+              :item-text="'طلب'" @page-change="handlePageChange" />
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Timeline Dialog -->
-  <HR_ABS_EMPLOYEES_TIMELINE
-    v-if="isTimelineVisible"
-    @closeDialog="isTimelineVisible = false"
-    :showTimeLine="isTimelineVisible"
-    :currRow="currentRowData"
-  />
+    <!-- Timeline Dialog -->
+    <HR_ABS_EMPLOYEES_TIMELINE v-if="isTimelineVisible" @closeDialog="isTimelineVisible = false"
+      :showTimeLine="isTimelineVisible" :currRow="currentRowData" />
 
-  <LeaveRequestDialog
-  v-model="visibile"
-  @closeDialog="visibile = false"
-  :leaveTypes="leaveTypes"
-  :leaveStatuses="leaveStatuses"
-  :isAddMode="isAddMode"
-  :requestId="editingRequestId"
-  :editData="editData"
-  :allEmployees="allEmployees"
-  :isLoadingEmployees="isLoadingEmployees"
-  :isAdminMode="false"
-  @fetchEmployees="fetchAllEmployees"
-  @success="onDialogSuccess"
-/>
-  <!-- Delete Confirmation Dialog -->
-  <DeleteDialog
-    v-model="isDeleteDialogVisible"
-    v-if="isDeleteDialogVisible"
-    :confirm="confirmDelete"
-    :itemName="itemToDelete?.leaveTypeName || 'غير محدد'"
-    :itemType="getRequestType()"
-    @closeDialog="closeDeleteDialog"
-  />
-</template>
+    <LeaveRequestDialog v-model="visibile" @closeDialog="visibile = false" :leaveTypes="leaveTypes"
+      :leaveStatuses="leaveStatuses" :isAddMode="isAddMode" :requestId="editingRequestId" :editData="editData"
+      :allEmployees="allEmployees" :isLoadingEmployees="isLoadingEmployees" :isAdminMode="false"
+      @fetchEmployees="fetchAllEmployees" @success="onDialogSuccess" />
+    <!-- Delete Confirmation Dialog -->
+    <DeleteDialog v-model="isDeleteDialogVisible" v-if="isDeleteDialogVisible" :confirm="confirmDelete"
+      :itemName="itemToDelete?.leaveTypeName || 'غير محدد'" :itemType="getRequestType()"
+      @closeDialog="closeDeleteDialog" />
+  </template>
 
 <script setup>
 import { ref, computed, watch, onMounted } from "vue";
@@ -599,32 +443,32 @@ const formatDisplayDate = (dateString) => {
 // Helper function to check if end date is less than or equal to server's today
 const isEndDatePassed = (toDateString, timeNow) => {
   if (!toDateString || !timeNow) return false;
-  
+
   // Use server's TIME_NOW directly from backend
   const serverToday = new Date(timeNow);
   serverToday.setHours(0, 0, 0, 0); // Reset time to start of day
-  
+
   // Parse the date string (format: "YYYY/MM/DD")
   const [year, month, day] = toDateString.split('/').map(Number);
   const endDate = new Date(year, month - 1, day);
   endDate.setHours(0, 0, 0, 0); // Reset time to start of day
-  
+
   return endDate <= serverToday;
 };
 
 // Convert days to years, months, days format
 const formatDaysToYMD = (totalDays) => {
   if (!totalDays || totalDays <= 0) return '0 يوم';
-  
+
   const years = Math.floor(totalDays / 365);
   const months = Math.floor((totalDays % 365) / 30);
   const days = Math.floor((totalDays % 365) % 30);
-  
+
   const parts = [];
   if (years > 0) parts.push(`${years}  سنة`);
   if (months > 0) parts.push(`${months}  شهر`);
   if (days > 0) parts.push(`${days}  يوم`);
-  
+
   return parts.join(', ') || '0 يوم';
 };
 
@@ -635,7 +479,7 @@ const normalizedData = computed(() => {
     // If not present, try to get it from the leave type lookup
     // The API endpoint GET_HR_ABS_EMPLOYEES_DATA might not return IS_SPECIAL
     let isSpecialValue = false;
-    
+
     if (item.IS_SPECIAL !== undefined && item.IS_SPECIAL !== null) {
       // Use IS_SPECIAL from API response if available
       isSpecialValue = Boolean(item.IS_SPECIAL);
@@ -646,7 +490,7 @@ const normalizedData = computed(() => {
         isSpecialValue = Boolean(leaveType.SPECIAL);
       }
     }
-    
+
     return {
       requestId: item.REQ_ID,
       leaveTypeName: item.ABS_TYPE_NAME,
@@ -690,7 +534,7 @@ const statusLookup = computed(() => {
 // Function to determine CSS class based on status
 const getStatusCssClass = (statusId, statusName) => {
   const statusName_lower = statusName?.toLowerCase() || '';
-  
+
   if (statusName_lower.includes('منتظر') || statusName_lower.includes('pending')) {
     return 'status-pending';
   } else if (statusName_lower.includes('سارية') || statusName_lower.includes('موافق') || statusName_lower.includes('approved')) {
@@ -700,7 +544,7 @@ const getStatusCssClass = (statusId, statusName) => {
   } else if (statusName_lower.includes('تصديق') || statusName_lower.includes('completed')) {
     return 'status-completed';
   }
-  
+
   return 'status-default';
 };
 
@@ -714,14 +558,14 @@ const getCurrentStatusName = (data) => {
 const getCurrentStatusClass = (data) => {
   const status = statusLookup.value[data.status];
   if (!status) return 'bg-gray-100 text-gray-800';
-  
+
   // Special color for status 3
   if (data.status === 3) {
     return 'bg-purple-100 text-purple-800';
   }
-  
+
   const statusName_lower = status.name?.toLowerCase() || '';
-  
+
   if (statusName_lower.includes('منتظر') || statusName_lower.includes('pending')) {
     return 'bg-blue-100 text-blue-800';
   } else if (statusName_lower.includes('سارية')) {
@@ -731,14 +575,14 @@ const getCurrentStatusClass = (data) => {
   } else if (statusName_lower.includes('تصديق') || statusName_lower.includes('completed')) {
     return 'bg-green-100 text-green-800';
   }
-  
+
   return 'bg-gray-100 text-gray-800';
 };
 
 // Function to get status badge class for the approval status column
 const getStatusClass = (record) => {
   const statusName_lower = record.approvalStatus === 1 ? 'موافق' : 'منتظر';
-  
+
   if (statusName_lower.includes('منتظر') || statusName_lower.includes('pending')) {
     return "bg-blue-100 text-blue-800";
   } else if (statusName_lower.includes('سارية') || statusName_lower.includes('موافق') || statusName_lower.includes('approved')) {
@@ -748,7 +592,7 @@ const getStatusClass = (record) => {
   } else if (statusName_lower.includes('تصديق') || statusName_lower.includes('completed')) {
     return "bg-purple-100 text-purple-800";
   }
-  
+
   return "bg-blue-100 text-blue-800";
 };
 
@@ -794,7 +638,7 @@ const fetchAllEmployees = async () => {
   if (employeesLoaded.value) {
     return;
   }
-  
+
   isLoadingEmployees.value = true;
   try {
     await leaveBalanceStore.fetchEmployees();
@@ -821,11 +665,11 @@ const openAddDialog = () => {
   visibile.value = true;
 };
 const editRequest = (request) => {
-  
+
   // Set to edit mode
   isAddMode.value = false;
   editingRequestId.value = request.requestId;
-  
+
   // Prepare form data for the dialog
   formData.value = {
     fromDate: request.fromDate,
@@ -853,11 +697,11 @@ const editRequest = (request) => {
     // IMPORTANT: Add original data for reference - this contains EMP_DEMAND_APPROVAL
     _original: request._original
   };
-  
+
   // Store in store for reference (if needed)
   leaveRequestsStore.edit_data = editData.value;
-  
- 
+
+
   // Open dialog
   visibile.value = true;
 };
@@ -899,19 +743,19 @@ const confirmDelete = () => {
 };
 
 const deleteRequest = async (requestId, requestData) => {
- 
-    try {
-      await leaveRequestsStore.deleteLeaveRequest(requestId);
-      // Refresh data after deletion
-      await fetchLeaveRequestsData();
-      
-      closeDeleteDialog();
 
-    } catch (error) {
-      closeDeleteDialog();
+  try {
+    await leaveRequestsStore.deleteLeaveRequest(requestId);
+    // Refresh data after deletion
+    await fetchLeaveRequestsData();
 
-    }
+    closeDeleteDialog();
+
+  } catch (error) {
+    closeDeleteDialog();
+
   }
+}
 
 
 const openTimeline = (request) => {
@@ -920,16 +764,17 @@ const openTimeline = (request) => {
 };
 
 const printReport = (rowData) => {
-  try {debugger;
+  try {
+    ;
     const requestId = rowData.requestId || rowData._original?.REQ_ID;
     const empId = rowData.employeeSerial || rowData._original?.empSerial || rowData._original?.EMP_SERIAL;
     const isSpecial = rowData.isSpecial || rowData._original?.IS_SPECIAL || false;
-    
+
     if (!requestId) {
       console.error("Missing request ID");
       return;
     }
-    
+
     // If IS_SPECIAL is true, call PRINT_AgazaWogobya_REPORT
     if (isSpecial) {
       if (!empId) {
@@ -951,12 +796,12 @@ const printWorkReturnReport = (rowData) => {
     // Extract EmpId and agazaId from row data
     const empId = rowData.employeeSerial || rowData._original?.EMP_SERIAL;
     const agazaId = rowData.requestId || rowData._original?.REQ_ID;
-    
+
     if (!empId || !agazaId) {
       console.error("Missing employee ID or request ID");
       return;
     }
-    
+
     // Call store method to print work return report
     leaveRequestsStore.printWorkReturnReport(empId, agazaId);
   } catch (error) {
@@ -986,7 +831,7 @@ const loadReferenceData = async () => {
       // Load departments if needed for category 2
       categoryId.value === 2 ? leaveTypesStore.fetchDepartments?.() : Promise.resolve()
     ];
-    
+
     // Only fetch agaza types when categoryId is 1 (agaza requests)
     if (categoryId.value === 1) {
       promises.push(leaveTypesStore.fetchLeaveTypes());
@@ -996,7 +841,7 @@ const loadReferenceData = async () => {
     if (categoryId.value === 3) {
       promises.push(leaveTypesStore.fetchClinics());
     }
-    
+
     await Promise.all(promises);
   } catch (error) {
     console.error('Error loading reference data:', error);

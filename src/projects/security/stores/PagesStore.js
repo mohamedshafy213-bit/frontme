@@ -4,7 +4,7 @@ export const UsePagesStore = defineStore("UsePagesStore", {
     state: () => ({
         SecPages: [],
         servicesForModule: [],
-        secPage:[]
+        secPage: []
     }),
     getters: {
         getPagesData() {
@@ -21,7 +21,7 @@ export const UsePagesStore = defineStore("UsePagesStore", {
                 console.error("Error fetching Pages:", error);
             }
         },
-        async getPagesById(id) {debugger
+        async getPagesById(id) {
             try {
                 await apiGet(`sec_api/SecPage/${id}`).then((response) => {
                     this.secPage = response.data.singleObject;
@@ -30,7 +30,7 @@ export const UsePagesStore = defineStore("UsePagesStore", {
                 console.error("Error fetching Pages:", error);
             }
         },
-        async addPage(newPage) {debugger
+        async addPage(newPage) {
             try {
                 await apiPost("sec_api/SecPage", newPage).then((response) => {
                     const addedPageId = response.data.singleObject;
@@ -42,9 +42,9 @@ export const UsePagesStore = defineStore("UsePagesStore", {
                 return false;
             }
         },
-        
+
         async deletePage(delPageId) {
-            debugger
+
             try {
                 await apiDelete(`sec_api/SecPage/${delPageId}`)
                 return true;
@@ -53,7 +53,7 @@ export const UsePagesStore = defineStore("UsePagesStore", {
                 return false;
             }
         },
-        
+
         async editPage(editedPageObject) {
             try {
                 await apiPut("sec_api/SecPage", editedPageObject)
@@ -64,7 +64,7 @@ export const UsePagesStore = defineStore("UsePagesStore", {
             }
         },
         async addControl(newControl) {
-            debugger
+
             try {
                 await apiPost("sec_api/SecPage/CreateControlForPage", newControl).then((response) => {
                     const addedControl = response.data.singleObject;
@@ -85,5 +85,5 @@ export const UsePagesStore = defineStore("UsePagesStore", {
                 return false;
             }
         },
-},
+    },
 });

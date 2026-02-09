@@ -58,7 +58,7 @@ export const useBuildingStore = defineStore("building", {
         // GradeScaleItem CRUD operations
         async getFloors(buildingId) {
             try {
-                debugger
+
                 const response = await apiGet(`/sis_api/Floor/GetByBuildingId/${buildingId}`);
 
                 const floors =

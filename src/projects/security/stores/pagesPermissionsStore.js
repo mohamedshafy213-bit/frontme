@@ -4,7 +4,7 @@ export const UsePagesPermissionsStore = defineStore("UsePagesPermissionsStore", 
     state: () => ({
         SecModules: [],
         secGroups: [],
-        secGroupPages:[]
+        secGroupPages: []
     }),
     getters: {
         getPagesData() {
@@ -24,14 +24,14 @@ export const UsePagesPermissionsStore = defineStore("UsePagesPermissionsStore", 
         },
         async getSecPagesByGroupId(id) {
             try {
-                await apiGet(`sec_api/SecGroupPage/FindPagesBasedOnGroupId/${id}` ).then((response) => {
+                await apiGet(`sec_api/SecGroupPage/FindPagesBasedOnGroupId/${id}`).then((response) => {
                     this.secGroupPages = response.data.objects;
                 });
             } catch (error) {
                 console.error("Error fetching Pages:", error);
             }
         },
-        async addPageControl(pageControl) {debugger
+        async addPageControl(pageControl) {
             try {
                 await apiPost("sec_api/SecGroupPage/AssignControlsToPageInGroup", pageControl).then((response) => {
                 })
@@ -40,16 +40,17 @@ export const UsePagesPermissionsStore = defineStore("UsePagesPermissionsStore", 
                 return false;
             }
         },
-        async addGroupPage(groupPage) {debugger
+        async addGroupPage(groupPage) {
             try {
-                await apiPost("sec_api/SecGroupPage/AssignDeletePageFromGroup", groupPage).then((response) => {;
+                await apiPost("sec_api/SecGroupPage/AssignDeletePageFromGroup", groupPage).then((response) => {
+                    ;
                 })
             } catch (error) {
                 console.error("Error adding controls:", error);
                 return false;
             }
         },
-        
+
         // async deletePage(delPageId) {
         //     try {
         //         await apiDelete(`sec_api/SecPage/${delPageId}`)
@@ -59,7 +60,7 @@ export const UsePagesPermissionsStore = defineStore("UsePagesPermissionsStore", 
         //         return false;
         //     }
         // },
-        
+
         // async editModule(editedPageObject) {
         //     try {
         //         await apiPut("sec_api/SecModule", editedPageObject)
@@ -68,5 +69,5 @@ export const UsePagesPermissionsStore = defineStore("UsePagesPermissionsStore", 
         //         return false;
         //     }
         // },
-},
+    },
 });

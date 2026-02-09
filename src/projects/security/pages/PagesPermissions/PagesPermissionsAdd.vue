@@ -7,13 +7,15 @@
                         d="M20 7.16602C20.442 7.16602 20.866 7.34161 21.1785 7.65417C21.4911 7.96673 21.6667 8.39065 21.6667 8.83268V18.8327H31.6667C32.1087 18.8327 32.5326 19.0083 32.8452 19.3208C33.1577 19.6334 33.3333 20.0573 33.3333 20.4994C33.3333 20.9414 33.1577 21.3653 32.8452 21.6779C32.5326 21.9904 32.1087 22.166 31.6667 22.166H21.6667V32.166C21.6667 32.608 21.4911 33.032 21.1785 33.3445C20.866 33.6571 20.442 33.8327 20 33.8327C19.558 33.8327 19.1341 33.6571 18.8215 33.3445C18.5089 33.032 18.3333 32.608 18.3333 32.166V22.166H8.33334C7.89131 22.166 7.46739 21.9904 7.15483 21.6779C6.84227 21.3653 6.66667 20.9414 6.66667 20.4994C6.66667 20.0573 6.84227 19.6334 7.15483 19.3208C7.46739 19.0083 7.89131 18.8327 8.33334 18.8327H18.3333V8.83268C18.3333 8.39065 18.5089 7.96673 18.8215 7.65417C19.1341 7.34161 19.558 7.16602 20 7.16602Z"
                         fill="white" />
                 </svg>
-                <span>{{ $t('sec.pages.assignPage') }} <span class="text01">{{ $t('sec.common.for') }}{{ Selectedgroup?.name }}</span></span>
+                <span>{{ $t('sec.pages.assignPage') }} <span class="text01">{{ $t('sec.common.for') }}{{
+                        Selectedgroup?.name }}</span></span>
                 {{ $t('sec.common.inModule') }}
                 <span class="text02"> {{ Selectedmodule.name }} </span>
             </div>
         </template>
         <div class="flex  flex-col">
-            <DataTable :value="filteredPages" class="w-full overflow-y-auto max-h-96 mt-3 rounded-md" :showHeaders="false">
+            <DataTable :value="filteredPages" class="w-full overflow-y-auto max-h-96 mt-3 rounded-md"
+                :showHeaders="false">
                 <Column style="width: 5%">
                     <template #body="{ data, index }">
                         <span>{{ index + 1 }}</span>
@@ -46,12 +48,14 @@
             </DataTable>
             <div class="flex pt-10 gap-5">
                 <div style="width:90%" class="flex gap-2">
-                    <label style="width: 25%;" class=" mb-1 font-bold flex justify-start items-center ">{{ $t('sec.pages.pageName') }}
-                        </label>
+                    <label style="width: 25%;" class=" mb-1 font-bold flex justify-start items-center ">{{
+                        $t('sec.pages.pageName') }}
+                    </label>
                     <MultiSelect v-model="selectedSuggestionPages" :options="filterSelectedData" filter
-                        filterMatchMode="contains" :filterFields="['pageName']" :placeholder="$t('sec.pages.selectPages')" multiple
-                        :maxSelectedLabels="3" display="chip" class="w-full md:w-20rem border-solid border-1 "
-                        style="width: 70%; direction: rtl" panelStyle="direction: rtl">
+                        filterMatchMode="contains" :filterFields="['pageName']"
+                        :placeholder="$t('sec.pages.selectPages')" multiple :maxSelectedLabels="3" display="chip"
+                        class="w-full md:w-20rem border-solid border-1 " style="width: 70%; direction: rtl"
+                        panelStyle="direction: rtl">
                         <template #option="slotProps">
                             <div class="grid grid-cols-2 gap-2 w-full items-center">
                                 <div class="col-1">{{ slotProps.option.pageName }}</div>
@@ -78,8 +82,8 @@
         </div>
     </Dialog>
     <!-- delete dialog -->
-    <DeleteDialog v-if="showdeleteDialog" v-model="showdeleteDialog" :itemType="$t('sec.pages.page')" :itemName="itemName"
-        @confirm="confirmDeleterow">
+    <DeleteDialog v-if="showdeleteDialog" v-model="showdeleteDialog" :itemType="$t('sec.pages.page')"
+        :itemName="itemName" @confirm="confirmDeleterow">
     </DeleteDialog>
 </template>
 
@@ -95,7 +99,7 @@ const showdeleteDialog = ref(false)
 const deleteData = ref()
 
 const deleterow = (data) => {
-    debugger
+
     itemName.value = data.pageName
     showdeleteDialog.value = true
     deleteData.value = data

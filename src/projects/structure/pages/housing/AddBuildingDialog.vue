@@ -3,7 +3,7 @@
         ? t('structure.housing.editBuilding')
         : t('structure.housing.addBuilding')
         " :subtitle="isEdit
-        
+
             ? t('structure.housing.editBuildingSubtitle')
             : t('structure.housing.addBuildingSubtitle')
             " icon="Scale">
@@ -35,7 +35,7 @@
             <div class="flex flex-row items-center justify-center gap-3 w-full">
                 <Button @click="onSubmit()" class="w-full max-w-40">{{
                     isEdit ? t("edit") : t("add")
-                    }}</Button>
+                }}</Button>
                 <SecondaryButton @click="visible = false" class="w-full max-w-40">{{ t("cancel") }}</SecondaryButton>
             </div>
         </div>
@@ -95,7 +95,7 @@ const onSubmit = handleSubmit(
 
         try {
             if (editData.value != null) {
-                debugger
+
                 payload.id = editData.value.id;
                 await buildingStore.updateBuilding(payload);
             } else {
