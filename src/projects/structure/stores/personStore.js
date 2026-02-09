@@ -433,10 +433,10 @@ export const usePersonStore = defineStore("person", {
             this.loading = true;
             try {
                 const formData = new FormData();
-                //formData.append("id", personId);
+                formData.append("id", personId);
                 formData.append("file", file);
 
-                const response = await apiPost(`sis_api/Person/UploadProfilePhoto/${personId}`, formData);
+                const response = await apiPost(`sis_api/Person/UploadProfilePhoto`, formData);
                 return response;
             } catch (error) {
                 console.error("Error uploading image:", error);
