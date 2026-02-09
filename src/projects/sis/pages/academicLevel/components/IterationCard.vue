@@ -109,18 +109,20 @@
                         text
                         severity="secondary"
                         size="small"
-                        icon="Pencil"
-                        :label="$t('sis.item.editItem')"
                         @click.stop="$emit('edit', iteration)"
-                    />
+                    >
+                        <span class="text-blue-500">{{ $t('sis.academicLevel.editIteration') }}</span>
+                        <Pencil class="w-4 h-4 mr-2" />
+                    </Button>
                      <Button 
                         text
                         severity="danger"
                         size="small"
-                        icon="Trash2"
-                        :label="$t('sis.academicLevel.deleteLevel')"
                         @click.stop="$emit('delete', iteration)"
-                    />
+                    >
+                        <span class="text-red-500">{{ $t('sis.academicLevel.deleteIteration') }}</span>
+                        <Trash class="w-4 h-4 mr-2 text-red-500" />
+                    </Button>
                     <div class="w-px h-4 bg-surface-300 dark:bg-surface-700 mx-1"></div>
                     <Button 
                         class="bg-blue-600 hover:bg-blue-700 border-none text-white font-medium shadow-sm hover:shadow"

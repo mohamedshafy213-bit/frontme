@@ -1,0 +1,63 @@
+export default {
+    en: {
+        hrCycles: {
+            cycleCategory: {
+                cycleCategory: "Cycle Category",
+                addCycleCategory: "Add Cycle Category",
+                editCycleCategory: "Edit Cycle Category",
+                addCycleCategorySubtitle: "Add a new cycle category",
+                editCycleCategorySubtitle: "Edit cycle category details",
+                name: "Name",
+                degree: "Degree",
+                course: "Course",
+                selectCourse: "Select Course",
+                noCycleCategories: "No Cycle Categories",
+                noCycleCategoriesDescription: "No cycle categories found. Add a new one to get started.",
+            },
+            actionCode: {
+                actionCode: "Action Code",
+                addActionCode: "Add Action Code",
+                editActionCode: "Edit Action Code",
+                addActionCodeSubtitle: "Add a new action code",
+                editActionCodeSubtitle: "Edit action code details",
+                name: "Name",
+                degree: "Degree",
+                course: "Course",
+                selectCourse: "Select Course",
+                noActionCodes: "No Action Codes",
+                noActionCodesDescription: "No action codes found. Add a new one to get started.",
+            },
+        },
+    },
+    ar: {
+        hrCycles: {
+            cycleCategory: {
+                cycleCategory: "فئة الدورة",
+                addCycleCategory: "إضافة فئة دورة",
+                editCycleCategory: "تعديل فئة الدورة",
+                addCycleCategorySubtitle: "إضافة فئة دورة جديدة",
+                editCycleCategorySubtitle: "تعديل تفاصيل فئة الدورة",
+                name: "الاسم",
+                degree: "الدرجة",
+                course: "المقرر",
+                selectCourse: "اختر المقرر",
+                noCycleCategories: "لا توجد فئات دورات",
+                noCycleCategoriesDescription: "لم يتم العثور على فئات دورات. أضف واحدة جديدة للبدء.",
+            },
+            actionCode: {
+                actionCode: "كود الإجراء",
+                addActionCode: "إضافة كود إجراء",
+                editActionCode: "تعديل كود الإجراء",
+                addActionCodeSubtitle: "إضافة كود إجراء جديد",
+                editActionCodeSubtitle: "تعديل تفاصيل كود الإجراء",
+                name: "الاسم",
+                degree: "الدرجة",
+                course: "المقرر",
+                selectCourse: "اختر المقرر",
+                noActionCodes: "لا توجد أكواد إجراءات",
+                noActionCodesDescription: "لم يتم العثور على أكواد إجراءات. أضف واحدة جديدة للبدء.",
+            },
+        },
+    },
+};
+

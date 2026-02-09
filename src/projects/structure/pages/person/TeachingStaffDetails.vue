@@ -4,201 +4,212 @@
 
             <!-- Profile Header -->
             <div class="relative z-10">
-                    <template v-if="!editingSections.header">
-                        <PersonProfileHeader :person="staffData" :status="'active'" :statusLabel="$t('structure.status.active')"
-                            :contactLabel="$t('structure.student.emailStudent')" :showEditButton="canEdit"
-                            @edit="startEdit('header')" @contact="contactStaff" />
-                    </template>
-                    <template v-else>
-                        <ProfileHeaderForm ref="headerRef" :person="staffData" :showActions="!isAddMode"
-                            @save="saveSection('header')" @cancel="cancelEdit('header')" />
-                    </template>
-                </div>
+                <template v-if="!editingSections.header">
+                    <PersonProfileHeader :person="staffData" :status="'active'"
+                        :statusLabel="$t('structure.status.active')"
+                        :contactLabel="$t('structure.student.emailStudent')" :showEditButton="canEdit"
+                        @edit="startEdit('header')" @contact="contactStaff" />
+                </template>
+                <template v-else>
+                    <ProfileHeaderForm ref="headerRef" :person="staffData" :showActions="!isAddMode"
+                        @save="saveSection('header')" @cancel="cancelEdit('header')" />
+                </template>
+            </div>
 
-                <!-- Tabs -->
-                <div
-                    class="sticky top-0 z-20 bg-surface-50/95 dark:bg-surface-950/95 backdrop-blur-sm -mx-4 px-4 py-2 border-b border-surface-200/50 dark:border-surface-800/50 mb-2">
-                    <div class="flex gap-2 overflow-x-auto no-scrollbar max-w-[1400px] mx-auto">
-                        <a v-for="tab in currentTabs.filter(t => t.visible !== false)" :key="tab.id" @click="activeTab = tab.id" :class="[
+            <!-- Tabs -->
+            <div
+                class="sticky top-0 z-20 bg-surface-50/95 dark:bg-surface-950/95 backdrop-blur-sm -mx-4 px-4 py-2 border-b border-surface-200/50 dark:border-surface-800/50 mb-2">
+                <div class="flex gap-2 overflow-x-auto no-scrollbar max-w-[1400px] mx-auto">
+                    <a v-for="tab in currentTabs.filter(t => t.visible !== false)" :key="tab.id"
+                        @click="activeTab = tab.id" :class="[
                             'flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer transition-all duration-300 font-medium text-sm select-none border',
                             activeTab === tab.id
                                 ? 'bg-primary-500 text-white shadow-md shadow-primary-500/20 border-primary-600 transform scale-100'
                                 : 'bg-surface-0 dark:bg-surface-900 text-surface-600 dark:text-surface-400 border-surface-200 dark:border-surface-700 hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-surface-900 dark:hover:text-surface-200'
                         ]">
-                            <component :is="tab.icon" class="w-4 h-4" />
-                            <span>{{ tab.label }}</span>
-                        </a>
-                    </div>
+                        <component :is="tab.icon" class="w-4 h-4" />
+                        <span>{{ tab.label }}</span>
+                    </a>
                 </div>
+            </div>
 
-                <!-- Tab Content Container -->
-                <div class="px-4 pb-10">
-                    <Transition name="fade-slide" mode="out-in">
-                        <!-- OVERVIEW TAB -->
-                        <div v-if="activeTab === 'overview'" key="overview" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Tab Content Container -->
+            <div class="px-4 pb-10">
+                <Transition name="fade-slide" mode="out-in">
+                    <!-- OVERVIEW TAB -->
+                    <div v-if="activeTab === 'overview'" key="overview" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                            <!-- Personal Details -->
-                            <div class="col-span-1">
-                                <template v-if="!editingSections.personal">
-                                    <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit" :loading="loading"
-                                        @edit="startEdit('personal')">
-                                        <InfoItem :label="$t('sis.students.birthDate')"
-                                            :value="formatDate(staffData.birthdate)" />
-                                        <InfoItem :label="$t('sis.students.gender')"
-                                            :value="staffData.gender == 1 ? $t('structure.genderOptions.male') : $t('structure.genderOptions.female')" />
+                        <!-- Personal Details -->
+                        <div class="col-span-1">
+                            <template v-if="!editingSections.personal">
+                                <InfoCard :title="$t('structure.person.personalData')" :icon="User" :showEdit="canEdit"
+                                    :loading="loading" @edit="startEdit('personal')">
+                                    <InfoItem :label="$t('sis.students.birthDate')"
+                                        :value="formatDate(staffData.birthdate)" />
+                                    <InfoItem :label="$t('sis.students.gender')"
+                                        :value="staffData.gender == 1 ? $t('structure.genderOptions.male') : $t('structure.genderOptions.female')" />
 
-                                        <InfoItem :label="$t('structure.person.nationalId')" :value="staffData.nationalId"
-                                            :isMasked="false" />
-                                        <InfoItem :label="$t('structure.person.bloodType')"
-                                            :value="locale === 'ar' ? staffData.bloodTypeNameAr : staffData.bloodTypeNameEn" />
+                                    <InfoItem :label="$t('structure.person.nationalId')" :value="staffData.nationalId"
+                                        :isMasked="false" />
+                                    <InfoItem :label="$t('structure.person.bloodType')"
+                                        :value="locale === 'ar' ? staffData.bloodTypeNameAr : staffData.bloodTypeNameEn" />
 
-                                    </InfoCard>
-                                </template>
-                                <template v-else>
-                                    <FormCard :title="$t('structure.person.personalData')" :icon="User" :loading="loading">
-                                        <PersonalDetailsForm ref="personalDataRef" :person="staffData"
-                                            :isEdit="isEditMode" />
-                                        <div v-if="!isAddMode"
-                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                            <Button variant="text" size="small"
-                                                @click="cancelEdit('personal')">{{ $t('cancel') }}</Button>
-                                            <Button size="small"
-                                                @click="saveSection('personal')">{{ $t('save') }}</Button>
-                                        </div>
-                                    </FormCard>
-                                </template>
-                            </div>
-
-                            <!-- Contact Details -->
-                            <div class="col-span-1">
-                                <template v-if="!editingSections.contact">
-                                    <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone" :loading="loading"
-                                        :showEdit="canEdit" @edit="startEdit('contact')">
-                                        <InfoItem :label="$t('sis.students.email')" :value="staffData.email"
-                                            :href="`mailto:${staffData.email}`" :valueIcon="Mail" />
-                                        <InfoItem :label="$t('sis.students.phone')" :value="staffData.mobile"
-                                            :href="`tel:${staffData.mobile}`" />
-                                        <InfoItem :label="$t('sis.students.address')" :value="staffData.address" />
-                                    </InfoCard>
-                                </template>
-                                <template v-else>
-                                    <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone" :loading="loading">
-                                        <ContactDetailsForm ref="contactDataRef" :person="staffData" />
-                                        <div v-if="!isAddMode"
-                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                            <Button variant="text" size="small"
-                                                @click="cancelEdit('contact')">{{ $t('cancel') }}</Button>
-                                            <Button size="small" @click="saveSection('contact')">{{ $t('save') }}</Button>
-                                        </div>
-                                    </FormCard>
-                                </template>
-                            </div>
-
-                            <!-- Additional Data -->
-                            <div class="col-span-1">
-                                <template v-if="!editingSections.additional">
-                                    <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText" :loading="loading"
-                                        :showEdit="canEdit" @edit="startEdit('additional')">
-                                        <InfoItem :label="$t('structure.person.nationality')"
-                                            :value="locale === 'ar' ? staffData.nationalityNameAr : staffData.nationalityNameEn" />
-                                        <InfoItem :label="$t('structure.person.religion')"
-                                            :value="locale === 'ar' ? staffData.religionNameAr : staffData.religionNameEn" />
-
-                                        <InfoItem :label="$t('structure.person.governate')"
-                                            :value="locale === 'ar' ? staffData.governateNameAr : staffData.governateNameEn" />
-                                        <InfoItem :label="$t('structure.district.district')"
-                                            :value="locale === 'ar' ? staffData.districtNameAr : staffData.districtNameEn" />
-                                        <InfoItem :label="$t('structure.batch.batch')"
-                                            :value="locale === 'ar' ? staffData.batchNameAr : staffData.batchNameEn" />
-
-                                    </InfoCard>
-                                </template>
-                                <template v-else>
-                                    <FormCard :title="$t('structure.person.additionalData')" :icon="FileText" :loading="loading">
-                                        <ExtraDetailsForm ref="additionalDataRef" v-model:person="staffData" />
-                                        <div v-if="!isAddMode"
-                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                            <Button variant="text" size="small"
-                                                @click="cancelEdit('additional')">{{ $t('cancel') }}</Button>
-                                            <Button size="small"
-                                                @click="saveSection('additional')">{{ $t('save') }}</Button>
-                                        </div>
-                                    </FormCard>
-                                </template>
-                            </div>
-                        </div>
-
-                        <!-- MILITARY TAB -->
-                        <div v-else-if="activeTab === 'military'" key="military" class="grid grid-cols-1">
-                             <div class="col-span-1">
-                                <template v-if="!editingSections.military">
-                                    <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText" :loading="loading"
-                                        :showEdit="canEdit" @edit="startEdit('military')">
-                                        <template v-if="staffData.isMilitary">
-                                            <InfoItem :label="$t('structure.person.militaryNumber')"
-                                                :value="staffData.militaryNumber" />
-                                            <InfoItem :label="$t('structure.person.militaryRank')"
-                                                :value="locale === 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
-                                            <InfoItem :label="$t('structure.weapon.weapon')"
-                                                :value="locale === 'ar' ? staffData.weaponNameAr : staffData.weaponNameEn" />
-                                        </template>
-                                        <div v-else class="text-surface-500 text-sm italic p-2">
-                                            {{ $t('structure.person.noMilitaryData') }}
-                                        </div>
-                                    </InfoCard>
-                                </template>
-                                <template v-else>
-                                    <FormCard :title="$t('structure.person.militaryData')" :icon="FileText" :loading="loading">
-                                        <MilitaryDetailsForm ref="militaryDataRef" :modelValue="staffData" @update:modelValue="val => Object.assign(staffData, val)" />
-                                        <div v-if="!isAddMode"
-                                            class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                            <Button variant="text" size="small"
-                                                @click="cancelEdit('military')">{{ $t('cancel') }}</Button>
-                                            <Button size="small" @click="saveSection('military')">{{ $t('save') }}</Button>
-                                        </div>
-                                    </FormCard>
-                                </template>
-                            </div>
-                        </div>
-
-                        <!-- QUALIFICATION TAB -->
-                        <div v-else-if="activeTab === 'qualification'" key="qualification" class="animate-fade-in">
-                            <template v-if="!editingSections.qualification">
-                                <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :showEdit="canEdit" :loading="loading"
-                                    @edit="startEdit('qualification')">
-                                    <QualificationDataTab :person-id="staffData.id" :person-type="3" :read-only="true" />
                                 </InfoCard>
                             </template>
                             <template v-else>
-                                <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap" :loading="loading">
-                                    <QualificationDataTab ref="qualificationDataRef" :person-id="staffData.id" :person-type="3"
-                                        :read-only="false" />
+                                <FormCard :title="$t('structure.person.personalData')" :icon="User" :loading="loading">
+                                    <PersonalDetailsForm ref="personalDataRef" :person="staffData"
+                                        :isEdit="isEditMode" />
                                     <div v-if="!isAddMode"
                                         class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
-                                        <Button variant="text" size="small"
-                                            @click="cancelEdit('qualification')">{{ $t('cancel') }}</Button>
+                                        <Button variant="text" size="small" @click="cancelEdit('personal')">{{
+                                            $t('cancel') }}</Button>
+                                        <Button size="small" @click="saveSection('personal')">{{ $t('save') }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
                         </div>
 
-                        <!-- FUTURE TABS HERE -->
-                    </Transition>
+                        <!-- Contact Details -->
+                        <div class="col-span-1">
+                            <template v-if="!editingSections.contact">
+                                <InfoCard :title="$t('structure.student.contactDetails')" :icon="Phone"
+                                    :loading="loading" :showEdit="canEdit" @edit="startEdit('contact')">
+                                    <InfoItem :label="$t('sis.students.email')" :value="staffData.email"
+                                        :href="`mailto:${staffData.email}`" :valueIcon="Mail" />
+                                    <InfoItem :label="$t('sis.students.phone')" :value="staffData.mobile"
+                                        :href="`tel:${staffData.mobile}`" />
+                                    <InfoItem :label="$t('sis.students.address')" :value="staffData.address" />
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.student.contactDetails')" :icon="Phone"
+                                    :loading="loading">
+                                    <ContactDetailsForm ref="contactDataRef" :person="staffData" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small" @click="cancelEdit('contact')">{{
+                                            $t('cancel') }}</Button>
+                                        <Button size="small" @click="saveSection('contact')">{{ $t('save') }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
+                        </div>
 
-                    <!-- Add Mode Global Actions -->
-                    <div v-if="isAddMode"
-                        class="flex justify-end gap-3 mt-8 pt-6 border-t border-surface-200 dark:border-surface-700 col-span-full">
-                        <Button variant="text" @click="router.push('/structure/teaching-staff')">{{ $t('cancel') }}</Button>
-                        <SecondaryButton @click="saveAndAddNew">
-                            <Plus class="w-4 h-4 me-1" />
-                            {{ $t("structure.person.saveAndAddNew") }}
-                        </SecondaryButton>
-                        <Button @click="saveAll">
-                            <Save class="w-4 h-4 me-1" />
-                            {{ $t("structure.teachingStaff.addTeachingStaff") }}
-                        </Button>
+                        <!-- Additional Data -->
+                        <div class="col-span-1">
+                            <template v-if="!editingSections.additional">
+                                <InfoCard :title="$t('structure.person.additionalData')" :icon="FileText"
+                                    :loading="loading" :showEdit="canEdit" @edit="startEdit('additional')">
+                                    <InfoItem :label="$t('structure.person.nationality')"
+                                        :value="locale === 'ar' ? staffData.nationalityNameAr : staffData.nationalityNameEn" />
+                                    <InfoItem :label="$t('structure.person.religion')"
+                                        :value="locale === 'ar' ? staffData.religionNameAr : staffData.religionNameEn" />
+
+                                    <InfoItem :label="$t('structure.person.governate')"
+                                        :value="locale === 'ar' ? staffData.governateNameAr : staffData.governateNameEn" />
+                                    <InfoItem :label="$t('structure.district.district')"
+                                        :value="locale === 'ar' ? staffData.districtNameAr : staffData.districtNameEn" />
+                                    <InfoItem :label="$t('structure.batch.batch')"
+                                        :value="locale === 'ar' ? staffData.batchNameAr : staffData.batchNameEn" />
+
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.person.additionalData')" :icon="FileText"
+                                    :loading="loading">
+                                    <ExtraDetailsForm ref="additionalDataRef" v-model:person="staffData" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small" @click="cancelEdit('additional')">{{
+                                            $t('cancel') }}</Button>
+                                        <Button size="small" @click="saveSection('additional')">{{ $t('save')
+                                            }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
+                        </div>
                     </div>
+
+                    <!-- MILITARY TAB -->
+                    <div v-else-if="activeTab === 'military'" key="military" class="grid grid-cols-1">
+                        <div class="col-span-1">
+                            <template v-if="!editingSections.military">
+                                <InfoCard :title="$t('structure.person.militaryData')" :icon="FileText"
+                                    :loading="loading" :showEdit="canEdit" @edit="startEdit('military')">
+                                    <template v-if="staffData.isMilitary">
+                                        <InfoItem :label="$t('structure.person.militaryNumber')"
+                                            :value="staffData.militaryNumber" />
+                                        <InfoItem :label="$t('structure.person.militaryRank')"
+                                            :value="locale === 'ar' ? staffData.militaryRankNameAr : staffData.militaryRankNameEn" />
+                                        <InfoItem :label="$t('structure.weapon.weapon')"
+                                            :value="locale === 'ar' ? staffData.weaponNameAr : staffData.weaponNameEn" />
+                                    </template>
+                                    <div v-else class="text-surface-500 text-sm italic p-2">
+                                        {{ $t('structure.person.noMilitaryData') }}
+                                    </div>
+                                </InfoCard>
+                            </template>
+                            <template v-else>
+                                <FormCard :title="$t('structure.person.militaryData')" :icon="FileText"
+                                    :loading="loading">
+                                    <MilitaryDetailsForm ref="militaryDataRef" :modelValue="staffData"
+                                        @update:modelValue="val => Object.assign(staffData, val)" />
+                                    <div v-if="!isAddMode"
+                                        class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                        <Button variant="text" size="small" @click="cancelEdit('military')">{{
+                                            $t('cancel') }}</Button>
+                                        <Button size="small" @click="saveSection('military')">{{ $t('save') }}</Button>
+                                    </div>
+                                </FormCard>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- QUALIFICATION TAB -->
+                    <div v-else-if="activeTab === 'qualification'" key="qualification" class="animate-fade-in">
+                        <template v-if="!editingSections.qualification">
+                            <InfoCard :title="$t('structure.person.qualifications')" :icon="GraduationCap"
+                                :showEdit="canEdit" :loading="loading" @edit="startEdit('qualification')">
+                                <QualificationDataTab :person-id="staffData.id" :person-type="3" :read-only="true" />
+                            </InfoCard>
+                        </template>
+                        <template v-else>
+                            <FormCard :title="$t('structure.person.qualifications')" :icon="GraduationCap"
+                                :loading="loading">
+                                <QualificationDataTab ref="qualificationDataRef" :person-id="staffData.id"
+                                    :person-type="3" :read-only="false" />
+                                <div v-if="!isAddMode"
+                                    class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                                    <Button variant="text" size="small" @click="cancelEdit('qualification')">{{
+                                        $t('cancel') }}</Button>
+                                </div>
+                            </FormCard>
+                        </template>
+                    </div>
+
+                    <!-- ATTACHMENTS TAB -->
+                    <div v-else-if="activeTab === 'attachments'" key="attachments">
+                        <AttachmentTab :person-id="staffData.id" :read-only="!canEdit" />
+                    </div>
+
+                    <!-- FUTURE TABS HERE -->
+                </Transition>
+
+                <!-- Add Mode Global Actions -->
+                <div v-if="isAddMode"
+                    class="flex justify-end gap-3 mt-8 pt-6 border-t border-surface-200 dark:border-surface-700 col-span-full">
+                    <Button variant="text" @click="router.push('/structure/teaching-staff')">{{ $t('cancel') }}</Button>
+                    <SecondaryButton @click="saveAndAddNew">
+                        <Plus class="w-4 h-4 me-1" />
+                        {{ $t("structure.person.saveAndAddNew") }}
+                    </SecondaryButton>
+                    <Button @click="saveAll">
+                        <Save class="w-4 h-4 me-1" />
+                        {{ $t("structure.teachingStaff.addTeachingStaff") }}
+                    </Button>
                 </div>
+            </div>
         </div>
     </div>
 </template>
@@ -216,6 +227,7 @@ import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
 import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
+import AttachmentTab from "@/projects/structure/pages/person/components/shared/AttachmentTab.vue";
 
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
@@ -234,6 +246,7 @@ const Mail = resolveComponent('Mail');
 const FileText = resolveComponent('FileText');
 const GraduationCap = resolveComponent('GraduationCap');
 const Briefcase = resolveComponent('Briefcase');
+const Paperclip = resolveComponent('Paperclip');
 
 
 // State
@@ -267,6 +280,7 @@ const viewTabs = computed(() => {
         { id: 'overview', label: t('structure.student.mainData'), icon: User },
         { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: staffData.value.isMilitary },
         { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
+        // { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
     ];
     return tabs;
 });
@@ -371,6 +385,17 @@ const saveSection = async (section) => {
 
     try {
         await personStore.updatePerson(payload);
+
+        // Handle Image Upload if Header section
+        if (section === 'header' && sectionData.imageFile) {
+            try {
+                await personStore.uploadImage(payload.id, sectionData.imageFile);
+            } catch (imgError) {
+                console.error("Image upload failed", imgError);
+                toast.add({ severity: "warn", summary: "Warning", detail: "Person updated but image upload failed", life: 5000 });
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Updated successfully", life: 3000 });
         staffData.value = payload;
         editingSections.value[section] = false;
@@ -384,11 +409,11 @@ const saveSection = async (section) => {
 const saveAll = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
-    
-     // Check if military data should be validated
+
+    // Check if military data should be validated
     const militaryRef = getRef('military');
     let shouldValidateMilitary = staffData.value.isMilitary;
-    
+
     if (militaryRef && !shouldValidateMilitary) {
         const mData = militaryRef.getData ? militaryRef.getData() : {};
         if (mData.militaryNumber || mData.weaponId || mData.militaryRankId) {
@@ -429,11 +454,23 @@ const saveAll = async () => {
 
         if (newId || response.data?.id) {
             const id = newId || response.data.id;
+
+            // Handle Image Upload
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(id, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+
             toast.add({ severity: "success", summary: "Success", detail: "Teaching Staff added", life: 3000 });
             router.push(`/structure/teaching-staff/view/${id}`);
         } else {
-             toast.add({ severity: "success", summary: "Success", detail: "Teaching Staff added", life: 3000 });
-             router.push('/structure/teaching-staff');
+            toast.add({ severity: "success", summary: "Success", detail: "Teaching Staff added", life: 3000 });
+            router.push('/structure/teaching-staff');
         }
     } catch (error) {
         toast.add({ severity: "error", summary: "Error", detail: "Failed to save data", life: 3000 });
@@ -443,18 +480,18 @@ const saveAll = async () => {
 const saveAndAddNew = async () => {
     let hasError = false;
     const refs = ['header', 'personal', 'contact', 'additional'];
-    
+
     // Check if military data should be validated
     const militaryRef = getRef('military');
     let shouldValidateMilitary = staffData.value.isMilitary;
-    
+
     if (militaryRef && !shouldValidateMilitary) {
         const mData = militaryRef.getData ? militaryRef.getData() : {};
         if (mData.militaryNumber || mData.weaponId || mData.militaryRankId) {
             shouldValidateMilitary = true;
         }
     }
-    
+
     if (shouldValidateMilitary) refs.push('military');
 
     for (const section of refs) {
@@ -479,7 +516,23 @@ const saveAndAddNew = async () => {
     }
 
     try {
-        await personStore.addPerson(fullData);
+        const response = await personStore.addPerson(fullData);
+
+        const newId = response.data?.singleObject?.id || response.data?.id;
+
+        // Handle Image Upload
+        if (newId) {
+            const headerData = getRef('header')?.getData();
+            if (headerData?.imageFile) {
+                try {
+                    await personStore.uploadImage(newId, headerData.imageFile);
+                } catch (imgError) {
+                    console.error("Image upload failed", imgError);
+                    toast.add({ severity: "warn", summary: "Warning", detail: "Person added but image upload failed", life: 5000 });
+                }
+            }
+        }
+
         toast.add({ severity: "success", summary: "Success", detail: "Teaching Staff added", life: 3000 });
 
         staffData.value = { personType: PersonType.TeachingStaff };

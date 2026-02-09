@@ -7,9 +7,13 @@
                 <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
                     {{ $t("structure.person.nationalId") }}
                 </label>
-                <div class="flex gap-2">
-                    <InputText v-model="nationalId" :placeholder="$t('structure.person.nationalId')" class="flex-1"
-                        :disabled="loading || checkResult !== null" @keyup.enter="checkNationalId" />
+                <div class="flex gap-2 items-start">
+                    <div class="flex-1 flex flex-col gap-1">
+                        <InputText v-model="nationalId" :placeholder="$t('structure.person.nationalId')" class="w-full"
+                            :invalid="!!errors.nationalId" :disabled="loading || checkResult !== null"
+                            @keyup.enter="checkNationalId" dir="ltr" />
+                        <small class="text-red-500 text-xs" v-if="errors.nationalId">{{ errors.nationalId }}</small>
+                    </div>
                     <Button v-if="checkResult === null" @click="checkNationalId" :loading="loading"
                         :disabled="!nationalId || loading">
                         {{ loading ? $t("structure.person.checkDialog.checking") :
@@ -108,6 +112,8 @@
 <script setup>
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
+import * as Yup from "yup";
+import { useForm, useField } from "vee-validate";
 
 const props = defineProps({
     visible: {
@@ -130,10 +136,21 @@ const router = useRouter();
 const { t } = useI18n();
 const personStore = usePersonStore();
 
-const nationalId = ref("");
 const loading = ref(false);
 const creating = ref(false);
 const checkResult = ref(null);
+
+const schema = Yup.object({
+    nationalId: Yup.string()
+        .required("الرقم القومي مطلوب")
+        .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
+});
+
+const { validate, errors, resetForm } = useForm({
+    validationSchema: schema,
+});
+
+const { value: nationalId } = useField("nationalId");
 
 const visibleModel = computed({
     get: () => props.visible,
@@ -160,7 +177,8 @@ const personTypeLabel = computed(() => {
 });
 
 const checkNationalId = async () => {
-    if (!nationalId.value) return;
+    const result = await validate();
+    if (!result.valid) return;
 
     loading.value = true;
     try {
@@ -173,6 +191,7 @@ const checkNationalId = async () => {
 const resetCheck = () => {
     checkResult.value = null;
     nationalId.value = "";
+    resetForm();
 };
 
 const getEditRouteName = (type) => {

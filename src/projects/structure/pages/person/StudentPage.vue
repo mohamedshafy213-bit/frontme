@@ -112,24 +112,12 @@ const studentToDelete = ref(null);
 const checkNationalIdDialogVisible = ref(false);
 
 const studentsFiltered = computed(() => {
-    return personStore.students
-        .filter((student) => {
-            const searchLower = search.value.toLowerCase();
-            const matchesSearch = (
-                student.nameAr?.toLowerCase().includes(searchLower) ||
-                student.nameEn?.toLowerCase().includes(searchLower) ||
-                student.code?.toLowerCase().includes(searchLower) ||
-                student.phone?.includes(searchLower) ||
-                student.nationalId?.includes(searchLower)
-            );
-
-            return matchesSearch;
-        })
-        .slice((page.value - 1) * pageSize.value, page.value * pageSize.value);
+    return personStore.students;
 });
 
-const onPageChange = (newPage) => {
+const onPageChange = async (newPage) => {
     page.value = newPage;
+    await personStore.getStudents(page.value, pageSize.value);
 };
 
 const navigateToAddStudent = () => {
@@ -162,7 +150,7 @@ const deleteStudent = async (id) => {
 };
 
 onMounted(() => {
-    personStore.getStudents();
+    personStore.getStudents(page.value, pageSize.value);
 });
 
 onUnmounted(() => {

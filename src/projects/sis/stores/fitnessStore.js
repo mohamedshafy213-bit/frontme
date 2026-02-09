@@ -33,7 +33,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                const response = await apiGet("/api/fitness/age-stages");
+                const response = await apiGet("/sis_api/api/fitness/age-stages");
                 this.ageStages = this.extractList(response);
                 return { success: true, data: this.ageStages };
             } catch (error) {
@@ -49,7 +49,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPost("/api/fitness/age-stages", data, true);
+                await apiPost("/sis_api/api/fitness/age-stages", data, true);
                 await this.getAgeStages();
                 return { success: true };
             } catch (error) {
@@ -65,7 +65,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPut("/api/fitness/age-stages", data, true);
+                await apiPut("/sis_api/api/fitness/age-stages", data, true);
                 await this.getAgeStages();
                 return { success: true };
             } catch (error) {
@@ -81,7 +81,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiDelete(`/api/fitness/age-stages/${id}?softDelete=${softDelete}`, {}, true);
+                await apiDelete(`/sis_api/api/fitness/age-stages/${id}?softDelete=${softDelete}`, {}, true);
                 await this.getAgeStages();
                 return { success: true };
             } catch (error) {
@@ -97,7 +97,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                const response = await apiGet("/api/fitness/exercises");
+                const response = await apiGet("/sis_api/api/fitness/exercises");
                 this.exercises = this.extractList(response);
                 return { success: true, data: this.exercises };
             } catch (error) {
@@ -113,7 +113,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPost("/api/fitness/exercises", data, true);
+                await apiPost("/sis_api/api/fitness/exercises", data, true);
                 await this.getExercises();
                 return { success: true };
             } catch (error) {
@@ -129,7 +129,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPut("/api/fitness/exercises", data, true);
+                await apiPut("/sis_api/api/fitness/exercises", data, true);
                 await this.getExercises();
                 return { success: true };
             } catch (error) {
@@ -145,7 +145,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiDelete(`/api/fitness/exercises/${id}?softDelete=${softDelete}`, {}, true);
+                await apiDelete(`/sis_api/api/fitness/exercises/${id}?softDelete=${softDelete}`, {}, true);
                 await this.getExercises();
                 return { success: true };
             } catch (error) {
@@ -161,7 +161,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                const response = await apiGet("/api/fitness/exercise-evaluations");
+                const response = await apiGet("/sis_api/api/fitness/exercise-evaluations");
                 this.exerciseEvaluations = this.extractList(response);
                 return { success: true, data: this.exerciseEvaluations };
             } catch (error) {
@@ -177,7 +177,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPost("/api/fitness/exercise-evaluations", data, true);
+                await apiPost("/sis_api/api/fitness/exercise-evaluations", data, true);
                 await this.getExerciseEvaluations();
                 return { success: true };
             } catch (error) {
@@ -193,7 +193,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiPut("/api/fitness/exercise-evaluations", data, true);
+                await apiPut("/sis_api/api/fitness/exercise-evaluations", data, true);
                 await this.getExerciseEvaluations();
                 return { success: true };
             } catch (error) {
@@ -209,7 +209,7 @@ export const useFitnessStore = defineStore("fitness", {
             this.loading = true;
             this.error = null;
             try {
-                await apiDelete(`/api/fitness/exercise-evaluations/${id}?softDelete=${softDelete}`, {}, true);
+                await apiDelete(`/sis_api/api/fitness/exercise-evaluations/${id}?softDelete=${softDelete}`, {}, true);
                 await this.getExerciseEvaluations();
                 return { success: true };
             } catch (error) {

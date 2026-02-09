@@ -16,10 +16,13 @@
             >
                 <template #default="slotProps">
                     <div class="flex items-center gap-2 py-1">
-                        <GraduationCap class="w-4 h-4 text-surface-500" :class="{'text-primary-600': slotProps.node.key === selectedKey}" />
+                        <GraduationCap 
+                            class="w-4 h-4" 
+                            :class="internalSelectionKeys[slotProps.node.key] ? 'text-white' : 'text-surface-500'" 
+                        />
                         <span 
                             class="text-sm"
-                            :class="{'font-semibold text-primary-700': slotProps.node.key === selectedKey, 'text-surface-700 dark:text-surface-200': slotProps.node.key !== selectedKey}"
+                            :class="internalSelectionKeys[slotProps.node.key] ? 'font-semibold text-white' : 'text-surface-700 dark:text-surface-200'"
                         >
                             {{ slotProps.node.label }}
                         </span>

@@ -139,11 +139,15 @@ const saveTeachingStaff = async () => {
     }
 
     const formData = collectFormData();
+    const imageFile = formData.imageFile;
+    delete formData.imageFile;
 
     try {
+        let personId = null;
         if (isEditMode.value) {
+            personId = parseInt(route.params.personId);
             await personStore.updatePerson({
-                id: parseInt(route.params.personId),
+                id: personId,
                 ...formData,
             });
             toast.add({
@@ -153,7 +157,9 @@ const saveTeachingStaff = async () => {
                 life: 3000,
             });
         } else {
-            await personStore.addPerson(formData);
+            const response = await personStore.addPerson(formData);
+            personId = response?.data?.id || response?.id;
+
             toast.add({
                 severity: "success",
                 summary: "تمت الإضافة",
@@ -161,6 +167,21 @@ const saveTeachingStaff = async () => {
                 life: 3000,
             });
         }
+
+        // Upload image if exists
+        if (imageFile && personId) {
+            try {
+                await personStore.uploadImage(personId, imageFile);
+            } catch (imgError) {
+                 toast.add({
+                    severity: "warn",
+                    summary: "تنبيه",
+                    detail: "تم حفظ البيانات ولكن فشل رفع الصورة",
+                    life: 5000,
+                });
+            }
+        }
+
         router.push("/structure/teaching-staff");
     } catch (error) {
         toast.add({
@@ -186,15 +207,34 @@ const saveAndAddNew = async () => {
     }
 
     const formData = collectFormData();
+    const imageFile = formData.imageFile;
+    delete formData.imageFile;
 
     try {
-        await personStore.addPerson(formData);
+        const response = await personStore.addPerson(formData);
+        const personId = response?.data?.id || response?.id;
+
         toast.add({
             severity: "success",
             summary: "تمت الإضافة",
             detail: "تم إضافة عضو هيئة التدريس بنجاح",
             life: 3000,
         });
+
+        // Upload image if exists
+        if (imageFile && personId) {
+             try {
+                await personStore.uploadImage(personId, imageFile);
+            } catch (imgError) {
+                 toast.add({
+                    severity: "warn",
+                    summary: "تنبيه",
+                    detail: "تم حفظ البيانات ولكن فشل رفع الصورة",
+                    life: 5000,
+                });
+            }
+        }
+
         // Reset form
         resetForms();
         activeTab.value = "personal";

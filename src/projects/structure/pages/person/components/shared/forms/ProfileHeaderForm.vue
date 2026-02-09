@@ -1,12 +1,13 @@
 <template>
-    <div class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-4">
+    <div
+        class="bg-surface-0 dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 p-4">
         <div class="flex flex-col md:flex-row gap-4 items-start">
             <!-- Photo Upload Section -->
             <div class="flex flex-col items-center gap-2 shrink-0">
                 <div class="relative group">
                     <div
                         class="bg-surface-50 dark:bg-surface-800 rounded-full h-16 w-16 md:h-20 md:w-20 flex items-center justify-center border-2 border-dashed border-surface-300 dark:border-surface-600 overflow-hidden relative">
-                        <img v-if="imageUrl" :src="imageUrl" alt="Photo" class="w-full h-full object-cover" />
+                        <img v-if="imagePath" :src="imagePath" alt="Photo" class="w-full h-full object-cover" />
                         <Camera v-else class="w-8 h-8 text-surface-400" />
                         <input accept="image/*" ref="fileInput"
                             class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" type="file"
@@ -49,9 +50,10 @@
                         :invalid="!!errors.lastName" class="w-full" />
                     <small class="text-red-500 text-xs">{{ errors.lastName }}</small>
                 </div>
-                
+
                 <!-- Action Buttons (if showActions is true) -->
-                <div v-if="showActions" class="md:col-span-3 flex justify-end gap-3 mt-2 pt-2 border-t border-surface-100 dark:border-surface-800">
+                <div v-if="showActions"
+                    class="md:col-span-3 flex justify-end gap-3 mt-2 pt-2 border-t border-surface-100 dark:border-surface-800">
                     <Button variant="text" size="small" @click="$emit('cancel')">{{ $t('cancel') }}</Button>
                     <Button size="small" @click="$emit('save')">{{ $t('save') }}</Button>
                 </div>
@@ -94,7 +96,9 @@ const { resetForm, errors, setValues, validate: formValidate } = useForm({
 const { value: firstName } = useField("firstName");
 const { value: middleName } = useField("middleName");
 const { value: lastName } = useField("lastName");
-const imageUrl = ref("");
+const imagePath = ref("");
+
+const imageFile = ref(null);
 
 // Watch for person prop
 watch(() => props.person, (newPerson) => {
@@ -104,7 +108,8 @@ watch(() => props.person, (newPerson) => {
             middleName: newPerson.middleName,
             lastName: newPerson.lastName,
         });
-        imageUrl.value = newPerson.imageUrl || "";
+        imagePath.value = newPerson.imagePath || "";
+        imageFile.value = null; // Reset file on new person load
     }
 }, { immediate: true, deep: true });
 
@@ -112,9 +117,10 @@ watch(() => props.person, (newPerson) => {
 const handleFileUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
+        imageFile.value = file; // Store raw file
         const reader = new FileReader();
         reader.onload = (e) => {
-            imageUrl.value = e.target.result;
+            imagePath.value = e.target.result;
         };
         reader.readAsDataURL(file);
     }
@@ -130,13 +136,15 @@ const getData = () => {
         firstName: firstName.value,
         middleName: middleName.value,
         lastName: lastName.value,
-        imageUrl: imageUrl.value,
+        imagePath: imagePath.value,
+        imageFile: imageFile.value, // Return raw file
     };
 };
 
 const reset = () => {
     resetForm();
-    imageUrl.value = "";
+    imagePath.value = "";
+    imageFile.value = null;
 };
 
 defineExpose({

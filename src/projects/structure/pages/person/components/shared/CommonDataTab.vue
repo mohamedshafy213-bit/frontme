@@ -5,7 +5,7 @@
             <div class="col-span-1 row-span-2 flex flex-col items-center justify-start pt-4">
                 <div
                     class="relative w-40 h-40 rounded-full border-2 border-surface-200 dark:border-surface-700 bg-surface-100 dark:bg-surface-800 flex items-center justify-center overflow-hidden group">
-                    <img :src="imageUrl || emptyUserImage" alt="Person Photo" class="w-full h-full object-cover" />
+                    <img :src="imagePath || emptyUserImage" alt="Person Photo" class="w-full h-full object-cover" />
 
                     <!-- Overlay for Edit -->
                     <div @click="triggerFileInput"
@@ -242,7 +242,8 @@ const religionId = ref(null);
 const bloodTypeId = ref(null);
 const maritalStatusId = ref(null);
 const governorateId = ref(null);
-const imageUrl = ref("");
+const imagePath = ref("");
+const imageFile = ref(null);
 
 // Watch for errors to emit count
 watch(errors, () => {
@@ -270,7 +271,7 @@ watch(() => props.person, (newPerson) => {
         maritalStatusId.value = newPerson.maritalStatusId;
         governorateId.value = newPerson.governorateId;
         address.value = newPerson.address || "";
-        imageUrl.value = newPerson.imageUrl || "";
+        imagePath.value = newPerson.imagePath || "";
     }
 }, { immediate: true, deep: true });
 
@@ -282,9 +283,10 @@ const triggerFileInput = () => {
 const handleFileUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
+        imageFile.value = file;
         const reader = new FileReader();
         reader.onload = (e) => {
-            imageUrl.value = e.target.result;
+            imagePath.value = e.target.result;
         };
         reader.readAsDataURL(file);
     }
@@ -321,7 +323,8 @@ const getData = () => {
         governorateName: personStore.governorates.find(g => g.id === governorateId.value)?.name,
         militaryRankId: militaryRankId.value,
         address: address.value,
-        imageUrl: imageUrl.value,
+        imagePath: imagePath.value,
+        imageFile: imageFile.value,
     };
 };
 
@@ -337,7 +340,8 @@ const reset = () => {
     maritalStatusId.value = null;
     governorateId.value = null;
     address.value = "";
-    imageUrl.value = "";
+    imagePath.value = "";
+    imageFile.value = null;
 };
 
 defineExpose({

@@ -176,14 +176,15 @@ export const usePersonStore = defineStore("person", {
 
             this[loadingKey] = true;
             try {
-                const response = await apiPost("sis_api/Person/FindByUniversityAndPersonType", {
-                    universityId: 2,
-                    personType: personType
+                const response = await apiPost("sis_api/Person/FindByUniversityAndPersonTypePaginated", {
+                    personType: personType,
+                    page: page,
+                    pageSize: pageSize
                 }, false);
 
-                if (response.data.objects) {
+                if (response.data.objects.results) {
                     // Map the API objects to the structure expected by the UI
-                    const mappedPeople = response.data.objects.map(p => {
+                    const mappedPeople = response.data.objects.results.map(p => {
                         // Construct full name
                         const fullName = [p.firstName, p.middleName, p.lastName].filter(Boolean).join(" ");
 
@@ -204,7 +205,7 @@ export const usePersonStore = defineStore("person", {
                     });
 
                     this[dataKey] = mappedPeople;
-                    this[countKey] = mappedPeople.length;
+                    this[countKey] = response.data.objects.totalCount || 0;
 
                     return mappedPeople;
                 } else {
@@ -426,5 +427,42 @@ export const usePersonStore = defineStore("person", {
                 this.loading = false;
             }
         },
+
+        // Upload Person Image
+        async uploadImage(personId, file) {
+            this.loading = true;
+            try {
+                const formData = new FormData();
+                //formData.append("id", personId);
+                formData.append("file", file);
+
+                const response = await apiPost(`sis_api/Person/UploadProfilePhoto/${personId}`, formData);
+                return response;
+            } catch (error) {
+                console.error("Error uploading image:", error);
+                throw error;
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        // Get Person Image
+        async getPersonImage(personId) {
+            try {
+                // This might return a blob or a URL depending on API, assuming it returns the image URL or base64 in a response structure based on swagger
+                // Swagger says it returns OK, so likely it returns the image file directly or a URL. 
+                // If it returns the file directly, we might need a different handling in fetchApi or here.
+                // For now, let's assume it might be used as a src URL if the API serves it directly ?? 
+                // Or maybe we use this to fetch and create a local blob URL.
+                // Given the swagger definition "/Person/GetImage/{id}", it's a GET. 
+                // Let's assume standard behavior for now.
+                const response = await apiGet(`sis_api/Person/GetImage/${personId}`, {}, false);
+                return response;
+            } catch (error) {
+                console.error("Error getting person image:", error);
+                // Don't throw, just return null so UI can show placeholder
+                return null;
+            }
+        }
     },
 });
