@@ -4,7 +4,9 @@ import { apiGet, apiPost, apiDelete } from "@/utilities/fetchApi.js";
 export const usePersonUniversityAttachmentStore = defineStore("personUniversityAttachment", {
     state: () => ({
         attachments: [],
+        attachmentTypes: [],
         loading: false,
+        typesLoading: false,
         currentAttachment: null,
     }),
 
@@ -16,13 +18,39 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
 
     actions: {
         /**
-         * Fetch all attachments for a specific person
-         * @param {number} personId - The person's ID
+         * Fetch attachment types from LookupAttachmentType
          */
-        async fetchAttachmentsByPersonId(personId) {
+        async fetchAttachmentTypes() {
+            if (this.attachmentTypes.length > 0) return this.attachmentTypes;
+            this.typesLoading = true;
+            try {
+                const response = await apiGet("/sis_api/LookupAttachmentType");
+                const data = response?.data?.listOfObjects || response?.data?.objects || [];
+                if (data.length > 0) {
+                    this.attachmentTypes = data
+                        .filter(t => t.isActive)
+                        .sort((a, b) => a.sortOrder - b.sortOrder);
+                } else {
+                    this.attachmentTypes = [];
+                }
+                return this.attachmentTypes;
+            } catch (error) {
+                console.error("Error fetching attachment types:", error);
+                this.attachmentTypes = [];
+                throw error;
+            } finally {
+                this.typesLoading = false;
+            }
+        },
+
+        /**
+         * Fetch all attachments for a specific person university (enrollment)
+         * @param {number} personUniversityId - The person university (enrollment) ID
+         */
+        async fetchAttachmentsByPersonId(personUniversityId) {
             this.loading = true;
             try {
-                const response = await apiGet(`/PersonUniversityAttachment/personUniversity/${personId}`);
+                const response = await apiGet(`/sis_api/PersonUniversityAttachment/personUniversity/${personUniversityId}`);
                 if (response?.data?.listOfObjects) {
                     this.attachments = response.data.listOfObjects;
                 } else {
@@ -39,27 +67,25 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
         },
 
         /**
-         * Upload a new attachment
-         * @param {number} personUniversityId - The person university ID
+         * Upload a new attachment for a specific type
+         * @param {number} personUniversityId - The enrollment ID
+         * @param {number} attachmentTypeId - The LookupAttachmentType ID
          * @param {File} file - The file to upload
-         * @param {Object} metadata - Additional metadata (optional)
          */
-        async uploadAttachment(personUniversityId, file, metadata = {}) {
+        async uploadAttachment(personUniversityId, file, attachmentTypeId = null) {
             this.loading = true;
             try {
                 const formData = new FormData();
                 formData.append("file", file);
                 formData.append("personUniversityId", personUniversityId);
-
-                // Add any additional metadata
-                if (metadata.description) {
-                    formData.append("description", metadata.description);
+                if (attachmentTypeId) {
+                    formData.append("attachmentId", attachmentTypeId);
                 }
 
                 const response = await apiPost(
-                    "/PersonUniversityAttachment/AddPersonUniversityAttachment",
+                    "/sis_api/PersonUniversityAttachment/AddPersonUniversityAttachment",
                     formData,
-                    true, // Show success toast
+                    true,
                     {
                         headers: {
                             "Content-Type": "multipart/form-data",
@@ -67,9 +93,7 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
                     }
                 );
 
-                // Refresh the attachments list
                 await this.fetchAttachmentsByPersonId(personUniversityId);
-
                 return response;
             } catch (error) {
                 console.error("Error uploading attachment:", error);
@@ -87,7 +111,7 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
         async downloadAttachment(attachmentId, fileName) {
             try {
                 const response = await fetch(
-                    `${import.meta.env.VITE_ROOT_URL}/PersonUniversityAttachment/${attachmentId}/download`,
+                    `${import.meta.env.VITE_ROOT_URL}/sis_api/PersonUniversityAttachment/${attachmentId}/download`,
                     {
                         method: "GET",
                         headers: {
@@ -125,12 +149,11 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
             this.loading = true;
             try {
                 await apiDelete(
-                    `/PersonUniversityAttachment/${attachmentId}?softDelete=true`,
+                    `/sis_api/PersonUniversityAttachment/${attachmentId}?softDelete=true`,
                     {},
-                    true // Show success toast
+                    true
                 );
 
-                // Refresh the attachments list
                 await this.fetchAttachmentsByPersonId(personUniversityId);
             } catch (error) {
                 console.error("Error deleting attachment:", error);
@@ -140,9 +163,6 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
             }
         },
 
-        /**
-         * Clear attachments from state
-         */
         clearAttachments() {
             this.attachments = [];
             this.currentAttachment = null;

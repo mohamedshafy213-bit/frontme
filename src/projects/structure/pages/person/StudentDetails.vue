@@ -286,11 +286,18 @@
                                 </FormCard>
                             </template>
                         </div>
-                    </div>
 
-                    <!-- ATTACHMENTS TAB -->
-                    <div v-else-if="activeTab === 'attachments'" key="attachments">
-                        <AttachmentTab :person-id="studentData.id" :read-only="!canEdit" />
+                        <!-- Attachments (Full Width Row) -->
+                        <div class="col-span-full">
+                            <InfoCard :title="$t('structure.person.attachments')" :icon="Paperclip" :loading="false">
+                                <template v-if="selectedEnrollment?.id">
+                                    <EnrollmentAttachmentCard :enrollment-id="selectedEnrollment.id" :read-only="!canEdit" />
+                                </template>
+                                <div v-else class="text-center p-4 text-surface-500 text-sm">
+                                    {{ $t('structure.person.selectEnrollmentForAttachments') }}
+                                </div>
+                            </InfoCard>
+                        </div>
                     </div>
                 </Transition>
 
@@ -332,7 +339,7 @@ import MilitaryAccommodationCard from "./components/student/MilitaryAccommodatio
 
 import EnrollmentDataTab from "./components/student/EnrollmentDataTab.vue";
 
-import AttachmentTab from "@/projects/structure/pages/person/components/shared/AttachmentTab.vue";
+import EnrollmentAttachmentCard from "./components/student/EnrollmentAttachmentCard.vue";
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
@@ -404,7 +411,7 @@ const viewTabs = computed(() => [
     { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: studentData.value.isMilitary },
     { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
     { id: 'enrollment', label: t('structure.student.enrollments'), icon: Layers },
-    // { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
+
 
 ]);
 

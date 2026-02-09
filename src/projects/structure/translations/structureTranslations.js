@@ -176,6 +176,8 @@ export default {
                 unsupportedFileType: "File '{name}' has an unsupported file type",
                 deleteAttachmentConfirm: "Are you sure you want to delete '{name}'?",
                 previewNotAvailable: "Preview not available for this file type",
+                noAttachmentTypes: "No attachment types configured",
+                selectEnrollmentForAttachments: "Select an enrollment from the Enrollments tab to view attachments",
 
             },
             manager: {
@@ -708,6 +710,8 @@ export default {
                 unsupportedFileType: "الملف '{name}' من نوع غير مدعوم",
                 deleteAttachmentConfirm: "هل أنت متأكد من حذف '{name}'؟",
                 previewNotAvailable: "المعاينة غير متاحة لهذا النوع من الملفات",
+                noAttachmentTypes: "لا توجد أنواع مرفقات مُعَرّفة",
+                selectEnrollmentForAttachments: "اختر تسجيلاً من تبويب التسجيلات لعرض المرفقات",
             },
             manager: {
                 title: "إدارة المديرين",
