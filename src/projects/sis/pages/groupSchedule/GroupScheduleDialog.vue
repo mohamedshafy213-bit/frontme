@@ -17,7 +17,7 @@
                     <Select
                         v-if="!periodId"
                         v-model="form.periodId"
-                        :options="store.sortedPeriods"
+                        :options="dialogAvailablePeriods"
                         :optionLabel="getOptionLabel"
                         optionValue="id"
                         :placeholder="$t('sis.period.select')"
@@ -66,7 +66,7 @@
                     :options="store.availableCourses"
                     optionLabel="title"
                     optionValue="id"
-                    :placeholder="$t('sis.course.selectCourse')"
+                    :placeholder="$t('sis.academicLevel.selectCourse')"
                     :loading="store.coursesLoading"
                     filter
                     class="w-full"
@@ -200,12 +200,23 @@ const effectivePeriodId = computed(() => props.periodId || form.value.periodId);
 
 // Period label
 const periodLabel = computed(() => {
-    const periods = store.availablePeriods.flatMap(d => d.periods || []);
-    let period = periods.find(p => p.id === effectivePeriodId.value);
+    let period = dialogAvailablePeriods.value.find(p => p.id === effectivePeriodId.value);
     if (!period) {
         period = store.sortedPeriods.find(p => p.id === effectivePeriodId.value);
     }
     return period?.name || period?.title || `${t("sis.groupSchedule.period")} ${effectivePeriodId.value}`;
+});
+
+// Available periods for the dialog dropdown
+const dialogAvailablePeriods = computed(() => {
+    // If we have specific available periods from getAvailablePeriods call
+    if (store.availablePeriods && store.availablePeriods.length > 0) {
+        // Flatten the periods from all days (should be only one day in this case)
+        return store.availablePeriods.flatMap(d => d.periods || [])
+            .filter(p => p.periodType === 1); // Filter for Lecture periods
+    }
+    // Fallback to all sorted periods
+    return store.sortedPeriods;
 });
 
 // Formatted date
@@ -260,6 +271,7 @@ const loadDependencies = async () => {
     
     await Promise.all([
         store.getAvailableHalls(effectivePeriodId.value, props.meetingDate),
+        store.getAvailableCourses(props.sectionId),
         // If editing and has course, load instructors
         (isEditMode.value && form.value.courseId) 
             ? store.getAvailableInstructors(form.value.courseId, effectivePeriodId.value, props.meetingDate)
