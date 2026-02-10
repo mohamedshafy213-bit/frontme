@@ -3,14 +3,12 @@
 
         <!-- Loading State -->
         <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div v-for="i in 6" :key="i"
-                class="h-36 rounded-xl bg-surface-100 dark:bg-surface-800 animate-pulse">
+            <div v-for="i in 6" :key="i" class="h-36 rounded-xl bg-surface-100 dark:bg-surface-800 animate-pulse">
             </div>
         </div>
 
         <!-- Attachment Type Cards Grid -->
-        <div v-else-if="attachmentTypes.length > 0"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div v-else-if="attachmentTypes.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div v-for="type in attachmentTypes" :key="type.id"
                 class="attachment-type-card group relative rounded-xl transition-all duration-200"
                 :class="getCardClass(type)">
@@ -20,8 +18,7 @@
                     <div class="p-4 flex flex-col items-center text-center gap-2">
                         <!-- Status Icon -->
                         <div class="relative">
-                            <div
-                                class="w-12 h-12 rounded-xl flex items-center justify-center"
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
                                 :class="getIconBgClass(type)">
                                 <component :is="getDocIcon(type)" class="w-6 h-6 text-white" />
                             </div>
@@ -32,7 +29,8 @@
                         </div>
 
                         <!-- Type Name -->
-                        <span class="text-xs font-medium text-surface-700 dark:text-surface-300 line-clamp-2 leading-snug">
+                        <span
+                            class="text-xs font-medium text-surface-700 dark:text-surface-300 line-clamp-2 leading-snug">
                             {{ locale === 'ar' ? type.nameAr : type.nameEn }}
                         </span>
 
@@ -76,7 +74,8 @@
                         </div>
 
                         <!-- Type Name -->
-                        <span class="text-xs font-medium text-surface-500 dark:text-surface-400 line-clamp-2 leading-snug">
+                        <span
+                            class="text-xs font-medium text-surface-500 dark:text-surface-400 line-clamp-2 leading-snug">
                             {{ locale === 'ar' ? type.nameAr : type.nameEn }}
                         </span>
 
@@ -100,18 +99,15 @@
 
         <!-- Hidden File Input -->
         <input ref="fileInput" type="file" class="hidden"
-            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg"
-            @change="handleFileSelect" />
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg" @change="handleFileSelect" />
 
         <!-- Preview Dialog -->
         <Dialog v-model:visible="previewVisible" :header="previewFile?.typeName || ''" modal
             :style="{ width: '90vw', maxWidth: '1000px' }">
             <div class="preview-container" style="min-height: 400px;">
-                <img v-if="previewFile && !previewFile.isPdf"
-                    :src="getFileUrl(previewFile.id)"
+                <img v-if="previewFile && !previewFile.isPdf" :src="previewFile.fileUrl"
                     class="max-w-full max-h-[65vh] mx-auto rounded-lg" />
-                <iframe v-else-if="previewFile && previewFile.isPdf"
-                    :src="getFileUrl(previewFile.id)"
+                <iframe v-else-if="previewFile && previewFile.isPdf" :src="previewFile.fileUrl"
                     class="w-full h-[65vh] border-0 rounded-lg">
                 </iframe>
                 <div v-else class="flex items-center justify-center h-48 text-surface-500">
@@ -126,8 +122,8 @@
 import { usePersonUniversityAttachmentStore } from "@/projects/structure/stores/personUniversityAttachmentStore";
 
 const props = defineProps({
-    enrollmentId: {
-        type: Number,
+    student: {
+        type: Object,
         default: null,
     },
     readOnly: {
@@ -193,7 +189,7 @@ const triggerUpload = (type) => {
 
 const handleFileSelect = async (event) => {
     const file = event.target.files?.[0];
-    if (!file || !selectedType.value || !props.enrollmentId) return;
+    if (!file || !selectedType.value) return;
 
     const maxSize = 20 * 1024 * 1024;
     if (file.size > maxSize) {
@@ -209,23 +205,13 @@ const handleFileSelect = async (event) => {
 
     try {
         await attachmentStore.uploadAttachment(
-            props.enrollmentId,
+            props.student.id,
             file,
             selectedType.value.id
         );
-        toast.add({
-            severity: "success",
-            summary: t("success"),
-            detail: t("structure.person.attachmentUploaded"),
-            life: 3000,
-        });
+
     } catch (error) {
-        toast.add({
-            severity: "error",
-            summary: t("error"),
-            detail: t("structure.person.attachmentError"),
-            life: 3000,
-        });
+        console.log(error);
     } finally {
         event.target.value = "";
         selectedType.value = null;
@@ -234,7 +220,7 @@ const handleFileSelect = async (event) => {
 
 const downloadFile = async (attachment) => {
     try {
-        await attachmentStore.downloadAttachment(attachment.id, attachment.fileName || `attachment${attachment.extension}`);
+        await attachmentStore.downloadAttachment(attachment);
     } catch (error) {
         toast.add({
             severity: "error",
@@ -250,7 +236,7 @@ const deleteFile = async (attachment) => {
     if (!confirmed) return;
 
     try {
-        await attachmentStore.deleteAttachment(attachment.id, props.enrollmentId);
+        await attachmentStore.deleteAttachment(attachment.id, props.student.id);
         toast.add({
             severity: "success",
             summary: t("success"),
@@ -286,18 +272,10 @@ const getFileUrl = (attachmentId) => {
 
 const loadData = async () => {
     await attachmentStore.fetchAttachmentTypes();
-    if (props.enrollmentId) {
-        await attachmentStore.fetchAttachmentsByPersonId(props.enrollmentId);
-    }
+    await attachmentStore.fetchAttachmentsByPersonId(props.student.id);
+
 };
 
-watch(() => props.enrollmentId, async (newId) => {
-    if (newId) {
-        await attachmentStore.fetchAttachmentsByPersonId(newId);
-    } else {
-        attachmentStore.clearAttachments();
-    }
-});
 
 onMounted(() => {
     loadData();
@@ -319,6 +297,7 @@ onUnmounted(() => {
         opacity: 0;
         transform: translateY(8px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -329,12 +308,29 @@ onUnmounted(() => {
     animation: cardFadeIn 0.25s ease-out forwards;
 }
 
-.attachment-type-card:nth-child(1) { animation-delay: 0.03s; }
-.attachment-type-card:nth-child(2) { animation-delay: 0.06s; }
-.attachment-type-card:nth-child(3) { animation-delay: 0.09s; }
-.attachment-type-card:nth-child(4) { animation-delay: 0.12s; }
-.attachment-type-card:nth-child(5) { animation-delay: 0.15s; }
-.attachment-type-card:nth-child(6) { animation-delay: 0.18s; }
+.attachment-type-card:nth-child(1) {
+    animation-delay: 0.03s;
+}
+
+.attachment-type-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.attachment-type-card:nth-child(3) {
+    animation-delay: 0.09s;
+}
+
+.attachment-type-card:nth-child(4) {
+    animation-delay: 0.12s;
+}
+
+.attachment-type-card:nth-child(5) {
+    animation-delay: 0.15s;
+}
+
+.attachment-type-card:nth-child(6) {
+    animation-delay: 0.18s;
+}
 
 .line-clamp-2 {
     display: -webkit-box;

@@ -51,8 +51,8 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
             this.loading = true;
             try {
                 const response = await apiGet(`/sis_api/PersonUniversityAttachment/personUniversity/${personUniversityId}`);
-                if (response?.data?.listOfObjects) {
-                    this.attachments = response.data.listOfObjects;
+                if (response?.data?.objects) {
+                    this.attachments = response.data.objects;
                 } else {
                     this.attachments = [];
                 }
@@ -108,15 +108,12 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
          * @param {number} attachmentId - The attachment ID
          * @param {string} fileName - The file name
          */
-        async downloadAttachment(attachmentId, fileName) {
+        async downloadAttachment(attachment) {
             try {
                 const response = await fetch(
-                    `${import.meta.env.VITE_ROOT_URL}/sis_api/PersonUniversityAttachment/${attachmentId}/download`,
+                    attachment.fileUrl,
                     {
                         method: "GET",
-                        headers: {
-                            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-                        },
                     }
                 );
 
@@ -129,7 +126,7 @@ export const usePersonUniversityAttachmentStore = defineStore("personUniversityA
                 const a = document.createElement("a");
                 a.style.display = "none";
                 a.href = url;
-                a.download = fileName || "attachment";
+                a.download = attachment.typeName || "attachment";
                 document.body.appendChild(a);
                 a.click();
                 window.URL.revokeObjectURL(url);
