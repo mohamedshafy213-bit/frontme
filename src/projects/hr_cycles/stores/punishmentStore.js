@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { apiGet, apiPost, apiPut, apiDelete } from "@/utilities/fetchApi";
 import axios from "@/utilities/apiClient";
 
-const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api" + "hrcycles_api";
+const BASE_URL = import.meta.env.VITE_ROOT_URL + "hrcycles_api/" + "hrcycles_api";
 const AUTH_TOKEN = localStorage.getItem('accessToken')
   ? `Bearer ${localStorage.getItem('accessToken')}`
   : null;
@@ -412,7 +412,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       try {
         this.setLoading(true);
         this.clearError();
-        const response = await apiPost(`${BASE_URL}/PunishDataDetail`, data);
+        const response = await apiPost(`${BASE_URL}/PunishDataDetail/AddDetail`, data);
 
         // Refresh the punishment details for the specific employee and crime
         if (data.empId && data.crimeId) {

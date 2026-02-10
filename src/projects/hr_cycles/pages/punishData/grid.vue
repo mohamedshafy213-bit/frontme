@@ -11,8 +11,8 @@
                 <TriangleAlert class="w-5 h-5 text-red-600" />
               </div>
               <div>
-                <h1 class="text-base font-bold text-slate-800">مخالفات الموظفين</h1>
-                <p class="text-slate-600 text-xs">إدارة مخالفات وعقوبات الموظفين</p>
+                <h1 class="text-base font-bold text-slate-800">مخالفات الطلاب</h1>
+                <p class="text-slate-600 text-xs">إدارة مخالفات وعقوبات الطلاب</p>
               </div>
             </div>
 
@@ -56,14 +56,14 @@
             <!-- Employee Name Filter (Search) -->
             <div class="flex flex-col">
               <label class="text-sm font-semibold text-slate-800 mb-2">
-                اسم الموظف
+                اسم الطالب
               </label>
               <div class="relative">
                 <AutoComplete
                   v-model="selectedEmployee"
                   :suggestions="filteredEmployees"
                   @complete="searchEmployees"
-                  placeholder="ابحث عن موظف..."
+                  placeholder="ابحث عن طالب..."
                   class="w-full"
                   @item-select="applyFilters"
                   @clear="clearEmployeeFilter"
@@ -180,7 +180,7 @@
                   <TriangleAlert class="w-10 h-10 text-slate-400" />
                 </div>
                 <h3 class="text-lg font-semibold text-slate-700 mb-2">
-                  لا توجد بيانات مخالفات الموظفين
+                  لا توجد بيانات مخالفات الطلاب
                 </h3>
                 <p class="text-slate-500 text-sm">
                   لم يتم تسجيل أي مخالفات بعد
@@ -188,7 +188,7 @@
               </div>
             </template>
 
-            <Column field="empName" :header="'اسم الموظف'" :sortable="true" class="w-5/12" >
+            <Column field="empName" :header="'اسم الطالب'" :sortable="true" class="w-5/12" >
               <template #body="slotProps">
                 <div class="flex items-center gap-2">
                   <div class="w-3 h-3 bg-red-500 rounded-full"></div>

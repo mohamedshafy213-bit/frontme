@@ -68,9 +68,14 @@
                   <h4 class="text-base font-semibold text-gray-800">
                     {{ getActionName(punishment) || "عقوبة جديدة" }}
                   </h4>
-                  <p class="text-xs text-gray-600">
-                    العقوبة رقم {{ index + 1 }}
-                  </p>
+                  <div class="flex items-center gap-2">
+                    <p class="text-xs text-gray-600">
+                      العقوبة رقم {{ index + 1 }}
+                    </p>
+                    <span v-if="punishment.days !== null && punishment.days !== undefined && punishment.days > 0" class="text-xs font-semibold text-blue-600">
+                      • {{ punishment.days }} يوم
+                    </span>
+                  </div>
                 </div>
 
                 <!-- Show History Button and Expiration Date -->
@@ -267,21 +272,54 @@
                   </div>
               </div>
 
-              <!-- Show when no time inputs are needed -->
+              <!-- Show when no time inputs are needed OR when adding new punishment -->
               <div v-else-if="editingIndex === index && canEdit" class="p-4">
-                <!-- نوع العقوبة - Only show when editing and no time inputs -->
-                <div class="flex gap-3 items-center">
-                  <label class="font-semibold text-gray-700 text-sm whitespace-nowrap">نوع العقوبة:</label>
-                  <div class="flex-1">
-                    <Select
-                      v-model="punishment.actionCodeId"
-                      :options="availablePunishmentTypes"
-                      optionLabel="name"
-                      optionValue="id"
-                      :placeholder="availablePunishmentTypes.length === 0 ? 'لا يوجد نوع عقوبات' : 'اختر نوع العقوبة'"
-                      class="w-1/3 p-inputtext-sm"
-                      :disabled="availablePunishmentTypes.length === 0"
-                    />
+                <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                  <!-- نوع العقوبة -->
+                  <div class="flex gap-3 items-center col-span-2">
+                    <label class="font-semibold text-gray-700 text-sm whitespace-nowrap">نوع العقوبة:</label>
+                    <div class="flex-1">
+                      <Select
+                        v-model="punishment.actionCodeId"
+                        :options="availablePunishmentTypes"
+                        optionLabel="name"
+                        optionValue="id"
+                        :placeholder="availablePunishmentTypes.length === 0 ? 'لا يوجد نوع عقوبات' : 'اختر نوع العقوبة'"
+                        class="w-full p-inputtext-sm"
+                        :disabled="availablePunishmentTypes.length === 0"
+                      />
+                    </div>
+                  </div>
+                  
+                  <!-- الأيام - Always show when adding new punishment or editing -->
+                  <div class="flex gap-7 items-center">
+                    <label class="font-semibold text-gray-700 text-sm whitespace-nowrap">الأيام:</label>
+                    <div class="flex-1">
+                      <InputNumber
+                        v-model="punishment.days"
+                        :min="0"
+                        :max="365"
+                        :useGrouping="false"
+                        style="height: 32px"
+                        class="p-inputtext-sm w-full"
+                        placeholder="0"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Show days when not editing and shouldShowTimeInputs is false -->
+              <div v-else-if="!shouldShowTimeInputs(punishment) && editingIndex !== index" class="p-4">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                  <!-- الأيام -->
+                  <div class="flex gap-7 items-center">
+                    <label class="font-semibold text-gray-700 text-sm whitespace-nowrap">الأيام:</label>
+                    <span
+                      class="text-sm p-2 bg-gray-50 rounded border flex-1 flex items-center justify-center font-bold text-blue-600"
+                    >
+                      {{ punishment.days || 0 }}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -752,36 +790,43 @@ const handleSave = async (index) => {
     }
 
     const hasValue = selectedPunishmentType.hasValue;
-
-    let daysToSave = null;
-    let hoursToSave = 0;
-    let minsToSave = 0;
+    debugger;
+    // Calculate DURATION (days only)
+    let duration = null;
+    duration = punishment.days || 0;
 
     if (hasValue) {
-      daysToSave = punishment.days || 0;
-      hoursToSave = punishment.hours || 0;
-      minsToSave = punishment.mins || 0;
     }
 
-    const dataToSave = {
-      actionCodeId: selectedPunishmentType.id,
-      days: daysToSave,
-      hours: hoursToSave,
-      mins: minsToSave,
-      expiryDate: expiryDate,
-      isExpired: false,
-    };
-
     if (punishment.isNew) {
+      // Prepare data according to PunishDataDetailCreateDto
       const newRecordData = {
-        punishDataId: props.record.id || 0,
-        ...dataToSave,
+        PUNISH_DATA_ID: props.record.id || 0,
+        ACTION_CODE_ID: selectedPunishmentType.id,
+        DURATION: duration,
+        EXPIRY_DATE: expiryDate,
+        IS_CURRENT: 1,
+        IS_EXPIRED: 0,
+        START_DATE: props.record?.actionDate ? new Date(props.record.actionDate).toISOString() : null,
+        END_DATE: null,
+        NOTES: null,
+        EDIT_REASON: null,
       };
 
       await punishmentStore.addPunishment(newRecordData);
       console.log("تم إضافة العقوبة بنجاح");
       fetchLatestPunishmentDetails(props.record.id);
     } else {
+      // For update, keep the existing structure but add DURATION
+      const dataToSave = {
+        actionCodeId: selectedPunishmentType.id,
+        days: punishment.days || 0,
+        hours: punishment.hours || 0,
+        mins: punishment.mins || 0,
+        DURATION: duration,
+        expiryDate: expiryDate,
+        isExpired: false,
+      };
       const updateData = {
         id: punishment.id,
         punishDataId: punishment.punishDataId,
