@@ -52,7 +52,7 @@
                 @click="viewCourseDetails(course)"
             >
                 <!-- Thumbnail Header -->
-                <div class="relative w-full aspect-[16/9] overflow-hidden bg-surface-100 dark:bg-surface-800">
+                <div class="relative w-full aspect-video overflow-hidden bg-surface-100 dark:bg-surface-800">
                     <img
                         :src="modernParams"
                         alt="Course Thumbnail"
@@ -92,16 +92,16 @@
                     </div>
 
                     <!-- Tags -->
-                    <div class="flex flex-wrap gap-2 mt-auto pt-2 justify-between">
+                    <div class="flex flex-wrap mt-auto pt-2 justify-between">
                          <span
                             v-if="course.courseCategoryName"
-                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
+                            class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
                         >
                             {{ course.courseCategoryName }}
                         </span>
                         <span
                             v-if="course.courseTypeName"
-                            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
+                            class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-md bg-surface-50 dark:bg-surface-800 text-surface-600 dark:text-surface-300 border border-surface-100 dark:border-surface-700"
                         >
                             {{ course.courseTypeName }}
                         </span>
