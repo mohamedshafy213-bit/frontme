@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col gap-4 w-full h-full overflow-hidden">
+    <div  class="flex flex-col gap-4 w-full h-full overflow-hidden">
         <div class="flex items-center justify-center p-2 rounded-t-xl bg-surface-0 dark:bg-surface-900 border border-surface-200 dark:border-surface-700">
             <button
                 @click="navigateWeek(-1)"
@@ -21,7 +21,8 @@
         </div>
 
         <div class="flex-1 overflow-auto bg-surface-0 dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 flex flex-col">
-            <div class="overflow-auto flex-1">
+            <LoadingSection v-if="loading" />
+            <div v-else class="overflow-auto flex-1">
                 <table class="w-full text-sm border-collapse">
                     <thead>
                         <tr>
@@ -192,6 +193,7 @@ import AddMeetingDialog from "./AddMeetingDialog.vue";
 import { useCourseStore } from "../../../stores/courseStore";
 
 const courseStore = useCourseStore();
+const route = useRoute();
 const { t } = useI18n();
 const currentLocale = computed(() => getCurrentLocale());
 
@@ -199,7 +201,9 @@ const currentLocale = computed(() => getCurrentLocale());
 const selectedSection = computed(() => courseStore.selectedCourseSemesterSection?.id || null);
 const selectedSectionName = computed(() => courseStore.selectedCourseSemesterSection?.sectionName || "-");
 
+
 // State
+const loading = ref(false);
 const availablePeriods = ref([]);
 const getStartOfWeek = (date = new Date()) => {
     const start = new Date(date);
@@ -379,6 +383,8 @@ const confirmDeleteMeeting = async () => {
 const fetchAvailablePeriods = async () => {
     if (!selectedSection.value) return;
 
+    loading.value = true;
+    availablePeriods.value = []; // Clear old data immediately to prevent showing stale data
     try {
         const startDate = new Date(currentWeekStart.value);
         const endDate = new Date(startDate);
@@ -389,6 +395,8 @@ const fetchAvailablePeriods = async () => {
     } catch (error) {
         console.error("Error fetching available periods:", error);
         availablePeriods.value = [];
+    } finally {
+        loading.value = false;
     }
 };
 

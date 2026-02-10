@@ -30,6 +30,7 @@ export const useCourseStore = defineStore("course", {
                 const response = await apiPost("/sis_api/Course/ByFilter", {
                     courseStatus: courseStatus,
                 }, false);
+                this.selectedCourse = null;
                 this.courses = response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching courses:", error);

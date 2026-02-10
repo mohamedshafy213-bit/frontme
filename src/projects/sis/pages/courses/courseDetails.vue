@@ -7,9 +7,15 @@
             <div class="flex flex-col gap-4 min-w-80 h-full">
                 <!-- Course Name Header -->
                 <div
-                    class="flex flex-col gap-2 rounded-2xl bg-surface-0 dark:bg-surface-900 py-4 px-4"
+                    class="flex flex-row gap-2 rounded-2xl bg-surface-0 dark:bg-surface-900 py-4 px-4"
                 >
-                    <div class="flex gap-2 items-center">
+                <Button
+                class="size-12 h-full! shrink-0 text-surface-900! dark:text-surface-0! bg-surface-0! dark:bg-surface-900! rounded-xl! shadow-sm border border-surface-200 dark:border-surface-700!"
+                @click="router.push('/sis/current-courses')" v-tooltip.top="$t('sis.course.back')">
+                <ArrowLeft class="rtl:rotate-180 w-5 h-5" />
+            </Button>
+            <div class="flex flex-col gap-2">
+                <div class="flex gap-2 items-center">
                         <Book class="w-6 h-6 text-black dark:text-white" />
                         <span class="text-2xl font-bold dark:text-white">
                             {{ course.title || course.name || "-" }}
@@ -21,6 +27,8 @@
                     >
                         {{ course.code }}
                     </span>
+            </div>
+
                 </div>
 
                 <!-- Semester Selector -->
@@ -81,7 +89,6 @@
                     <div class="flex justify-between gap-4 p-4 bg-surface-50 dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700">
                                                 <!-- Course Semester Section Selector -->
                                                 <div
-                            v-if="courseSemesterSections.length > 0"
                             class="flex items-center gap-2"
                         >
                             <label class="text-sm font-medium text-surface-700 dark:text-surface-300 shrink-0">
@@ -128,7 +135,7 @@
                     </div>
 
                     <!-- Schedule Section -->
-                    <Schedule v-if="activeSection === 'schedule'" class="h-full">
+                    <Schedule :key="courseId" v-if="activeSection === 'schedule'" class="h-full">
                         <!-- Content will be added here -->
                     </Schedule>
                     <!-- Sections Section -->
@@ -168,6 +175,7 @@ import Schedule from "./courseDetails/schedule.vue";
 import Materials from "./courseDetails/materials.vue";
 import Sections from "./courseDetails/sections.vue";
 
+const router = useRouter();
 const route = useRoute();
 const courseStore = useCourseStore();
 const academicYearStore = useAcademicYearStore();

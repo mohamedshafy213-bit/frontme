@@ -15,7 +15,13 @@
                     optionValue="id"
                     :placeholder="$t('sis.course.selectStudent')"
                     :disabled="loadingStudents"
-                />
+                >
+                <template #option="{ option }">
+                    <div class="flex items-center gap-2">
+                        <span>{{ getFullName(option) }}</span>
+                    </div>
+                </template>
+                </SelectValid>
             </div>
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-1 w-full">
@@ -56,7 +62,7 @@
 import * as yup from "yup";
 import { useCourseStore } from "../../../stores/courseStore";
 import { PersonType } from "@/projects/structure/enums";
-import { formatDate } from "@/utilities/functions";
+import { formatDate, getFullName } from "@/utilities/functions";
 
 const courseStore = useCourseStore();
 const { t } = useI18n();
