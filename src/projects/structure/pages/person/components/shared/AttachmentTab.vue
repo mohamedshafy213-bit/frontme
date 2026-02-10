@@ -67,7 +67,7 @@
                     <div
                         class="absolute top-2 right-2 px-2 py-1 rounded-md bg-surface-900/80 dark:bg-surface-950/80 backdrop-blur-sm">
                         <span class="text-xs font-medium text-white uppercase">{{ getFileExtension(attachment.fileName)
-                            }}</span>
+                        }}</span>
                     </div>
                 </div>
 
@@ -329,6 +329,7 @@ const handleImageError = (event) => {
 
 // Lifecycle
 onMounted(async () => {
+    await attachmentStore.fetchAttachmentTypes();
     await attachmentStore.fetchAttachmentsByPersonId(props.personId);
 });
 

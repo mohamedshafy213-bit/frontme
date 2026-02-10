@@ -1083,16 +1083,30 @@
               "type": "integer",
               "format": "int32"
             }
-          },
-          {
-            "name": "courseId",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -1123,6 +1137,18 @@
               "format": "int32"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/AttendancePeriod/GetAllAttendanceCodes": {
+      "get": {
+        "tags": [
+          "AttendancePeriod"
         ],
         "responses": {
           "200": {
@@ -5400,151 +5426,6 @@
         }
       }
     },
-    "/api/Minio/upload": {
-      "post": {
-        "tags": [
-          "Minio"
-        ],
-        "parameters": [
-          {
-            "name": "bucketName",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "file": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                }
-              },
-              "encoding": {
-                "file": {
-                  "style": "form"
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Minio/download/{bucketName}/{fileName}": {
-      "get": {
-        "tags": [
-          "Minio"
-        ],
-        "parameters": [
-          {
-            "name": "bucketName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fileName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Minio/remove/{bucketName}/{fileName}": {
-      "delete": {
-        "tags": [
-          "Minio"
-        ],
-        "parameters": [
-          {
-            "name": "bucketName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "fileName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Minio/bucket-exists/{bucketName}": {
-      "get": {
-        "tags": [
-          "Minio"
-        ],
-        "parameters": [
-          {
-            "name": "bucketName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Minio/create-bucket/{bucketName}": {
-      "post": {
-        "tags": [
-          "Minio"
-        ],
-        "parameters": [
-          {
-            "name": "bucketName",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/Period": {
       "get": {
         "tags": [
@@ -5807,7 +5688,7 @@
         }
       }
     },
-    "/Person/FindByUniversityAndPersonType": {
+    "/Person/FindByUniversityAndPersonTypePaginated": {
       "post": {
         "tags": [
           "Person"
@@ -5848,6 +5729,54 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PersonDtoListOfPagedObjectsResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Person/FindByUniversityAndPersonType": {
+      "post": {
+        "tags": [
+          "Person"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindByUniversityAndPersonTypeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonDtoListOfObjectsResponseModel"
                 }
               }
             }
@@ -5961,7 +5890,7 @@
         }
       }
     },
-    "/Person/UploadProfilePhoto/{id}": {
+    "/Person/UploadProfilePhoto": {
       "post": {
         "tags": [
           "Person"
@@ -5969,8 +5898,7 @@
         "parameters": [
           {
             "name": "Id",
-            "in": "path",
-            "required": true,
+            "in": "query",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -12561,6 +12489,34 @@
           },
           "weaponNameEn": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PersonDtoListOfObjectsResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonDto"
+            },
             "nullable": true
           }
         },
