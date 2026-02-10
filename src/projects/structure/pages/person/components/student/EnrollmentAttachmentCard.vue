@@ -2,61 +2,75 @@
     <div class="enrollment-attachment-card">
 
         <!-- Loading State -->
-        <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div v-for="i in 6" :key="i" class="h-36 rounded-xl bg-surface-100 dark:bg-surface-800 animate-pulse">
+        <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div v-for="i in 6" :key="i" class="h-48 rounded-2xl bg-surface-100 dark:bg-surface-800 animate-pulse">
             </div>
         </div>
 
         <!-- Attachment Type Cards Grid -->
-        <div v-else-if="attachmentTypes.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div v-else-if="attachmentTypes.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div v-for="type in attachmentTypes" :key="type.id"
-                class="attachment-type-card group relative rounded-xl transition-all duration-200"
+                class="attachment-type-card group relative flex flex-col h-full rounded-2xl transition-all duration-300 overflow-hidden"
                 :class="getCardClass(type)">
 
                 <!-- Uploaded State -->
                 <template v-if="getAttachmentForType(type)">
-                    <div class="p-4 flex flex-col items-center text-center gap-2">
-                        <!-- Status Icon -->
-                        <div class="relative">
-                            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                    <!-- Card Body -->
+                    <div class="flex-1 p-5 flex flex-col items-center text-center gap-3">
+                        <!-- Status Icon with Glow -->
+                        <div class="relative group-hover:scale-105 transition-transform duration-300">
+                            <div class="w-14 h-14 rounded-2xl shadow-lg flex items-center justify-center transition-all duration-300"
                                 :class="getIconBgClass(type)">
-                                <component :is="getDocIcon(type)" class="w-6 h-6 text-white" />
+                                <component :is="getDocIcon(type)" class="w-7 h-7 text-white" />
                             </div>
+                            <!-- Success Checkmark -->
                             <div
-                                class="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center ring-2 ring-white dark:ring-surface-900">
-                                <Check class="w-3 h-3 text-white" />
+                                class="absolute -top-1.5 -right-1.5 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center ring-2 ring-white dark:ring-surface-900 shadow-sm z-10">
+                                <Check class="w-3.5 h-3.5 text-white stroke-[3]" />
                             </div>
                         </div>
 
                         <!-- Type Name -->
-                        <span
-                            class="text-xs font-medium text-surface-700 dark:text-surface-300 line-clamp-2 leading-snug">
-                            {{ locale === 'ar' ? type.nameAr : type.nameEn }}
-                        </span>
+                        <div class="flex flex-col gap-1 w-full">
+                            <span
+                                class="text-sm font-semibold text-surface-900 dark:text-surface-100 line-clamp-2 leading-tight tracking-tight">
+                                {{ locale === 'ar' ? type.nameAr : type.nameEn }}
+                            </span>
 
-                        <!-- Extension Badge -->
-                        <span
-                            class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-surface-100 dark:bg-surface-800 text-surface-500">
-                            {{ getAttachmentForType(type)?.extension?.replace('.', '') || '—' }}
-                        </span>
+                            <!-- Metadata Badge -->
+                            <div class="flex justify-center mt-1">
+                                <span
+                                    class="bg-surface-100 dark:bg-surface-800 text-surface-500 dark:text-surface-400 text-[10px] uppercase font-bold px-2 py-0.5 rounded-full tracking-wider border border-surface-200 dark:border-surface-700">
+                                    {{ getAttachmentForType(type)?.extension?.replace('.', '') || 'FILE' }}
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Hover Actions -->
+                    <!-- Permanent Action Bar (New UX) -->
                     <div
-                        class="absolute inset-0 rounded-xl bg-surface-900/80 dark:bg-surface-950/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-center gap-2">
+                        class="h-12 border-t border-surface-200 dark:border-surface-700/50 bg-surface-50 dark:bg-surface-800/50 flex divide-x divide-surface-200 dark:divide-surface-700/50 rtl:divide-x-reverse backdrop-blur-sm">
+
+                        <!-- Preview Action -->
                         <button @click="previewAttachment(getAttachmentForType(type))"
-                            class="w-8 h-8 rounded-lg bg-white/90 dark:bg-surface-700 flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors"
+                            class="flex-1 flex items-center justify-center hover:bg-white dark:hover:bg-surface-700 text-surface-600 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-primary-500 group/btn relative"
                             :title="$t('structure.person.previewAttachment')">
                             <Eye class="w-4 h-4" />
+                            <span class="sr-only">{{ $t('structure.person.previewAttachment') }}</span>
                         </button>
+
+                        <!-- Download Action -->
                         <button @click="downloadFile(getAttachmentForType(type))"
-                            class="w-8 h-8 rounded-lg bg-white/90 dark:bg-surface-700 flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors"
+                            class="flex-1 flex items-center justify-center hover:bg-white dark:hover:bg-surface-700 text-surface-600 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-primary-500 group/btn relative"
                             :title="$t('structure.person.downloadAttachment')">
                             <Download class="w-4 h-4" />
+                            <span class="sr-only">{{ $t('structure.person.downloadAttachment') }}</span>
                         </button>
+
+                        <!-- Delete Action -->
                         <button v-if="!readOnly" @click="deleteFile(getAttachmentForType(type))"
-                            class="w-8 h-8 rounded-lg bg-white/90 dark:bg-surface-700 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors"
-                            :title="$t('structure.person.deleteAttachment')">
+                            class="flex-1 flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-900/20 text-surface-600 dark:text-surface-400 hover:text-red-600 dark:hover:text-red-400 transition-colors focus-visible:outline-red-500 group/btn relative"
+                            title="Delete" :aria-label="$t('structure.person.deleteAttachment')">
                             <Trash class="w-4 h-4" />
                         </button>
                     </div>
@@ -64,35 +78,41 @@
 
                 <!-- Empty State -->
                 <template v-else>
-                    <div class="p-4 flex flex-col items-center text-center gap-2 cursor-pointer"
-                        @click="!readOnly && triggerUpload(type)">
+                    <button
+                        class="w-full h-full p-5 flex flex-col items-center justify-center text-center gap-3 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-2xl"
+                        @click="!readOnly && triggerUpload(type)" :disabled="readOnly">
+
                         <!-- Placeholder Icon -->
                         <div
-                            class="w-12 h-12 rounded-xl border-2 border-dashed border-surface-300 dark:border-surface-600 flex items-center justify-center group-hover:border-primary-400 dark:group-hover:border-primary-500 transition-colors">
+                            class="w-14 h-14 rounded-2xl border-2 border-dashed border-surface-300 dark:border-surface-600 flex items-center justify-center group-hover:border-primary-500 dark:group-hover:border-primary-400 group-hover:bg-primary-50 dark:group-hover:bg-primary-900/20 transition-all duration-300">
                             <Plus
-                                class="w-5 h-5 text-surface-400 dark:text-surface-500 group-hover:text-primary-500 transition-colors" />
+                                class="w-6 h-6 text-surface-400 dark:text-surface-500 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors" />
                         </div>
 
-                        <!-- Type Name -->
-                        <span
-                            class="text-xs font-medium text-surface-500 dark:text-surface-400 line-clamp-2 leading-snug">
-                            {{ locale === 'ar' ? type.nameAr : type.nameEn }}
-                        </span>
-
-                        <!-- Upload hint -->
-                        <span v-if="!readOnly"
-                            class="text-[10px] text-primary-500 dark:text-primary-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                            {{ $t('structure.person.addAttachment') }}
-                        </span>
-                    </div>
+                        <!-- Label -->
+                        <div class="flex flex-col gap-1">
+                            <span
+                                class="text-sm font-medium text-surface-600 dark:text-surface-300 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors line-clamp-2 leading-tight">
+                                {{ locale === 'ar' ? type.nameAr : type.nameEn }}
+                            </span>
+                            <span v-if="!readOnly"
+                                class="text-xs text-primary-600 dark:text-primary-400 font-semibold opacity-80 group-hover:opacity-100 transition-opacity">
+                                {{ $t('structure.person.addAttachment') }}
+                            </span>
+                        </div>
+                    </button>
                 </template>
             </div>
         </div>
 
         <!-- No Types Configured -->
-        <div v-else class="text-center py-8">
-            <Paperclip class="w-10 h-10 text-surface-300 dark:text-surface-600 mx-auto mb-3" />
-            <p class="text-sm text-surface-500 dark:text-surface-400">
+        <div v-else
+            class="text-center py-12 bg-surface-50 dark:bg-surface-900/50 rounded-2xl border border-dashed border-surface-200 dark:border-surface-700">
+            <div
+                class="w-16 h-16 bg-surface-100 dark:bg-surface-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Paperclip class="w-8 h-8 text-surface-400 dark:text-surface-500" />
+            </div>
+            <p class="text-base font-medium text-surface-600 dark:text-surface-300">
                 {{ $t('structure.person.noAttachmentTypes') }}
             </p>
         </div>
@@ -102,16 +122,16 @@
             accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.svg" @change="handleFileSelect" />
 
         <!-- Preview Dialog -->
-        <Dialog v-model:visible="previewVisible" :header="previewFile?.typeName || ''" modal
-            :style="{ width: '90vw', maxWidth: '1000px' }">
-            <div class="preview-container" style="min-height: 400px;">
+        <Dialog v-model:visible="previewVisible" :header="previewFile?.typeName || ''">
+            <div class="flex items-center justify-center p-4" style="min-height: 500px;">
                 <img v-if="previewFile && !previewFile.isPdf" :src="previewFile.fileUrl"
-                    class="max-w-full max-h-[65vh] mx-auto rounded-lg" />
+                    class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-lg" />
                 <iframe v-else-if="previewFile && previewFile.isPdf" :src="previewFile.fileUrl"
-                    class="w-full h-[65vh] border-0 rounded-lg">
+                    class="w-full h-[75vh] border-0 rounded-lg shadow-lg bg-white">
                 </iframe>
-                <div v-else class="flex items-center justify-center h-48 text-surface-500">
-                    {{ $t('structure.person.previewNotAvailable') }}
+                <div v-else class="flex flex-col items-center justify-center h-48 text-surface-500 gap-3">
+                    <FileQuestion class="w-12 h-12 opacity-50" />
+                    <span>{{ $t('structure.person.previewNotAvailable') }}</span>
                 </div>
             </div>
         </Dialog>
@@ -177,9 +197,9 @@ const getDocIcon = (type) => {
 const getCardClass = (type) => {
     const hasFile = !!getAttachmentForType(type);
     if (hasFile) {
-        return 'border border-green-200 dark:border-green-800/40 bg-green-50/50 dark:bg-green-900/10 hover:shadow-md';
+        return 'bg-surface-0 dark:bg-surface-900 shadow-sm border border-surface-200 dark:border-surface-700 hover:shadow-md hover:border-surface-300 dark:hover:border-surface-600';
     }
-    return 'border border-dashed border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 hover:border-primary-300 dark:hover:border-primary-600 hover:bg-primary-50/30 dark:hover:bg-primary-900/10';
+    return 'bg-transparent border-2 border-dashed border-surface-200 dark:border-surface-700/50 hover:border-primary-400 dark:hover:border-primary-600 hover:bg-surface-0 dark:hover:bg-surface-800/50';
 };
 
 const triggerUpload = (type) => {
