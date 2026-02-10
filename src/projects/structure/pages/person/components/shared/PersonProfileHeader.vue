@@ -4,6 +4,11 @@
         <div class="flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
             <!-- Left: Avatar + Info -->
             <div class="flex gap-4 items-center">
+                <Button
+                class="size-12 min-h-max shrink-0 text-surface-900! dark:text-surface-0! bg-surface-0! dark:bg-surface-900! rounded-xl! shadow-sm border border-surface-200 dark:border-surface-700!"
+                @click="goBack" v-tooltip.top="$t('structure.person.back')">
+                <ArrowLeft class="rtl:rotate-180 w-5 h-5" />
+                </Button>
                 <!-- Avatar -->
                 <div
                     class="relative bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 md:h-20 md:w-20 border-2 border-surface-0 dark:border-surface-800 shadow-sm shrink-0 overflow-hidden ring-1 ring-surface-200 dark:ring-surface-700">
@@ -44,6 +49,16 @@
 
 <script setup>
 import emptyUserImg from '@/assets/images/emptyUser.jpg';
+const router = useRouter();
+const route = useRoute();
+
+const goBack = () => {
+    // Get the current path and remove the last two segments (e.g., /view/123 or /edit/123)
+    const pathSegments = route.path.split('/').filter(Boolean);
+    // Remove the last two segments (action and id)
+    const basePath = '/' + pathSegments.slice(0, -2).join('/');
+    router.push(basePath);
+};
 
 const props = defineProps({
     person: {
