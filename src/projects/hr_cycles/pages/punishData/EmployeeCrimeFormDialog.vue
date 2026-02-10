@@ -1,7 +1,7 @@
 <template>
     <Dialog
     :visible="visible"
-    :header="isEdit ? 'تعديل مخالفة موظف' : 'إضافة مخالفة موظف'"
+    :header="isEdit ? 'تعديل مخالفة طالب' : 'إضافة مخالفة طالب'"
     :style="dialogStyle"
     :modal="true"
     @update:visible="$emit('update:visible', $event)"
@@ -13,14 +13,14 @@
             <div class="flex flex-col gap-4">
                 <div class="grid grid-cols-2 gap-4">
                 <div class="field flex flex-col">
-                    <label for="empSerial" class="required mb-3">الموظف</label>
+                    <label for="empSerial" class="required mb-3">الطالب</label>
                     <Select
                     id="empSerial"
                     v-model="formData.emp_serial"
                     :options="filteredEmployees"
                     optionLabel="fullName"
                     optionValue="id"
-                    placeholder="اختر الموظف"
+                    placeholder="اختر الطالب"
                     :invalid="!!(errors.emp_serial && touchedFields.emp_serial)"
                     :loading="punishmentStore.isLoadingEmployees"
                     showClear
@@ -360,7 +360,7 @@ const sections = computed(() => punishmentStore.getSectionsData);
 // Validation schema
 const getValidationSchema = () => {
     return yup.object().shape({
-        emp_serial: yup.string().nullable().required("الموظف مطلوب").test('is-valid-employee', 'يجب اختيار موظف صحيح', function(value) {
+        emp_serial: yup.string().nullable().required("الطالب مطلوب").test('is-valid-employee', 'يجب اختيار طالب صحيح', function(value) {
             return value && !isNaN(Number(value)) && Number(value) > 0;
         }),
         crimeCodeId: yup.number().nullable().required("نوع المخالفة مطلوب").positive("يجب اختيار نوع مخالفة صحيح"),

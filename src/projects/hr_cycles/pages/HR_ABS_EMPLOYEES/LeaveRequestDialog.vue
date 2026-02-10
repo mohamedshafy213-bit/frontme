@@ -85,10 +85,10 @@
                           </div>
                           <div class="flex-1">
                             <div class="font-medium text-slate-800">
-                              اجازة شخصية
+                              {{ categoryWord }} شخصية
                             </div>
                             <div class="text-sm text-slate-600">
-                              طلب اجازة للمستخدم الحالي
+                              طلب {{ categoryWord }} للمستخدم الحالي
                             </div>
                           </div>
                         </div>
@@ -115,10 +115,10 @@
                           </div>
                           <div class="flex-1">
                             <div class="font-medium text-slate-800">
-                              اجازة لطالب
+                              {{ categoryWord }} لطالب
                             </div>
                             <div class="text-sm text-slate-600">
-                              طلب اجازة نيابة عن طالب
+                              طلب {{ categoryWord }} نيابة عن طالب
                             </div>
                           </div>
                         </div>
@@ -419,6 +419,7 @@
                     />
                     <Button
                       type="button"
+                      label="اختر الجهة"
                       @click="customTreeRef.dialogVisible = true"
                       class="bg-blue-600 hover:bg-blue-700"
                     />
@@ -928,6 +929,14 @@ const approvals = ref([]);
 
 // Computed properties
 const categoryId = computed(() => Number(route.params.categoryId));
+
+// Computed property to get the category word based on categoryId
+const categoryWord = computed(() => {
+  if (categoryId.value === 1) return "اجازة";
+  if (categoryId.value === 2) return "مامورية";
+  if (categoryId.value === 3) return "عيادة";
+  return "اجازة"; // default
+});
 
 const dialogTitle = computed(() => {
   const categoryName =
