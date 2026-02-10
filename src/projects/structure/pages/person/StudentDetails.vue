@@ -120,7 +120,7 @@
                                     <div v-if="!isAddMode"
                                         class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                         <Button variant="text" size="small" @click="cancelEdit('extra')">{{ $t('cancel')
-                                            }}</Button>
+                                        }}</Button>
                                         <Button size="small" @click="saveSection('extra')">{{
                                             $t('save') }}</Button>
                                     </div>
@@ -247,7 +247,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('adminAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('adminAccom')">{{ $t('save')
-                                            }}</Button>
+                                        }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -281,23 +281,24 @@
                                         <Button variant="text" size="small" @click="cancelEdit('militaryAccom')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('militaryAccom')">{{ $t('save')
-                                            }}</Button>
+                                        }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
                         </div>
 
-                        <!-- Attachments (Full Width Row) -->
+                        <!-- Attachments (Full Width Row)
                         <div class="col-span-full">
                             <InfoCard :title="$t('structure.person.attachments')" :icon="Paperclip" :loading="false">
                                 <template v-if="selectedEnrollment?.id">
-                                    <EnrollmentAttachmentCard :enrollment-id="selectedEnrollment.id" :read-only="!canEdit" />
+                                    <EnrollmentAttachmentCard :enrollment-id="selectedEnrollment.id"
+                                        :read-only="!canEdit" />
                                 </template>
                                 <div v-else class="text-center p-4 text-surface-500 text-sm">
                                     {{ $t('structure.person.selectEnrollmentForAttachments') }}
                                 </div>
                             </InfoCard>
-                        </div>
+                        </div> -->
                     </div>
                 </Transition>
 
@@ -411,8 +412,7 @@ const viewTabs = computed(() => [
     { id: 'military', label: t('structure.person.militaryData'), icon: FileText, visible: studentData.value.isMilitary },
     { id: 'qualification', label: t('structure.person.qualifications'), icon: GraduationCap },
     { id: 'enrollment', label: t('structure.student.enrollments'), icon: Layers },
-
-
+    // { id: 'attachments', label: t('structure.person.attachments'), icon: Paperclip },
 ]);
 
 const currentTabs = viewTabs;
@@ -565,6 +565,8 @@ const saveSection = async (section) => {
         id: studentData.value.id,
         universityId: 2
     };
+    /// remove imagePath from payload
+    delete payload.imagePath;
 
     try {
         await personStore.updatePerson(payload);

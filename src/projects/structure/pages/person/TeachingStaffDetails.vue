@@ -382,6 +382,8 @@ const saveSection = async (section) => {
         personType: PersonType.TeachingStaff,
         universityId: 2
     };
+    /// remove imagePath from payload
+    delete payload.imagePath;
 
     try {
         await personStore.updatePerson(payload);
