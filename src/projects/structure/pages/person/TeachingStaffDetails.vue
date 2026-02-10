@@ -188,9 +188,9 @@
                         </template>
                     </div>
 
-                    <!-- ATTACHMENTS TAB -->
+                    <!-- attachments -->
                     <div v-else-if="activeTab === 'attachments'" key="attachments">
-                        <AttachmentTab :person-id="staffData.id" :read-only="!canEdit" />
+                        <EnrollmentAttachmentCard :student="staffData" :read-only="!canEdit" />
                     </div>
 
                     <!-- FUTURE TABS HERE -->
@@ -219,6 +219,7 @@ import PersonProfileHeader from "./components/shared/PersonProfileHeader.vue";
 import InfoCard from "./components/shared/InfoCard.vue";
 import InfoItem from "./components/shared/InfoItem.vue";
 import FormCard from "./components/shared/FormCard.vue";
+import EnrollmentAttachmentCard from "./components/student/EnrollmentAttachmentCard.vue";
 
 // Granular Forms
 import ProfileHeaderForm from "./components/shared/forms/ProfileHeaderForm.vue";
