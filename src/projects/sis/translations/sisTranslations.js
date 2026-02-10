@@ -162,6 +162,68 @@ export default {
                 todo: {
                     title: "Todo",
                 },
+                welcome: "University Operations",
+                overviewText: "System health and operational metrics at a glance.",
+                classesToday: "Classes Today",
+                activeClassrooms: "Active Classrooms",
+                avgAttendance: "Avg. Attendance",
+                needsAttention: "Needs Attention",
+                gradeApprovals: "Grade Approvals",
+                admissionApps: "Admission Apps",
+                systemStatus: "System Status",
+                systemAnnouncements: "System Announcements",
+                newAlert: "New Alert",
+                operationalFeed: "Operational Feed",
+                addStudent: "Add Student",
+                processLeave: "Process Leave",
+                reports: "Reports",
+                broadcast: "Broadcast Info",
+                thisMonth: "This Month",
+                days: {
+                    mon: "Mon",
+                },
+                quickLinksItems: {
+                    patients: "Patients",
+                    attendance: "Attendance",
+                    calendar: "Calendar",
+                },
+                table: {
+                    name: "Name",
+                    leaveType: "Leave Type",
+                    leaveDate: "Leave Date",
+                    days: "Days",
+                    actions: "Actions",
+                },
+                leaveTypes: {
+                    medical: "Medical Leave",
+                },
+                events: {
+                    parentsTeacherMeet: "Parents, Teacher Meet",
+                },
+                activities: {
+                    chess: "1st place in Chess",
+                    carrom: "Participated in Carrom",
+                    conference: "Int. Conference",
+                },
+                notices: {
+                    syllabus: "New Syllabus Instructions",
+                    environment: "World Environment Day",
+                    exam: "Exam Preparation",
+                },
+                logs: {
+                    libraryTitle: "Library System Updated",
+                    libraryDesc: "Successfully patched to v4.5.2. New catalog features enabled.",
+                    gateTitle: "Gate 3 Maintenance",
+                    gateDesc: "Scheduled maintenance for Gate 3 turnstiles completed.",
+                    admissionTitle: "New Admission Policy",
+                    admissionDesc: "Fall 2026 admission guidelines have been published to the portal.",
+                },
+                pending: "Pending",
+                serverUptime: "Server Uptime",
+                databaseLoad: "Database Load",
+                timeTags: {
+                    yesterday: "Yesterday",
+                },
             },
             teacherDashboard: {
                 welcome: "Good Morning, Ms. Teena",
@@ -232,25 +294,7 @@ export default {
                 calendar: "Calendar",
                 manage: "Manage Course"
             },
-            adminDashboard: {
-                welcome: "University Operations",
-                overviewText: "System health and operational metrics at a glance.",
-                classesToday: "Classes Today",
-                activeClassrooms: "Active Classrooms",
-                avgAttendance: "Avg. Attendance",
-                needsAttention: "Needs Attention",
-                leaveRequests: "Leave Requests",
-                gradeApprovals: "Grade Approvals",
-                admissionApps: "Admission Apps",
-                systemStatus: "System Status",
-                systemAnnouncements: "System Announcements",
-                newAlert: "New Alert",
-                operationalFeed: "Operational Feed",
-                addStudent: "Add Student",
-                processLeave: "Process Leave",
-                reports: "Reports",
-                broadcast: "Broadcast Info"
-            },
+
             // Enum options
             holidayTypeOptions: {
                 recurring: "Recurring",
@@ -685,7 +729,7 @@ export default {
                 editIteration: "Edit Iteration",
                 editIterationSubtitle: "Edit an existing iteration",
                 deleteIteration: "Delete Iteration",
-                
+
                 iterationName: "Iteration Name",
                 iterationTitle: "Title",
                 code: "Code",
@@ -996,6 +1040,68 @@ export default {
                 todo: {
                     title: "قائمة المهام",
                 },
+                welcome: "عمليات الجامعة",
+                overviewText: "صحة النظام ومقاييس الأداء في لمحة.",
+                classesToday: "فصول اليوم",
+                activeClassrooms: "الفصول النشطة",
+                avgAttendance: "متوسط الحضور",
+                needsAttention: "يحتاج لاهتمام",
+                gradeApprovals: "اعتماد الدرجات",
+                admissionApps: "طلبات القبول",
+                systemStatus: "حالة النظام",
+                systemAnnouncements: "إعلانات النظام",
+                newAlert: "تنبيه جديد",
+                operationalFeed: "سجل العمليات",
+                addStudent: "إضافة طالب",
+                processLeave: "معالجة الإجازات",
+                reports: "التقارير",
+                broadcast: "نشر تعميم",
+                thisMonth: "هذا الشهر",
+                days: {
+                    mon: "الاثنين",
+                },
+                quickLinksItems: {
+                    patients: "المرضى",
+                    attendance: "الحضور",
+                    calendar: "التقويم",
+                },
+                table: {
+                    name: "الاسم",
+                    leaveType: "نوع الإجازة",
+                    leaveDate: "تاريخ الإجازة",
+                    days: "الأيام",
+                    actions: "الإجراءات",
+                },
+                leaveTypes: {
+                    medical: "إجازة مرضية",
+                },
+                events: {
+                    parentsTeacherMeet: "اجتماع أولياء الأمور والمعلمين",
+                },
+                activities: {
+                    chess: "المركز الأول في الشطرنج",
+                    carrom: "شارك في الكيرم",
+                    conference: "مؤتمر دولي",
+                },
+                notices: {
+                    syllabus: "تعليمات المنهج الجديد",
+                    environment: "يوم البيئة العالمي",
+                    exam: "التحضير للامتحان",
+                },
+                logs: {
+                    libraryTitle: "تم تحديث نظام المكتبة",
+                    libraryDesc: "تم التحديث بنجاح إلى الإصدار v4.5.2. تم تفعيل ميزات الفهرس الجديدة.",
+                    gateTitle: "صيانة البوابة 3",
+                    gateDesc: "تم الانتهاء من الصيانة المجدولة للبوابة 3.",
+                    admissionTitle: "سياسة القبول الجديدة",
+                    admissionDesc: "تم نشر إرشادات القبول لخريف 2026 على البوابة.",
+                },
+                pending: "قيد الانتظار",
+                serverUptime: "وقت تشغيل الخادم",
+                databaseLoad: "حمل قاعدة البيانات",
+                timeTags: {
+                    yesterday: "أمس",
+                },
             },
             teacherDashboard: {
                 welcome: "صباح الخير، آنسة تينا",
@@ -1182,25 +1288,7 @@ export default {
                 validationPercentageRequired: "نسبة التقييم مطلوبة.",
                 validationPercentageRange: "نسبة التقييم يجب أن تكون بين 0 و 100."
             },
-            adminDashboard: {
-                welcome: "عمليات الجامعة",
-                overviewText: "صحة النظام ومقاييس الأداء في لمحة.",
-                classesToday: "فصول اليوم",
-                activeClassrooms: "الفصول النشطة",
-                avgAttendance: "متوسط الحضور",
-                needsAttention: "يحتاج لاهتمام",
-                leaveRequests: "طلبات الإجازة",
-                gradeApprovals: "اعتماد الدرجات",
-                admissionApps: "طلبات القبول",
-                systemStatus: "حالة النظام",
-                systemAnnouncements: "إعلانات النظام",
-                newAlert: "تنبيه جديد",
-                operationalFeed: "سجل العمليات",
-                addStudent: "إضافة طالب",
-                processLeave: "معالجة الإجازات",
-                reports: "التقارير",
-                broadcast: "نشر تعميم"
-            },
+
             // Enum options
             holidayTypeOptions: {
                 recurring: "متكررة",

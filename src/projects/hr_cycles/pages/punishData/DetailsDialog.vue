@@ -9,11 +9,11 @@
         <div class="flex flex-col gap-4 p-4" v-if="record">
             <div class="grid grid-cols-2 gap-4">
                 <div class="field">
-                    <label class="font-bold mb-2 block">اسم الموظف:</label>
+                    <label class="font-bold mb-2 block">اسم الطالب:</label>
                     <p class="text-lg">{{ record.empName }}</p>
                 </div>
                 <div class="field">
-                    <label class="font-bold mb-2 block">رقم الموظف:</label>
+                    <label class="font-bold mb-2 block">رقم الطالب:</label>
                     <p class="text-lg">{{ record.emp_serial }}</p>
                 </div>
                 <div class="field">

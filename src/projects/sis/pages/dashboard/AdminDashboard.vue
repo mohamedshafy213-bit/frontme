@@ -76,14 +76,14 @@
              <div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 overflow-hidden">
                 <div class="p-5 border-b border-surface-200 dark:border-surface-700 flex items-center justify-between">
                      <h3 class="font-semibold text-lg text-surface-900 dark:text-surface-0">{{ t("sis.adminDashboard.schedules") }}</h3>
-                     <a href="#" class="text-primary-600 hover:text-primary-700 text-sm font-medium"><i class="pi pi-plus mr-1"></i> Add New</a>
+                     <a href="#" class="text-primary-600 hover:text-primary-700 text-sm font-medium"><i class="pi pi-plus mr-1"></i> {{ t("sis.adminDashboard.addNew") }}</a>
                 </div>
                 <div class="p-5">
                     <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
                          <div class="flex flex-col items-center min-w-[3.5rem] p-3 rounded-xl cursor-pointer transition-all border border-transparent" 
                             :class="i === 3 ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30' : 'bg-surface-50 dark:bg-surface-800 text-surface-500 hover:bg-surface-100 dark:hover:bg-surface-700'"
                             v-for="i in 14" :key="i">
-                             <span class="text-xs uppercase mb-1 opacity-80">Mon</span>
+                             <span class="text-xs uppercase mb-1 opacity-80">{{ t('sis.adminDashboard.days.mon') }}</span>
                              <span class="font-bold text-lg">{{ 10 + i }}</span>
                          </div>
                     </div>
@@ -93,7 +93,7 @@
                     <div class="space-y-4">
                         <div class="flex gap-4 p-4 bg-surface-50 dark:bg-surface-800 rounded-xl border-l-4 border-blue-500">
                             <div class="flex-1">
-                                <h4 class="font-bold text-surface-900 dark:text-surface-0 mb-1">Parents, Teacher Meet</h4>
+                                <h4 class="font-bold text-surface-900 dark:text-surface-0 mb-1">{{ t('sis.adminDashboard.events.parentsTeacherMeet') }}</h4>
                                 <div class="flex items-center gap-4 text-xs text-surface-500">
                                     <span class="flex items-center gap-1"><Calendar class="w-3.5 h-3.5" /> 15 July 2024</span>
                                     <span class="flex items-center gap-1"><Clock class="w-3.5 h-3.5" /> 09:10AM - 10:50PM</span>
@@ -180,19 +180,19 @@
                          <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
                             <Users class="w-6 h-6" />
                         </div>
-                        <span class="text-sm font-semibold tracking-wide">Patients</span>
+                        <span class="text-sm font-semibold tracking-wide">{{ t('sis.adminDashboard.quickLinksItems.patients') }}</span>
                     </div>
                      <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-[#1B2559] text-white cursor-pointer hover:shadow-lg hover:scale-105 transition-all">
                          <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
                             <CalendarCheck class="w-6 h-6" />
                         </div>
-                        <span class="text-sm font-semibold tracking-wide">Attendance</span>
+                        <span class="text-sm font-semibold tracking-wide">{{ t('sis.adminDashboard.quickLinksItems.attendance') }}</span>
                     </div>
                      <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-surface-900 text-white cursor-pointer hover:shadow-lg hover:scale-105 transition-all">
                          <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-3">
                             <Calendar class="w-6 h-6" />
                         </div>
-                        <span class="text-sm font-semibold tracking-wide">Calendar</span>
+                        <span class="text-sm font-semibold tracking-wide">{{ t('sis.adminDashboard.quickLinksItems.calendar') }}</span>
                     </div>
                 </div>
             </div>
@@ -266,18 +266,18 @@
          <div class="bg-white dark:bg-surface-900 rounded-xl shadow-sm border border-surface-200 dark:border-surface-700 overflow-hidden">
              <div class="p-5 border-b border-surface-200 dark:border-surface-700 flex items-center justify-between">
                  <h3 class="font-semibold text-lg text-surface-900 dark:text-surface-0">{{ t("sis.adminDashboard.leaveRequests") }}</h3>
-                 <div class="text-sm text-surface-500">This Month <i class="pi pi-angle-down ml-1"></i></div>
+                 <div class="text-sm text-surface-500">{{ t('sis.adminDashboard.thisMonth') }} <i class="pi pi-angle-down ml-1"></i></div>
              </div>
              <div class="p-0">
                  <div class="overflow-x-auto">
                      <table class="w-full text-sm text-left rtl:text-right">
                          <thead class="bg-surface-50 dark:bg-surface-800 text-surface-500">
                              <tr>
-                                 <th class="px-6 py-3 font-medium">Name</th>
-                                 <th class="px-6 py-3 font-medium">Leave Type</th>
-                                 <th class="px-6 py-3 font-medium">Leave Date</th>
-                                 <th class="px-6 py-3 font-medium">Days</th>
-                                 <th class="px-6 py-3 font-medium text-right">Actions</th>
+                                 <th class="px-6 py-3 font-medium">{{ t('sis.adminDashboard.table.name') }}</th>
+                                 <th class="px-6 py-3 font-medium">{{ t('sis.adminDashboard.table.leaveType') }}</th>
+                                 <th class="px-6 py-3 font-medium">{{ t('sis.adminDashboard.table.leaveDate') }}</th>
+                                 <th class="px-6 py-3 font-medium">{{ t('sis.adminDashboard.table.days') }}</th>
+                                 <th class="px-6 py-3 font-medium text-right">{{ t('sis.adminDashboard.table.actions') }}</th>
                              </tr>
                          </thead>
                          <tbody class="divide-y divide-surface-100 dark:divide-surface-700">
@@ -292,9 +292,9 @@
                                          <div class="text-xs text-surface-500">{{ req.role }}</div>
                                      </div>
                                  </td>
-                                 <td class="px-6 py-4 text-surface-600 dark:text-surface-300">Medical Leave</td>
+                                 <td class="px-6 py-4 text-surface-600 dark:text-surface-300">{{ req.type }}</td>
                                  <td class="px-6 py-4 text-surface-600 dark:text-surface-300 font-medium">{{ req.date }}</td>
-                                 <td class="px-6 py-4 text-surface-600 dark:text-surface-300">2 Days</td>
+                                 <td class="px-6 py-4 text-surface-600 dark:text-surface-300">2 {{ t('sis.adminDashboard.table.days') }}</td>
                                  <td class="px-6 py-4 text-surface-600 dark:text-surface-300 text-right">
                                      <div class="flex items-center gap-2 justify-end">
                                          <button class="w-8 h-8 rounded-full bg-green-50 hover:bg-green-100 text-green-600 flex items-center justify-center transition-colors">
@@ -367,10 +367,10 @@ const chartData = computed(() => ({
     ]
 }));
 
-const leaveRequests = ref([
-    { id: 1, name: "James", role: "Physics Teacher", date: "12 - 13 May", status: "Reply on 13 May" },
-    { id: 2, name: "Aron", role: "Maths Teacher", date: "10 - 12 May", status: "Approved" },
-    { id: 3, name: "Sarah", role: "English Teacher", date: "15 May", status: "Approved" },
+const leaveRequests = computed(() => [
+    { id: 1, name: "James", role: "Physics Teacher", date: "12 - 13 May", status: "Reply on 13 May", type: t('sis.adminDashboard.leaveTypes.medical') },
+    { id: 2, name: "Aron", role: "Maths Teacher", date: "10 - 12 May", status: "Approved", type: t('sis.adminDashboard.leaveTypes.medical') },
+    { id: 3, name: "Sarah", role: "English Teacher", date: "15 May", status: "Approved", type: t('sis.adminDashboard.leaveTypes.medical') },
 ]);
 
 const starStudents = ref([
@@ -379,16 +379,16 @@ const starStudents = ref([
     { name: "Adrian", class: "Class XI, A"}
 ]);
 
-const studentActivities = ref([
-    { title: "1st place in Chess", time: "1 Day ago", color: "bg-purple-500" },
-    { title: "Participated in Carrom", time: "4 week ago", color: "bg-blue-500" },
-    { title: "Int. Conference", time: "2 week ago", color: "bg-green-500" },
+const studentActivities = computed(() => [
+    { title: t('sis.adminDashboard.activities.chess'), time: "1 Day ago", color: "bg-purple-500" },
+    { title: t('sis.adminDashboard.activities.carrom'), time: "4 week ago", color: "bg-blue-500" },
+    { title: t('sis.adminDashboard.activities.conference'), time: "2 week ago", color: "bg-green-500" },
 ]);
 
-const notices = ref([
-    { title: "New Syllabus Instructions", date: "11 Mar 2024", dotColor: "bg-blue-500" },
-    { title: "World Environment Day", date: "21 Apr 2024", dotColor: "bg-green-500" },
-    { title: "Exam Preparation", date: "13 Mar 2024", dotColor: "bg-orange-500" },
+const notices = computed(() => [
+    { title: t('sis.adminDashboard.notices.syllabus'), date: "11 Mar 2024", dotColor: "bg-blue-500" },
+    { title: t('sis.adminDashboard.notices.environment'), date: "21 Apr 2024", dotColor: "bg-green-500" },
+    { title: t('sis.adminDashboard.notices.exam'), date: "13 Mar 2024", dotColor: "bg-orange-500" },
 ]);
 </script>
 

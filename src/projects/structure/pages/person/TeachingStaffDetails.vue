@@ -124,7 +124,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('additional')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('additional')">{{ $t('save')
-                                        }}</Button>
+                                            }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -188,9 +188,9 @@
                         </template>
                     </div>
 
-                    <!-- ATTACHMENTS TAB -->
+                    <!-- attachments -->
                     <div v-else-if="activeTab === 'attachments'" key="attachments">
-                        <AttachmentTab :person-id="staffData.id" :read-only="!canEdit" />
+                        <EnrollmentAttachmentCard :student="staffData" :read-only="!canEdit" />
                     </div>
 
                     <!-- FUTURE TABS HERE -->
@@ -219,6 +219,7 @@ import PersonProfileHeader from "./components/shared/PersonProfileHeader.vue";
 import InfoCard from "./components/shared/InfoCard.vue";
 import InfoItem from "./components/shared/InfoItem.vue";
 import FormCard from "./components/shared/FormCard.vue";
+import EnrollmentAttachmentCard from "./components/student/EnrollmentAttachmentCard.vue";
 
 // Granular Forms
 import ProfileHeaderForm from "./components/shared/forms/ProfileHeaderForm.vue";
@@ -227,7 +228,6 @@ import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
 import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
-import AttachmentTab from "@/projects/structure/pages/person/components/shared/AttachmentTab.vue";
 
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";

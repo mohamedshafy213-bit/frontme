@@ -169,6 +169,11 @@ const routes = [
         name: "Fitness Exercise Evaluations",
         component: () => import("./pages/fitness/FitnessExerciseEvaluationsPage.vue"),
     },
+    {
+        path: "admin-master-dashboard",
+        name: "SIS Admin Master Dashboard",
+        component: () => import("./pages/dashboard/SisAdminMasterDashboard.vue"),
+    },
 ];
 
 export default routes;
