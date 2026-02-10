@@ -79,10 +79,10 @@
                 <Pencil class="w-4 h-4" />
                 {{ $t("common.edit") }}
             </SecondaryButton>
-            <ContrastButton v-if="canDelete" @click="$emit('deleteUnit')" class="gap-2" severity="danger">
+            <Button v-if="canDelete" @click="$emit('deleteUnit')" class="gap-2 border-none bg-red-500/10 hover:bg-red-500/20! text-red-600" >
                 <Trash class="w-4 h-4" />
                 {{ $t("common.delete") }}
-            </ContrastButton>
+            </Button>
         </div>
     </div>
 </template>
