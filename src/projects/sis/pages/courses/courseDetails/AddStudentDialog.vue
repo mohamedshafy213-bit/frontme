@@ -21,6 +21,11 @@
                         <span>{{ getFullName(option) }}</span>
                     </div>
                 </template>
+                <template #value="{ value }">
+                    <div v-if="value" class="flex items-center gap-2">
+                        <span>{{ getFullName(availableStudents.find(student => student.id === value)) || t('sis.course.selectStudent') }}</span>
+                    </div>
+                </template>
                 </SelectValid>
             </div>
             <div class="grid grid-cols-2 gap-4">

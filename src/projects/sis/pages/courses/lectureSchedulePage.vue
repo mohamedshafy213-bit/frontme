@@ -152,13 +152,14 @@
                                 <!-- Actions -->
                                 <div class="flex items-center self-start sm:self-center mt-2 sm:mt-0">
                                     <Button 
+                                        v-if="item.status === 'live' || item.status === 'upcoming'"
                                         :label="$t('sis.course.join')"
                                         severity="primary"
                                         icon="Video"
                                         class="w-full sm:w-auto shadow-lg shadow-blue-500/20 !font-bold hover:scale-[1.02] transition-transform"
                                         @click="handleAction(item)"
                                     />
-                                    <!-- <Button 
+                                     <Button 
                                         v-else-if="item.status === 'upcoming'"
                                         :label="$t('sis.groupSchedule.viewDetails')"
                                         severity="secondary"
@@ -173,7 +174,7 @@
                                         text
                                         class="!px-3 text-surface-400 hover:text-surface-600"
                                         disabled
-                                    /> -->
+                                    /> 
                                 </div>
                             </div>
                         </div>
@@ -285,7 +286,6 @@ watch(selectedDate, () => {
 }, { immediate: true });
 
 const handleAction = (item) => {
-    router.push(`/sis/course-attendance/${item.id}`);
     if (item.status === 'live' || item.status === 'upcoming') {
         router.push(`/sis/course-attendance/${item.id}`);
     }
