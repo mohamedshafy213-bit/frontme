@@ -238,11 +238,13 @@ const editCourse = (data) => {
 
 const viewCourseDetails = (data) => {
     courseStore.selectedCourse = data;
-    if (currentCourses.value) {
-        router.push(`/sis/current-courses/${data.id}`);
-    } else {
-        router.push(`/sis/courses/${data.id}`);
-    }
+        nextTick(() => {
+            if (currentCourses.value) {
+                router.push(`/sis/current-courses/${data.id}`);
+            } else {
+                router.push(`/sis/courses/${data.id}`);
+            }
+        });
 };
 
 const fetchCourses = () => {
@@ -251,10 +253,20 @@ const fetchCourses = () => {
 };
 
 onMounted(() => {
+    courseStore.selectedCourseSemester = null;
+    courseStore.selectedCourseSemesterSection = null;
+    courseStore.courseSemesterSections = [];
+    courseStore.courseSemesters = [];
+    courseStore.selectedCourse = null;
     fetchCourses();
 });
 
 watch(() => route.path, () => {
+    courseStore.selectedCourse = null;
+    courseStore.selectedCourseSemester = null;
+    courseStore.selectedCourseSemesterSection = null;
+    courseStore.courseSemesterSections = [];
+    courseStore.courseSemesters = [];
     fetchCourses();
 });
 
