@@ -124,7 +124,7 @@
                                         <Button variant="text" size="small" @click="cancelEdit('additional')">{{
                                             $t('cancel') }}</Button>
                                         <Button size="small" @click="saveSection('additional')">{{ $t('save')
-                                        }}</Button>
+                                            }}</Button>
                                     </div>
                                 </FormCard>
                             </template>
@@ -228,7 +228,6 @@ import ContactDetailsForm from "./components/shared/forms/ContactDetailsForm.vue
 import ExtraDetailsForm from "./components/shared/forms/ExtraDetailsForm.vue";
 import MilitaryDetailsForm from "./components/shared/forms/MilitaryDetailsForm.vue";
 import QualificationDataTab from "@/projects/structure/pages/person/components/shared/QualificationDataTab.vue";
-import AttachmentTab from "@/projects/structure/pages/person/components/shared/AttachmentTab.vue";
 
 
 import { usePersonStore } from "@/projects/structure/stores/personStore";
