@@ -12,7 +12,7 @@
         </div>
         
         <!-- Printable Results Table -->
-        <div ref="tableContainer" class="min-w-[1400px] p-6 flex flex-col h-full" dir="rtl">
+        <div ref="tableContainer" class="min-w-full p-6 flex flex-col h-full" dir="rtl">
             <!-- Header Section - Fixed at top -->
             <div class="border border-surface-200 dark:border-surface-700 rounded-2xl overflow-hidden shadow-xl bg-white dark:bg-surface-900 flex flex-col flex-1 min-h-0">
                 <!-- Single Combined Header Row -->
@@ -46,7 +46,7 @@
 
                 <!-- Table Section with Sticky Header -->
                 <div class="flex-1 overflow-auto min-h-0">
-                    <table class="w-full border-collapse">
+                    <table class="border-collapse">
                         <!-- Subject Groups Header - Sticky -->
                         <thead class="sticky top-0 z-20 bg-white dark:bg-surface-900">
                             <tr>
@@ -64,7 +64,7 @@
                                     {{ $t("sis.academicLevelResults.table.rank") }}
                                 </th>
                                 <th 
-                                    class="border border-slate-200 dark:border-surface-600 p-3 min-w-[180px] text-center font-bold text-slate-700 dark:text-surface-200 bg-slate-100 dark:bg-surface-800 text-base"
+                                    class="border border-slate-200 dark:border-surface-600 p-3 min-w-[250px] text-center font-bold text-slate-700 dark:text-surface-200 bg-slate-100 dark:bg-surface-800 text-base"
                                     rowspan="2"
                                 >
                                     {{ $t("sis.academicLevelResults.table.studentName") }}
@@ -87,7 +87,7 @@
                                     <th 
                                         v-for="(subject, subjectIndex) in group.subjects" 
                                         :key="subject.code"
-                                        class="border border-slate-200 dark:border-surface-600 p-0 w-16 h-44 relative bg-teal-50 dark:bg-teal-950/20"
+                                        class="border border-slate-200 dark:border-surface-600 p-0 w-24 h-44 relative bg-teal-50 dark:bg-teal-950/20"
                                         :class="{ 'border-s-2 border-s-teal-400 dark:border-s-teal-600': subjectIndex === 0 }"
                                     >
                                         <div class="absolute inset-0 flex items-center justify-center">
@@ -157,7 +157,7 @@
                                 <td class="border border-slate-200 dark:border-surface-600 p-3 text-center text-base text-slate-600 dark:text-surface-300">
                                     {{ student.rank }}
                                 </td>
-                                <td class="border border-slate-200 dark:border-surface-600 p-3 text-right font-semibold text-base text-slate-800 dark:text-white min-w-[180px] whitespace-normal leading-relaxed">
+                                <td class="border border-slate-200 dark:border-surface-600 p-3 text-right font-semibold text-base text-slate-800 dark:text-white min-w-[250px] whitespace-normal leading-relaxed">
                                     {{ student.nameAr }}
                                 </td>
                                 
@@ -417,10 +417,6 @@ tbody tr:hover {
 
 /* Print styles */
 @media print {
-    .min-w-\[1400px\] {
-        min-width: auto;
-    }
-    
     .shadow-lg, .shadow-xl {
         box-shadow: none;
     }
