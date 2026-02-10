@@ -62,8 +62,8 @@
                                     <component :is="item.icon" class="w-5 h-5" :class="item.textClass" />
                                 </div>
                                 <div>
-                                    <h3 class="font-bold text-surface-900 dark:text-white text-sm group-hover:text-primary-600 transition-colors">{{ item.label }}</h3>
-                                    <p class="text-xs text-surface-500 dark:text-surface-400">{{ item.count }} {{ $t('pending') }}</p>
+                                    <h3 class="font-bold text-surface-900 dark:text-white text-sm group-hover:text-primary-600 transition-colors">{{ $t(item.label) }}</h3>
+                                    <p class="text-xs text-surface-500 dark:text-surface-400">{{ item.count }} {{ $t('sis.adminDashboard.pending') }}</p>
                                 </div>
                              </div>
                              <ArrowRight class="w-4 h-4 text-surface-400 group-hover:text-primary-500 transition-colors" />
@@ -85,11 +85,11 @@
                     </div>
                     <div class="space-y-3">
                         <div class="flex justify-between items-center text-sm">
-                            <span class="text-surface-600 dark:text-surface-400">Server Uptime</span>
+                            <span class="text-surface-600 dark:text-surface-400">{{ $t('sis.adminDashboard.serverUptime') }}</span>
                             <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">99.9%</span>
                         </div>
                          <div class="flex justify-between items-center text-sm">
-                            <span class="text-surface-600 dark:text-surface-400">Database Load</span>
+                            <span class="text-surface-600 dark:text-surface-400">{{ $t('sis.adminDashboard.databaseLoad') }}</span>
                             <span class="font-mono font-bold text-amber-500">45%</span>
                         </div>
                     </div>
@@ -123,7 +123,7 @@
                                 {{ $t('sis.adminDashboard.newAlert') }}
                             </button>
                             <button class="text-sm text-primary-600 dark:text-primary-400 hover:underline">
-                                {{ $t('viewAll') }}
+                                {{ $t('sis.adminDashboard.noticeBoard.viewAll') }}
                             </button>
                         </div>
                     </div>
@@ -164,10 +164,10 @@ import {
     Plus
 } from 'lucide-vue-next';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const currentDate = computed(() => {
-    return new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date().toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 });
 
 const quickActions = [
@@ -204,23 +204,23 @@ const attentionItems = ref([
     },
 ]);
 
-const operationalLogs = ref([
+const operationalLogs = computed(() => [
     {
-        title: "Library System Updated",
-        description: "Successfully patched to v4.5.2. New catalog features enabled.",
+        title: t('sis.adminDashboard.logs.libraryTitle'),
+        description: t('sis.adminDashboard.logs.libraryDesc'),
         time: "10:30 AM",
         statusColor: "bg-emerald-500"
     },
     {
-        title: "Gate 3 Maintenance",
-        description: "Scheduled maintenance for Gate 3 turnstiles completed.",
+        title: t('sis.adminDashboard.logs.gateTitle'),
+        description: t('sis.adminDashboard.logs.gateDesc'),
         time: "09:15 AM",
         statusColor: "bg-blue-500"
     },
     {
-        title: "New Admission Policy",
-        description: "Fall 2026 admission guidelines have been published to the portal.",
-        time: "Yesterday",
+        title: t('sis.adminDashboard.logs.admissionTitle'),
+        description: t('sis.adminDashboard.logs.admissionDesc'),
+        time: t('sis.adminDashboard.timeTags.yesterday'),
         statusColor: "bg-purple-500"
     }
 ]);
