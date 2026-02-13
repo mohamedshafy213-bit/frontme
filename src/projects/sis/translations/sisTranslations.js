@@ -810,6 +810,7 @@ export default {
                 gridView: "Table View",
                 deleteConfirmTitle: "Delete Student",
                 deleteConfirmMessage: "Are you sure you want to delete {name}?",
+                bulkUpload: "Bulk Upload",
                 // Fields
                 studentCode: "Student ID",
                 name: "Name",
@@ -1843,6 +1844,7 @@ export default {
                 gridView: "عرض الجدول",
                 deleteConfirmTitle: "حذف الطالب",
                 deleteConfirmMessage: "هل أنت متأكد من حذف {name}؟",
+                bulkUpload: "رفع مجمع",
                 // Fields
                 studentCode: "كود الطالب",
                 name: "الاسم",

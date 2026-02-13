@@ -258,6 +258,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "BookUser",
                         to: "/structure/teaching-staff",
                     },
+                    {
+                        nameEn: "Student Bulk Upload",
+                        nameAr: "إستيراد بيانات الطلاب",
+                        icon: "Upload",
+                        to: "/sis/students/bulk-upload",
+                    },
 
                 ],
             },
@@ -299,85 +305,85 @@ export const useBaseStore = defineStore("base", {
                     },
                 ],
             },
-           // {
-           //     nameEn: "SIS",
-           //     nameAr: "ادارة العملية التعليمية",
-           //     icon: "GraduationCap",
-           //     items: [
-                 //   {
-                 //       nameEn: "Dashboard",
-                 //       nameAr: "لوحة التحكم",
-                 //       icon: "LayoutGrid",
-                 //       to: "/sis/dashboard",
-                 //   },
+            // {
+            //     nameEn: "SIS",
+            //     nameAr: "ادارة العملية التعليمية",
+            //     icon: "GraduationCap",
+            //     items: [
+            //   {
+            //       nameEn: "Dashboard",
+            //       nameAr: "لوحة التحكم",
+            //       icon: "LayoutGrid",
+            //       to: "/sis/dashboard",
+            //   },
 
 
-                    
 
-                    // {
-                    //     nameEn: "Enrollment Types",
-                    //     nameAr: "أنواع التسجيل",
-                    //     icon: "ClipboardList",
-                    //     to: "/sis/enrollment-types",
-                    // },
-                    // {
-                    //     nameEn: "Sections",
-                    //     nameAr: "المجموعات",
-                    //     icon: "Users",
-                    //     to: "/sis/sections",
-                    // },
 
-                   
-                //],
+            // {
+            //     nameEn: "Enrollment Types",
+            //     nameAr: "أنواع التسجيل",
+            //     icon: "ClipboardList",
+            //     to: "/sis/enrollment-types",
+            // },
+            // {
+            //     nameEn: "Sections",
+            //     nameAr: "المجموعات",
+            //     icon: "Users",
+            //     to: "/sis/sections",
+            // },
+
+
+            //],
             //},
-         //   {
-           //     nameEn: "Security",
-           //     nameAr: "الأمان",
-           //     icon: "Shield",
-           //     items: [
-           //            {
-           //             nameEn: "Users",
-           //             nameAr: "المستخدمون",
-           //             icon: "Users",
-           //             to: "/sec/users",
-           //         },
-           //         {
-           //             nameEn: "Groups",
-           //             nameAr: "المجموعات",
-           //             icon: "ShieldUser",
-           //             to: "/sec/groups",
-           //         },
-           //         {
-           //             nameEn: "Groups Management",
-           //             nameAr: "إدارة المجموعات",
-           //             icon: "UserCog",
-           //             to: "/sec/groups-manage",
-           //         },
-           //         {
-           //             nameEn: "Modules",
-           //             nameAr: "الوحدات",
-           //             icon: "LayoutGrid",
-           //             to: "/sec/modules",
-           //         },
-           //         {
-          //              nameEn: "Pages",
-          //              nameAr: "الصفحات",
-          //              icon: "FileText",
-          //              to: "/sec/Pages",
-          //          },
-          //          {
-          //              nameEn: "Page Permissions",
-          //              nameAr: "صلاحيات الصفحات",
-          //              icon: "FileLock",
-          //              to: "/sec/PagesPermissions",
-          //          },
-          //          {
-          //              nameEn: "Assign Services",
-          //              nameAr: "تعيين الخدمات",
-          //              icon: "FileCog",
-          //              to: "/sec/assignServices",
-          //          },
-                //],
+            //   {
+            //     nameEn: "Security",
+            //     nameAr: "الأمان",
+            //     icon: "Shield",
+            //     items: [
+            //            {
+            //             nameEn: "Users",
+            //             nameAr: "المستخدمون",
+            //             icon: "Users",
+            //             to: "/sec/users",
+            //         },
+            //         {
+            //             nameEn: "Groups",
+            //             nameAr: "المجموعات",
+            //             icon: "ShieldUser",
+            //             to: "/sec/groups",
+            //         },
+            //         {
+            //             nameEn: "Groups Management",
+            //             nameAr: "إدارة المجموعات",
+            //             icon: "UserCog",
+            //             to: "/sec/groups-manage",
+            //         },
+            //         {
+            //             nameEn: "Modules",
+            //             nameAr: "الوحدات",
+            //             icon: "LayoutGrid",
+            //             to: "/sec/modules",
+            //         },
+            //         {
+            //              nameEn: "Pages",
+            //              nameAr: "الصفحات",
+            //              icon: "FileText",
+            //              to: "/sec/Pages",
+            //          },
+            //          {
+            //              nameEn: "Page Permissions",
+            //              nameAr: "صلاحيات الصفحات",
+            //              icon: "FileLock",
+            //              to: "/sec/PagesPermissions",
+            //          },
+            //          {
+            //              nameEn: "Assign Services",
+            //              nameAr: "تعيين الخدمات",
+            //              icon: "FileCog",
+            //              to: "/sec/assignServices",
+            //          },
+            //],
             //},
             {
                 nameEn: "HR Cycles",
@@ -496,10 +502,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/hr-cycles/jobs",
                     },
                     // Lookups
-                   
-                           
-                        
-                    
+
+
+
+
                 ],
             },
             // {

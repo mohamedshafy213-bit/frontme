@@ -174,6 +174,11 @@ const routes = [
         name: "SIS Admin Master Dashboard",
         component: () => import("./pages/dashboard/SisAdminMasterDashboard.vue"),
     },
+    {
+        path: "students/bulk-upload",
+        name: "Student Bulk Upload",
+        component: () => import("./pages/BulkUpload/PersonBulkUploadPage.vue"),
+    },
 ];
 
 export default routes;
