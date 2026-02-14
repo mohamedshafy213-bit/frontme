@@ -124,11 +124,26 @@ export default {
                 validationPercentageRange: "Score percentage must be between 0 and 100."
             },
             adminDashboard: {
+                title: "Admin Dashboard",
+                subtitle: "Overview of system performance and key metrics.",
                 stats: {
                     totalStudents: "Total Students",
                     totalTeachers: "Total Teachers",
                     totalStaff: "Total Staff",
                     totalSubjects: "Total Subjects",
+                    totalInstructors: "Total Instructors",
+                    averageGpa: "Average GPA",
+                    currentEnrollments: "Current Enrollments",
+                    disciplineIncidents: "Discipline Incidents",
+                },
+                charts: {
+                    enrollmentTrend: "Enrollment",
+                    students: "Students",
+                    gpaDistribution: "GPA Distribution",
+                    studentCount: "Student Count",
+                    genderDistribution: "Gender Distribution",
+                    militaryDistribution: "Military Status",
+                    levelPerformance: "Academic Level Performance",
                 },
                 schedules: "Schedules",
                 addNew: "Add New",
@@ -223,6 +238,66 @@ export default {
                 databaseLoad: "Database Load",
                 timeTags: {
                     yesterday: "Yesterday",
+                },
+            },
+            instituteDashboard: {
+                title: "Institute Dashboard",
+                subtitle: "Overview of institute performance and incidents.",
+                charts: {
+                    overallAttendance: "Overall Attendance",
+                    attendanceBreakdown: "Attendance Breakdown",
+                    incidentFunnel: "Incident Funnel",
+                    incidentCount: "Incident Count",
+                    topCourses: "Top Courses",
+                    enrollmentCount: "Enrollment Count",
+                },
+                tables: {
+                    atRiskStudents: "At-Risk Students",
+                    recentIncidents: "Recent Incidents",
+                },
+                columns: {
+                    studentName: "Student Name",
+                    level: "Level",
+                    gpa: "GPA",
+                    absences: "Absences",
+                    riskLevel: "Risk Level",
+                },
+                riskLevels: {
+                    critical: "Critical",
+                    warning: "Warning",
+                    monitor: "Monitor",
+                }
+            },
+            auditDashboard: {
+                title: "Audit Dashboard",
+                subtitle: "System activity and integrity monitoring.",
+                charts: {
+                    activityHeatmap: "Activity Heatmap",
+                    integrityAlerts: "Integrity Alerts",
+                    auditActivity: "Audit Activity",
+                },
+                tables: {
+                    userActivity: "User Activity",
+                },
+                columns: {
+                    user: "User",
+                    type: "Type",
+                    description: "Description",
+                    timestamp: "Timestamp",
+                    ipAddress: "IP Address",
+                },
+                noAlerts: "No active integrity alerts.",
+                activityTypes: {
+                    login: "Login",
+                    logout: "Logout",
+                    create: "Create",
+                    update: "Update",
+                    delete: "Delete",
+                },
+                alertSeverities: {
+                    critical: "Critical",
+                    warning: "Warning",
+                    info: "Info",
                 },
             },
             teacherDashboard: {
@@ -997,16 +1072,31 @@ export default {
     },
     ar: {
         sis: {
-            dashboard: "لوحة التحكم",
+            dashboard: "الاحصائيات",
             title: "SIS",
             description: "نظام معلومات الطلاب",
             delete: "حذف",
             adminDashboard: {
+                title: "الاحصائيات",
+                subtitle: "نظرة عامة على أداء النظام والمقاييس الرئيسية.",
                 stats: {
                     totalStudents: "إجمالي الطلاب",
                     totalTeachers: "إجمالي المعلمين",
                     totalStaff: "إجمالي الموظفين",
                     totalSubjects: "إجمالي المواد",
+                    totalInstructors: "إجمالي المحاضرين",
+                    averageGpa: "متوسط المعدل التراكمي",
+                    currentEnrollments: "التسجيلات الحالية",
+                    disciplineIncidents: "حوادث الانضباط",
+                },
+                charts: {
+                    enrollmentTrend: "التسجيلات",
+                    students: "الطلاب",
+                    gpaDistribution: "توزيع المعدل التراكمي",
+                    studentCount: "عدد الطلاب",
+                    genderDistribution: "توزيع الجنس",
+                    militaryDistribution: "الوضع العسكري",
+                    levelPerformance: "أداء المستوى الأكاديمي",
                 },
                 schedules: "الجداول",
                 addNew: "إضافة جديد",
@@ -1101,6 +1191,66 @@ export default {
                 databaseLoad: "حمل قاعدة البيانات",
                 timeTags: {
                     yesterday: "أمس",
+                },
+            },
+            instituteDashboard: {
+                title: "لوحة تحكم المعهد",
+                subtitle: "نظرة عامة على أداء المعهد والحوادث.",
+                charts: {
+                    overallAttendance: "الحضور العام",
+                    attendanceBreakdown: "توزيع الحضور",
+                    incidentFunnel: "قمع الحوادث",
+                    incidentCount: "عدد الحوادث",
+                    topCourses: "أفضل الدورات",
+                    enrollmentCount: "عدد المسجلين",
+                },
+                tables: {
+                    atRiskStudents: "الطلاب المعرضين للخطر",
+                    recentIncidents: "الحوادث الأخيرة",
+                },
+                columns: {
+                    studentName: "اسم الطالب",
+                    level: "المستوى",
+                    gpa: "المعدل التراكمي",
+                    absences: "الغيابات",
+                    riskLevel: "مستوى الخطر",
+                },
+                riskLevels: {
+                    critical: "حرج",
+                    warning: "تحذير",
+                    monitor: "مراقبة",
+                }
+            },
+            auditDashboard: {
+                title: "لوحة تحكم التدقيق",
+                subtitle: "مراقبة نشاط النظام وسلامته.",
+                charts: {
+                    activityHeatmap: "خريطة النشاط",
+                    integrityAlerts: "تنبيهات النزاهة",
+                    auditActivity: "نشاط التدقيق",
+                },
+                tables: {
+                    userActivity: "نشاط المستخدم",
+                },
+                columns: {
+                    user: "المستخدم",
+                    type: "النوع",
+                    description: "الوصف",
+                    timestamp: "الطابع الزمني",
+                    ipAddress: "عنوان IP",
+                },
+                noAlerts: "لا توجد تنبيهات نزاهة نشطة.",
+                activityTypes: {
+                    login: "تسجيل الدخول",
+                    logout: "تسجيل الخروج",
+                    create: "إنشاء",
+                    update: "تحديث",
+                    delete: "حذف",
+                },
+                alertSeverities: {
+                    critical: "حرج",
+                    warning: "تحذير",
+                    info: "معلومات",
                 },
             },
             teacherDashboard: {

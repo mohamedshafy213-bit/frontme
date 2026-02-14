@@ -18,14 +18,14 @@
 // // Helper to convert format string to toLocaleDateString options
 // const parseFormatString = (formatString) => {
 //     const options = {};
-    
+
 //     // Parse day format (check dd before d)
 //     if (formatString.includes('dd')) {
 //         options.day = '2-digit';
 //     } else if (formatString.includes('d')) {
 //         options.day = 'numeric';
 //     }
-    
+
 //     // Parse month format (check longest first)
 //     if (formatString.includes('MMMM')) {
 //         options.month = 'long';
@@ -36,7 +36,7 @@
 //     } else if (formatString.includes('M')) {
 //         options.month = 'numeric';
 //     }
-    
+
 //     // Parse year format
 //     if (formatString.includes('yyyy')) {
 //         options.year = 'numeric';
@@ -78,19 +78,19 @@
 
 // export const formatDate = (date) => {
 //     if (!date) return '';
-    
+
 //     const locale = getLocale();
-    
+
 //     // Clone options only if we need to modify (for Arabic calendar)
 //     const dateOptions = locale === "ar" 
 //         ? { ...DATE_OPTIONS, calendar: 'islamic' }
 //         : DATE_OPTIONS;
-    
+
 //     const localeString = locale === "ar" ? "ar-SA" : (IS_DAY_FIRST ? "en-GB" : "en-US");
-    
+
 //     const newDate = new Date(date);
 //     const formattedDate = newDate.toLocaleDateString(localeString, dateOptions);
-    
+
 //     // Replace separator in output with the desired separator
 //     return formattedDate.replace(SEPARATOR_REGEX, SEPARATOR);
 // };
@@ -98,7 +98,7 @@
 
 
 import { useBaseStore } from "../stores/baseStore";
-const baseStore = useBaseStore();
+// const baseStore = useBaseStore();
 const monthNamesAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const monthNamesEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthShortEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -124,10 +124,11 @@ export const formatDate = (date, formatStringInput = null, localeInput = null) =
     if (!date) return '';
     const d = new Date(date);
     const locale = localeInput || getEffectiveLocale();
+    const baseStore = useBaseStore();
     //let formatString = "dd/MM/yyyy";
     let formatString = formatStringInput || baseStore.entityConfiguration?.dateFormat || "dd/MM/yyyy";
 
-    if(locale === "ar" && !formatString.includes(' ')) {
+    if (locale === "ar" && !formatString.includes(' ')) {
         formatString = formatString.split('').reverse().join('');
     }
 
@@ -135,10 +136,10 @@ export const formatDate = (date, formatStringInput = null, localeInput = null) =
     const month = d.getMonth() + 1;
     const monthIndex = d.getMonth();
     const year = d.getFullYear();
-    
+
     const monthLong = locale === "ar" ? monthNamesAr[monthIndex] : monthNamesEn[monthIndex];
     const monthShort = locale === "ar" ? monthNamesAr[monthIndex] : monthShortEn[monthIndex];
-    
+
     let result = formatString
         .replace('MMMM', monthLong)
         .replace('MMM', monthShort)
@@ -148,18 +149,19 @@ export const formatDate = (date, formatStringInput = null, localeInput = null) =
         .replace('M', String(month))
         .replace('yyyy', String(year))
         .replace('yy', String(year).slice(-2));
-    
+
     if (locale === "ar") {
         result = toArabicNumerals(result);
-        result = result.replace(/,/g, '،'); 
-    }   
+        result = result.replace(/,/g, '،');
+    }
     return result;
 };
 export const formatTime = (date, formatStringInput = null) => {
     if (!date) return '';
-    
+
     const d = new Date(date);
     const locale = getEffectiveLocale();
+    const baseStore = useBaseStore();
     //const formatString = "HH:mm:ss";
     const formatString = formatStringInput || baseStore.entityConfiguration?.timeFormat || "HH:mm:ss";
 
@@ -169,14 +171,14 @@ export const formatTime = (date, formatStringInput = null) => {
     const seconds = d.getSeconds();
     const ampm = hours24 >= 12 ? 'PM' : 'AM';
     const ampmAr = hours24 >= 12 ? 'م' : 'ص';
-    
+
     let result = formatString
         .replace('HH', String(hours24).padStart(2, '0'))
         .replace('hh', String(hours12).padStart(2, '0'))
         .replace('mm', String(minutes).padStart(2, '0'))
         .replace('ss', String(seconds).padStart(2, '0'))
         .replace('tt', locale === "ar" ? ampmAr : ampm);
-    
+
     if (locale === "ar") {
         result = toArabicNumerals(result);
     }
@@ -185,39 +187,39 @@ export const formatTime = (date, formatStringInput = null) => {
 
 export const formatNumber = (number, formatStringInput = null) => {
     if (number === null || number === undefined || number === '') return '';
-    
+
     const n = parseFloat(number);
     if (isNaN(n)) return '';
-    
+
     const locale = getEffectiveLocale();
     //const formatString = formatStringInput || baseStore.entityConfiguration?.numberFormat || "#,##0.00";
-    const formatString =  "#,##0.00";
+    const formatString = "#,##0.00";
 
     const hasThousandsSeparator = formatString.includes(',') || formatString.includes(' ');
     const thousandsSeparator = formatString.includes(',') ? ',' : ' ';
-    const decimalCount = formatString.includes('.') 
-        ? formatString.split('.')[1]?.replace(/[^0#]/g, '').length || 0 
+    const decimalCount = formatString.includes('.')
+        ? formatString.split('.')[1]?.replace(/[^0#]/g, '').length || 0
         : 0;
-    
+
     const parts = Math.abs(n).toFixed(decimalCount).split('.');
     let integerPart = parts[0];
     const decimalPart = parts[1];
-    
+
     if (hasThousandsSeparator) {
         integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSeparator);
     }
-    
+
     let result = decimalCount > 0 ? `${integerPart}.${decimalPart}` : integerPart;
-    
+
     if (n < 0) result = `-${result}`;
-    
+
     if (locale === "ar") {
         result = toArabicNumerals(result);
         if (thousandsSeparator === ',') {
-            result = result.replace(/,/g, '،'); 
+            result = result.replace(/,/g, '،');
         }
     }
-    
+
     return result;
 };
 
@@ -235,7 +237,7 @@ export const extractBirthDateFromNationalId = (nationalId) => {
     const fullYear = (century === '2' ? 1900 : 2000) + parseInt(year);
     const monthIndex = parseInt(month) - 1;
     const dayNum = parseInt(day);
-    
+
     // Strict date validation
     const date = new Date(fullYear, monthIndex, dayNum);
     if (
@@ -246,7 +248,7 @@ export const extractBirthDateFromNationalId = (nationalId) => {
     ) {
         return date;
     }
-    
+
     return null;
 };
 

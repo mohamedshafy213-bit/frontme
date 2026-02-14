@@ -10,6 +10,16 @@ const routes = [
         component: () => import("./pages/dashboard/AdminDashboard.vue"),
     },
     {
+        path: "institute-dashboard",
+        name: "Institute Dashboard",
+        component: () => import("./pages/dashboards/InstituteDashboard.vue"),
+    },
+    {
+        path: "audit-dashboard",
+        name: "Audit Dashboard",
+        component: () => import("./pages/dashboards/AuditDashboard.vue"),
+    },
+    {
         path: "teacher-dashboard",
         name: "Teacher Dashboard",
         component: () => import("./pages/dashboard/TeacherDashboard.vue"),

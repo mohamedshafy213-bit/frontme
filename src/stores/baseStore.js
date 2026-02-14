@@ -299,20 +299,38 @@ export const useBaseStore = defineStore("base", {
                     },
                 ],
             },
-           // {
-           //     nameEn: "SIS",
-           //     nameAr: "ادارة العملية التعليمية",
-           //     icon: "GraduationCap",
-           //     items: [
-                 //   {
-                 //       nameEn: "Dashboard",
-                 //       nameAr: "لوحة التحكم",
-                 //       icon: "LayoutGrid",
-                 //       to: "/sis/dashboard",
-                 //   },
+            {
+                nameEn: "Operational Dashboards",
+                nameAr: "لوحات التحكم التشغيلية",
+                icon: "LayoutGrid",
+                items: [
+                    {
+                        nameEn: "Admin Dashboard",
+                        nameAr: "الاحصائيات",
+                        icon: "LayoutDashboard",
+                        to: "/sis/admin-dashboard",
+                    },
+                    // {
+                    //     nameEn: "Institute Dashboard",
+                    //     nameAr: "لوحة تحكم المعهد",
+                    //     icon: "Building2",
+                    //     to: "/sis/institute-dashboard",
+                    // },
+                    // {
+                    //     nameEn: "Audit Dashboard",
+                    //     nameAr: "لوحة تحكم التدقيق",
+                    //     icon: "Activity",
+                    //     to: "/sis/audit-dashboard",
+                    // },
+                    // {
+                    //     nameEn: "Dashboard",
+                    //     nameAr: "لوحة التحكم",
+                    //     icon: "LayoutGrid",
+                    //     to: "/sis/dashboard",
+                    // },
 
 
-                    
+
 
                     // {
                     //     nameEn: "Enrollment Types",
@@ -327,57 +345,56 @@ export const useBaseStore = defineStore("base", {
                     //     to: "/sis/sections",
                     // },
 
-                   
-                //],
-            //},
-         //   {
-           //     nameEn: "Security",
-           //     nameAr: "الأمان",
-           //     icon: "Shield",
-           //     items: [
-           //            {
-           //             nameEn: "Users",
-           //             nameAr: "المستخدمون",
-           //             icon: "Users",
-           //             to: "/sec/users",
-           //         },
-           //         {
-           //             nameEn: "Groups",
-           //             nameAr: "المجموعات",
-           //             icon: "ShieldUser",
-           //             to: "/sec/groups",
-           //         },
-           //         {
-           //             nameEn: "Groups Management",
-           //             nameAr: "إدارة المجموعات",
-           //             icon: "UserCog",
-           //             to: "/sec/groups-manage",
-           //         },
-           //         {
-           //             nameEn: "Modules",
-           //             nameAr: "الوحدات",
-           //             icon: "LayoutGrid",
-           //             to: "/sec/modules",
-           //         },
-           //         {
-          //              nameEn: "Pages",
-          //              nameAr: "الصفحات",
-          //              icon: "FileText",
-          //              to: "/sec/Pages",
-          //          },
-          //          {
-          //              nameEn: "Page Permissions",
-          //              nameAr: "صلاحيات الصفحات",
-          //              icon: "FileLock",
-          //              to: "/sec/PagesPermissions",
-          //          },
-          //          {
-          //              nameEn: "Assign Services",
-          //              nameAr: "تعيين الخدمات",
-          //              icon: "FileCog",
-          //              to: "/sec/assignServices",
-          //          },
-                //],
+                ],
+            },
+            //   {
+            //     nameEn: "Security",
+            //     nameAr: "الأمان",
+            //     icon: "Shield",
+            //     items: [
+            //            {
+            //             nameEn: "Users",
+            //             nameAr: "المستخدمون",
+            //             icon: "Users",
+            //             to: "/sec/users",
+            //         },
+            //         {
+            //             nameEn: "Groups",
+            //             nameAr: "المجموعات",
+            //             icon: "ShieldUser",
+            //             to: "/sec/groups",
+            //         },
+            //         {
+            //             nameEn: "Groups Management",
+            //             nameAr: "إدارة المجموعات",
+            //             icon: "UserCog",
+            //             to: "/sec/groups-manage",
+            //         },
+            //         {
+            //             nameEn: "Modules",
+            //             nameAr: "الوحدات",
+            //             icon: "LayoutGrid",
+            //             to: "/sec/modules",
+            //         },
+            //         {
+            //              nameEn: "Pages",
+            //              nameAr: "الصفحات",
+            //              icon: "FileText",
+            //              to: "/sec/Pages",
+            //          },
+            //          {
+            //              nameEn: "Page Permissions",
+            //              nameAr: "صلاحيات الصفحات",
+            //              icon: "FileLock",
+            //              to: "/sec/PagesPermissions",
+            //          },
+            //          {
+            //              nameEn: "Assign Services",
+            //              nameAr: "تعيين الخدمات",
+            //              icon: "FileCog",
+            //              to: "/sec/assignServices",
+            //          },
+            //],
             //},
             {
                 nameEn: "HR Cycles",
@@ -496,10 +513,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/hr-cycles/jobs",
                     },
                     // Lookups
-                   
-                           
-                        
-                    
+
+
+
+
                 ],
             },
             // {
