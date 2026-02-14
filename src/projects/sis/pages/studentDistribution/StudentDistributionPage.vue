@@ -9,23 +9,15 @@
             <section class="config-card">
                 <div class="field-group">
                     <label class="field-label">{{ t("sis.studentDistribution.fields.academicLevel") }}</label>
-                    <select
-                        v-model.number="selectedAcademicLevelId"
-                        class="field-select"
-                        :disabled="distributionStore.loadingAcademicLevels || loadingFlag"
+                    <Select
+                        v-model="selectedAcademicLevelId"
+                        :options="academicLevelOptions"
+                        option-label="label"
+                        option-value="value"
+                        :placeholder="t('sis.studentDistribution.fields.selectAcademicLevel')"
+                        :disabled="loadingFlag"
                         @change="handleAcademicLevelChange"
-                    >
-                        <option value="" disabled>
-                            {{ t("sis.studentDistribution.fields.selectAcademicLevel") }}
-                        </option>
-                        <option
-                            v-for="option in academicLevelOptions"
-                            :key="option.value"
-                            :value="option.value"
-                        >
-                            {{ option.label }}
-                        </option>
-                    </select>
+                    />
                 </div>
                 <div class="stats-grid">
                     <article class="stat-box">
@@ -55,10 +47,20 @@
 
             <section class="simulation-card">
                 <div class="simulation-header">
-                    <h2 class="simulation-title">{{ t("sis.studentDistribution.simulation.title") }}</h2>
-                    <span class="simulation-badge" :class="{ 'simulation-badge--active': isSimulating }">
-                        {{ simulationStatusText }}
-                    </span>
+                    <div class="simulation-header-left">
+                        <h2 class="simulation-title">{{ t("sis.studentDistribution.simulation.title") }}</h2>
+                        <span class="simulation-badge" :class="{ 'simulation-badge--active': isSimulating }">
+                            {{ simulationStatusText }}
+                        </span>
+                    </div>
+                    <div class="actions-row">
+                        <button type="button" class="btn btn-primary" @click="executeDistribution">
+                            {{ t("sis.studentDistribution.actions.execute") }}
+                        </button>
+                        <button type="button" class="btn btn-secondary" @click="replaySimulation">
+                            {{ t("sis.studentDistribution.actions.replay") }}
+                        </button>
+                    </div>
                 </div>
 
                 <div class="simulation-note">
@@ -140,15 +142,6 @@
                     {{ t("sis.studentDistribution.simulation.allDistributed") }}
                 </p>
             </section>
-
-            <footer class="actions-row">
-                <button type="button" class="btn btn-primary" @click="executeDistribution">
-                    {{ t("sis.studentDistribution.actions.execute") }}
-                </button>
-                <button type="button" class="btn btn-secondary" @click="replaySimulation">
-                    {{ t("sis.studentDistribution.actions.replay") }}
-                </button>
-            </footer>
         </div>
     </div>
 </template>
@@ -203,6 +196,11 @@ const distributionStore = useStudentDistributionStore();
 const { t } = useI18n();
 const toast = useToast();
 
+const HARDCODED_ACADEMIC_LEVELS = [
+    { id: 1, label: "القسم الاعدادى" },
+    { id: 2, label: "القسم المتوسط" },
+];
+
 const selectedAcademicLevelId = ref(null);
 const selectedMethod = ref(METHODS.seniority);
 const loadingFlag = ref(false);
@@ -248,7 +246,7 @@ const methodCards = computed(() => [
     },
 ]);
 
-const academicLevelOptions = computed(() => flattenAcademicLevels(distributionStore.academicLevels || []));
+const academicLevelOptions = computed(() => flattenAcademicLevels(HARDCODED_ACADEMIC_LEVELS));
 const selectedMethodInfo = computed(
     () => methodCards.value.find((method) => method.id === selectedMethod.value) || methodCards.value[0],
 );
@@ -634,13 +632,8 @@ const onSelectMethod = async (methodId) => {
 };
 
 const loadAcademicLevels = async () => {
-    try {
-        await distributionStore.getAcademicLevels();
-        if (!selectedAcademicLevelId.value && academicLevelOptions.value.length > 0) {
-            selectedAcademicLevelId.value = academicLevelOptions.value[0].value;
-        }
-    } catch (error) {
-        selectedAcademicLevelId.value = null;
+    if (!selectedAcademicLevelId.value && academicLevelOptions.value.length > 0) {
+        selectedAcademicLevelId.value = academicLevelOptions.value[0].value;
     }
 };
 
@@ -778,16 +771,7 @@ const executeDistribution = async () => {
     font-weight: 600;
 }
 
-.field-select {
-    width: 100%;
-    height: 44px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-primary);
-    padding: 0 0.75rem;
-    outline: none;
-}
+
 
 .field-select:focus {
     border-color: var(--accent);
@@ -869,6 +853,14 @@ const executeDistribution = async () => {
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.simulation-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 .simulation-title {
@@ -1128,7 +1120,17 @@ const executeDistribution = async () => {
         grid-template-columns: 1fr;
     }
 
+    .simulation-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .simulation-header-left {
+        width: 100%;
+    }
+
     .actions-row {
+        width: 100%;
         flex-direction: column;
     }
 
