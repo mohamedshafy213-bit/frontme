@@ -8,7 +8,7 @@
         </div>
 
         <!-- Tabs -->
-        <Tabs v-model="activeTab" class="flex flex-col flex-1">
+        <Tabs v-model:value="activeTab" class="flex flex-col flex-1">
             <TabList>
                 <Tab value="punishCourses">
                     <div class="flex items-center gap-2">
@@ -63,11 +63,6 @@ import StudentDistributionTab from "./StudentDistributionTab.vue";
 
 // Auto-select the first tab on mount
 const activeTab = ref("punishCourses");
-
-onMounted(() => {
-    // Ensure first tab is selected on component mount
-    activeTab.value = "punishCourses";
-});
 
 const handleCancel = () => {
     // Reset form or navigate away

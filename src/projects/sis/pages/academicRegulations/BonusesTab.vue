@@ -56,16 +56,20 @@
                 >
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
-                            {{ $t("sis.academicRegulations.levelName") }}
+                            {{ $t("sis.academicRegulations.militaryRank") }}
                         </label>
-                        <InputText
-                            v-model="level.name"
-                            :placeholder="$t('sis.academicRegulations.levelNamePlaceholder')"
+                        <Select
+                            v-model="level.militaryRankId"
+                            :options="militaryRankStore.getMilitaryRanks"
+                            :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'"
+                            optionValue="id"
+                            :placeholder="$t('sis.academicRegulations.militaryRank')"
+                            :filter="true"
                         />
                     </div>
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
-                            {{ $t("sis.academicRegulations.bonusValue") }}
+                            {{ $t("sis.academicRegulations.bonusPoints") }}
                         </label>
                         <div class="flex items-center gap-2">
                             <InputText
@@ -128,11 +132,15 @@
                 >
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-surface-700 dark:text-surface-300 required">
-                            {{ $t("sis.academicRegulations.levelName") }}
+                            {{ $t("sis.academicRegulations.medallion") }}
                         </label>
-                        <InputText
-                            v-model="level.name"
-                            :placeholder="$t('sis.academicRegulations.levelNamePlaceholder')"
+                        <Select
+                            v-model="level.medallionId"
+                            :options="medallionStore.getMedallions"
+                            :optionLabel="$i18n.locale === 'ar' ? 'nameAr' : 'nameEn'"
+                            optionValue="id"
+                            :placeholder="$t('sis.academicRegulations.medallion')"
+                            :filter="true"
                         />
                     </div>
                     <div class="flex flex-col gap-2">
@@ -175,17 +183,23 @@
 </template>
 
 <script setup>
+import { useMilitaryRankStore } from "@/projects/structure/stores/militaryRankStore";
+import { useMedallionStore } from "@/projects/structure/stores/medallionStore";
+
+const militaryRankStore = useMilitaryRankStore();
+const medallionStore = useMedallionStore();
+
 const bonuses = ref({
     seniority: {
         enabled: false,
         levels: [
-            { name: "", value: 0 }
+            { militaryRankId: null, value: 0 }
         ]
     },
     sports: {
         enabled: false,
         levels: [
-            { name: "", value: 0 }
+            { medallionId: null, value: 0 }
         ]
     }
 });
@@ -193,10 +207,17 @@ const bonuses = ref({
 const emit = defineEmits(['cancel', 'save']);
 
 const addBonusLevel = (type) => {
-    bonuses.value[type].levels.push({
-        name: "",
-        value: 0
-    });
+    if (type === 'seniority') {
+        bonuses.value[type].levels.push({
+            militaryRankId: null,
+            value: 0
+        });
+    } else if (type === 'sports') {
+        bonuses.value[type].levels.push({
+            medallionId: null,
+            value: 0
+        });
+    }
 };
 
 const removeBonusLevel = (type, index) => {
