@@ -23,7 +23,7 @@ export const useAdminDashboardStore = defineStore("adminDashboard", {
     async fetchKpis(params = {}) {
       this.loading.kpis = true;
       try {
-        const response = await apiGet("/AdminDashboard/KPIs", params);
+        const response = await apiGet("sis_api/AdminDashboard/KPIs", params);
         if (response.data.isDone && response.data.singleObject) {
           this.kpis = response.data.singleObject;
         }
@@ -34,7 +34,7 @@ export const useAdminDashboardStore = defineStore("adminDashboard", {
     async fetchEnrollmentTrend(params = {}) {
       this.loading.enrollmentTrend = true;
       try {
-        const response = await apiGet("/AdminDashboard/EnrollmentTrend", params);
+        const response = await apiGet("sis_api/AdminDashboard/EnrollmentTrend", params);
         if (response.data.isDone && response.data.singleObject) {
           // The guide says singleObject for all endpoints, but array data might be in different fields?
           // Guide says: Access the actual data via the `singleObject` field, not `data`.
@@ -50,7 +50,7 @@ export const useAdminDashboardStore = defineStore("adminDashboard", {
     async fetchGpaDistribution(params = {}) {
       this.loading.gpaDistribution = true;
       try {
-        const response = await apiGet("/AdminDashboard/GPADistribution", params);
+        const response = await apiGet("sis_api/AdminDashboard/GPADistribution", params);
         if (response.data.isDone && response.data.singleObject) {
           this.gpaDistribution = response.data.singleObject;
         }
@@ -61,7 +61,7 @@ export const useAdminDashboardStore = defineStore("adminDashboard", {
     async fetchDemographics(params = {}) {
       this.loading.demographics = true;
       try {
-        const response = await apiGet("/AdminDashboard/Demographics", params);
+        const response = await apiGet("sis_api/AdminDashboard/Demographics", params);
         if (response.data.isDone && response.data.singleObject) {
           this.demographics = response.data.singleObject;
         }
@@ -72,7 +72,7 @@ export const useAdminDashboardStore = defineStore("adminDashboard", {
     async fetchLevelPerformance(params = {}) {
       this.loading.levelPerformance = true;
       try {
-        const response = await apiGet(`/AdminDashboard/LevelPerformance?semesterId=${params.semesterId}`);
+        const response = await apiGet(`sis_api/AdminDashboard/LevelPerformance?semesterId=${params.semesterId}`);
         if (response.data.isDone && response.data.singleObject) {
           this.levelPerformance = response.data.singleObject;
         }
