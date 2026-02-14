@@ -6,124 +6,214 @@
         icon="Calendar"
     >
         <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-1 w-full">
-                <label for="courseSemesterSectionId" class="required">{{ t("sis.course.courseSemesterSection") }}</label>
-                <Select
-                disabled
-                    name="courseSemesterSectionId"
-                    :defaultValue="courseSemesterSectionId"
-                    :options="courseStore.courseSemesterSections"
-                    optionLabel="sectionName"
-                    optionValue="id"
-                    :placeholder="t('sis.course.selectCourseSemesterSection')"
-                />
-            </div>
-            <div class="grid grid-cols-2 gap-4">
+            <!-- Form fields - shown only when not creating recurring or showing results -->
+            <template v-if="!creatingRecurring && !recurringResult">
                 <div class="flex flex-col gap-1 w-full">
-                    <label for="periodId" class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                        {{ t("sis.course.period") }}
-                    </label>
-                    <InputText :value="periodId" disabled class="w-full" />
-                </div>
-                <div class="flex flex-col gap-1 w-full">
-                    <label for="dayOfWeek" class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                        {{ t("sis.course.dayOfWeek") }}
-                    </label>
-                    <InputText :value="dayOfWeekLabel" disabled class="w-full" />
-                </div>
-            </div>
-            <div class="flex flex-col gap-1 w-full" v-if="eventDate">
-                <label for="eventDate" class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                    {{ t("sis.course.eventDate") }}
-                </label>
-                <InputText :value="formattedEventDate" disabled class="w-full" />
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1 w-full">
-                    <label for="teacherId" class="required">{{ t("sis.course.teacher") }}</label>
-                    <SelectValid
-                        name="teacherId"
-                        :options="availableTeachers"
-                        optionLabel="personFullName"
+                    <label for="courseSemesterSectionId" class="required">{{ t("sis.course.courseSemesterSection") }}</label>
+                    <Select
+                    disabled
+                        name="courseSemesterSectionId"
+                        :defaultValue="courseSemesterSectionId"
+                        :options="courseStore.courseSemesterSections"
+                        optionLabel="sectionName"
                         optionValue="id"
-                        :placeholder="t('sis.course.selectTeacher')"
-                        :disabled="loadingTeachers"
+                        :placeholder="t('sis.course.selectCourseSemesterSection')"
                     />
                 </div>
-                <div class="flex flex-col gap-1 w-full">
-                    <label for="hallId" class="required">{{ t("sis.course.room") }}</label>
-                    <SelectValid
-                        name="hallId"
-                        :options="availableHalls"
-                        optionLabel="title"
-                        optionValue="id"
-                        :placeholder="t('sis.course.selectRoom')"
-                        :disabled="loadingHalls"
-                    />
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="periodId" class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                            {{ t("sis.course.period") }}
+                        </label>
+                        <InputText :value="periodId" disabled class="w-full" />
+                    </div>
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="dayOfWeek" class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                            {{ t("sis.course.dayOfWeek") }}
+                        </label>
+                        <InputText :value="dayOfWeekLabel" disabled class="w-full" />
+                    </div>
                 </div>
-            </div>
+                <div class="flex flex-col gap-1 w-full" v-if="eventDate">
+                    <label for="eventDate" class="text-sm font-medium text-surface-700 dark:text-surface-300">
+                        {{ t("sis.course.eventDate") }}
+                    </label>
+                    <InputText :value="formattedEventDate" disabled class="w-full" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="teacherId" class="required">{{ t("sis.course.teacher") }}</label>
+                        <SelectValid
+                            name="teacherId"
+                            :options="availableTeachers"
+                            optionLabel="personFullName"
+                            optionValue="id"
+                            :placeholder="t('sis.course.selectTeacher')"
+                            :disabled="loadingTeachers"
+                        />
+                    </div>
+                    <div class="flex flex-col gap-1 w-full">
+                        <label for="hallId" class="required">{{ t("sis.course.room") }}</label>
+                        <SelectValid
+                            name="hallId"
+                            :options="availableHalls"
+                            optionLabel="title"
+                            optionValue="id"
+                            :placeholder="t('sis.course.selectRoom')"
+                            :disabled="loadingHalls"
+                        />
+                    </div>
+                </div>
 
-            <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
-                <CheckboxValid name="isRecurringLecture" />
-                <div class="flex flex-col">
-                    <label for="isRecurringLecture" class="font-medium">{{ t("sis.academicCalendar.recurringHoliday") }}</label>
-                    <span class="text-xs text-surface-500">{{ t("sis.academicCalendar.recurringHolidayHint") }}</span>
+                <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                    <CheckboxValid name="isRecurringLecture" />
+                    <div class="flex flex-col">
+                        <label for="isRecurringLecture" class="font-medium">{{ t("sis.academicCalendar.recurringHoliday") }}</label>
+                        <span class="text-xs text-surface-500">{{ t("sis.academicCalendar.recurringHolidayHint") }}</span>
+                    </div>
                 </div>
-            </div>
+
+                <div class="flex flex-row items-center justify-center gap-3 w-full">
+                    <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting">
+                        {{ submitting ? t("loading") : submitLabel }}
+                    </Button>
+                    <SecondaryButton
+                        @click="closeDialog"
+                        class="w-full max-w-40"
+                        :disabled="submitting"
+                        >{{ t("cancel") }}</SecondaryButton
+                    >
+                </div>
+            </template>
 
             <!-- Loading state for recurring meetings -->
-            <div v-if="creatingRecurring" class="flex flex-col items-center justify-center gap-3 p-6 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
-                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-                <p class="text-sm font-medium text-surface-700 dark:text-surface-300">جاري تسكين المحاضرات</p>
-            </div>
+            <template v-else-if="creatingRecurring">
+                <div class="flex flex-col items-center justify-center gap-4 p-8 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/20 dark:to-primary-800/20 rounded-xl border-2 border-primary-200 dark:border-primary-700">
+                    <div class="relative">
+                        <div class="animate-spin rounded-full h-12 w-12 border-3 border-primary-500 border-t-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <Calendar class="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <p class="text-base font-semibold text-primary-900 dark:text-primary-100">جاري تسكين المحاضرات</p>
+                        <p class="text-xs text-primary-700 dark:text-primary-300">يرجى الانتظار...</p>
+                    </div>
+                </div>
+            </template>
 
             <!-- Results display for recurring meetings -->
-            <div v-if="recurringResult && !creatingRecurring" class="flex flex-col gap-3 p-4 bg-success-50 dark:bg-success-900/20 rounded-lg border border-success-200 dark:border-success-800">
-                <div class="flex items-center gap-2">
-                    <CheckCircle class="w-5 h-5 text-success-600 dark:text-success-400" />
-                    <h3 class="text-sm font-semibold text-success-900 dark:text-success-100">
-                        {{ t("sis.course.recurringMeetingsCreated") }}
-                    </h3>
-                </div>
-                <div class="grid grid-cols-2 gap-3 text-sm">
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.totalMeetingsCreated") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.totalMeetingsCreated }}</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.courseCreditHours") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.courseCreditHours }}</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.totalScheduledHours") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.totalScheduledHours }}</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.skippedDaysCount") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.skippedDaysCount }}</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.firstMeetingDate") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ formatRecurringDate(recurringResult.firstMeetingDate) }}</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.lastMeetingDate") }}</span>
-                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ formatRecurringDate(recurringResult.lastMeetingDate) }}</span>
+            <template v-else-if="recurringResult">
+                <!-- Success Header -->
+                <div class="flex flex-col items-center gap-3 p-6 bg-gradient-to-br from-success-50 to-success-100 dark:from-success-900/30 dark:to-success-800/20 rounded-xl border-2 border-success-200 dark:border-success-700">
+                    <div class="flex items-center justify-center gap-3">
+                        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-success-500 dark:bg-success-600 shadow-lg">
+                            <CheckCircle class="w-7 h-7 text-white" />
+                        </div>
+                        <h3 class="text-lg font-bold text-success-900 dark:text-success-100">
+                            {{ t("sis.course.recurringMeetingsCreated") }}
+                        </h3>
                     </div>
                 </div>
-            </div>
 
-            <div class="flex flex-row items-center justify-center gap-3 w-full">
-                <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting || creatingRecurring">
-                    {{ creatingRecurring ? "جاري تسكين المحاضرات" : (submitting ? t("loading") : submitLabel) }}
-                </Button>
-                <SecondaryButton
-                    @click="closeDialog"
-                    class="w-full max-w-40"
-                    :disabled="submitting || creatingRecurring"
-                    >{{ t("cancel") }}</SecondaryButton
-                >
-            </div>
+                <!-- Statistics Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Total Meetings Created -->
+                    <div class="flex flex-col gap-2 p-4 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-900/30">
+                                <Calendar class="w-4 h-4 text-primary-600 dark:text-primary-400" />
+                            </div>
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wide">
+                                {{ t("sis.course.totalMeetingsCreated") }}
+                            </span>
+                        </div>
+                        <span class="text-2xl font-bold text-surface-900 dark:text-surface-100">
+                            {{ recurringResult.totalMeetingsCreated }}
+                        </span>
+                    </div>
+
+                    <!-- Course Credit Hours -->
+                    <div class="flex flex-col gap-2 p-4 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30">
+                                <Clock class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                            </div>
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wide">
+                                {{ t("sis.course.courseCreditHours") }}
+                            </span>
+                        </div>
+                        <span class="text-2xl font-bold text-surface-900 dark:text-surface-100">
+                            {{ recurringResult.courseCreditHours }}
+                        </span>
+                    </div>
+
+                    <!-- Total Scheduled Hours -->
+                    <div class="flex flex-col gap-2 p-4 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/30">
+                                <Clock class="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                            </div>
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wide">
+                                {{ t("sis.course.totalScheduledHours") }}
+                            </span>
+                        </div>
+                        <span class="text-2xl font-bold text-surface-900 dark:text-surface-100">
+                            {{ recurringResult.totalScheduledHours }}
+                        </span>
+                    </div>
+
+                    <!-- Skipped Days Count -->
+                    <div class="flex flex-col gap-2 p-4 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-100 dark:bg-orange-900/30">
+                                <CalendarX class="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                            </div>
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wide">
+                                {{ t("sis.course.skippedDaysCount") }}
+                            </span>
+                        </div>
+                        <span class="text-2xl font-bold text-surface-900 dark:text-surface-100">
+                            {{ recurringResult.skippedDaysCount }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Date Range Section -->
+                <div class="flex flex-col gap-3 p-5 bg-gradient-to-r from-surface-50 to-surface-100 dark:from-surface-800 dark:to-surface-700 rounded-lg border border-surface-200 dark:border-surface-600">
+                    <div class="flex items-center gap-2 mb-1">
+                        <CalendarDays class="w-5 h-5 text-surface-600 dark:text-surface-400" />
+                        <span class="text-sm font-semibold text-surface-700 dark:text-surface-300">
+                            {{ t("sis.course.meetingDateRange") }}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400">
+                                {{ t("sis.course.firstMeetingDate") }}
+                            </span>
+                            <span class="text-base font-semibold text-surface-900 dark:text-surface-100">
+                                {{ formatRecurringDate(recurringResult.firstMeetingDate) }}
+                            </span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-surface-500 dark:text-surface-400">
+                                {{ t("sis.course.lastMeetingDate") }}
+                            </span>
+                            <span class="text-base font-semibold text-surface-900 dark:text-surface-100">
+                                {{ formatRecurringDate(recurringResult.lastMeetingDate) }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Close Button -->
+                <div class="flex flex-row items-center justify-center gap-3 w-full pt-2">
+                    <Button @click="closeDialog" class="w-full max-w-48">
+                        {{ t("cancel") }}
+                    </Button>
+                </div>
+            </template>
         </div>
     </Dialog>
 </template>

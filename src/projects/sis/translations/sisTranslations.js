@@ -622,6 +622,7 @@ export default {
                 firstMeetingDate: "First Meeting Date",
                 lastMeetingDate: "Last Meeting Date",
                 eventDate: "Event Date",
+                meetingDateRange: "Meeting Date Range",
             },
             courseAttendance: {
                 loadAttendance: "Load Attendance",
@@ -1681,6 +1682,7 @@ export default {
                 firstMeetingDate: "تاريخ أول محاضرة",
                 lastMeetingDate: "تاريخ آخر محاضرة",
                 eventDate: "تاريخ الحدث",
+                meetingDateRange: "نطاق تاريخ المحاضرات",
             },
             courseAttendance: {
                 loadAttendance: "تحميل الحضور",
