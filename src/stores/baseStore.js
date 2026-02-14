@@ -280,7 +280,7 @@ export const useBaseStore = defineStore("base", {
                 items: [
                     {
                         nameEn: "Lecture Schedule",
-                        nameAr: " المحاضرات اليومي",
+                        nameAr: " المحاضرات اليومية",
                         icon: "Clock",
                         to: "/sis/lecture-schedule",
                     },
