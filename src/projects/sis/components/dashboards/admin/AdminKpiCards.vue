@@ -17,7 +17,7 @@
             </div>
             <div>
                 <span class="text-3xl font-bold text-surface-900 dark:text-surface-0 block mb-1">
-                    {{ formatNumber(kpis?.totalActiveStudents || 0) }}
+                    {{ kpis?.totalActiveStudents || 0 }}
                 </span>
                 <span class="text-surface-500 dark:text-surface-400 text-sm font-medium">
                     {{ t("sis.adminDashboard.stats.totalStudents") }}
@@ -36,7 +36,7 @@
             </div>
             <div>
                 <span class="text-3xl font-bold text-surface-900 dark:text-surface-0 block mb-1">
-                    {{ formatNumber(kpis?.totalStaff || 0) }}
+                    {{ kpis?.totalStaff || 0 }}
                 </span>
                 <span class="text-surface-500 dark:text-surface-400 text-sm font-medium">
                     {{ t("sis.adminDashboard.stats.totalStaff") }}
@@ -55,7 +55,7 @@
             </div>
             <div>
                 <span class="text-3xl font-bold text-surface-900 dark:text-surface-0 block mb-1">
-                    {{ formatNumber(kpis?.totalInstructors || 0) }}
+                    {{ kpis?.totalInstructors || 0 }}
                 </span>
                 <span class="text-surface-500 dark:text-surface-400 text-sm font-medium">
                     {{ t("sis.adminDashboard.stats.totalInstructors") }}
@@ -93,7 +93,7 @@
             </div>
             <div>
                 <span class="text-3xl font-bold text-surface-900 dark:text-surface-0 block mb-1">
-                    {{ formatNumber(kpis?.currentSemesterEnrollments || 0) }}
+                    {{ kpis?.currentSemesterEnrollments || 0 }}
                 </span>
                 <span class="text-surface-500 dark:text-surface-400 text-sm font-medium">
                     {{ t("sis.adminDashboard.stats.currentEnrollments") }}
