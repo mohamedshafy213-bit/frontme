@@ -55,11 +55,6 @@ const routes = [
         component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
-        path: "student-distribution-groups",
-        name: "Student Distribution to Groups",
-        component: () => import("./pages/studentDistribution/StudentDistributionPage.vue"),
-    },
-    {
         path: "grade-scales",
         name: "Grade Scales",
         component: () => import("./pages/gradeScales/gradeScalesPage.vue"),
@@ -193,6 +188,11 @@ const routes = [
         path: "students/bulk-upload",
         name: "Student Bulk Upload",
         component: () => import("./pages/BulkUpload/PersonBulkUploadPage.vue"),
+    },
+    {
+        path: "academic-regulations",
+        name: "Academic Regulations",
+        component: () => import("./pages/academicRegulations/AcademicRegulationsPage.vue"),
     },
 ];
 

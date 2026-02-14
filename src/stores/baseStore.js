@@ -79,6 +79,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "DoorOpen",
                         to: "/sis/rooms",
                     },
+                    {
+                        nameEn: "College/Institute Settings",
+                        nameAr: "اعدادات الكلية/المعهد",
+                        icon: "Settings",
+                        to: "/sis/academic-regulations",
+                    },
                 ],
             },
             {
