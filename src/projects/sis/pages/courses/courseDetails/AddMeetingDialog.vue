@@ -64,21 +64,63 @@
             </div>
 
             <div class="flex flex-row gap-3 w-full items-center p-3 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
-                <CheckboxValid name="isRecurringHoliday" />
+                <CheckboxValid name="isRecurringLecture" />
                 <div class="flex flex-col">
-                    <label for="isRecurringHoliday" class="font-medium">{{ t("sis.academicCalendar.recurringHoliday") }}</label>
+                    <label for="isRecurringLecture" class="font-medium">{{ t("sis.academicCalendar.recurringHoliday") }}</label>
                     <span class="text-xs text-surface-500">{{ t("sis.academicCalendar.recurringHolidayHint") }}</span>
                 </div>
             </div>
 
+            <!-- Loading state for recurring meetings -->
+            <div v-if="creatingRecurring" class="flex flex-col items-center justify-center gap-3 p-6 bg-surface-50 dark:bg-surface-800 rounded-lg border border-surface-200 dark:border-surface-700">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
+                <p class="text-sm font-medium text-surface-700 dark:text-surface-300">جاري تسكين المحاضرات</p>
+            </div>
+
+            <!-- Results display for recurring meetings -->
+            <div v-if="recurringResult && !creatingRecurring" class="flex flex-col gap-3 p-4 bg-success-50 dark:bg-success-900/20 rounded-lg border border-success-200 dark:border-success-800">
+                <div class="flex items-center gap-2">
+                    <CheckCircle class="w-5 h-5 text-success-600 dark:text-success-400" />
+                    <h3 class="text-sm font-semibold text-success-900 dark:text-success-100">
+                        {{ t("sis.course.recurringMeetingsCreated") }}
+                    </h3>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.totalMeetingsCreated") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.totalMeetingsCreated }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.courseCreditHours") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.courseCreditHours }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.totalScheduledHours") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.totalScheduledHours }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.skippedDaysCount") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ recurringResult.skippedDaysCount }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.firstMeetingDate") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ formatRecurringDate(recurringResult.firstMeetingDate) }}</span>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-surface-600 dark:text-surface-400">{{ t("sis.course.lastMeetingDate") }}</span>
+                        <span class="font-medium text-surface-900 dark:text-surface-100">{{ formatRecurringDate(recurringResult.lastMeetingDate) }}</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex flex-row items-center justify-center gap-3 w-full">
-                <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting">
-                    {{ submitting ? t("loading") : submitLabel }}
+                <Button @click="onSubmit()" class="w-full max-w-40" :disabled="submitting || creatingRecurring">
+                    {{ creatingRecurring ? "جاري تسكين المحاضرات" : (submitting ? t("loading") : submitLabel) }}
                 </Button>
                 <SecondaryButton
                     @click="closeDialog"
                     class="w-full max-w-40"
-                    :disabled="submitting"
+                    :disabled="submitting || creatingRecurring"
                     >{{ t("cancel") }}</SecondaryButton
                 >
             </div>
@@ -148,6 +190,8 @@ const availableHalls = ref([]);
 const loadingTeachers = ref(false);
 const loadingHalls = ref(false);
 const submitting = ref(false);
+const creatingRecurring = ref(false);
+const recurringResult = ref(null);
 
 // Day of week labels mapping
 const dayOfWeekLabels = {
@@ -242,7 +286,7 @@ const fetchAvailableHalls = async () => {
 const schema = yup.object().shape({
     teacherId: yup.number().required(),
     hallId: yup.number().required(),
-    isRecurringHoliday: yup.boolean(),
+    isRecurringLecture: yup.boolean(),
 });
 
 const { handleSubmit, resetForm, setFieldValue } = useForm({
@@ -250,7 +294,7 @@ const { handleSubmit, resetForm, setFieldValue } = useForm({
     initialValues: {
         teacherId: null,
         hallId: null,
-        isRecurringHoliday: false,
+        isRecurringLecture: false,
     },
 });
 
@@ -291,13 +335,18 @@ const applyInitialSelections = () => {
     if (isEditMode.value) {
         setFieldValue("teacherId", toNumberOrNull(props.initialTeacherId));
         setFieldValue("hallId", toNumberOrNull(props.initialHallId));
-        setFieldValue("isRecurringHoliday", false);
+        setFieldValue("isRecurringLecture", false);
         return;
     }
 
     setFieldValue("teacherId", null);
     setFieldValue("hallId", null);
-    setFieldValue("isRecurringHoliday", false);
+    setFieldValue("isRecurringLecture", false);
+};
+
+const formatRecurringDate = (dateString) => {
+    if (!dateString) return "";
+    return formatDate(new Date(dateString), 'yyyy-MM-dd', 'en');
 };
 
 const onSubmit = handleSubmit(
@@ -307,6 +356,39 @@ const onSubmit = handleSubmit(
             return;
         }
 
+        // Check if recurring lecture is selected
+        if (values.isRecurringLecture && !isEditMode.value) {
+            creatingRecurring.value = true;
+            recurringResult.value = null;
+            
+            try {
+                const firstMeetingDate = formatDate(new Date(props.eventDate), 'yyyy-MM-dd', 'en');
+                
+                const payload = {
+                    courseSemesterSectionId: courseSemesterSectionId.value,
+                    hallId: values.hallId,
+                    courseInstructorId: values.teacherId,
+                    periodId: parseInt(props.periodId),
+                    dayOfWeek: props.dayOfWeek,
+                    firstMeetingDate: firstMeetingDate,
+                };
+
+                const response = await apiPost("/sis_api/CourseSectionMeeting/CreateRecurringMeetings", payload, false);
+                
+                // Store the result
+                if (response.data?.singleObject) {
+                    recurringResult.value = response.data.singleObject;
+                }
+            } catch (error) {
+                console.error("Error creating recurring meetings:", error);
+                recurringResult.value = null;
+            } finally {
+                creatingRecurring.value = false;
+            }
+            return; // Don't close dialog for recurring meetings
+        }
+
+        // Regular meeting creation/update
         submitting.value = true;
         try {
             const meetingDate = formatDate(new Date(props.eventDate), 'yyyy-MM-dd', 'en');
@@ -317,7 +399,7 @@ const onSubmit = handleSubmit(
                 courseInstructorId: values.teacherId,
                 periodId: parseInt(props.periodId),
                 meetingDate: meetingDate,
-                isRecurringHoliday: values.isRecurringHoliday || false,
+                isRecurringLecture: values.isRecurringLecture || false,
             };
 
             if (isEditMode.value) {
@@ -349,12 +431,13 @@ const onSubmit = handleSubmit(
 
 const closeDialog = () => {
     visible.value = false;
+    recurringResult.value = null;
     resetForm({
         values: {
             teacherId: null,
             hallId: null,
             courseSemesterSectionId: null,
-            isRecurringHoliday: false,
+            isRecurringLecture: false,
         },
     });
 };
@@ -362,6 +445,7 @@ const closeDialog = () => {
 watch(visible, async (newValue) => {
     if (newValue) {
         // Fetch data when dialog opens
+        recurringResult.value = null;
         await Promise.all([
             fetchAvailableInstructors(),
             fetchAvailableHalls()
@@ -370,12 +454,13 @@ watch(visible, async (newValue) => {
         applyInitialSelections();
     } else {
         // Reset form when dialog closes
+        recurringResult.value = null;
         resetForm({
             values: {
                 teacherId: null,
                 hallId: null,
                 courseSemesterSectionId: null,
-                isRecurringHoliday: false,
+                isRecurringLecture: false,
             },
         });
         // Clear data
