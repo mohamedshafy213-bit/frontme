@@ -100,6 +100,16 @@ const routes = [
         component: () => import("./pages/courseTypes/courseTypesPage.vue"),
     },
     {
+        path: "warning-rules",
+        name: "Warning Rules",
+        component: () => import("./pages/warnings/WarningRulesPage.vue"),
+    },
+    {
+        path: "student-warnings",
+        name: "Student Warnings",
+        component: () => import("./pages/warnings/StudentWarningsPage.vue"),
+    },
+    {
         path: "degree-divisions",
         name: "Degree Divisions",
         component: () => import("./pages/degreeDivisions/degreeDivisionsPage.vue"),
@@ -183,6 +193,16 @@ const routes = [
         path: "admin-master-dashboard",
         name: "SIS Admin Master Dashboard",
         component: () => import("./pages/dashboard/SisAdminMasterDashboard.vue"),
+    },
+    {
+        path: "students/bulk-upload",
+        name: "Student Bulk Upload",
+        component: () => import("./pages/BulkUpload/PersonBulkUploadPage.vue"),
+    },
+    {
+        path: "academic-regulations",
+        name: "Academic Regulations",
+        component: () => import("./pages/academicRegulations/AcademicRegulationsPage.vue"),
     },
 ];
 

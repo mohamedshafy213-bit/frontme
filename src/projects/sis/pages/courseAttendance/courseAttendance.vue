@@ -55,14 +55,14 @@
                         </div>
                     </div>
                     
-                    <!-- Button -->
-                    <div class="flex items-start gap-2">
+                    <!-- Button - Only show if not fitness course -->
+                    <div v-if="!isFitness" class="flex items-start gap-2">
                         <Button 
                             @click="openVirtualClassroom" 
                             class="gap-2 bg-green-500! border-none! text-white! hover:bg-green-600! hover:text-white!"
                         >
                             <Eye class="w-4 h-4" />
-                            <span>{{  "virtual Classroom" }}</span>
+                            <span>{{ $t("sis.courseAttendance.virtualClassroom") || "Virtual Classroom" }}</span>
                         </Button>
                         <Button 
                             v-if="attendance.length === 0"
@@ -87,8 +87,207 @@
                 </div>
             </div>
 
-            <!-- Attendance Table -->
-            <div class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4">
+            <!-- Tabs for Fitness Courses -->
+            <Tabs v-if="isFitness" :value="activeTab" class="flex flex-col flex-1 overflow-hidden">
+                <div class="bg-surface-0 dark:bg-surface-900 shrink-0">
+                    <TabList>
+                        <Tab value="attendance" @click="activeTab = 'attendance'">
+                            <div class="flex items-center gap-2">
+                                <Users class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.attendance") || "الحضور والغياب" }}</span>
+                            </div>
+                        </Tab>
+                        <Tab value="fitness" @click="activeTab = 'fitness'">
+                            <div class="flex items-center gap-2">
+                                <Activity class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.fitnessExercises") || "تمارين اللياقة" }}</span>
+                            </div>
+                        </Tab>
+                    </TabList>
+                </div>
+
+                <TabPanels class="flex-1 overflow-hidden">
+                    <!-- Attendance Tab -->
+                    <TabPanel value="attendance" class="h-full flex flex-col">
+                        <div class="flex items-start gap-2 mb-4">
+                            <Button 
+                                v-if="!isFitness"
+                                @click="openVirtualClassroom" 
+                                class="gap-2 bg-green-500! border-none! text-white! hover:bg-green-600! hover:text-white!"
+                            >
+                                <Eye class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.virtualClassroom") || "Virtual Classroom" }}</span>
+                            </Button>
+                            <Button 
+                                v-if="attendance.length === 0"
+                                @click="loadAttendance" 
+                                :loading="attendanceLoading"
+                                class="gap-2"
+                            >
+                                <Download class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.registerAttendance") || "تسجيل الحضور" }}</span>
+                            </Button>
+                            <Button 
+                                v-else
+                                @click="saveAllAttendance"
+                                :disabled="!hasChanges"
+                                :loading="savingAll"
+                                class="gap-2"
+                            >
+                                <Save class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.saveAll") || "حفظ التمام" }}</span>
+                            </Button>
+                        </div>
+                        
+                        <!-- Attendance Table -->
+                        <div class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4">
+                            <LoadingSection v-if="attendanceLoading" />
+                            <div
+                                v-else-if="attendance.length === 0"
+                                class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
+                            >
+                                <div class="flex flex-col gap-4 items-center">
+                                    <Users class="w-10 h-10 text-surface-500" />
+                                    <h1 class="text-2xl font-bold dark:text-white">
+                                        {{ $t("sis.courseAttendance.noAttendance") || "No Attendance Data" }}
+                                    </h1>
+                                    <p class="text-sm text-surface-500 dark:text-surface-400">
+                                        {{ $t("sis.courseAttendance.noAttendanceDescription") || "Click the button above to load attendance data" }}
+                                    </p>
+                                </div>
+                            </div>
+                            <DataTable v-else class="w-full h-full" :value="attendance">
+                                <Column field="studentName" :header="$t('sis.courseAttendance.studentName') || 'Student Name'"></Column>
+                                <Column field="attendanceStatus" :header="$t('sis.courseAttendance.attendanceStatus') || 'Status'">
+                                    <template #body="{ data }">
+                                        <div class="flex gap-2 items-center flex-wrap">
+                                            <SelectButton
+                                                :modelValue="data.isPresent ? 'Present' : 'Absent'"
+                                                :options="attendanceToggleOptions"
+                                                optionLabel="label"
+                                                optionValue="value"
+                                                @update:modelValue="(value) => toggleAttendanceStatus(data, value === 'Present')"
+                                                class="h-9"
+                                            />
+                                            <div v-if="!data.isPresent" class="flex gap-2 items-center flex-wrap">
+                                                <Select
+                                                    v-model="data.attendanceCodeId"
+                                                    :options="absenceStatusOptions"
+                                                    optionLabel="name"
+                                                    optionValue="id"
+                                                    class="w-40"
+                                                    :placeholder="$t('sis.courseAttendance.selectAbsenceStatus') || 'Select Status'"
+                                                    @change="markAsChanged(data)"
+                                                />
+                                            </div>
+                                        </div>
+                                    </template>
+                                </Column>
+                                <Column field="attendanceDate" :header="$t('sis.courseAttendance.attendanceDate') || 'Date'">
+                                    <template #body>
+                                        {{ courseDetails?.date || "-" }}
+                                    </template>
+                                </Column>
+                                <Column field="notes" :header="$t('sis.courseAttendance.notes') || 'Notes'">
+                                    <template #body="{ data }">
+                                        {{ data.notes || "-" }}
+                                    </template>
+                                </Column>
+                            </DataTable>
+                        </div>
+                    </TabPanel>
+
+                    <!-- Fitness Exercises Tab -->
+                    <TabPanel value="fitness" class="h-full flex flex-col">
+                        <div class="flex items-start gap-2 mb-4">
+                            <Button 
+                                v-if="attendance.length === 0"
+                                @click="loadAttendance" 
+                                :loading="attendanceLoading"
+                                class="gap-2"
+                            >
+                                <Download class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.loadStudents") || "جلب الطلاب" }}</span>
+                            </Button>
+                            <Button 
+                                v-else-if="hasFitnessChanges"
+                                @click="saveFitnessScores"
+                                :loading="savingFitness"
+                                class="gap-2"
+                            >
+                                <Save class="w-4 h-4" />
+                                <span>{{ $t("sis.courseAttendance.saveFitnessScores") || "حفظ درجات التمارين" }}</span>
+                            </Button>
+                        </div>
+
+                        <!-- Fitness Exercises Table -->
+                        <div class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4">
+                            <LoadingSection v-if="fitnessLoading" />
+                            <div
+                                v-else-if="allStudentsForFitness.length === 0"
+                                class="h-full grow flex items-center justify-center bg-surface-50 dark:bg-surface-900 rounded-2xl"
+                            >
+                                <div class="flex flex-col gap-4 items-center">
+                                    <Activity class="w-10 h-10 text-surface-500" />
+                                    <h1 class="text-2xl font-bold dark:text-white">
+                                        {{ $t("sis.courseAttendance.noStudents") || "لا يوجد طلاب" }}
+                                    </h1>
+                                    <p class="text-sm text-surface-500 dark:text-surface-400">
+                                        {{ $t("sis.courseAttendance.noStudentsDescription") || "يجب تسجيل الحضور أولاً في تبويب الحضور والغياب" }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div v-else class="overflow-auto">
+                                <DataTable class="w-full" :value="allStudentsForFitness" scrollable scrollHeight="flex">
+                                    <Column field="studentName" :header="$t('sis.courseAttendance.studentName') || 'Student Name'" frozen></Column>
+                                    <Column field="attendanceStatus" :header="$t('sis.courseAttendance.attendanceStatus') || 'تمام'">
+                                        <template #body="{ data }">
+                                            <div class="flex items-center gap-2">
+                                                <span 
+                                                    :class="[
+                                                        'px-2 py-1 rounded text-sm font-medium',
+                                                        data.isPresent 
+                                                            ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
+                                                            : 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+                                                    ]"
+                                                >
+                                                    {{ data.isPresent 
+                                                        ? ($t('sis.courseAttendance.present') || 'Present' || 'حاضر')
+                                                        : ($t('sis.courseAttendance.absent') || 'Absent' || 'غائب')
+                                                    }}
+                                                </span>
+                                            </div>
+                                        </template>
+                                    </Column>
+                                    <Column 
+                                        v-for="exercise in exercises" 
+                                        :key="exercise.id"
+                                        :field="`exercise_${exercise.id}`"
+                                        :header="currentLocale === 'ar' ? exercise.titleAr : exercise.titleEn"
+                                    >
+                                        <template #body="{ data }">
+                                            <InputNumber
+                                                v-model="data.fitnessScores[exercise.id]"
+                                                :min="0"
+                                                :max="exercise.maxDegree"
+                                                :useGrouping="false"
+                                                :minFractionDigits="0"
+                                                :maxFractionDigits="2"
+                                                :disabled="!data.isPresent"
+                                                inputClass="w-full"
+                                                @update:modelValue="markFitnessAsChanged(data, exercise.id)"
+                                            />
+                                        </template>
+                                    </Column>
+                                </DataTable>
+                            </div>
+                        </div>
+                    </TabPanel>
+                </TabPanels>
+            </Tabs>
+
+            <!-- Regular Attendance Table (for non-fitness courses) -->
+            <div v-else class="flex flex-col gap-4 h-full rounded-2xl bg-surface-0 dark:bg-surface-900 p-4">
                 <LoadingSection v-if="attendanceLoading" />
                 <div
                     v-else-if="attendance.length === 0"
@@ -165,20 +364,59 @@
 
 <script setup>
 import { useCourseAttendanceStore } from "@/projects/sis/stores/courseAttendanceStore";
+import { apiGet } from "@/utilities/fetchApi";
+import apiClient from "@/utilities/apiClient";
+import { 
+    Book, 
+    User, 
+    Calendar, 
+    Clock, 
+    Users, 
+    Eye, 
+    Download, 
+    Save, 
+    OctagonX,
+    Activity
+} from 'lucide-vue-next';
 
 const route = useRoute();
 const courseAttendanceStore = useCourseAttendanceStore();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const courseDetails = ref(null);
 const attendance = computed(() => courseAttendanceStore.attendance);
 const loading = computed(() => courseAttendanceStore.loading);
 const attendanceLoading = computed(() => courseAttendanceStore.attendanceLoading);
 
+// Fitness course state
+const isFitness = computed(() => courseDetails.value?.is_Fitness === true || courseDetails.value?.isFitness === true);
+const activeTab = ref("attendance");
+const exercises = ref([]);
+const fitnessLoading = ref(false);
+const savingFitness = ref(false);
+const fitnessChanges = ref(new Map()); // Map of studentId -> Set of exerciseIds
+
+// Current locale
+const currentLocale = computed(() => locale.value || localStorage.getItem("selectedLocale") || "ar");
+
 // Save all state
 const savingAll = ref(false);
 const hasChanges = ref(false);
 const changedStudents = ref(new Set());
+
+// All students for fitness table (with attendance status)
+const allStudentsForFitness = computed(() => {
+    return attendance.value.map(student => {
+        // Initialize fitnessScores if not exists
+        if (!student.fitnessScores) {
+            student.fitnessScores = {};
+        }
+        return student;
+    });
+});
+
+// Check if there are fitness changes
+const hasFitnessChanges = computed(() => fitnessChanges.value.size > 0);
 
 // Attendance toggle options for SelectButton
 const attendanceToggleOptions = computed(() => [
@@ -210,9 +448,30 @@ const fetchCourseDetails = async () => {
     try {
         const details = await courseAttendanceStore.getCourseAttendanceDetails(courseSectionMeetingId.value);
         courseDetails.value = details;
+        
+        // If fitness course, load exercises
+        if (isFitness.value) {
+            await fetchExercises();
+        }
     } catch (error) {
         console.error("Error fetching course details:", error);
         courseDetails.value = null;
+    }
+};
+
+// Fetch fitness exercises
+const fetchExercises = async () => {
+    fitnessLoading.value = true;
+    try {
+        const response = await apiClient.get("/sis_api/api/fitness/exercises");
+        const exercisesList = response.data.objects || [];
+        // Sort by sortOrder
+        exercises.value = exercisesList.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+    } catch (error) {
+        console.error("Error fetching exercises:", error);
+        exercises.value = [];
+    } finally {
+        fitnessLoading.value = false;
     }
 };
 
@@ -229,6 +488,15 @@ const loadAttendance = async () => {
         // Reset changes tracking
         hasChanges.value = false;
         changedStudents.value.clear();
+        
+        // Initialize fitness scores for present students
+        if (isFitness.value) {
+            attendance.value.forEach(student => {
+                if (student.isPresent && !student.fitnessScores) {
+                    student.fitnessScores = {};
+                }
+            });
+        }
     } catch (error) {
         console.error("Error loading attendance:", error);
     }
@@ -296,9 +564,51 @@ const saveAllAttendance = async () => {
         savingAll.value = false;
     }
 };
+// Mark fitness score as changed
+const markFitnessAsChanged = (student, exerciseId) => {
+    if (!fitnessChanges.value.has(student.id)) {
+        fitnessChanges.value.set(student.id, new Set());
+    }
+    fitnessChanges.value.get(student.id).add(exerciseId);
+};
+
+// Save fitness scores
+const saveFitnessScores = async () => {
+    if (!hasFitnessChanges.value) return;
+    
+    savingFitness.value = true;
+    try {
+        // TODO: Implement API call to save fitness scores
+        // For now, just log the changes
+        const changesToSave = [];
+        fitnessChanges.value.forEach((exerciseIds, studentId) => {
+            const student = allStudentsForFitness.value.find(s => s.id === studentId);
+            if (student) {
+                exerciseIds.forEach(exerciseId => {
+                    changesToSave.push({
+                        studentId: studentId,
+                        exerciseId: exerciseId,
+                        score: student.fitnessScores[exerciseId] || 0
+                    });
+                });
+            }
+        });
+        
+        console.log("Fitness scores to save:", changesToSave);
+        
+        // Reset changes tracking
+        fitnessChanges.value.clear();
+    } catch (error) {
+        console.error("Error saving fitness scores:", error);
+    } finally {
+        savingFitness.value = false;
+    }
+};
+
 const openVirtualClassroom = () => {
     window.open("https://www.isd-sis.mil/classroom/?Participant=Alice&Room=TeamMeeting&isCreator=true", "_blank");
 }
+
 // Watch for route changes
 watch(() => route.params.id || route.params.courseId || route.params.courseSectionMeetingId, (newId) => {
     if (newId) {
@@ -306,6 +616,8 @@ watch(() => route.params.id || route.params.courseId || route.params.courseSecti
         courseAttendanceStore.attendance = [];
         hasChanges.value = false;
         changedStudents.value.clear();
+        fitnessChanges.value.clear();
+        activeTab.value = "attendance";
     }
 }, { immediate: true });
 

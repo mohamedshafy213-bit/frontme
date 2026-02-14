@@ -79,6 +79,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "DoorOpen",
                         to: "/sis/rooms",
                     },
+                    {
+                        nameEn: "College/Institute Settings",
+                        nameAr: "اعدادات الكلية/المعهد",
+                        icon: "Settings",
+                        to: "/sis/academic-regulations",
+                    },
                 ],
             },
             {
@@ -258,6 +264,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "BookUser",
                         to: "/structure/teaching-staff",
                     },
+                    {
+                        nameEn: "Student Bulk Upload",
+                        nameAr: "إستيراد بيانات الطلاب",
+                        icon: "Upload",
+                        to: "/sis/students/bulk-upload",
+                    },
 
                 ],
             },
@@ -268,7 +280,7 @@ export const useBaseStore = defineStore("base", {
                 items: [
                     {
                         nameEn: "Lecture Schedule",
-                        nameAr: " المحاضرات اليومي",
+                        nameAr: " المحاضرات اليومية",
                         icon: "Clock",
                         to: "/sis/lecture-schedule",
                     },
@@ -328,6 +340,7 @@ export const useBaseStore = defineStore("base", {
                     //     icon: "LayoutGrid",
                     //     to: "/sis/dashboard",
                     // },
+
 
 
 
@@ -412,6 +425,18 @@ export const useBaseStore = defineStore("base", {
                         nameAr: "أنواع التمامات",
                         icon: "CheckCircle",
                         to: "/hr-cycles/lookup-cycle-category",
+                    },
+                    {
+                        nameEn: "Warning Rules",
+                        nameAr: "قواعد الإنذارات",
+                        icon: "AlertOctagon",
+                        to: "/sis/warning-rules",
+                    },
+                    {
+                        nameEn: "Issued Warnings",
+                        nameAr: "الإنذارات الصادرة",
+                        icon: "FileText",
+                        to: "/sis/student-warnings",
                     },
 
                     // Category 1: Leave Request Management
@@ -513,6 +538,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/hr-cycles/jobs",
                     },
                     // Lookups
+
+
+
+
 
 
 
