@@ -55,6 +55,11 @@ const routes = [
         component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
     },
     {
+        path: "student-distribution-groups",
+        name: "Student Distribution to Groups",
+        component: () => import("./pages/studentDistribution/StudentDistributionPage.vue"),
+    },
+    {
         path: "grade-scales",
         name: "Grade Scales",
         component: () => import("./pages/gradeScales/gradeScalesPage.vue"),
@@ -88,6 +93,16 @@ const routes = [
         path: "course-types",
         name: "Course Types",
         component: () => import("./pages/courseTypes/courseTypesPage.vue"),
+    },
+    {
+        path: "warning-rules",
+        name: "Warning Rules",
+        component: () => import("./pages/warnings/WarningRulesPage.vue"),
+    },
+    {
+        path: "student-warnings",
+        name: "Student Warnings",
+        component: () => import("./pages/warnings/StudentWarningsPage.vue"),
     },
     {
         path: "degree-divisions",

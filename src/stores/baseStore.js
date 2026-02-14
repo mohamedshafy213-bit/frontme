@@ -402,6 +402,18 @@ export const useBaseStore = defineStore("base", {
                         icon: "CheckCircle",
                         to: "/hr-cycles/lookup-cycle-category",
                     },
+                    {
+                        nameEn: "Warning Rules",
+                        nameAr: "قواعد الإنذارات",
+                        icon: "AlertOctagon",
+                        to: "/sis/warning-rules",
+                    },
+                    {
+                        nameEn: "Issued Warnings",
+                        nameAr: "الإنذارات الصادرة",
+                        icon: "FileText",
+                        to: "/sis/student-warnings",
+                    },
 
                     // Category 1: Leave Request Management
                     {

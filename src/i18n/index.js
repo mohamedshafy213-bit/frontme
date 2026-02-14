@@ -3,10 +3,18 @@ import constants from "./constants";
 import securityTranslations from "@/projects/security/translations/secTranslations";
 import structureTranslations from "@/projects/structure/translations/structureTranslations";
 import sisTranslations from "@/projects/sis/translations/sisTranslations";
+import warningsTranslations from "@/projects/sis/translations/warningsTranslations";
+import studentDistributionTranslations from "@/projects/sis/translations/studentDistributionTranslations";
 import hrCyclesTranslations from "@/projects/hr_cycles/translations/hrCyclesTranslations";
 
 // Get saved locale from localStorage or default to 'ar'
 const savedLocale = localStorage.getItem("selectedLocale") || "ar";
+
+const mergeSisMessages = (locale) => ({
+    ...(sisTranslations[locale]?.sis || {}),
+    ...(warningsTranslations[locale]?.sis || {}),
+    ...(studentDistributionTranslations[locale]?.sis || {}),
+});
 
 const i18n = createI18n({
     legacy: false,
@@ -22,6 +30,7 @@ const i18n = createI18n({
             ...structureTranslations.en,
             ...sisTranslations.en,
             ...hrCyclesTranslations.en,
+            sis: mergeSisMessages("en"),
         },
         ar: {
             ...constants.ar,
@@ -29,6 +38,7 @@ const i18n = createI18n({
             ...structureTranslations.ar,
             ...sisTranslations.ar,
             ...hrCyclesTranslations.ar,
+            sis: mergeSisMessages("ar"),
         },
     },
 });
