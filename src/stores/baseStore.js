@@ -322,24 +322,19 @@ export const useBaseStore = defineStore("base", {
                         icon: "LayoutDashboard",
                         to: "/sis/admin-dashboard",
                     },
-                    // {
-                    //     nameEn: "Institute Dashboard",
-                    //     nameAr: "لوحة تحكم المعهد",
-                    //     icon: "Building2",
-                    //     to: "/sis/institute-dashboard",
-                    // },
-                    // {
-                    //     nameEn: "Audit Dashboard",
-                    //     nameAr: "لوحة تحكم التدقيق",
-                    //     icon: "Activity",
-                    //     to: "/sis/audit-dashboard",
-                    // },
-                    // {
-                    //     nameEn: "Dashboard",
-                    //     nameAr: "لوحة التحكم",
-                    //     icon: "LayoutGrid",
-                    //     to: "/sis/dashboard",
-                    // },
+                    {
+                        nameEn: "Institute Dashboard",
+                        nameAr: "لوحة تحكم المعهد",
+                        icon: "Building2",
+                        to: "/sis/institute-dashboard",
+                    },
+                    {
+                        nameEn: "Audit Dashboard",
+                        nameAr: "لوحة تحكم التدقيق",
+                        icon: "Activity",
+                        to: "/sis/audit-dashboard",
+                    },
+
 
 
 
