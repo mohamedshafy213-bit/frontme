@@ -37,8 +37,8 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
             this.loading.attendanceRate = true;
             try {
                 const response = await apiGet("/InstituteDashboard/AttendanceRate", params);
-                if (response.isDone && response.singleObject) {
-                    this.attendanceRate = response.singleObject;
+                if (response.data.isDone && response.data.singleObject) {
+                    this.attendanceRate = response.data.singleObject;
                 }
             } finally {
                 this.loading.attendanceRate = false;
@@ -48,8 +48,8 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
             this.loading.incidentFunnel = true;
             try {
                 const response = await apiGet("/InstituteDashboard/IncidentFunnel", params);
-                if (response.isDone && response.singleObject) {
-                    this.incidentFunnel = response.singleObject;
+                if (response.data.isDone && response.data.singleObject) {
+                    this.incidentFunnel = response.data.singleObject;
                 }
             } finally {
                 this.loading.incidentFunnel = false;
@@ -59,8 +59,8 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
             this.loading.atRiskStudents = true;
             try {
                 const response = await apiGet("/InstituteDashboard/AtRiskStudents", params);
-                if (response.isDone && response.singleObject) {
-                    this.atRiskStudents = response.singleObject;
+                if (response.data.isDone && response.data.singleObject) {
+                    this.atRiskStudents = response.data.singleObject;
                 }
             } finally {
                 this.loading.atRiskStudents = false;
@@ -73,8 +73,8 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
             this.loading.topCourses = true;
             try {
                 const response = await apiGet(`/InstituteDashboard/TopCourses?semesterId=${semesterId}`);
-                if (response.isDone && response.singleObject) {
-                    this.topCourses = response.singleObject;
+                if (response.data.isDone && response.data.objects) {
+                    this.topCourses = response.data.objects;
                 }
             } finally {
                 this.loading.topCourses = false;
@@ -84,8 +84,8 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
             this.loading.recentIncidents = true;
             try {
                 const response = await apiGet("/InstituteDashboard/RecentIncidents", params);
-                if (response.isDone && response.singleObject) {
-                    this.recentIncidents = response.singleObject;
+                if (response.data.isDone && response.data.singleObject) {
+                    this.recentIncidents = response.data.singleObject;
                 }
             } finally {
                 this.loading.recentIncidents = false;

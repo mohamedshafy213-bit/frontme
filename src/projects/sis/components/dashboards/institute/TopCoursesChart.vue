@@ -41,7 +41,6 @@ const chartData = computed(() => {
                 data: store.topCourses.map(d => d.enrollmentCount),
                 backgroundColor: '#3b82f6',
                 borderRadius: 4,
-                indexAxis: 'y'
             }
         ]
     };
@@ -53,7 +52,7 @@ const chartOptions = computed(() => {
     const surfaceBorder = isDark.value ? '#334155' : '#e2e8f0';
 
     return {
-        indexAxis: 'y',
+        indexAxis: 'x',
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
