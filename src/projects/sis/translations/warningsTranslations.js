@@ -97,6 +97,7 @@ export default {
                     total: "Total",
                     activeNow: "Active Now",
                     resolved: "Resolved",
+                    cancelled: "Cancelled",
                     ackRate: "Acknowledgment Rate",
                 },
             },
@@ -188,7 +189,7 @@ export default {
                     levelN: "إنذار {level}",
                 },
                 statuses: {
-                    active: "نشط",
+                    active: "\u0641\u0639\u0627\u0644",
                     inactive: "غير نشط",
                     resolved: "تم الحل",
                     cancelled: "ملغي",
@@ -197,8 +198,9 @@ export default {
                 },
                 stats: {
                     total: "الإجمالي",
-                    activeNow: "نشط الآن",
+                    activeNow: "\u0641\u0639\u0627\u0644 \u0627\u0644\u0622\u0646",
                     resolved: "تم الحل",
+                    cancelled: "\u0645\u0644\u063a\u064a",
                     ackRate: "نسبة التوقيع",
                 },
             },

@@ -285,7 +285,7 @@
                           :key="`${field.key}-${item.id}`"
                           :value="item.id"
                         >
-                          {{ item.nameAr }}
+                          {{ getLookupDisplayName(item) }}
                         </option>
                       </select>
                       <label
@@ -957,6 +957,9 @@ const normalizeFieldErrors = (fieldErrors) => {
   return normalized;
 };
 
+const getLookupDisplayName = (item) =>
+  item?.nameAr || item?.nameEn || (item?.id != null ? `#${item.id}` : "");
+
 const isLookupField = (fieldKey) => !!lookupFieldSources[fieldKey];
 const isCheckboxField = (fieldKey) => !!checkboxFieldParsedProps[fieldKey];
 
@@ -1018,25 +1021,28 @@ const getLookupItemsByField = (fieldKey, row) => {
   if (fieldKey === "district") {
     const governateId = resolveLookupId(row, "governate");
     if (governateId == null) {
-      return [];
+      return items;
     }
-    return items.filter((item) => Number(item.parentId) === governateId);
+    const filtered = items.filter((item) => Number(item.parentId) === governateId);
+    return filtered.length ? filtered : items;
   }
 
   if (fieldKey === "academicLevelIteration") {
     const academicLevelId = resolveLookupId(row, "academicLevel");
     if (academicLevelId == null) {
-      return [];
+      return items;
     }
-    return items.filter((item) => Number(item.parentId) === academicLevelId);
+    const filtered = items.filter((item) => Number(item.parentId) === academicLevelId);
+    return filtered.length ? filtered : items;
   }
 
   if (fieldKey === "group") {
     const academicLevelIterationId = resolveLookupId(row, "academicLevelIteration");
     if (academicLevelIterationId == null) {
-      return [];
+      return items;
     }
-    return items.filter((item) => Number(item.parentId) === academicLevelIterationId);
+    const filtered = items.filter((item) => Number(item.parentId) === academicLevelIterationId);
+    return filtered.length ? filtered : items;
   }
 
   return items;
@@ -1086,7 +1092,7 @@ const onLookupCellChange = (row, fieldKey, selectedId) => {
     filteredOptions.find((item) => Number(item.id) === numericId) || findLookupItemById(fieldKey, numericId);
 
   row[idProp] = numericId;
-  row[fieldKey] = selectedItem?.nameAr || "";
+  row[fieldKey] = getLookupDisplayName(selectedItem);
   clearDependentFields(row, fieldKey);
   commitCellEdit();
 };
@@ -1126,7 +1132,7 @@ const applyControlledFieldDisplay = (row) => {
     }
     const selectedItem = findLookupItemById(fieldKey, row[idProp]);
     if (selectedItem) {
-      row[fieldKey] = selectedItem.nameAr || "";
+      row[fieldKey] = getLookupDisplayName(selectedItem);
     }
   }
 
@@ -1439,13 +1445,83 @@ const normalizeFieldDefinition = (field) => ({
 });
 
 function normalizeLookupItems(items) {
+  const resolveNumber = (...values) => {
+    for (const value of values) {
+      if (value === null || value === undefined || value === "") {
+        continue;
+      }
+      const numeric = Number(value);
+      if (!Number.isNaN(numeric)) {
+        return numeric;
+      }
+    }
+    return null;
+  };
+
+  const resolveText = (...values) => {
+    for (const value of values) {
+      if (value === null || value === undefined) {
+        continue;
+      }
+      const text = String(value).trim();
+      if (text) {
+        return text;
+      }
+    }
+    return "";
+  };
+
   return Array.isArray(items)
-    ? items.map((item) => ({
-        id: item.id,
-        nameAr: item.nameAr,
-        nameEn: item.nameEn,
-        parentId: item.parentId ?? null,
-      }))
+    ? items
+        .map((item, index) => {
+          const resolvedId = resolveNumber(item?.id, item?.Id, item?.value, item?.Value);
+          const nameAr = resolveText(
+            item?.nameAr,
+            item?.NameAr,
+            item?.titleAr,
+            item?.TitleAr,
+            item?.labelAr,
+            item?.LabelAr,
+            item?.name,
+            item?.Name,
+            item?.title,
+            item?.Title,
+            item?.label,
+            item?.Label
+          );
+          const nameEn = resolveText(
+            item?.nameEn,
+            item?.NameEn,
+            item?.titleEn,
+            item?.TitleEn,
+            item?.labelEn,
+            item?.LabelEn,
+            item?.name,
+            item?.Name,
+            item?.title,
+            item?.Title,
+            item?.label,
+            item?.Label
+          );
+          const parentId = resolveNumber(
+            item?.parentId,
+            item?.ParentId,
+            item?.governateId,
+            item?.GovernateId,
+            item?.academicLevelId,
+            item?.AcademicLevelId,
+            item?.academicLevelIterationId,
+            item?.AcademicLevelIterationId
+          );
+
+          return {
+            id: resolvedId ?? index + 1,
+            nameAr: nameAr || nameEn || `#${resolvedId ?? index + 1}`,
+            nameEn: nameEn || nameAr || `#${resolvedId ?? index + 1}`,
+            parentId,
+          };
+        })
+        .filter((item) => item.id != null)
     : [];
 }
 

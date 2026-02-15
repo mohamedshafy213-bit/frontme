@@ -27,10 +27,10 @@
                     <span>{{ $t("sis.warnings.stats.activeNow") }}</span>
                     <h3>{{ stats.active }}</h3>
                 </div>
-                <div class="ws-stat ws-stat-resolved">
-                    <CheckCircle class="h-5 w-5" />
-                    <span>{{ $t("sis.warnings.stats.resolved") }}</span>
-                    <h3>{{ stats.resolved }}</h3>
+                <div class="ws-stat ws-stat-cancelled">
+                    <XCircle class="h-5 w-5" />
+                    <span>{{ $t("sis.warnings.stats.cancelled") }}</span>
+                    <h3>{{ stats.cancelled }}</h3>
                 </div>
                 <div class="ws-stat ws-stat-rate">
                     <FileSpreadsheet class="h-5 w-5" />
@@ -331,7 +331,6 @@ const statusFilterOptions = computed(() => [
 
 const statusUpdateOptions = computed(() => [
     { label: t("sis.warnings.statuses.active"), value: "Active" },
-    { label: t("sis.warnings.statuses.resolved"), value: "Resolved" },
     { label: t("sis.warnings.statuses.cancelled"), value: "Cancelled" },
 ]);
 
@@ -347,10 +346,10 @@ const stats = computed(() => {
     const list = warningsStore.studentWarnings || [];
     const total = list.length;
     const active = list.filter((w) => normalizeStatus(w.status) === "Active").length;
-    const resolved = list.filter((w) => normalizeStatus(w.status) === "Resolved").length;
+    const cancelled = list.filter((w) => normalizeStatus(w.status) === "Cancelled").length;
     const acknowledged = list.filter((w) => !!w.isAcknowledged).length;
     const ackRate = total === 0 ? 0 : Math.round((acknowledged / total) * 100);
-    return { total, active, resolved, ackRate };
+    return { total, active, cancelled, ackRate };
 });
 
 const normalizeStatus = (status) => {
@@ -529,19 +528,19 @@ onMounted(async () => {
     color: #fca5a5;
 }
 
-.ws-stat-resolved {
+.ws-stat-cancelled {
     background: #dcfce7;
 }
 
-.ws-stat-resolved h3 {
+.ws-stat-cancelled h3 {
     color: #16a34a;
 }
 
-:global(.dark) .ws-stat-resolved {
+:global(.dark) .ws-stat-cancelled {
     background: #0f2f27;
 }
 
-:global(.dark) .ws-stat-resolved h3 {
+:global(.dark) .ws-stat-cancelled h3 {
     color: #6ee7b7;
 }
 
