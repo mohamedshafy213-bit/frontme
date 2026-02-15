@@ -24,7 +24,6 @@
 
 <script setup>
 import Chart from 'primevue/chart';
-import Knob from 'primevue/knob';
 import { computed } from 'vue';
 import { useDark } from "@vueuse/core";
 

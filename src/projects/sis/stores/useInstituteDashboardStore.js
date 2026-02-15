@@ -66,13 +66,13 @@ export const useInstituteDashboardStore = defineStore("instituteDashboard", {
                 this.loading.atRiskStudents = false;
             }
         },
-        async fetchTopCourses(params = {}) {
+        async fetchTopCourses(semesterId) {
             // Requires semesterId
-            if (!params.semesterId) return;
+            if (!semesterId) return;
 
             this.loading.topCourses = true;
             try {
-                const response = await apiGet("/InstituteDashboard/TopCourses", params);
+                const response = await apiGet(`/InstituteDashboard/TopCourses?semesterId=${semesterId}`);
                 if (response.isDone && response.singleObject) {
                     this.topCourses = response.singleObject;
                 }

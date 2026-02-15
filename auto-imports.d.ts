@@ -126,6 +126,7 @@ declare global {
   const validateId: typeof import('./src/utilities/validations.js').validateId
   const validateMobile: typeof import('./src/utilities/validations.js').validateMobile
   const validateName: typeof import('./src/utilities/validations.js').validateName
+  const validateNationalId: typeof import('./src/utilities/validations.js').validateNationalId
   const validateNumber: typeof import('./src/utilities/validations.js').validateNumber
   const validatePassword: typeof import('./src/utilities/validations.js').validatePassword
   const validatePasswordConfirmation: typeof import('./src/utilities/validations.js').validatePasswordConfirmation

@@ -26,9 +26,6 @@
 </template>
 
 <script setup>
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import Tag from 'primevue/tag';
 import { ref } from 'vue';
 
 const props = defineProps({

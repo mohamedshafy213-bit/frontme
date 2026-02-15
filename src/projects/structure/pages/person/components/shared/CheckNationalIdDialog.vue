@@ -114,6 +114,7 @@ import { usePersonStore } from "@/projects/structure/stores/personStore";
 import { PersonType } from "@/projects/structure/enums";
 import * as Yup from "yup";
 import { useForm, useField } from "vee-validate";
+import { validateNationalId } from "@/utilities/validations";
 
 const props = defineProps({
     visible: {
@@ -141,9 +142,7 @@ const creating = ref(false);
 const checkResult = ref(null);
 
 const schema = Yup.object({
-    nationalId: Yup.string()
-        .required("الرقم القومي مطلوب")
-        .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
+    nationalId: validateNationalId(),
 });
 
 const { validate, errors, resetForm } = useForm({
