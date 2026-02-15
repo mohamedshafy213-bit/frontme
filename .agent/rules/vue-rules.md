@@ -6,11 +6,13 @@ trigger: always_on
 
 ## alwaysApply: true
 
+# check for /.agent/AGENT_MEMORY.md before start any new job
+
 # Vue 3 Project Rules - SIS (Student Information System)
 
 ## Project Overview
 
-This is a Vue 3 hospital/patient management frontend (SIS) with modular architecture, internationalization (Arabic/English), and enterprise-grade features.
+This is a Vue 3 management frontend (SIS) with modular architecture, internationalization (Arabic/English), and enterprise-grade features.
 
 ## Tech Stack & Architecture
 

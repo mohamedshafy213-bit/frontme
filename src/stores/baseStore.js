@@ -79,6 +79,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "DoorOpen",
                         to: "/sis/rooms",
                     },
+                    {
+                        nameEn: "College/Institute Settings",
+                        nameAr: "اعدادات الكلية/المعهد",
+                        icon: "Settings",
+                        to: "/sis/academic-regulations",
+                    },
                 ],
             },
             {
@@ -274,7 +280,7 @@ export const useBaseStore = defineStore("base", {
                 items: [
                     {
                         nameEn: "Lecture Schedule",
-                        nameAr: " المحاضرات اليومي",
+                        nameAr: " المحاضرات اليومية",
                         icon: "Clock",
                         to: "/sis/lecture-schedule",
                     },
@@ -305,37 +311,50 @@ export const useBaseStore = defineStore("base", {
                     },
                 ],
             },
-            // {
-            //     nameEn: "SIS",
-            //     nameAr: "ادارة العملية التعليمية",
-            //     icon: "GraduationCap",
-            //     items: [
-            //   {
-            //       nameEn: "Dashboard",
-            //       nameAr: "لوحة التحكم",
-            //       icon: "LayoutGrid",
-            //       to: "/sis/dashboard",
-            //   },
+            {
+                nameEn: "Operational Dashboards",
+                nameAr: "لوحات التحكم التشغيلية",
+                icon: "LayoutGrid",
+                items: [
+                    {
+                        nameEn: "Admin Dashboard",
+                        nameAr: "الاحصائيات",
+                        icon: "LayoutDashboard",
+                        to: "/sis/admin-dashboard",
+                    },
+                    {
+                        nameEn: "Institute Dashboard",
+                        nameAr: "لوحة تحكم المعهد",
+                        icon: "Building2",
+                        to: "/sis/institute-dashboard",
+                    },
+                    {
+                        nameEn: "Audit Dashboard",
+                        nameAr: "لوحة تحكم التدقيق",
+                        icon: "Activity",
+                        to: "/sis/audit-dashboard",
+                    },
 
 
 
 
-            // {
-            //     nameEn: "Enrollment Types",
-            //     nameAr: "أنواع التسجيل",
-            //     icon: "ClipboardList",
-            //     to: "/sis/enrollment-types",
-            // },
-            // {
-            //     nameEn: "Sections",
-            //     nameAr: "المجموعات",
-            //     icon: "Users",
-            //     to: "/sis/sections",
-            // },
 
 
-            //],
-            //},
+                    // {
+                    //     nameEn: "Enrollment Types",
+                    //     nameAr: "أنواع التسجيل",
+                    //     icon: "ClipboardList",
+                    //     to: "/sis/enrollment-types",
+                    // },
+                    // {
+                    //     nameEn: "Sections",
+                    //     nameAr: "المجموعات",
+                    //     icon: "Users",
+                    //     to: "/sis/sections",
+                    // },
+
+                ],
+            },
             //   {
             //     nameEn: "Security",
             //     nameAr: "الأمان",
@@ -514,6 +533,10 @@ export const useBaseStore = defineStore("base", {
                         to: "/hr-cycles/jobs",
                     },
                     // Lookups
+
+
+
+
 
 
 

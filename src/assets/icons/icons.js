@@ -131,10 +131,14 @@ import {
     Info,
     Activity,
     FileUp,
-    Paperclip
+    Paperclip,
+    LayoutDashboard,
+    AlertTriangle
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
+    app.component("LayoutDashboard", LayoutDashboard);
+    app.component("AlertTriangle", AlertTriangle);
     app.component("Activity", Activity);
     app.component("Paperclip", Paperclip);
     app.component("FileUp", FileUp);

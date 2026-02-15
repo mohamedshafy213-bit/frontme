@@ -10,6 +10,16 @@ const routes = [
         component: () => import("./pages/dashboard/AdminDashboard.vue"),
     },
     {
+        path: "institute-dashboard",
+        name: "Institute Dashboard",
+        component: () => import("./pages/dashboards/InstituteDashboard.vue"),
+    },
+    {
+        path: "audit-dashboard",
+        name: "Audit Dashboard",
+        component: () => import("./pages/dashboards/AuditDashboard.vue"),
+    },
+    {
         path: "teacher-dashboard",
         name: "Teacher Dashboard",
         component: () => import("./pages/dashboard/TeacherDashboard.vue"),
@@ -53,11 +63,6 @@ const routes = [
         path: "academic-levels-simple",
         name: "Academic Levels Simple",
         component: () => import("./pages/academicLevelsSimple/academicLevelsSimplePage.vue"),
-    },
-    {
-        path: "student-distribution-groups",
-        name: "Student Distribution to Groups",
-        component: () => import("./pages/studentDistribution/StudentDistributionPage.vue"),
     },
     {
         path: "grade-scales",
@@ -193,6 +198,11 @@ const routes = [
         path: "students/bulk-upload",
         name: "Student Bulk Upload",
         component: () => import("./pages/BulkUpload/PersonBulkUploadPage.vue"),
+    },
+    {
+        path: "academic-regulations",
+        name: "Academic Regulations",
+        component: () => import("./pages/academicRegulations/AcademicRegulationsPage.vue"),
     },
 ];
 

@@ -189,16 +189,12 @@ const schema = Yup.object({
     firstName: Yup.string().required("الاسم الأول مطلوب").min(2, "الاسم يجب أن يكون على الأقل حرفين"),
     middleName: Yup.string().required("الاسم الأوسط مطلوب"),
     lastName: Yup.string().required("الاسم الأخير مطلوب"),
-    nationalId: Yup.string()
-        .required("الرقم القومي مطلوب")
-        .matches(/^[23][0-9]{13}$/, "الرقم القومي يجب أن يكون 14 رقم ويبدأ بـ 2 أو 3"),
+    nationalId: validateNationalId(),
     genderId: Yup.number().required("النوع مطلوب"),
-    nationalityId: Yup.number().nullable(),
+    nationalityId: Yup.number().required("الجنسية مطلوبة"),
     birthDate: Yup.date().required("تاريخ الميلاد مطلوب").nullable(),
-    mobile: Yup.string()
-        .required("رقم الهاتف مطلوب")
-        .matches(/^(010|011|012|015)[0-9]{8}$/, "رقم الهاتف غير صحيح"),
-    email: Yup.string().required("البريد الإلكتروني مطلوب").email("البريد الإلكتروني غير صحيح"),
+    mobile: validateMobile(),
+    email: validateEmail(),
     address: Yup.string().nullable(),
     militaryRankId: Yup.number().required("الرتبة العسكرية مطلوبة"),
 });

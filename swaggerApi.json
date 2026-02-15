@@ -628,6 +628,94 @@
         }
       }
     },
+    "/AcademicLevelDistribution/{academicLevelId}/Flag": {
+      "get": {
+        "tags": [
+          "AcademicLevelDistribution"
+        ],
+        "parameters": [
+          {
+            "name": "academicLevelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicLevelDistributionFlagDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicLevelDistributionFlagDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicLevelDistributionFlagDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AcademicLevelDistribution/Flag": {
+      "put": {
+        "tags": [
+          "AcademicLevelDistribution"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAcademicLevelDistributionFlagDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAcademicLevelDistributionFlagDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAcademicLevelDistributionFlagDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/AcademicLevelIteration/ByAcademicLevel": {
       "post": {
         "tags": [
@@ -1046,6 +1134,215 @@
         }
       }
     },
+    "/AdminDashboard/KPIs": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "universityId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstitutionalKpisDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstitutionalKpisDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstitutionalKpisDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AdminDashboard/EnrollmentTrend": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "universityId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentTrendPointDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentTrendPointDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentTrendPointDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AdminDashboard/GPADistribution": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GpaDistributionDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GpaDistributionDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GpaDistributionDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AdminDashboard/Demographics": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemographicsDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemographicsDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemographicsDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AdminDashboard/LevelPerformance": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelPerformanceDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelPerformanceDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelPerformanceDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/AttendancePeriod/GetCourseDataByCourseSectionMeetingId/{courseSectionMeetingId}": {
       "get": {
         "tags": [
@@ -1254,6 +1551,222 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/AuditDashboard/ActivityHeatmap": {
+      "get": {
+        "tags": [
+          "AuditDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 90
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityHeatmapDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityHeatmapDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityHeatmapDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AuditDashboard/IntegrityAlerts": {
+      "get": {
+        "tags": [
+          "AuditDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrityAlertsDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrityAlertsDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrityAlertsDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AuditDashboard/AuditActivity": {
+      "get": {
+        "tags": [
+          "AuditDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "weeks",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 12
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditActivityDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditActivityDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditActivityDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AuditDashboard/UserActivity": {
+      "get": {
+        "tags": [
+          "AuditDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserActivityResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserActivityResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserActivityResponseDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/AuditDashboard/ComplianceReport": {
+      "get": {
+        "tags": [
+          "AuditDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceReportDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceReportDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceReportDtoSingleObjectResponseModel"
+                }
+              }
+            }
           }
         }
       }
@@ -2973,6 +3486,30 @@
         }
       }
     },
+    "/Dashboard/Statistics": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/Dashboard/Attandance": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/FinalGrade/ByFilter": {
       "post": {
         "tags": [
@@ -4090,6 +4627,255 @@
         }
       }
     },
+    "/InstituteDashboard/AttendanceRate": {
+      "get": {
+        "tags": [
+          "InstituteDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceRateDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceRateDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceRateDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/InstituteDashboard/IncidentFunnel": {
+      "get": {
+        "tags": [
+          "InstituteDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentFunnelStageDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentFunnelStageDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentFunnelStageDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/InstituteDashboard/AtRiskStudents": {
+      "get": {
+        "tags": [
+          "InstituteDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "gpaThreshold",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double",
+              "default": 2.5
+            }
+          },
+          {
+            "name": "absenceThreshold",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtRiskStudentsResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtRiskStudentsResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtRiskStudentsResponseDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/InstituteDashboard/TopCourses": {
+      "get": {
+        "tags": [
+          "InstituteDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "semesterId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopCourseDtoListSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopCourseDtoListSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopCourseDtoListSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/InstituteDashboard/RecentIncidents": {
+      "get": {
+        "tags": [
+          "InstituteDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 15
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentIncidentsResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentIncidentsResponseDtoSingleObjectResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentIncidentsResponseDtoSingleObjectResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/Job": {
       "get": {
         "tags": [
@@ -4894,6 +5680,107 @@
       "delete": {
         "tags": [
           "LookupGovernate"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/LookupLanguage": {
+      "get": {
+        "tags": [
+          "LookupLanguage"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "LookupLanguage"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "LookupLanguage"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupLanguageUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/LookupLanguage/{id}": {
+      "delete": {
+        "tags": [
+          "LookupLanguage"
         ],
         "parameters": [
           {
@@ -5909,6 +6796,9 @@
           "content": {
             "multipart/form-data": {
               "schema": {
+                "required": [
+                  "File"
+                ],
                 "type": "object",
                 "properties": {
                   "File": {
@@ -5955,6 +6845,145 @@
         }
       }
     },
+    "/api/bulkupload/person/template": {
+      "get": {
+        "tags": [
+          "PersonBulkUpload"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/bulkupload/person/metadata": {
+      "get": {
+        "tags": [
+          "PersonBulkUpload"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/bulkupload/person/upload": {
+      "post": {
+        "tags": [
+          "PersonBulkUpload"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "File"
+                ],
+                "type": "object",
+                "properties": {
+                  "File": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "File": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/bulkupload/person/validate": {
+      "post": {
+        "tags": [
+          "PersonBulkUpload"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/bulkupload/person/confirm": {
+      "post": {
+        "tags": [
+          "PersonBulkUpload"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PersonImportDto"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/PersonUniversityAttachment/personUniversity/{personUniversityId}": {
       "get": {
         "tags": [
@@ -5987,6 +7016,9 @@
           "content": {
             "multipart/form-data": {
               "schema": {
+                "required": [
+                  "file"
+                ],
                 "type": "object",
                 "properties": {
                   "AttachmentId": {
@@ -7489,6 +8521,346 @@
         }
       }
     },
+    "/StudentWarning/{id}": {
+      "get": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/StudentWarning/ByFilter": {
+      "post": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningFilterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningFilterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningFilterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/StudentWarning/IssueFromPoints": {
+      "post": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueStudentWarningRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueStudentWarningRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueStudentWarningRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentWarningDtoListOfObjectsResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/StudentWarning/{id}/Status": {
+      "put": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningStatusUpdateRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningStatusUpdateRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningStatusUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/StudentWarning/{id}/Acknowledge": {
+      "put": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningAcknowledgmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningAcknowledgmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningAcknowledgmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/StudentWarning/Students": {
+      "get": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "parameters": [
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningStudentLookupDtoListOfObjectsResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningStudentLookupDtoListOfObjectsResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningStudentLookupDtoListOfObjectsResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/StudentWarning": {
+      "get": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "StudentWarning"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentWarningUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/University": {
       "get": {
         "tags": [
@@ -7631,6 +9003,176 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WarningRule/{id}": {
+      "get": {
+        "tags": [
+          "WarningRule"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "WarningRule"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "softDelete",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WarningRule/ByFilter": {
+      "post": {
+        "tags": [
+          "WarningRule"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleFilterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleFilterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleFilterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningRuleDtoListOfObjectsResponseModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningRuleDtoListOfObjectsResponseModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarningRuleDtoListOfObjectsResponseModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/WarningRule": {
+      "get": {
+        "tags": [
+          "WarningRule"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "WarningRule"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleCreateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleCreateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleCreateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "WarningRule"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarningRuleUpdateDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -7935,6 +9477,11 @@
           "isActive": {
             "type": "boolean"
           },
+          "distributionFlag": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "parentId": {
             "type": "integer",
             "format": "int32",
@@ -7943,6 +9490,44 @@
           "universityId": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AcademicLevelDistributionFlagDto": {
+        "type": "object",
+        "properties": {
+          "academicLevelId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "distributionFlag": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AcademicLevelDistributionFlagDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/AcademicLevelDistributionFlagDto"
           }
         },
         "additionalProperties": false
@@ -8190,6 +9775,11 @@
           "isActive": {
             "type": "boolean"
           },
+          "distributionFlag": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "parentId": {
             "type": "integer",
             "format": "int32",
@@ -8320,6 +9910,48 @@
         },
         "additionalProperties": false
       },
+      "ActivityHeatmapDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "activityCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ActivityHeatmapDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityHeatmapDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "AssignedCourseDto": {
         "type": "object",
         "properties": {
@@ -8342,6 +9974,102 @@
           "semesterName": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AtRiskStudentDto": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "academicLevel": {
+            "type": "string",
+            "nullable": true
+          },
+          "section": {
+            "type": "string",
+            "nullable": true
+          },
+          "cumulativeGpa": {
+            "type": "number",
+            "format": "double"
+          },
+          "absenceCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "riskLevel": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AtRiskStudentsResponseDto": {
+        "type": "object",
+        "properties": {
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AtRiskStudentDto"
+            },
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AtRiskStudentsResponseDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/AtRiskStudentsResponseDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AttendanceBreakdownDto": {
+        "type": "object",
+        "properties": {
+          "attendanceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -8410,6 +10138,97 @@
           },
           "comment": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AttendanceRateDto": {
+        "type": "object",
+        "properties": {
+          "overallAttendanceRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "breakdown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttendanceBreakdownDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AttendanceRateDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/AttendanceRateDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AuditActivityDto": {
+        "type": "object",
+        "properties": {
+          "weekNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tableName": {
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "nullable": true
+          },
+          "changeCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AuditActivityDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditActivityDto"
+            },
             "nullable": true
           }
         },
@@ -8854,6 +10673,83 @@
         },
         "additionalProperties": false
       },
+      "ComplianceDetailDto": {
+        "type": "object",
+        "properties": {
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "compliantCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "complianceRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComplianceReportDto": {
+        "type": "object",
+        "properties": {
+          "dataCompletenessScore": {
+            "type": "number",
+            "format": "double"
+          },
+          "incidentResolutionSlaRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "documentComplianceRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "auditTrailCompletenessRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "dataCompleteness": {
+            "$ref": "#/components/schemas/ComplianceDetailDto"
+          },
+          "incidentResolution": {
+            "$ref": "#/components/schemas/ComplianceDetailDto"
+          },
+          "documentCompliance": {
+            "$ref": "#/components/schemas/ComplianceDetailDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComplianceReportDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/ComplianceReportDto"
+          }
+        },
+        "additionalProperties": false
+      },
       "CourseAssignmentStatusDto": {
         "type": "object",
         "properties": {
@@ -9103,6 +10999,11 @@
         "additionalProperties": false
       },
       "CourseDto": {
+        "required": [
+          "code",
+          "courseCategoryName",
+          "title"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -9862,6 +11763,11 @@
           },
           "showInCalendar": {
             "type": "boolean"
+          },
+          "universityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -10010,6 +11916,118 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DayPeriodsAvailabilityDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DemographicBreakdownDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DemographicsDto": {
+        "type": "object",
+        "properties": {
+          "genderDistribution": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DemographicBreakdownDto"
+            },
+            "nullable": true
+          },
+          "militaryDistribution": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DemographicBreakdownDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DemographicsDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/DemographicsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrollmentTrendPointDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "month": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "monthLabel": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrollmentTrendPointDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrollmentTrendPointDto"
             },
             "nullable": true
           }
@@ -10750,6 +12768,48 @@
         },
         "additionalProperties": false
       },
+      "GpaDistributionDto": {
+        "type": "object",
+        "properties": {
+          "gpaRange": {
+            "type": "string",
+            "nullable": true
+          },
+          "studentCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GpaDistributionDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GpaDistributionDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "GradeCountDto": {
         "type": "object",
         "properties": {
@@ -11078,6 +13138,206 @@
         "type": "integer",
         "format": "int32"
       },
+      "IncidentFunnelStageDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stageOrder": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "IncidentFunnelStageDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncidentFunnelStageDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstitutionalKpisDto": {
+        "type": "object",
+        "properties": {
+          "totalActiveStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentChangeFromLastSemester": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalStaff": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalInstructors": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "averageGpa": {
+            "type": "number",
+            "format": "double"
+          },
+          "currentSemesterEnrollments": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeDisciplineIncidents": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "InstitutionalKpisDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/InstitutionalKpisDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "IntegrityAlertDto": {
+        "type": "object",
+        "properties": {
+          "alertType": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "severity": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IntegrityAlertsDto": {
+        "type": "object",
+        "properties": {
+          "alerts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrityAlertDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IntegrityAlertsDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/IntegrityAlertsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "IssueStudentWarningRequest": {
+        "type": "object",
+        "properties": {
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "personId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "semesterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "pointsLost": {
+            "type": "number",
+            "format": "double"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "JobCreateDto": {
         "type": "object",
         "properties": {
@@ -11105,6 +13365,52 @@
           },
           "name": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LevelPerformanceDto": {
+        "type": "object",
+        "properties": {
+          "levelName": {
+            "type": "string",
+            "nullable": true
+          },
+          "averageGpa": {
+            "type": "number",
+            "format": "double"
+          },
+          "studentCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LevelPerformanceDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LevelPerformanceDto"
+            },
             "nullable": true
           }
         },
@@ -11431,6 +13737,10 @@
         "additionalProperties": false
       },
       "LookupFitnessAgeStageCreateDto": {
+        "required": [
+          "titleAr",
+          "titleEn"
+        ],
         "type": "object",
         "properties": {
           "code": {
@@ -11465,6 +13775,11 @@
         "additionalProperties": false
       },
       "LookupFitnessAgeStageUpdateDto": {
+        "required": [
+          "code",
+          "titleAr",
+          "titleEn"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -11503,6 +13818,9 @@
         "additionalProperties": false
       },
       "LookupFitnessExerciseCreateDto": {
+        "required": [
+          "titleAr"
+        ],
         "type": "object",
         "properties": {
           "degreeDivisionId": {
@@ -11634,7 +13952,8 @@
       },
       "LookupFitnessExerciseUpdateDto": {
         "required": [
-          "id"
+          "id",
+          "titleAr"
         ],
         "type": "object",
         "properties": {
@@ -11720,6 +14039,63 @@
           "id": {
             "type": "integer",
             "format": "int32"
+          },
+          "nameAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupLanguageCreateDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameAr": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LookupLanguageUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
           },
           "nameAr": {
             "type": "string",
@@ -12030,6 +14406,28 @@
             "type": "array",
             "items": {},
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginationMetaDto": {
+        "type": "object",
+        "properties": {
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -12637,6 +15035,164 @@
         },
         "additionalProperties": false
       },
+      "PersonImportDto": {
+        "type": "object",
+        "properties": {
+          "rowNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isValid": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "middleName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "bloodType": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string",
+            "nullable": true
+          },
+          "religion": {
+            "type": "string",
+            "nullable": true
+          },
+          "governate": {
+            "type": "string",
+            "nullable": true
+          },
+          "district": {
+            "type": "string",
+            "nullable": true
+          },
+          "batch": {
+            "type": "string",
+            "nullable": true
+          },
+          "academicLevel": {
+            "type": "string",
+            "nullable": true
+          },
+          "academicLevelIteration": {
+            "type": "string",
+            "nullable": true
+          },
+          "group": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentEnrollment": {
+            "type": "string",
+            "nullable": true
+          },
+          "isMilitary": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nationalityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "religionId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bloodTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "governateId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "districtId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "batchId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "academicLevelId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "academicLevelIterationId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "groupId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "currentEnrollmentParsed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isMilitaryParsed": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PersonType": {
         "enum": [
           1,
@@ -12661,6 +15217,9 @@
         "additionalProperties": false
       },
       "PersonUniversityAttachmentCreateDto": {
+        "required": [
+          "file"
+        ],
         "type": "object",
         "properties": {
           "attachmentId": {
@@ -12790,6 +15349,9 @@
         "additionalProperties": false
       },
       "PersonUniversityJobDto": {
+        "required": [
+          "jobName"
+        ],
         "type": "object",
         "properties": {
           "id": {
@@ -13271,6 +15833,81 @@
         },
         "additionalProperties": false
       },
+      "RecentIncidentDto": {
+        "type": "object",
+        "properties": {
+          "incidentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "incidentDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "incidentType": {
+            "type": "string",
+            "nullable": true
+          },
+          "location": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "involvedStudentsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "daysOpen": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecentIncidentsResponseDto": {
+        "type": "object",
+        "properties": {
+          "incidents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentIncidentDto"
+            },
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecentIncidentsResponseDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/RecentIncidentsResponseDto"
+          }
+        },
+        "additionalProperties": false
+      },
       "RecurringSetup": {
         "type": "object",
         "properties": {
@@ -13475,6 +16112,14 @@
             "type": "integer",
             "format": "int32"
           },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicLevelId": {
+            "type": "integer",
+            "format": "int32"
+          },
           "academicLevelIterationId": {
             "type": "integer",
             "format": "int32"
@@ -13534,6 +16179,14 @@
             "format": "int32"
           },
           "academicLevelIterationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicLevelId": {
             "type": "integer",
             "format": "int32"
           }
@@ -14627,6 +17280,269 @@
         },
         "additionalProperties": false
       },
+      "StudentWarningAcknowledgmentRequest": {
+        "type": "object",
+        "properties": {
+          "isAcknowledged": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningCreateDto": {
+        "type": "object",
+        "properties": {
+          "warningRuleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "semesterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "pointsLost": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "warningRuleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "studentNationalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "studentMilitaryNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "semesterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "semesterTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsLost": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "warningThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "issuedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "issuedBy": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "isAcknowledged": {
+            "type": "boolean"
+          },
+          "acknowledgedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/WarningStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningDtoListOfObjectsResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudentWarningDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningFilterRequest": {
+        "type": "object",
+        "properties": {
+          "universityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "semesterId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/WarningStatus"
+          },
+          "isAcknowledged": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "issuedFrom": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "issuedTo": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "searchTerm": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningStatusUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WarningStatus"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentWarningUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsLost": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "isAcknowledged": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WarningStatus"
+          }
+        },
+        "additionalProperties": false
+      },
       "SubjectDto": {
         "type": "object",
         "properties": {
@@ -14677,6 +17593,56 @@
           "totalMaxDegree": {
             "type": "number",
             "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TopCourseDto": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseName": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "enrollmentCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TopCourseDtoListSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopCourseDto"
+            },
             "nullable": true
           }
         },
@@ -14797,6 +17763,28 @@
         },
         "additionalProperties": false
       },
+      "UpdateAcademicLevelDistributionFlagDto": {
+        "required": [
+          "academicLevelId",
+          "distributionFlag"
+        ],
+        "type": "object",
+        "properties": {
+          "academicLevelId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "distributionFlag": {
+            "maximum": 3,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdatePreviousNextLevelDto": {
         "required": [
           "id"
@@ -14815,6 +17803,327 @@
           "nextLevelId": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserActivityDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalActions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "creates": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updates": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deletes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mostEditedEntity": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserActivityResponseDto": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserActivityDto"
+            },
+            "nullable": true
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PaginationMetaDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserActivityResponseDtoSingleObjectResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "singleObject": {
+            "$ref": "#/components/schemas/UserActivityResponseDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningRuleCreateDto": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "universityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsLostThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningRuleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsLostThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningRuleDtoListOfObjectsResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WarningRuleDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningRuleFilterRequest": {
+        "type": "object",
+        "properties": {
+          "universityId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "searchTerm": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningRuleUpdateDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "academicYearId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "warningLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsLostThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningStatus": {
+        "enum": [
+          "Active",
+          "Resolved",
+          "Cancelled"
+        ],
+        "type": "string"
+      },
+      "WarningStudentLookupDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personUniversityId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalId": {
+            "type": "string",
+            "nullable": true
+          },
+          "militaryNumber": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WarningStudentLookupDtoListOfObjectsResponseModel": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "$ref": "#/components/schemas/ErrorCatalog"
+          },
+          "isDone": {
+            "type": "boolean"
+          },
+          "returnMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WarningStudentLookupDto"
+            },
             "nullable": true
           }
         },
