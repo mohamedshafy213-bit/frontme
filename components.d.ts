@@ -15,7 +15,6 @@ declare module 'vue' {
     BlockingRecordsDialog: typeof import('./src/components/BlockingRecordsDialog.vue')['default']
     Breadcrumb: typeof import('./src/components/Breadcrumb.vue')['default']
     Button: typeof import('./src/volt/Button.vue')['default']
-    Chart: typeof import('./src/volt/Chart.vue')['default']
     Checkbox: typeof import('./src/volt/Checkbox.vue')['default']
     CheckboxValid: typeof import('./src/components/validationFields/CheckboxValid.vue')['default']
     ConfirmDialog: typeof import('./src/components/ConfirmDialog.vue')['default']

@@ -160,6 +160,11 @@ const routes = [
         component: () => import("./pages/examResultsAnalysis/ExamResultsAnalysisPage.vue"),
     },
     {
+        path: "attendance-discipline-grades",
+        name: "Attendance Discipline Grades",
+        component: () => import("./pages/attendanceDisciplineGrades/AttendanceDisciplineGradesPage.vue"),
+    },
+    {
         path: "calendar",
         name: "Calendar",
         component: () => import("./pages/calendar/calendarPage.vue"),

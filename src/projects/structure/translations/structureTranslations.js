@@ -566,7 +566,7 @@ export default {
                 nameAr: "الاسم بالعربية",
                 nameEn: "الاسم بالإنجليزية",
                 code: "الكود",
-                universityId: "رقم الجامعة",
+                universityId: "رقم الكلية",
                 description: "الوصف",
                 Activity: "النشاط",
             },
