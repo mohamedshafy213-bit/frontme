@@ -163,13 +163,25 @@
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.level')"><template #body="{ data }">{{ data.academicLevelName || '-' }}</template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.iteration')"><template #body="{ data }">{{ data.academicLevelIterationName || '-' }}</template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.course')"><template #body="{ data }">{{ data.courseName || '-' }}</template></Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.table.courseMaxGrade')"><template #body="{ data }">{{ formatNumber(data.courseMaxDegree, 1) }}</template></Column>
+                    <Column :header="$t('sis.attendanceDisciplineGrades.table.courseMaxGrade')"><template #body="{ data }"><span class="ad-value-lg">{{ formatNumber(data.courseMaxDegree, 1) }}</span></template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.totalDeduction')"><template #body="{ data }"><span class="ad-deduction">{{ formatDeduction(data.totalDeduction, 1) }}</span></template></Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.table.deductionPercentage')"><template #body="{ data }">{{ formatPercent(data.deductionPercent) }}</template></Column>
+                    <Column :header="$t('sis.attendanceDisciplineGrades.table.deductionPercentage')" style="min-width: 10rem">
+                        <template #body="{ data }">
+                            <div class="ad-deduction-chart">
+                                <div class="ad-chart-meta">
+                                    <span :class="['ad-chart-label', getDeductionColorText(data.deductionPercent)]">{{ getDeductionLabel(data.deductionPercent) }}</span>
+                                    <span class="ad-chart-value">{{ formatNumber(data.deductionPercent, 1) }}%</span>
+                                </div>
+                                <div class="ad-chart-track">
+                                    <div class="ad-chart-fill" :class="getDeductionColorBg(data.deductionPercent)" :style="{ width: `${getSafePercentWidth(data.deductionPercent)}%` }"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.finalGrade')"><template #body="{ data }"><span :class="gradeTextClass(data.gradePercent)">{{ formatNumber(data.finalDegree, 1) }}</span></template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.actions')">
                         <template #body="{ data }">
-                            <Button class="ad-icon-btn" @click="openDetails(data)"><Eye class="h-4 w-4" /></Button>
+                            <Button class="ad-icon-btn" @click="openDetails(data)"><Eye class="h-5 w-5" /></Button>
                         </template>
                     </Column>
                 </DataTable>
@@ -187,36 +199,49 @@
         >
             <div class="ad-modal-body">
                 <div v-if="gradesStore.detailsLoading" class="ad-modal-loading">
-                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-600"></div>
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
                 </div>
 
                 <div class="ad-modal-top">
                     <section class="ad-student-card">
                         <div class="ad-student-grid">
                             <div class="ad-student-item">
-                                <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.studentName") }}</p>
+                                <div class="ad-item-header">
+                                    <User class="ad-item-icon h-3.5 w-3.5" />
+                                    <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.studentName") }}</p>
+                                </div>
                                 <p class="ad-mini-value">{{ modalData.studentName || '-' }}</p>
                             </div>
                             <div class="ad-student-item">
-                                <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.militaryNumber") }}</p>
-                                <p class="ad-mini-value">{{ modalData.studentMilitaryNumber || '-' }}</p>
+                                <div class="ad-item-header">
+                                    <Hash class="ad-item-icon h-3.5 w-3.5" />
+                                    <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.militaryNumber") }}</p>
+                                </div>
+                                <p class="ad-mini-value font-mono">{{ modalData.studentMilitaryNumber || '-' }}</p>
                             </div>
                             <div class="ad-student-item">
-                                <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.levelIteration") }}</p>
+                                <div class="ad-item-header">
+                                    <Users class="ad-item-icon h-3.5 w-3.5" />
+                                    <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.levelIteration") }}</p>
+                                </div>
                                 <p class="ad-mini-value">{{ modalData.academicLevelName || '-' }} / {{ modalData.academicLevelIterationName || '-' }}</p>
                             </div>
                             <div class="ad-student-item">
-                                <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.rank") }}</p>
+                                <div class="ad-item-header">
+                                    <Shield class="ad-item-icon h-3.5 w-3.5" />
+                                    <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.rank") }}</p>
+                                </div>
                                 <p class="ad-mini-value">{{ modalData.studentRank || '-' }}</p>
                             </div>
                         </div>
                     </section>
 
-                    <section class="ad-grade-card">
+                    <section class="ad-grade-card" :class="gradeCardAccentClass(modalData.gradePercent)">
                         <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.finalGrade") }}</p>
                         <p class="ad-grade-main">{{ formatNumber(modalData.finalDegree, 1) }}</p>
                         <p class="ad-grade-sub">/ {{ formatNumber(modalData.courseMaxDegree, 1) }}</p>
                         <span class="ad-grade-pill" :class="gradeBadgeClass(modalData.gradePercent)">
+                            <CheckCircle class="h-3 w-3" />
                             {{ gradeBadgeLabel(modalData.gradePercent, modalData.letterGrade) }}
                         </span>
                     </section>
@@ -231,59 +256,78 @@
                     <template #empty>
                         <div class="ad-ledger-empty">{{ $t("sis.attendanceDisciplineGrades.noResults") }}</div>
                     </template>
-                    <Column header="#">
-                        <template #body="{ index }">{{ index + 1 }}</template>
+                    <Column header="#" style="width: 3rem; text-align: center">
+                        <template #body="{ index }">
+                            <span class="ad-row-num">{{ String(index + 1).padStart(2, '0') }}</span>
+                        </template>
                     </Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.details.deductionAmount')">
-                        <template #body="{ data }"><span class="ad-deduction">{{ formatDeduction(data.degree, 1) }}</span></template>
+                    <Column :header="$t('sis.attendanceDisciplineGrades.details.deductionAmount')" style="width: 6rem">
+                        <template #body="{ data }">
+                            <span class="ad-deduction-cell">{{ formatDeduction(data.degree, 1) }}</span>
+                        </template>
                     </Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.details.reason')">
-                        <template #body="{ data }">{{ data.reason || '-' }}</template>
+                        <template #body="{ data }">
+                            <span class="ad-reason-text">{{ data.reason || '-' }}</span>
+                        </template>
                     </Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.details.date')">
+                    <Column :header="$t('sis.attendanceDisciplineGrades.details.date')" style="width: 8rem">
                         <template #body="{ data }">{{ formatDate(data.date) }}</template>
                     </Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.details.status')">
+                    <Column :header="$t('sis.attendanceDisciplineGrades.details.status')" style="width: 5rem; text-align: center">
                         <template #body>
-                            <span class="ad-sign-dot"></span>
+                            <span class="ad-status-check">
+                                <CheckCircle class="h-5 w-5" />
+                            </span>
                         </template>
                     </Column>
                 </DataTable>
 
                 <section class="ad-modal-summary">
-                    <div class="ad-modal-progress">
-                        <div class="ad-progress-head">
-                            <span>{{ $t("sis.attendanceDisciplineGrades.details.disciplineIndex") }}</span>
-                            <span>{{ formatPercent(disciplineProgress) }}</span>
+                    <div class="ad-summary-right">
+                        <div class="ad-metric-item">
+                            <p class="ad-metric-label">{{ $t("sis.attendanceDisciplineGrades.details.fullGrade") }}</p>
+                            <p class="ad-metric-number ad-metric-dark">{{ formatNumber(modalData.courseMaxDegree, 0) }}</p>
+                        </div>
+                        <div class="ad-metric-item">
+                            <p class="ad-metric-label">{{ $t("sis.attendanceDisciplineGrades.details.totalDeductions") }}</p>
+                            <p class="ad-metric-number ad-metric-red">{{ formatDeduction(modalData.totalDeduction, 1) }}</p>
+                        </div>
+                        <div class="ad-metric-item">
+                            <p class="ad-metric-label">{{ $t("sis.attendanceDisciplineGrades.details.remaining") }}</p>
+                            <p class="ad-metric-number ad-metric-teal">{{ formatNumber(modalData.finalDegree, 1) }}</p>
+                        </div>
+                    </div>
+
+                    <div class="ad-summary-left">
+                        <div class="ad-bar-header">
+                            <div class="ad-bar-title">
+                                <h4>{{ $t("sis.attendanceDisciplineGrades.details.disciplineIndex") }}</h4>
+                                <p class="ad-bar-desc">{{ $t("sis.attendanceDisciplineGrades.details.progressHint") }}</p>
+                            </div>
+                            <span class="ad-bar-percent">{{ formatPercent(disciplineProgress) }}</span>
                         </div>
                         <div class="ad-progress-track">
                             <div class="ad-progress-fill" :style="{ width: `${disciplineProgress}%` }"></div>
-                        </div>
-                        <p class="ad-progress-note">{{ $t("sis.attendanceDisciplineGrades.details.progressHint") }}</p>
-                    </div>
-
-                    <div class="ad-modal-metrics">
-                        <div class="ad-metric-card">
-                            <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.fullGrade") }}</p>
-                            <p class="ad-mini-value">{{ formatNumber(modalData.courseMaxDegree, 1) }}</p>
-                        </div>
-                        <div class="ad-metric-card">
-                            <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.totalDeductions") }}</p>
-                            <p class="ad-mini-value ad-deduction">{{ formatDeduction(modalData.totalDeduction, 1) }}</p>
-                        </div>
-                        <div class="ad-metric-card">
-                            <p class="ad-mini-label">{{ $t("sis.attendanceDisciplineGrades.details.remaining") }}</p>
-                            <p class="ad-mini-value ad-final">{{ formatNumber(modalData.finalDegree, 1) }}</p>
                         </div>
                     </div>
                 </section>
 
                 <div class="ad-modal-actions">
-                    <div class="ad-modal-actions-main">
-                        <Button class="ad-primary-btn" @click="printDetails">{{ $t("sis.attendanceDisciplineGrades.details.printReport") }}</Button>
-                        <!-- <SecondaryButton @click="exportPdf">{{ $t("sis.attendanceDisciplineGrades.details.exportPdf") }}</SecondaryButton> -->
+                    <div class="ad-modal-actions-start">
+                        <Button class="ad-action-print gap-2" @click="printDetails">
+                            <Printer class="h-4 w-4" />
+                            <span>{{ $t("sis.attendanceDisciplineGrades.details.printReport") }}</span>
+                        </Button>
+                        <SecondaryButton class="ad-action-pdf gap-2" @click="exportPdf">
+                            <FileText class="h-4 w-4" />
+                            <span>{{ $t("sis.attendanceDisciplineGrades.details.exportPdf") }}</span>
+                        </SecondaryButton>
                     </div>
-                    <!-- <SecondaryButton @click="detailsDialogVisible = false">{{ $t("sis.attendanceDisciplineGrades.details.closeWindow") }}</SecondaryButton> -->
+                    <SecondaryButton class="ad-action-close gap-2" @click="detailsDialogVisible = false">
+                        <X class="h-4 w-4" />
+                        <span>{{ $t("sis.attendanceDisciplineGrades.details.closeWindow") }}</span>
+                    </SecondaryButton>
                 </div>
             </div>
         </Dialog>
@@ -295,7 +339,7 @@ import { useAttendanceDisciplineGradesStore } from "@/projects/sis/stores/attend
 import { useAcademicYearStore } from "@/projects/sis/stores/academicYearStore";
 import { useSectionStore } from "@/projects/sis/stores/sectionStore";
 
-const { locale } = useI18n();
+const { t, locale } = useI18n();
 const gradesStore = useAttendanceDisciplineGradesStore();
 const sectionStore = useSectionStore();
 const academicYearStore = useAcademicYearStore();
@@ -372,6 +416,46 @@ const formatDeduction = (value, digits = 1) => {
     return absValue === 0 ? formatted : `-${formatted}`;
 };
 
+const getDeductionLevelData = (percent) => {
+    const value = Number(percent);
+    // Safe default to low if value is not a number
+    if (!Number.isFinite(value) || value < 10) return { key: 'low', color: 'green' };
+    if (value < 20) return { key: 'medium', color: 'amber' };
+    if (value < 40) return { key: 'major', color: 'orange' };
+    return { key: 'high', color: 'red' };
+};
+
+const getDeductionLabel = (percent) => {
+    try {
+        const data = getDeductionLevelData(percent);
+        return t(`sis.attendanceDisciplineGrades.table.deductionLevel.${data.key}`);
+    } catch {
+        return "-";
+    }
+};
+
+const getDeductionColorText = (percent) => {
+    const color = getDeductionLevelData(percent).color;
+    if (color === 'green') return 'text-emerald-600 dark:text-emerald-400';
+    if (color === 'amber') return 'text-amber-600 dark:text-amber-400';
+    if (color === 'orange') return 'text-orange-600 dark:text-orange-400';
+    return 'text-red-600 dark:text-red-400';
+};
+
+const getDeductionColorBg = (percent) => {
+    const color = getDeductionLevelData(percent).color;
+    if (color === 'green') return 'bg-emerald-500';
+    if (color === 'amber') return 'bg-amber-500';
+    if (color === 'orange') return 'bg-orange-500';
+    return 'bg-red-600';
+};
+
+const getSafePercentWidth = (percent) => {
+    const value = Number(percent);
+    if (!Number.isFinite(value)) return 0;
+    return Math.min(100, Math.max(0, value));
+};
+
 const formatPercent = (value) => {
     const number = Number(value);
     if (!Number.isFinite(number)) return "-";
@@ -390,22 +474,30 @@ const gradeTextClass = (gradePercent) => {
 };
 
 const gradeBadgeLabel = (gradePercent, letterGrade) => {
-    if (letterGrade) return letterGrade;
     const value = Number(gradePercent);
-    if (!Number.isFinite(value)) return locale.value?.startsWith("ar") ? "غير محدد" : "N/A";
-    if (value >= 90) return locale.value?.startsWith("ar") ? "ممتاز" : "Excellent";
-    if (value >= 80) return locale.value?.startsWith("ar") ? "جيد جدا" : "Very Good";
-    if (value >= 60) return locale.value?.startsWith("ar") ? "جيد" : "Good";
-    return locale.value?.startsWith("ar") ? "ضعيف" : "Weak";
+    if (!Number.isFinite(value)) return locale.value?.startsWith("ar") ? "-" : "-";
+    if (value >= 90) return t("sis.attendanceDisciplineGrades.table.gradeLabel.high");
+    if (value >= 75) return t("sis.attendanceDisciplineGrades.table.gradeLabel.medium");
+    if (value >= 50) return t("sis.attendanceDisciplineGrades.table.gradeLabel.low");
+    return t("sis.attendanceDisciplineGrades.table.gradeLabel.veryLow");
 };
 
 const gradeBadgeClass = (gradePercent) => {
     const value = Number(gradePercent);
     if (!Number.isFinite(value)) return "ad-grade-pill-low";
     if (value >= 90) return "ad-grade-pill-high";
-    if (value >= 80) return "ad-grade-pill-good";
-    if (value >= 60) return "ad-grade-pill-mid";
+    if (value >= 75) return "ad-grade-pill-good";
+    if (value >= 50) return "ad-grade-pill-mid";
     return "ad-grade-pill-low";
+};
+
+const gradeCardAccentClass = (gradePercent) => {
+    const value = Number(gradePercent);
+    if (!Number.isFinite(value)) return "ad-grade-card--red";
+    if (value >= 90) return "ad-grade-card--green";
+    if (value >= 80) return "ad-grade-card--blue";
+    if (value >= 60) return "ad-grade-card--amber";
+    return "ad-grade-card--red";
 };
 
 const onUniversityChange = async () => {
@@ -582,15 +674,24 @@ onUnmounted(() => {
 .ad-table-card :deep(.p-datatable-tbody > tr:hover) { background: color-mix(in srgb, var(--ad-primary) 7%, var(--ad-card-bg)); }
 .ad-icon-btn { width: 2.1rem; height: 2.1rem; border: none !important; background: transparent !important; color: var(--ad-muted) !important; }
 .ad-icon-btn:hover { background: var(--ad-primary-soft) !important; color: var(--ad-primary) !important; }
-.ad-deduction { color: var(--ad-red); font-weight: 700; }
-.ad-grade-high { color: var(--ad-green); font-weight: 700; }
-.ad-grade-good { color: var(--ad-blue); font-weight: 700; }
-.ad-grade-mid { color: var(--ad-amber); font-weight: 700; }
-.ad-grade-low { color: var(--ad-red); font-weight: 700; }
+.ad-deduction { color: var(--ad-red); font-weight: 700; font-size: 1rem; }
+.ad-grade-high { color: var(--ad-green); font-weight: 700; font-size: 1rem; }
+.ad-grade-good { color: var(--ad-blue); font-weight: 700; font-size: 1rem; }
+.ad-grade-mid { color: var(--ad-amber); font-weight: 700; font-size: 1rem; }
+.ad-grade-low { color: var(--ad-red); font-weight: 700; font-size: 1rem; }
+.ad-value-lg { font-size: 1rem; font-weight: 600; }
 .ad-mini-label { margin: 0; font-size: 0.74rem; color: var(--ad-muted); }
 .ad-mini-value { margin: 0.2rem 0 0; font-size: 0.92rem; font-weight: 700; }
 .ad-final { color: var(--ad-green); }
-.ad-modal-body { position: relative; display: flex; flex-direction: column; gap: 0.85rem; }
+
+/* ── Deduction Chart in Table ── */
+.ad-deduction-chart { display: flex; flex-direction: column; gap: 0.35rem; width: 100%; }
+.ad-chart-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; }
+.ad-chart-value { color: var(--ad-muted); font-weight: 600; }
+.ad-chart-track { height: 0.4rem; background: var(--ad-bg-mid); border-radius: 999px; overflow: hidden; }
+.ad-chart-fill { height: 100%; border-radius: 999px; }
+/* ── Modal body ── */
+.ad-modal-body { position: relative; display: flex; flex-direction: column; gap: 1rem; }
 .ad-modal-loading {
     position: absolute;
     inset: 0;
@@ -600,42 +701,89 @@ onUnmounted(() => {
     z-index: 2;
     border-radius: 0.6rem;
 }
-.ad-modal-top { display: grid; grid-template-columns: 1fr 10.5rem; gap: 0.9rem; }
+
+/* ── Top section: student info + grade card ── */
+.ad-modal-top { display: grid; grid-template-columns: 1fr 11rem; gap: 1rem; }
 .ad-student-card {
     border: 1px solid var(--ad-card-border);
     border-radius: 0.85rem;
-    padding: 0.9rem;
-    background: var(--ad-summary-bg);
-    box-shadow: 0 1px 2px color-mix(in srgb, #000 10%, transparent);
+    padding: 1rem;
+    background: #f1f5f9;
 }
-.ad-student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1.1rem; }
+:global(.dark) .ad-student-card {
+    background: #0f172a;
+}
+.ad-student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
 .ad-student-item {
-    border: 1px solid color-mix(in srgb, var(--ad-card-border) 85%, transparent);
-    border-radius: 0.65rem;
-    background: color-mix(in srgb, var(--ad-card-bg) 92%, var(--ad-summary-bg));
-    padding: 0.5rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    border: 1px solid var(--ad-card-border);
+    border-radius: 0.6rem;
+    background: #ffffff;
+    padding: 0.55rem 0.65rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
+:global(.dark) .ad-student-item {
+    background: #1e293b;
+    border-color: #334155;
+}
+.ad-item-header {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.ad-item-icon {
+    color: var(--ad-muted);
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+/* ── Grade card with dynamic accent ── */
 .ad-grade-card {
-    border: 1px solid var(--ad-summary-accent-border);
     border-radius: 0.85rem;
-    padding: 0.95rem 0.75rem;
-    background: color-mix(in srgb, var(--ad-card-bg) 88%, var(--ad-summary-bg));
+    padding: 1rem 0.75rem;
     text-align: center;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 2px color-mix(in srgb, #000 10%, transparent);
+    gap: 0.15rem;
+    transition: border-color 0.2s, background 0.2s;
 }
-.ad-grade-main { margin: 0.15rem 0 0; font-size: 2rem; font-weight: 800; font-family: "Lexend", sans-serif; color: var(--ad-text); line-height: 1; }
-.ad-grade-sub { margin: 0.2rem 0 0.45rem; font-size: 0.82rem; color: var(--ad-muted); font-family: "Lexend", sans-serif; }
+.ad-grade-card--green {
+    border: 2px solid #10b981;
+    background: linear-gradient(to bottom, #f0fdf4, #ffffff);
+}
+.ad-grade-card--blue {
+    border: 2px solid #3b82f6;
+    background: linear-gradient(to bottom, #eff6ff, #ffffff);
+}
+.ad-grade-card--amber {
+    border: 2px solid #f59e0b;
+    background: linear-gradient(to bottom, #fffbeb, #ffffff);
+}
+.ad-grade-card--red {
+    border: 2px solid #ef4444;
+    background: linear-gradient(to bottom, #fef2f2, #ffffff);
+}
+:global(.dark) .ad-grade-card--green { background: linear-gradient(to bottom, rgba(16,185,129,0.12), var(--ad-card-bg)); border-color: #059669; }
+:global(.dark) .ad-grade-card--blue { background: linear-gradient(to bottom, rgba(59,130,246,0.12), var(--ad-card-bg)); border-color: #2563eb; }
+:global(.dark) .ad-grade-card--amber { background: linear-gradient(to bottom, rgba(245,158,11,0.12), var(--ad-card-bg)); border-color: #d97706; }
+:global(.dark) .ad-grade-card--red { background: linear-gradient(to bottom, rgba(239,68,68,0.12), var(--ad-card-bg)); border-color: #dc2626; }
+
+.ad-grade-main { margin: 0; font-size: 2.2rem; font-weight: 800; font-family: "Lexend", sans-serif; color: var(--ad-text); line-height: 1; }
+.ad-grade-sub { margin: 0; font-size: 0.8rem; color: var(--ad-muted); font-family: "Lexend", sans-serif; }
 .ad-grade-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.25rem;
     border-radius: 999px;
-    font-size: 0.67rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 0.22rem 0.55rem;
+    padding: 0.28rem 0.65rem;
+    margin-top: 0.3rem;
 }
 .ad-grade-pill-high { background: #dcfce7; color: #047857; }
 .ad-grade-pill-good { background: #dbeafe; color: #1d4ed8; }
@@ -645,15 +793,28 @@ onUnmounted(() => {
 :global(.dark) .ad-grade-pill-good { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
 :global(.dark) .ad-grade-pill-mid { background: rgba(245, 158, 11, 0.24); color: #fcd34d; }
 :global(.dark) .ad-grade-pill-low { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+/* ── Ledger header ── */
 .ad-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .ad-ledger-title {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    border-inline-start: 4px solid var(--ad-primary);
-    padding-inline-start: 0.5rem;
+    border-inline-start: 4px solid #2563eb;
+    padding-inline-start: 0.55rem;
+    color: var(--ad-text);
 }
-.ad-deductions-count { margin: 0; font-size: 0.72rem; color: var(--ad-muted); background: var(--ad-summary-bg); border: 1px solid var(--ad-card-border); border-radius: 999px; padding: 0.2rem 0.55rem; }
+.ad-deductions-count {
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--ad-muted);
+    background: var(--ad-summary-bg);
+    border: 1px solid var(--ad-card-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+}
+
+/* ── Ledger datatable ── */
 .ad-ledger-datatable {
     border: 1px solid var(--ad-card-border);
     border-radius: 0.72rem;
@@ -666,62 +827,182 @@ onUnmounted(() => {
     font-size: 0.74rem;
     font-weight: 700;
     border-color: var(--ad-card-border);
-    padding: 0.58rem 0.72rem;
+    padding: 0.65rem 0.8rem;
 }
 .ad-ledger-datatable :deep(.p-datatable-tbody > tr > td) {
-    font-size: 0.83rem;
+    font-size: 0.98rem;
     color: var(--ad-text);
     border-color: var(--ad-card-border);
-    padding: 0.58rem 0.72rem;
+    padding: 0.7rem 0.8rem;
 }
 .ad-ledger-datatable :deep(.p-datatable-tbody > tr) {
     background: var(--ad-card-bg);
 }
 .ad-ledger-datatable :deep(.p-datatable-tbody > tr:hover) {
-    background: color-mix(in srgb, var(--ad-primary) 6%, var(--ad-card-bg));
+    background: color-mix(in srgb, #2563eb 5%, var(--ad-card-bg));
 }
 .ad-ledger-empty {
     text-align: center;
     color: var(--ad-muted);
     padding: 1rem 0.7rem;
 }
-.ad-sign-dot {
-    width: 0.65rem;
-    height: 0.65rem;
-    display: inline-block;
-    border-radius: 999px;
-    background: var(--ad-green);
+.ad-row-num {
+    color: var(--ad-muted);
+    font-weight: 600;
+    font-size: 0.78rem;
 }
+.ad-deduction-cell {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-family: "Lexend", sans-serif;
+}
+.ad-reason-text {
+    color: var(--ad-text);
+    font-size: 1rem;
+    font-weight: 500;
+}
+.ad-status-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #10b981;
+}
+
+/* ── Summary section: HORIZONTAL layout (right=metrics, left=bar) ── */
 .ad-modal-summary {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.75rem;
-    border: 1px solid var(--ad-summary-accent-border);
-    border-radius: 0.8rem;
-    background: var(--ad-summary-accent-bg);
-    padding: 0.8rem;
+    border: 1px solid var(--ad-card-border);
+    border-radius: 0.85rem;
+    background: var(--ad-summary-bg);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
 }
-.ad-modal-progress { display: flex; flex-direction: column; gap: 0.34rem; }
-.ad-progress-note { margin: 0; font-size: 0.74rem; color: var(--ad-muted); }
-.ad-modal-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; min-width: 20rem; }
-.ad-metric-card {
-    border: 1px solid color-mix(in srgb, var(--ad-card-border) 85%, transparent);
-    border-radius: 0.65rem;
-    background: color-mix(in srgb, var(--ad-card-bg) 90%, var(--ad-summary-accent-bg));
-    padding: 0.42rem 0.56rem;
+
+/* Right side: 3 metrics in a row */
+.ad-summary-right {
+    display: flex;
+    gap: 1.8rem;
+    flex-shrink: 0;
 }
-.ad-progress-head { display: flex; justify-content: space-between; color: var(--ad-progress-head); font-size: 0.8rem; font-weight: 700; }
-.ad-progress-track { height: 0.6rem; border-radius: 999px; background: var(--ad-progress-track); overflow: hidden; }
-.ad-progress-fill { height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--ad-primary) 80%, #7c3aed), var(--ad-primary)); }
-.ad-modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; }
-.ad-modal-actions-main { display: flex; align-items: center; gap: 0.5rem; }
+.ad-metric-item {
+    text-align: center;
+}
+.ad-metric-label {
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--ad-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.ad-metric-number {
+    margin: 0.2rem 0 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    font-family: "Lexend", sans-serif;
+    line-height: 1.1;
+}
+.ad-metric-dark { color: var(--ad-text); }
+.ad-metric-red { color: #ef4444; }
+.ad-metric-teal { color: #0d9488; }
+:global(.dark) .ad-metric-teal { color: #2dd4bf; }
+
+/* Left side: discipline index bar */
+.ad-summary-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-inline-end: 1px solid var(--ad-card-border);
+    padding-inline-end: 1.5rem;
+}
+.ad-bar-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.ad-bar-title h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ad-text);
+}
+.ad-bar-desc {
+    margin: 0.15rem 0 0;
+    font-size: 0.72rem;
+    color: var(--ad-muted);
+    line-height: 1.4;
+}
+.ad-bar-percent {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-family: "Lexend", sans-serif;
+    color: #2563eb;
+    white-space: nowrap;
+}
+:global(.dark) .ad-bar-percent { color: #60a5fa; }
+
+.ad-progress-track {
+    height: 0.75rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+    direction: ltr;
+}
+:global(.dark) .ad-progress-track {
+    background: #334155;
+}
+.ad-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 0.75rem;
+}
+
+/* ── Action buttons ── */
+.ad-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+}
+.ad-modal-actions-start { display: flex; align-items: center; gap: 0.5rem; }
+.ad-action-print {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1.4rem !important;
+    border-radius: 0.6rem !important;
+}
+.ad-action-print:hover { background: #1d4ed8 !important; }
+.ad-action-pdf {
+    border: 1px solid var(--ad-card-border) !important;
+    color: var(--ad-text) !important;
+    padding: 0.55rem 1.2rem !important;
+    border-radius: 0.6rem !important;
+}
+.ad-action-close {
+    border: 1px solid var(--ad-card-border) !important;
+    color: var(--ad-muted) !important;
+    padding: 0.55rem 1.2rem !important;
+    border-radius: 999px !important;
+}
 
 @media (max-width: 1240px) {
     .ad-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ad-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ad-modal-top { grid-template-columns: 1fr; }
-    .ad-modal-summary { grid-template-columns: 1fr; }
-    .ad-modal-metrics { min-width: 0; }
+    .ad-modal-summary { flex-direction: column; }
+    .ad-summary-left { border-inline-end: none; padding-inline-end: 0; border-bottom: 1px solid var(--ad-card-border); padding-bottom: 1rem; }
+    .ad-summary-right { flex-wrap: wrap; justify-content: center; }
 }
 
 @media (max-width: 860px) {

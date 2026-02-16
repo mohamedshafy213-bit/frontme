@@ -133,7 +133,9 @@ import {
     FileUp,
     Paperclip,
     LayoutDashboard,
-    AlertTriangle
+    AlertTriangle,
+    Hash,
+    Printer
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -272,4 +274,6 @@ export const importIcons = (app) => {
     app.component("FileQuestion", FileQuestion);
     app.component("Droplet", Droplet);
     app.component("BarChart3", BarChart3);
+    app.component("Hash", Hash);
+    app.component("Printer", Printer);
 };
