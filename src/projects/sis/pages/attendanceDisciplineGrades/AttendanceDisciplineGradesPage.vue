@@ -167,7 +167,6 @@
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.totalDeduction')"><template #body="{ data }"><span class="ad-deduction">{{ formatDeduction(data.totalDeduction, 1) }}</span></template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.deductionPercentage')"><template #body="{ data }">{{ formatPercent(data.deductionPercent) }}</template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.finalGrade')"><template #body="{ data }"><span :class="gradeTextClass(data.gradePercent)">{{ formatNumber(data.finalDegree, 1) }}</span></template></Column>
-                    <Column :header="$t('sis.attendanceDisciplineGrades.table.percentage')"><template #body="{ data }">{{ formatPercent(data.gradePercent) }}</template></Column>
                     <Column :header="$t('sis.attendanceDisciplineGrades.table.actions')">
                         <template #body="{ data }">
                             <Button class="ad-icon-btn" @click="openDetails(data)"><Eye class="h-4 w-4" /></Button>
@@ -282,9 +281,9 @@
                 <div class="ad-modal-actions">
                     <div class="ad-modal-actions-main">
                         <Button class="ad-primary-btn" @click="printDetails">{{ $t("sis.attendanceDisciplineGrades.details.printReport") }}</Button>
-                        <SecondaryButton @click="exportPdf">{{ $t("sis.attendanceDisciplineGrades.details.exportPdf") }}</SecondaryButton>
+                        <!-- <SecondaryButton @click="exportPdf">{{ $t("sis.attendanceDisciplineGrades.details.exportPdf") }}</SecondaryButton> -->
                     </div>
-                    <SecondaryButton @click="detailsDialogVisible = false">{{ $t("sis.attendanceDisciplineGrades.details.closeWindow") }}</SecondaryButton>
+                    <!-- <SecondaryButton @click="detailsDialogVisible = false">{{ $t("sis.attendanceDisciplineGrades.details.closeWindow") }}</SecondaryButton> -->
                 </div>
             </div>
         </Dialog>

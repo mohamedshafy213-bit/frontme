@@ -525,13 +525,13 @@ export const useBaseStore = defineStore("base", {
                         icon: "AlertOctagon",
                         to: "/hr-cycles/punish-data",
                     },
-                    // Recruitment
                     {
-                        nameEn: "Jobs",
-                        nameAr: "الوظائف",
-                        icon: "BriefcaseBusiness",
-                        to: "/hr-cycles/jobs",
+                        nameEn: "Attendance Discipline Grades",
+                        nameAr: "درجات السلوك و الموظبة",
+                        icon: "FileText",
+                        to: "/sis/attendance-discipline-grades",
                     },
+                  
                     // Lookups
 
 

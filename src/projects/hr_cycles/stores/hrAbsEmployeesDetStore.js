@@ -53,7 +53,15 @@ export const useHrAbsEmployeesDetStore = defineStore('hrAbsEmployeesDet', {
 
         // Refresh the data after approval using the passed categoryId
         await this.fetchHrAbsEmployeesDetData(categoryId)
-
+        
+        // Call CreateFromEmpAgazat API after successful approval
+        try {
+          await apiPost(`sis_api/FinalGradeDetail/CreateFromEmpAgazat/${data.REQUEST_ID}`)
+        } catch (error) {
+          console.error('فشل في خصم الدرجات من مادة المواظبة', error)
+          // Don't throw error here to avoid breaking the approval flow
+        }
+        
         return { success: true, message: 'تم التصديق بنجاح' }
       } catch (error) {
         const errorMessage = error.response?.data?.Message || 'حدث خطأ أثناء التصديق'

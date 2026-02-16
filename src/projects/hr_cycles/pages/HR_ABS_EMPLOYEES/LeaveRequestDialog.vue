@@ -746,8 +746,23 @@
                     <span class="text-sm font-medium text-slate-700">
                       درجة الحضور الحالية:
                     </span>
-                    <span class="text-lg font-bold text-slate-800">
-                      100
+                    <span 
+                      v-if="isLoadingAttendanceDegree"
+                      class="text-lg font-bold text-slate-500"
+                    >
+                      جاري التحميل...
+                    </span>
+                    <span 
+                      v-else-if="currentAttendanceDegree === null"
+                      class="text-lg font-bold text-orange-600"
+                    >
+                      لايوجد تسكين للطالب
+                    </span>
+                    <span 
+                      v-else
+                      class="text-lg font-bold text-slate-800"
+                    >
+                      {{ currentAttendanceDegree }}
                     </span>
                   </div>
 
@@ -777,6 +792,13 @@
                       الباقي من درجات الحضور:
                     </span>
                     <span 
+                      v-if="remainingAttendancePoints === null"
+                      class="text-xl font-bold text-orange-600"
+                    >
+                      لايوجد تسكين للطالب
+                    </span>
+                    <span 
+                      v-else
                       class="text-xl font-bold"
                       :class="remainingAttendancePoints >= 0 ? 'text-green-600' : 'text-red-600'"
                     >
@@ -786,7 +808,7 @@
 
                   <!-- Warning if remaining is negative -->
                   <div 
-                    v-if="remainingAttendancePoints < 0"
+                    v-if="remainingAttendancePoints !== null && remainingAttendancePoints < 0"
                     class="mt-3 p-3 bg-red-50 rounded-lg border border-red-200"
                   >
                     <div class="flex items-center gap-2">
@@ -904,6 +926,8 @@ const isLoadingPersons = ref(false);
 const personsList = ref([]);
 const cycleCategoryData = ref(null);
 const isLoadingCycleCategory = ref(false);
+const currentAttendanceDegree = ref(null); // Will be updated from API, null means no enrollment
+const isLoadingAttendanceDegree = ref(false);
 const emit = defineEmits(["success", "fetchEmployees", "closeDialog", "refresh", "update:modelValue"]);
 
 // Form data
@@ -1033,8 +1057,10 @@ const totalAttendanceDeduction = computed(() => {
 
 // Computed: Remaining attendance points
 const remainingAttendancePoints = computed(() => {
-  const totalAttendance = 100;
-  return totalAttendance - totalAttendanceDeduction.value;
+  if (currentAttendanceDegree.value === null) {
+    return null; // Return null if no attendance degree
+  }
+  return currentAttendanceDegree.value - totalAttendanceDeduction.value;
 });
 
 // Function to fetch persons list for Leave for Student feature
@@ -1071,6 +1097,72 @@ const fetchCycleCategory = async () => {
   }
 };
 
+// Function to fetch current attendance degree
+const fetchCurrentAttendanceDegree = async () => {
+  if (!categoryId.value) return;
+  
+  // Check if cycleCategoryData is loaded and has COURSE_ID
+  if (!cycleCategoryData.value || !cycleCategoryData.value.COURSE_ID) {
+    currentAttendanceDegree.value = null; // Set to null until data is loaded
+    return;
+  }
+  
+  isLoadingAttendanceDegree.value = true;
+  try {
+    // Determine empSerial based on leave target type
+    let empSerial = 0;
+    
+    if (formData.value.leaveTargetType === 'student' && formData.value.forPersonId) {
+      // For student leave: use the selected student's ID as empSerial
+      empSerial = formData.value.forPersonId;
+    } else {
+      // For personal leave: use current user's EMP_SERIAL
+      const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
+      
+      if (props.isAdminMode && formData.value.applicantEmployee) {
+        // Admin mode: use selected employee
+        empSerial = formData.value.applicantEmployee.id;
+      } else if (props.isAdminMode && !props.isAddMode && props.editData?._original?.EMP_SERIAL) {
+        // Admin mode editing: use employee from record
+        empSerial = props.editData._original.EMP_SERIAL;
+      } else {
+        // Regular user mode: use logged-in user
+        empSerial = userInfo?.EMP_SERIAL || 0;
+      }
+    }
+    
+    if (!empSerial) {
+      currentAttendanceDegree.value = null; // Set to null if no empSerial
+      return;
+    }
+    
+    // Call API to get current attendance degree
+    const response = await apiPost("/sis_api/FinalGrade/GetCurrentDegree", {
+      empSerial: empSerial,
+      courseId: cycleCategoryData.value.COURSE_ID
+    }, false); // Disable toast for this API call
+    
+    // Extract degree from response
+    if (response?.data?.singleObject?.degree !== undefined && response?.data?.singleObject?.degree !== null) {
+      currentAttendanceDegree.value = response.data.singleObject.degree;
+    } else if (response?.data?.degree !== undefined && response?.data?.degree !== null) {
+      currentAttendanceDegree.value = response.data.degree;
+    } else {
+      currentAttendanceDegree.value = null; // Set to null if no degree found
+    }
+  } catch (error) {
+    console.error("Error fetching current attendance degree:", error);
+    // Log more details about the error
+    if (error.response) {
+      console.error("Response status:", error.response.status);
+      console.error("Response data:", error.response.data);
+    }
+    currentAttendanceDegree.value = null; // Set to null on error
+  } finally {
+    isLoadingAttendanceDegree.value = false;
+  }
+};
+
 // Watch for leave target type changes to load persons when "student" is selected
 watch(() => formData.value.leaveTargetType, async (newValue) => {
   if (newValue === 'student' && personsList.value.length === 0) {
@@ -1079,6 +1171,22 @@ watch(() => formData.value.leaveTargetType, async (newValue) => {
   // Clear selected person when switching back to personal
   if (newValue === 'personal') {
     formData.value.forPersonId = null;
+  }
+  // Refresh attendance degree when leave target type changes
+  await fetchCurrentAttendanceDegree();
+});
+
+// Watch for student selection changes to refresh attendance degree
+watch(() => formData.value.forPersonId, async (newValue) => {
+  if (formData.value.leaveTargetType === 'student' && newValue) {
+    await fetchCurrentAttendanceDegree();
+  }
+});
+
+// Watch for applicant employee changes in admin mode to refresh attendance degree
+watch(() => formData.value.applicantEmployee, async () => {
+  if (formData.value.leaveTargetType === 'personal') {
+    await fetchCurrentAttendanceDegree();
   }
 });
 
@@ -1494,19 +1602,28 @@ const prepareFormData = () => {
   submitData.append("NO_DAYS", daysToSend.toString());
   
   // Add EMP_SERIAL for the applicant
-  if (props.isAdminMode && formData.value.applicantEmployee) {
-    // Admin mode: use selected employee
-    console.log("Selected applicant employee:", formData.value.applicantEmployee);
-    const empSerial = formData.value.applicantEmployee.id;
-    console.log("EMP_SERIAL to send:", empSerial);
+  // If leave is for student, use student's ID, otherwise use current user's EMP_SERIAL
+  if (formData.value.leaveTargetType === 'student' && formData.value.forPersonId) {
+    // Leave for student: use the selected student's ID as empSerial
+    const empSerial = formData.value.forPersonId;
+    console.log("EMP_SERIAL (student):", empSerial);
     submitData.append("EMP_SERIAL", empSerial);
-  } else if (!props.isAdminMode) {
-    // Regular user mode: use logged-in user's EMP_SERIAL
-    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-    const empSerial = userInfo?.EMP_SERIAL;
-    if (empSerial) {
-      console.log("EMP_SERIAL (logged-in user):", empSerial);
+  } else {
+    // Personal leave: use current user's EMP_SERIAL
+    if (props.isAdminMode && formData.value.applicantEmployee) {
+      // Admin mode: use selected employee
+      console.log("Selected applicant employee:", formData.value.applicantEmployee);
+      const empSerial = formData.value.applicantEmployee.id;
+      console.log("EMP_SERIAL to send:", empSerial);
       submitData.append("EMP_SERIAL", empSerial);
+    } else if (!props.isAdminMode) {
+      // Regular user mode: use logged-in user's EMP_SERIAL
+      const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+      const empSerial = userInfo?.EMP_SERIAL;
+      if (empSerial) {
+        console.log("EMP_SERIAL (logged-in user):", empSerial);
+        submitData.append("EMP_SERIAL", empSerial);
+      }
     }
   }
 
@@ -1685,6 +1802,7 @@ const resetForm = () => {
   employeeAgazaBalance.value = null; // Reset agaza balance data
   isLoadingEditData.value = false; // Reset edit data loading flag
   cycleCategoryData.value = null; // Reset cycle category data
+  currentAttendanceDegree.value = null; // Reset attendance degree to null
 };
 
 // ENHANCED: Load edit data from props with automatic balance loading
@@ -1869,14 +1987,20 @@ const loadEditData = async () => {
     }
   }
   
-  // Reset flag to allow calculateDays to run normally after data loading
+    // Reset flag to allow calculateDays to run normally after data loading
   isLoadingEditData.value = false;
+  
+  // Refresh attendance degree after loading edit data
+  await fetchCurrentAttendanceDegree();
 };
 
 const loadReferenceData = async () => {
   try {
     // Fetch cycle category data for attendance calculation
     await fetchCycleCategory();
+    
+    // Fetch current attendance degree
+    await fetchCurrentAttendanceDegree();
     
     // Get EMP_SERIAL based on mode
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
