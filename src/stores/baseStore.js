@@ -311,50 +311,50 @@ export const useBaseStore = defineStore("base", {
                     },
                 ],
             },
-            {
-                nameEn: "Operational Dashboards",
-                nameAr: "لوحات التحكم التشغيلية",
-                icon: "LayoutGrid",
-                items: [
-                    {
-                        nameEn: "Admin Dashboard",
-                        nameAr: "الاحصائيات",
-                        icon: "LayoutDashboard",
-                        to: "/sis/admin-dashboard",
-                    },
-                    {
-                        nameEn: "Institute Dashboard",
-                        nameAr: "لوحة تحكم المعهد",
-                        icon: "Building2",
-                        to: "/sis/institute-dashboard",
-                    },
-                    {
-                        nameEn: "Audit Dashboard",
-                        nameAr: "لوحة تحكم التدقيق",
-                        icon: "Activity",
-                        to: "/sis/audit-dashboard",
-                    },
+            // {
+            //     nameEn: "Operational Dashboards",
+            //     nameAr: "لوحات التحكم التشغيلية",
+            //     icon: "LayoutGrid",
+            //     items: [
+            //         {
+            //             nameEn: "Admin Dashboard",
+            //             nameAr: "الاحصائيات",
+            //             icon: "LayoutDashboard",
+            //             to: "/sis/admin-dashboard",
+            //         },
+            //         {
+            //             nameEn: "Institute Dashboard",
+            //             nameAr: "لوحة تحكم المعهد",
+            //             icon: "Building2",
+            //             to: "/sis/institute-dashboard",
+            //         },
+            //         {
+            //             nameEn: "Audit Dashboard",
+            //             nameAr: "لوحة تحكم التدقيق",
+            //             icon: "Activity",
+            //             to: "/sis/audit-dashboard",
+            //         },
 
 
 
 
 
 
-                    // {
-                    //     nameEn: "Enrollment Types",
-                    //     nameAr: "أنواع التسجيل",
-                    //     icon: "ClipboardList",
-                    //     to: "/sis/enrollment-types",
-                    // },
-                    // {
-                    //     nameEn: "Sections",
-                    //     nameAr: "المجموعات",
-                    //     icon: "Users",
-                    //     to: "/sis/sections",
-                    // },
+            //         // {
+            //         //     nameEn: "Enrollment Types",
+            //         //     nameAr: "أنواع التسجيل",
+            //         //     icon: "ClipboardList",
+            //         //     to: "/sis/enrollment-types",
+            //         // },
+            //         // {
+            //         //     nameEn: "Sections",
+            //         //     nameAr: "المجموعات",
+            //         //     icon: "Users",
+            //         //     to: "/sis/sections",
+            //         // },
 
-                ],
-            },
+            //     ],
+            // },
             //   {
             //     nameEn: "Security",
             //     nameAr: "الأمان",
