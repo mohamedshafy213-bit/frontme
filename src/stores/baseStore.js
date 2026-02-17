@@ -340,18 +340,18 @@ export const useBaseStore = defineStore("base", {
 
 
 
-                    // {
-                    //     nameEn: "Enrollment Types",
-                    //     nameAr: "أنواع التسجيل",
-                    //     icon: "ClipboardList",
-                    //     to: "/sis/enrollment-types",
-                    // },
-                    // {
-                    //     nameEn: "Sections",
-                    //     nameAr: "المجموعات",
-                    //     icon: "Users",
-                    //     to: "/sis/sections",
-                    // },
+                    //         // {
+                    //         //     nameEn: "Enrollment Types",
+                    //         //     nameAr: "أنواع التسجيل",
+                    //         //     icon: "ClipboardList",
+                    //         //     to: "/sis/enrollment-types",
+                    //         // },
+                    //         // {
+                    //         //     nameEn: "Sections",
+                    //         //     nameAr: "المجموعات",
+                    //         //     icon: "Users",
+                    //         //     to: "/sis/sections",
+                    //         // },
 
                 ],
             },
