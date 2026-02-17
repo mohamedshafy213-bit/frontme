@@ -46,9 +46,9 @@
             </div>
 
             <!-- Details List -->
-            <div class="w-full flex-col gap-2.5 px-1 flex">
+            <div class="w-full flex-col justify-center items-center gap-2.5 px-1 flex">
                 <!-- Department -->
-                <div v-if="person.departmentName"
+                <!-- <div v-if="person.departmentName"
                     class="flex items-center gap-2.5 text-sm text-surface-600 dark:text-surface-400 group/item">
                     <div
                         class="flex items-center justify-center w-6 h-6 rounded bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shrink-0 transition-colors group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40">
@@ -57,22 +57,22 @@
                     <span
                         class="truncate transition-colors group-hover/item:text-surface-900 dark:group-hover/item:text-surface-200">{{
                             person.departmentName }}</span>
-                </div>
+                </div> -->
 
-                <!-- Email -->
-                <div v-if="person.email"
+                <!-- Mobile -->
+                <div v-if="person.mobile"
                     class="flex items-center gap-2.5 text-sm text-surface-600 dark:text-surface-400 group/item">
                     <div
                         class="flex items-center justify-center w-6 h-6 rounded bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shrink-0 transition-colors group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40">
-                        <Mail class="w-3.5 h-3.5" />
+                        <Phone class="w-3.5 h-3.5" />
                     </div>
-                    <span
+                    <span dir="ltr"
                         class="truncate transition-colors group-hover/item:text-surface-900 dark:group-hover/item:text-surface-200">{{
-                            person.email }}</span>
+                            person.mobile }}</span>
                 </div>
 
                 <!-- Location -->
-                <div v-if="person.governateNameAr || person.districtNameAr"
+                <!-- <div v-if="person.governateNameAr || person.districtNameAr"
                     class="flex items-center gap-2.5 text-sm text-surface-600 dark:text-surface-400 group/item">
                     <div
                         class="flex items-center justify-center w-6 h-6 rounded bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shrink-0 transition-colors group-hover:bg-primary-100 dark:group-hover:bg-primary-900/40">
@@ -82,7 +82,7 @@
                         class="truncate transition-colors group-hover/item:text-surface-900 dark:group-hover/item:text-surface-200">
                         {{ [person.governateNameAr, person.districtNameAr].filter(Boolean).join(', ') }}
                     </span>
-                </div>
+                </div> -->
             </div>
 
         </div>
@@ -90,7 +90,7 @@
 </template>
 
 <script setup>
-import { Building2, Mail, MapPin, Pencil, Trash, User } from 'lucide-vue-next';
+
 import avatar1 from '@/assets/images/placeholders/avatar_1.png';
 import avatar2 from '@/assets/images/placeholders/avatar_2.png';
 import avatar3 from '@/assets/images/placeholders/avatar_3.png';
