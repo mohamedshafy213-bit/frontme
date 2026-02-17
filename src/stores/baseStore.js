@@ -320,20 +320,20 @@ export const useBaseStore = defineStore("base", {
                         nameEn: "Admin Dashboard",
                         nameAr: "الاحصائيات",
                         icon: "LayoutDashboard",
-                        to: "/sis/admin-dashboard",
+                        to: "/sis/admin-master-dashboard",
                     },
-                    {
-                        nameEn: "Institute Dashboard",
-                        nameAr: "لوحة تحكم المعهد",
-                        icon: "Building2",
-                        to: "/sis/institute-dashboard",
-                    },
-                    {
-                        nameEn: "Audit Dashboard",
-                        nameAr: "لوحة تحكم التدقيق",
-                        icon: "Activity",
-                        to: "/sis/audit-dashboard",
-                    },
+                    // {
+                    //     nameEn: "Institute Dashboard",
+                    //     nameAr: "لوحة تحكم المعهد",
+                    //     icon: "Building2",
+                    //     to: "/sis/institute-dashboard",
+                    // },
+                    // {
+                    //     nameEn: "Audit Dashboard",
+                    //     nameAr: "لوحة تحكم التدقيق",
+                    //     icon: "Activity",
+                    //     to: "/sis/audit-dashboard",
+                    // },
 
 
 
@@ -531,7 +531,7 @@ export const useBaseStore = defineStore("base", {
                         icon: "FileText",
                         to: "/sis/attendance-discipline-grades",
                     },
-                  
+
                     // Lookups
 
 
