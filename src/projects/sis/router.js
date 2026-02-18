@@ -209,6 +209,11 @@ const routes = [
         name: "Academic Regulations",
         component: () => import("./pages/academicRegulations/AcademicRegulationsPage.vue"),
     },
+    {
+        path: "college-regulation-management",
+        name: "College Regulation Management",
+        component: () => import("./pages/passFailRegulation/CollegeRegulationManagementPage.vue"),
+    },
 ];
 
 export default routes;

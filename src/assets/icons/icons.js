@@ -135,7 +135,10 @@ import {
     LayoutDashboard,
     AlertTriangle,
     Hash,
-    Printer
+    Printer,
+    CircleDot,
+    Play,
+    ChevronUp
 } from "lucide-vue-next";
 
 export const importIcons = (app) => {
@@ -276,4 +279,7 @@ export const importIcons = (app) => {
     app.component("BarChart3", BarChart3);
     app.component("Hash", Hash);
     app.component("Printer", Printer);
+    app.component("CircleDot", CircleDot);
+    app.component("Play", Play);
+    app.component("ChevronUp", ChevronUp);
 };

@@ -6,6 +6,7 @@ import sisTranslations from "@/projects/sis/translations/sisTranslations";
 import warningsTranslations from "@/projects/sis/translations/warningsTranslations";
 import studentDistributionTranslations from "@/projects/sis/translations/studentDistributionTranslations";
 import attendanceDisciplineGradesTranslations from "@/projects/sis/translations/attendanceDisciplineGradesTranslations";
+import passFailRegulationTranslations from "@/projects/sis/translations/passFailRegulationTranslations";
 import hrCyclesTranslations from "@/projects/hr_cycles/translations/hrCyclesTranslations";
 
 // Get saved locale from localStorage or default to 'ar'
@@ -16,6 +17,7 @@ const mergeSisMessages = (locale) => ({
     ...(warningsTranslations[locale]?.sis || {}),
     ...(studentDistributionTranslations[locale]?.sis || {}),
     ...(attendanceDisciplineGradesTranslations[locale]?.sis || {}),
+    ...(passFailRegulationTranslations[locale]?.sis || {}),
 });
 
 const i18n = createI18n({
