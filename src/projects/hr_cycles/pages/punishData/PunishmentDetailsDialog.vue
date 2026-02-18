@@ -790,7 +790,6 @@ const handleSave = async (index) => {
     }
 
     const hasValue = selectedPunishmentType.hasValue;
-    debugger;
     // Calculate DURATION (days only)
     let duration = null;
     duration = punishment.days || 0;
@@ -814,6 +813,34 @@ const handleSave = async (index) => {
       };
 
       await punishmentStore.addPunishment(newRecordData);
+      // Call SIS API to create final grade detail from this discipline action
+      try {
+        // Use DEGREE and COURSE_ID directly from the ActionCodeWithDetails response
+        // DEGREE is per day → multiply by entered days (duration)
+        const baseDegreePerDay = selectedPunishmentType.DEGREE || 0;
+        const totalDegree =
+          duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
+
+        const finalGradePayload = {
+          PersonId: Number(props.record?.emp_serial),
+          CourseId: selectedPunishmentType.COURSE_ID,
+          Degree: totalDegree,
+          ActionName: selectedPunishmentType.name,
+          CrimeId: props.record?.crimeCodeId,
+        };
+
+        await apiPost(
+          `sis_api/FinalGradeDetail/CreateFromDisciplineAction`,
+          finalGradePayload
+        );
+      } catch (error) {
+        console.error(
+          "فشل في استدعاء خدمة CreateFromDisciplineAction لخصم الدرجات",
+          error
+        );
+        // لا نرمي الخطأ حتى لا نفشل حفظ العقوبة
+      }
+
       console.log("تم إضافة العقوبة بنجاح");
       fetchLatestPunishmentDetails(props.record.id);
     } else {

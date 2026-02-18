@@ -307,7 +307,10 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           name: item.ACTION_NAME || item.actionName || item.name,
           hasValue: item.HAS_VALUE || item.hasValue || item.has_value || false,
           isPeriod: item.IS_PERIOD || item.isPeriod || item.is_period || false,
-          details: item.Details || item.details || []
+          details: item.Details || item.details || [],
+          // Direct fields from the API that we need for SIS grade deduction
+          DEGREE: item.DEGREE,
+          COURSE_ID: item.COURSE_ID,
         }));
         return this.PunishmentTypesData;
       } catch (error) {
