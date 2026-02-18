@@ -17,6 +17,10 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
         levelsLoading: false,
         iterationsLoading: false,
         sectionsLoading: false,
+        enrollmentMedals: [],
+        lookupMedals: [],
+        medalsLoading: false,
+        lookupMedalsLoading: false,
     }),
     actions: {
         /**
@@ -321,6 +325,7 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
             this.battalions = [];
             this.companies = [];
             this.platoons = [];
+            this.enrollmentMedals = [];
         },
 
         /**
@@ -329,6 +334,45 @@ export const useStudentEnrollmentStore = defineStore("studentEnrollment", {
         clearDropdowns() {
             this.iterations = [];
             this.sections = [];
+        },
+
+        async getStudentEnrollmentMedals() {
+            this.medalsLoading = true;
+            try {
+                const response = await apiGet("sis_api/StudentEnrollmentMedals");
+                this.enrollmentMedals = response.data?.objects ?? response.data ?? [];
+                return this.enrollmentMedals;
+            } catch (error) {
+                console.error("Error fetching student enrollment medals:", error);
+                this.enrollmentMedals = [];
+                throw error;
+            } finally {
+                this.medalsLoading = false;
+            }
+        },
+
+        async getLookupMedals() {
+            this.lookupMedalsLoading = true;
+            try {
+                const response = await apiGet("sis_api/LookupMedal");
+                this.lookupMedals = response.data?.objects ?? response.data ?? [];
+                return this.lookupMedals;
+            } catch (error) {
+                console.error("Error fetching lookup medals:", error);
+                this.lookupMedals = [];
+                throw error;
+            } finally {
+                this.lookupMedalsLoading = false;
+            }
+        },
+
+        async createStudentEnrollmentMedal(payload) {
+            const response = await apiPost("sis_api/StudentEnrollmentMedals", {
+                studentEnrollmentId: payload.studentEnrollmentId,
+                lookupMedalId: payload.lookupMedalId,
+                notes: payload.notes ?? "",
+            });
+            return response.data;
         },
     },
 });
