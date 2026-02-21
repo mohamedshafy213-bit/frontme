@@ -36,12 +36,12 @@
                         <label>{{ tx("rule2.mandatoryCourses") }}:</label>
                         <div class="rc-chips-area">
                             <span v-for="c in selectedCourses" :key="c.id" class="rc-chip">
-                                {{ c.label }}
+                                {{ c.title }}
                                 <button type="button" @click="removeCourse(c.id)">&times;</button>
                             </span>
                         </div>
                         <div class="rc-scope-add">
-                            <Select v-model="draftCourseId" :options="availableCourses" optionLabel="label" optionValue="id" :placeholder="tx('scope.selectScope')" />
+                            <Select v-model="draftCourseId" :options="availableCourses" optionLabel="title" optionValue="id" :placeholder="tx('scope.selectScope')" />
                             <button type="button" class="rc-add-btn" @click="addCourse">
                                 <Plus class="h-3.5 w-3.5" />
                                 {{ tx("scope.addCourse") }}
@@ -63,11 +63,11 @@
                     <div class="rc-field-row">
                         <div class="rc-field">
                             <label>{{ tx("rule4.classification") }}:</label>
-                            <Select v-model="paramValues.Classification" :options="categories" optionLabel="label" optionValue="id" />
+                            <Select v-model="paramValues.Classification" :options="categories" optionLabel="title" optionValue="id" />
                         </div>
                         <div class="rc-field">
                             <label>{{ tx("rule4.academicSubjects") }}:</label>
-                            <Select v-model="paramValues.AcademicSubjects" :options="divisions" optionLabel="label" optionValue="id" />
+                            <Select v-model="paramValues.AcademicSubjects" :options="divisions" optionLabel="title" optionValue="id" />
                         </div>
                         <div class="rc-field">
                             <label>{{ tx("rule1.minPercent") }}:</label>
@@ -153,7 +153,7 @@ const courseParams = computed(() => props.rule.parameters.filter((p) => p.course
 const selectedCourses = computed(() =>
     courseParams.value.map((p) => {
         const c = props.courses.find((x) => x.id === p.courseId);
-        return { id: p.courseId, label: c?.label || String(p.courseId), uid: p.uid };
+        return { id: p.courseId, title: c?.title || String(p.courseId), uid: p.uid };
     })
 );
 const availableCourses = computed(() => {
@@ -238,8 +238,8 @@ const removeCourse = (courseId) => {
 .rc-info {
     display: flex;
     flex-direction: column;
-    margin-inline-start: auto;
-    text-align: end;
+    margin-inline-end: auto;
+    text-align: start;
     min-width: 0;
 }
 
@@ -318,7 +318,7 @@ const removeCourse = (courseId) => {
     font-size: 0.75rem;
     font-weight: 600;
     color: #64748b;
-    text-align: end;
+    text-align: start;
 }
 
 .rc-field-row {
@@ -331,7 +331,7 @@ const removeCourse = (courseId) => {
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .rc-input-row :deep(.p-inputnumber) {
@@ -379,7 +379,7 @@ const removeCourse = (courseId) => {
     font-size: 1rem;
     line-height: 1;
     padding: 0;
-    margin-inline-start: 0.1rem;
+    margin-inline-end: 0.1rem;
 }
 
 .rc-scope-add {
@@ -422,7 +422,6 @@ const removeCourse = (courseId) => {
     font-size: 0.72rem;
     font-weight: 600;
     text-align: center;
-    direction: rtl;
 }
 
 :global(.dark) .rc-db-hint {

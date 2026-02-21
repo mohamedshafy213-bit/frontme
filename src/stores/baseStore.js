@@ -54,6 +54,12 @@ export const useBaseStore = defineStore("base", {
                         icon: "LayersPlus",
                         to: "/sis/academic-levels-configuration",
                     },
+                    {
+                        nameEn: "Academic Regulations",
+                        nameAr: "اللوائح الأكاديمية",
+                        icon: "ScrollText",
+                        to: "/sis/academic-regulations",
+                    },
                 ],
             },
             {
@@ -83,7 +89,7 @@ export const useBaseStore = defineStore("base", {
                         nameEn: "College/Institute Settings",
                         nameAr: "اعدادات الكلية/المعهد",
                         icon: "Settings",
-                        to: "/sis/academic-regulations",
+                        to: "/sis/academic-regulations2",
                     },
                 ],
             },
