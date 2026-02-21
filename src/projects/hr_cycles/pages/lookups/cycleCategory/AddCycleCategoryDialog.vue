@@ -32,8 +32,8 @@
         <SelectValid
           name="COURSE_ID"
           :options="courses"
-          optionLabel="Title"
-          optionValue="Id"
+          optionLabel="title"
+          optionValue="id"
           :placeholder="t('hrCycles.cycleCategory.selectCourse')"
           :filter="true"
         />
@@ -117,7 +117,7 @@ watch(visible, async (newVisible) => {
             
             // Check if the course exists in the courses list
             const courseExists = cycleCategoryStore.courses.some(
-                course => course.Id === editData.value.COURSE_ID
+                course => course.id === editData.value.COURSE_ID
             );
             
             // Populate form with edit data

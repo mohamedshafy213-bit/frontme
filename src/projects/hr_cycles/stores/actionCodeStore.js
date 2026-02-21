@@ -63,7 +63,9 @@ export const useActionCodeStore = defineStore("actionCode", {
         async getCourses() {
             this.coursesLoading = true;
             try {
-                const response = await apiGet("hrcycles_api/hrcycles_api/CycleCategory/GetCourses");
+                const response = await apiPost("sis_api/Course/ByTypeFlags", {
+                    isDiscipline: true,
+                });
                 this.courses = response.data.listOfObjects || response.data.objects || response.data || [];
             } catch (error) {
                 console.error("Error fetching courses:", error);
