@@ -571,6 +571,11 @@ export default {
                 noCourseTypes: "No Course Types",
                 noCourseTypesDescription: "There are no course types in the system",
                 showInCalendar: "Show in Calendar",
+                flags: "Flags",
+                isDiscipline: "Discipline",
+                isBonus: "Bonus",
+                isAttendance: "Attendance",
+                isScientific: "Scientific",
             },
             degreeDivision: {
                 degreeDivisions: "Academic Activities",
@@ -1708,6 +1713,11 @@ export default {
                 noCourseTypes: "لا توجد أنواع مقررات",
                 noCourseTypesDescription: "لا توجد أنواع مقررات في النظام",
                 showInCalendar: "إظهار في التقويم",
+                flags: "العلامات",
+                isDiscipline: "انضباط",
+                isBonus: "إضافي",
+                isAttendance: "حضور",
+                isScientific: "علمي",
             },
             degreeDivision: {
                 degreeDivisions: "الانشطة الدراسية",

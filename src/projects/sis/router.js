@@ -205,14 +205,24 @@ const routes = [
         component: () => import("./pages/BulkUpload/PersonBulkUploadPage.vue"),
     },
     {
-        path: "academic-regulations",
-        name: "Academic Regulations",
+        path: "academic-regulations2",
+        name: "Academic Regulations 2",
         component: () => import("./pages/academicRegulations/AcademicRegulationsPage.vue"),
     },
+    // {
+    //     path: "pass-fail-regulations",
+    //     name: "Pass/Fail Regulations",
+    //     component: () => import("./pages/passFailRegulation/PassFailRegulationsPage.vue"),
+    // },
     {
-        path: "college-regulation-management",
+        path: "college-regulation-management/:regulationId",
         name: "College Regulation Management",
         component: () => import("./pages/passFailRegulation/CollegeRegulationManagementPage.vue"),
+    },
+    {
+        path: "academic-regulations",
+        name: "Academic Regulations",
+        component: () => import("./pages/passFailRegulation/PassFailRegulationsPage.vue"),
     },
 ];
 

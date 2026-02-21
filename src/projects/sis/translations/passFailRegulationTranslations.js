@@ -1,9 +1,20 @@
-﻿export default {
+export default {
     en: {
         sis: {
             passFailRegulation: {
                 pageTitle: "College Regulation Management",
                 pageSubtitle: "Design, test, and save pass/fail regulation rules dynamically.",
+                list: {
+                    title: "Pass/Fail Regulations",
+                    searchPlaceholder: "Search regulations…",
+                    addRegulation: "Add Regulation",
+                    addRegulationSubtitle: "Create a new pass/fail regulation.",
+                    editRegulation: "Edit Regulation",
+                    editRegulationSubtitle: "Update regulation details.",
+                    noRegulations: "No regulations",
+                    noRegulationsDescription: "There are no pass/fail regulations. Add one to get started.",
+                    regulationItemType: "Regulation",
+                },
                 status: {
                     active: "Active",
                     inactive: "Inactive",
@@ -160,6 +171,17 @@
             passFailRegulation: {
                 pageTitle: "إدارة لائحة الكلية",
                 pageSubtitle: "تصميم قواعد النجاح والرسوب واختبارها ثم حفظ اللائحة النهائية بشكل ديناميكي.",
+                list: {
+                    title: "لوائح النجاح والرسوب",
+                    searchPlaceholder: "البحث في اللوائح…",
+                    addRegulation: "إضافة لائحة",
+                    addRegulationSubtitle: "إنشاء لائحة نجاح ورسوب جديدة.",
+                    editRegulation: "تعديل اللائحة",
+                    editRegulationSubtitle: "تحديث بيانات اللائحة.",
+                    noRegulations: "لا توجد لوائح",
+                    noRegulationsDescription: "لا توجد لوائح نجاح ورسوب. أضف لائحة للبدء.",
+                    regulationItemType: "لائحة",
+                },
                 status: {
                     active: "نشط",
                     inactive: "غير نشط",

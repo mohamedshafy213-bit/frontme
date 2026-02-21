@@ -1,36 +1,46 @@
 <template>
     <div class="relative z-10 w-full h-full flex items-stretch" dir="ltr">
         <!-- Login card -->
-        <div class="w-full lg:w-[46%] flex items-center justify-center px-4 py-8 lg:px-8" dir="rtl">
-            <div class="w-full max-w-md">
+        <div class="w-full lg:w-[46%] flex items-center justify-center px-4 py-10 lg:px-12" dir="rtl">
+            <div class="w-full max-w-lg">
                 <div
-                    class="relative backdrop-blur-xl bg-white/80 dark:bg-slate-800/80 rounded-2xl shadow-xl border border-black/10 dark:border-gray-700/50 p-10 space-y-7"
+                    class="relative backdrop-blur-xl bg-white/90 dark:bg-slate-800/90 rounded-none shadow-none border-0 lg:rounded-2xl lg:shadow-xl lg:border lg:border-black/10 lg:dark:border-gray-700/50 px-5 py-10 lg:p-8 space-y-10"
                 >
-                    <!-- Header -->
-                    <div class="text-center space-y-4 pt-2">
-                        <div class="space-y-1">
-                            <p class="text-gray-600 dark:text-gray-400">
+                    <!-- Header: icon + title + subtitle -->
+                    <div class="text-center space-y-6">
+                        <div class="flex justify-center">
+                            <div
+                                class="flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400"
+                            >
+                                <GraduationCap class="w-9 h-9" stroke-width="2" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
                                 {{ $t("sec.login.loginSubtitle") }}
+                            </h1>
+                            <p class="text-base text-gray-500 dark:text-gray-400 leading-relaxed">
+                                {{ $t("sec.login.loginWelcome") }}
                             </p>
                         </div>
                     </div>
 
                     <!-- Login form -->
-                    <form @submit.prevent="Login" class="space-y-6">
+                    <form @submit.prevent="Login" class="space-y-5">
                         <!-- Email field -->
-                        <div class="space-y-2">
+                        <div class="space-y-3">
                             <label
                                 for="email"
-                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 text-start"
+                                class="block text-sm font-semibold text-gray-800 dark:text-gray-200 text-start"
                             >
                                 {{ $t("sec.login.emailUsername") }}
                             </label>
                             <div class="relative">
-                                <Mail
-                                    class="absolute top-1/2 -mt-3 text-surface-400 leading-none start-2 z-1"
+                                <User
+                                    class="absolute top-1/2 -translate-y-1/2 text-surface-400 leading-none start-4 z-1 w-5 h-5"
                                 />
                                 <InputText
-                                    pt:root="ps-10"
+                                    pt:root="login-input"
                                     id="email"
                                     :placeholder="$t('sec.login.emailPlaceholder')"
                                     v-bind="username"
@@ -52,20 +62,20 @@
                         </div>
 
                         <!-- Password field -->
-                        <div class="space-y-2">
+                        <div class="space-y-3">
                             <label
                                 for="password"
-                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 text-start"
+                                class="block text-sm font-semibold text-gray-800 dark:text-gray-200 text-start"
                             >
                                 {{ $t("password") }}
                             </label>
                             <div class="relative">
                                 <Lock
-                                    class="absolute top-1/2 -mt-3 text-surface-400 leading-none start-2 z-1"
+                                    class="absolute top-1/2 -translate-y-1/2 text-surface-400 leading-none start-4 z-1 w-5 h-5"
                                 />
                                 <InputText
                                     id="password"
-                                    pt:root="ps-10"
+                                    pt:root="login-input"
                                     :placeholder="
                                         $t('sec.login.passwordPlaceholder')
                                     "
@@ -89,14 +99,36 @@
                             </small>
                         </div>
 
+                        <!-- Remember me + Forgot password -->
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <label
+                                class="flex items-center gap-2.5 cursor-pointer text-sm text-gray-600 dark:text-gray-400"
+                            >
+                                <Checkbox v-model="rememberMe" :binary="true" inputId="rememberMe" />
+                                <span>{{ $t("sec.login.rememberMe") }}</span>
+                            </label>
+                            <a
+                                href="#"
+                                class="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                                @click.prevent
+                            >
+                                {{ $t("sec.login.forgotPassword") }}
+                            </a>
+                        </div>
+
                         <!-- Login button -->
                         <Button
                             type="submit"
                             :loading="authStore.loading"
                             :label="$t('sec.login.login')"
-                            class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
+                            class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-semibold py-4 px-6 rounded-full! text-base shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transform hover:-translate-y-0.5 transition-all duration-300 border-0"
                         >
                         </Button>
+
+                        <!-- No account link -->
+                        <p class="text-center text-sm text-gray-500 dark:text-gray-400">
+                            {{ $t("sec.login.noAccount") }}
+                        </p>
                     </form>
                 </div>
             </div>
@@ -169,6 +201,7 @@ import RoleSelectPopup from "@/projects/security/components/RoleSelectPopup.vue"
 import {
     Building2,
     Users,
+    User,
     UserCog,
     BookOpenText,
     BadgeCheck,
@@ -176,6 +209,7 @@ import {
     BrainCircuit,
     Landmark,
     Check,
+    GraduationCap,
 } from "lucide-vue-next";
 
 const authStore = useAuthStore();
@@ -185,6 +219,7 @@ const { t } = useI18n();
 const showPassword = ref(false);
 const loginError = ref(null);
 const showRoleSelectPopup = ref(false);
+const rememberMe = ref(false);
 const featureCards = [
     {
         title: "الهيكل المؤسسي والأكاديمي",
@@ -234,6 +269,7 @@ const Login = handleSubmit(async (values) => {
     loginError.value = null;
     try {
         await authStore.login(values);
+        localStorage.setItem("rememberMe", rememberMe.value.toString());
         showRoleSelectPopup.value = true;
     } catch (error) {
         console.error('Login error:', error);
@@ -300,6 +336,15 @@ onBeforeUnmount(() => {
     -webkit-backdrop-filter: blur(20px);
 }
 
+/* Login form inputs - pill shape, larger */
+.login-input {
+    border-radius: 12px;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+    padding-inline-start: 3rem;
+    font-size: 1rem;
+}
+
 /* Enhanced focus states */
 input:focus {
     outline: none;
@@ -317,7 +362,7 @@ input:focus {
 
 .login-feature-panel {
     background:
-        radial-gradient(130% 120% at 8% 0%, #8b5cf6 0%, #6d28d9 42%, #4c1d95 100%);
+        radial-gradient(130% 120% at 8% 0%, #3b82f6 0%, #2563eb 42%, #1e40af 100%);
     box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.22);
 }
 
@@ -347,11 +392,11 @@ input:focus {
     max-width: 680px;
     height: 100%;
     margin-inline: auto;
-    padding: 36px 24px 20px;
+    padding: 44px 28px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 12px;
+    gap: 18px;
 }
 
 .feature-mark {
@@ -385,7 +430,7 @@ input:focus {
     height: 28px;
     border-radius: 9999px;
     background: #10b981;
-    border: 2px solid #8b5cf6;
+    border: 2px solid #3b82f6;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -399,54 +444,61 @@ input:focus {
 }
 
 .feature-heading {
-    line-height: 1.12;
+    line-height: 1.2;
+    margin-top: 4px;
 }
 
 .feature-title-primary {
     color: #ffffff;
     font-size: clamp(2rem, 2.3vw, 2.7rem);
     font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    letter-spacing: -0.02em;
 }
 
 .feature-title-secondary {
-    margin-top: 8px;
-    color: #6ee7b7;
+    margin-top: 12px;
+    color: #a5f3fc;
     font-size: clamp(2.35rem, 2.7vw, 3rem);
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 1.08;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.02em;
 }
 
 .feature-summary {
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ede9fe;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #f0f9ff;
     text-align: center;
-    line-height: 1.55;
-    padding: 10px 12px;
-    font-size: 0.9rem;
+    line-height: 1.6;
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .feature-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 12px;
 }
 
 .feature-card {
-    min-height: 56px;
+    min-height: 60px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    background: rgba(255, 255, 255, 0.1);
-    color: #f5f3ff;
-    line-height: 1.35;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    line-height: 1.4;
     text-align: center;
-    padding: 8px 10px;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     flex-direction: row-reverse;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .feature-card--full {
@@ -454,21 +506,21 @@ input:focus {
 }
 
 .feature-card-icon {
-    width: 18px;
-    height: 18px;
-    color: #6ee7b7;
+    width: 20px;
+    height: 20px;
+    color: #a5f3fc;
     flex-shrink: 0;
 }
 
 .feature-card-label {
-    font-size: 0.84rem;
+    font-size: 0.9rem;
     font-weight: 700;
 }
 
 @media (max-width: 1280px) {
     .feature-inner {
-        padding: 26px 18px 14px;
-        gap: 10px;
+        padding: 32px 20px 20px;
+        gap: 14px;
     }
 
     .feature-mark {
@@ -496,32 +548,32 @@ input:focus {
     }
 
     .feature-title-secondary {
-        margin-top: 4px;
+        margin-top: 8px;
         font-size: 2.2rem;
     }
 
     .feature-summary {
-        padding: 8px 10px;
-        font-size: 0.78rem;
-        line-height: 1.45;
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        line-height: 1.5;
     }
 
     .feature-cards {
-        gap: 6px;
+        gap: 10px;
     }
 
     .feature-card {
-        min-height: 48px;
-        padding: 7px 8px;
+        min-height: 52px;
+        padding: 10px 12px;
     }
 
     .feature-card-icon {
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
     }
 
     .feature-card-label {
-        font-size: 0.76rem;
+        font-size: 0.82rem;
     }
 }
 </style>

@@ -36,6 +36,28 @@
                     </span>
                 </template>
             </Column>
+            <Column field="flags" :header="$t('sis.courseType.flags')">
+                <template #body="{ data }">
+                    <div class="flex flex-wrap gap-1">
+                        <span v-if="data.isDiscipline" class="text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded text-xs">
+                            {{ $t("sis.courseType.isDiscipline") }}
+                        </span>
+                        <span v-if="data.isBonus" class="text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded text-xs">
+                            {{ $t("sis.courseType.isBonus") }}
+                        </span>
+                        <span v-if="data.isAttendance" class="text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded text-xs">
+                            {{ $t("sis.courseType.isAttendance") }}
+                        </span>
+                        <span v-if="data.isScientific" class="text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded text-xs">
+                            {{ $t("sis.courseType.isScientific") }}
+                        </span>
+                        <span v-if="!data.isDiscipline && !data.isBonus && !data.isAttendance && !data.isScientific"
+                            class="text-surface-500 text-xs">
+                            —
+                        </span>
+                    </div>
+                </template>
+            </Column>
             <Column field="actions" :header="$t('actions')" headerClass="w-24" bodyClass="w-24 !p-0 !px-3">
                 <template #body="{ data }">
                     <EditButton @click="editCourseType(data)" />

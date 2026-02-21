@@ -15,7 +15,7 @@
 
             <div class="sc-field">
                 <label>{{ tx("simulate.semester") }}</label>
-                <Select v-model="form.semesterId" :options="semesters" optionLabel="label" optionValue="id" showClear />
+                <Select v-model="form.semesterId" :options="semesters" optionLabel="title" optionValue="id" showClear />
             </div>
         </div>
 
