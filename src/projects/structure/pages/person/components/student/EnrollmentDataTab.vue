@@ -12,20 +12,9 @@
             <p class="text-surface-500 dark:text-surface-400 max-w-sm mx-auto mb-6">
                 {{ $t("structure.student.noEnrollmentsDescription") }}
             </p>
-            <Button v-if="!readOnly" @click="openAddDialog" class="gap-2" :disabled="!props.student?.id">
-                <Plus class="w-4 h-4" />
-                {{ $t("structure.student.addEnrollment") }}
-            </Button>
         </div>
 
-        <!-- Enrollments Cards List -->
         <div v-else class="flex flex-col gap-4">
-            <div v-if="!readOnly" class="flex justify-end">
-                <Button @click="openAddDialog" class="gap-2" :disabled="!props.student?.id">
-                    <Plus class="w-4 h-4" />
-                    {{ $t("structure.student.addEnrollment") }}
-                </Button>
-            </div>
 
             <div class="flex flex-col gap-3">
                 <div v-for="enrollment in enrollments" :key="enrollment.id" 
@@ -414,5 +403,6 @@ defineExpose({
     validate,
     getData,
     reset,
+    openAddDialog,
 });
 </script>
