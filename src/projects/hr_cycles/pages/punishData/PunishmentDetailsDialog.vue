@@ -132,7 +132,8 @@
                     @click="handleSave(index)"
                     class="p-button-success p-button-sm"
                     :loading="saving"
-                    v-tooltip="'حفظ التغييرات'"
+                    :disabled="isSaveDisabled(index)"
+                    v-tooltip="isSaveDisabled(index) ? 'لا يمكن الحفظ - الدرجة غير كافية' : 'حفظ التغييرات'"
                   >
                     <template #icon>
                       <CheckCircle class="w-4 h-4" />
@@ -270,6 +271,42 @@
                       {{ punishment.mins || 0 }}
                     </span>
                   </div>
+                  <!-- Current degree & validation when adding punishment with course deduction (hasValue type) -->
+                  <div
+                    v-if="editingIndex === index && punishment.isNew && punishmentHasDegreeDeduction(punishment)"
+                    class="col-span-2 mt-3 p-3 rounded-lg border"
+                    :class="
+                      currentCourseDegree != null && getPunishmentDeduction(punishment) <= currentCourseDegree
+                        ? 'bg-green-50 border-green-200'
+                        : 'bg-amber-50 border-amber-200'
+                    "
+                  >
+                    <div v-if="isLoadingCurrentDegree" class="text-sm text-gray-600">
+                      جاري جلب الدرجة الحالية...
+                    </div>
+                    <div v-else-if="currentCourseDegree != null" class="text-sm">
+                      <span class="font-semibold">الدرجة الحالية في المادة:</span>
+                      {{ currentCourseDegree }}
+                      <span class="mx-2">|</span>
+                      <span class="font-semibold">الخصم:</span>
+                      {{ getPunishmentDeduction(punishment) }}
+                      <span
+                        v-if="getPunishmentDeduction(punishment) > currentCourseDegree"
+                        class="block mt-2 text-red-600 font-semibold"
+                      >
+                        لا يمكن إضافة العقوبة - الدرجة الحالية أقل من الخصم المطلوب
+                      </span>
+                      <span
+                        v-else
+                        class="block mt-2 text-green-700 font-medium"
+                      >
+                        يمكن إضافة العقوبة (الدرجة المتبقية: {{ currentCourseDegree - getPunishmentDeduction(punishment) }})
+                      </span>
+                    </div>
+                    <div v-else class="text-sm text-red-600 font-semibold">
+                      لا توجد درجة حالية في المادة - لا يمكن إضافة العقوبة
+                    </div>
+                  </div>
               </div>
 
               <!-- Show when no time inputs are needed OR when adding new punishment -->
@@ -304,6 +341,42 @@
                         class="p-inputtext-sm w-full"
                         placeholder="0"
                       />
+                    </div>
+                  </div>
+                  <!-- Current degree & validation when adding punishment with course deduction -->
+                  <div
+                    v-if="punishment.isNew && punishmentHasDegreeDeduction(punishment)"
+                    class="col-span-2 mt-3 p-3 rounded-lg border"
+                    :class="
+                      currentCourseDegree != null && getPunishmentDeduction(punishment) <= currentCourseDegree
+                        ? 'bg-green-50 border-green-200'
+                        : 'bg-amber-50 border-amber-200'
+                    "
+                  >
+                    <div v-if="isLoadingCurrentDegree" class="text-sm text-gray-600">
+                      جاري جلب الدرجة الحالية...
+                    </div>
+                    <div v-else-if="currentCourseDegree != null" class="text-sm">
+                      <span class="font-semibold">الدرجة الحالية في المادة:</span>
+                      {{ currentCourseDegree }}
+                      <span class="mx-2">|</span>
+                      <span class="font-semibold">الخصم:</span>
+                      {{ getPunishmentDeduction(punishment) }}
+                      <span
+                        v-if="getPunishmentDeduction(punishment) > currentCourseDegree"
+                        class="block mt-2 text-red-600 font-semibold"
+                      >
+                        لا يمكن إضافة العقوبة - الدرجة الحالية أقل من الخصم المطلوب
+                      </span>
+                      <span
+                        v-else
+                        class="block mt-2 text-green-700 font-medium"
+                      >
+                        يمكن إضافة العقوبة (الدرجة المتبقية: {{ currentCourseDegree - getPunishmentDeduction(punishment) }})
+                      </span>
+                    </div>
+                    <div v-else class="text-sm text-red-600 font-semibold">
+                      لا توجد درجة حالية في المادة - لا يمكن إضافة العقوبة
                     </div>
                   </div>
                 </div>
@@ -450,6 +523,10 @@ const editingIndex = ref(-1);
 const originalData = ref({});
 const saving = ref(false);
 
+// Current course degree (for validation when adding punishment)
+const currentCourseDegree = ref(null);
+const isLoadingCurrentDegree = ref(false);
+
 // Punishments data
 const punishmentsList = ref([]);
 
@@ -536,6 +613,39 @@ const getActionName = (punishment) => {
   }
 
   return null;
+};
+
+// Helper: get COURSE_ID from selected punishment type (for degree validation)
+const getPunishmentTypeCourseId = (punishment) => {
+  const type = punishmentTypes.value.find((t) => t.id === punishment.actionCodeId);
+  return type?.COURSE_ID ?? null;
+};
+
+// Helper: true only when punishment deducts from course (has COURSE_ID and DEGREE > 0)
+// Punishments with DEGREE null/0 (e.g. طابور زيادة) do not deduct degrees
+const punishmentHasDegreeDeduction = (punishment) => {
+  const type = punishmentTypes.value.find((t) => t.id === punishment.actionCodeId);
+  if (!type?.COURSE_ID) return false;
+  const d = type.DEGREE;
+  return d != null && d !== "" && Number(d) > 0;
+};
+
+// Helper: get punishment deduction (days * DEGREE) for selected type
+const getPunishmentDeduction = (punishment) => {
+  const type = punishmentTypes.value.find((t) => t.id === punishment.actionCodeId);
+  const degree = type?.DEGREE || 0;
+  const days = punishment.days || 0;
+  return Number(degree) * Number(days);
+};
+
+// Disable save when adding new punishment that deducts degrees and limit exceeded
+const isSaveDisabled = (index) => {
+  const punishment = punishmentsList.value[index];
+  if (!punishment?.isNew || !punishmentHasDegreeDeduction(punishment)) return false;
+  if (isLoadingCurrentDegree.value) return true;
+  const deduction = getPunishmentDeduction(punishment);
+  const current = currentCourseDegree.value;
+  return current == null || deduction > current;
 };
 
 // Helper function to check if time inputs should be shown
@@ -650,6 +760,27 @@ const fetchLatestPunishmentDetails = async (recordId) => {
   }
 };
 
+// Fetch person's current final grade for a course (to validate punishment can be added)
+const fetchCurrentCourseDegree = async (courseId) => {
+  const empSerial = props.record?.emp_serial;
+  if (!empSerial || !courseId) {
+    currentCourseDegree.value = null;
+    return;
+  }
+  isLoadingCurrentDegree.value = true;
+  currentCourseDegree.value = null;
+  try {
+    currentCourseDegree.value = await punishmentStore.getCurrentCourseDegree(
+      empSerial,
+      courseId
+    );
+  } catch (error) {
+    currentCourseDegree.value = null;
+  } finally {
+    isLoadingCurrentDegree.value = false;
+  }
+};
+
 // Function to fetch history for a specific punishment
 const fetchPunishmentHistory = async (punishmentId) => {
   try {
@@ -696,6 +827,24 @@ watch(
   { immediate: true }
 );
 
+// When editing a new punishment with degree deduction, fetch current degree
+watch(
+  () => {
+    const idx = editingIndex.value;
+    const p = punishmentsList.value[idx];
+    if (!p || !p.isNew || !punishmentHasDegreeDeduction(p)) return null;
+    return getPunishmentTypeCourseId(p);
+  },
+  async (courseId) => {
+    if (courseId) {
+      await fetchCurrentCourseDegree(courseId);
+    } else {
+      currentCourseDegree.value = null;
+    }
+  },
+  { immediate: true }
+);
+
 // Utility functions
 const formatDate = (dateString) => {
   if (!dateString) return "-";
@@ -708,6 +857,7 @@ const resetState = () => {
   originalData.value = {};
   saving.value = false;
   punishmentsList.value = [];
+  currentCourseDegree.value = null;
 };
 
 const handleClose = () => {
@@ -755,6 +905,7 @@ const handleSave = async (index) => {
 
   try {
     saving.value = true;
+    punishmentStore.clearError();
     const punishment = punishmentsList.value[index];
 
     if (!punishment.actionCodeId) {
@@ -797,6 +948,27 @@ const handleSave = async (index) => {
     if (hasValue) {
     }
 
+    // Validate: if action deducts from a course, ensure person has enough degree
+    if (punishment.isNew && punishmentHasDegreeDeduction(punishment)) {
+      const baseDegreePerDay = selectedPunishmentType.DEGREE || 0;
+      const totalDeduction =
+        duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
+      const currentDegree = currentCourseDegree.value;
+      if (
+        currentDegree === null ||
+        currentDegree === undefined ||
+        totalDeduction > currentDegree
+      ) {
+        punishmentStore.setError(
+          currentDegree == null
+            ? "لا يمكن إضافة العقوبة - لا توجد درجة حالية في المادة"
+            : `لا يمكن إضافة العقوبة - الدرجة الحالية (${currentDegree}) أقل من الخصم المطلوب (${totalDeduction})`
+        );
+        saving.value = false;
+        return;
+      }
+    }
+
     if (punishment.isNew) {
       // Prepare data according to PunishDataDetailCreateDto
       const newRecordData = {
@@ -813,32 +985,22 @@ const handleSave = async (index) => {
       };
 
       await punishmentStore.addPunishment(newRecordData);
-      // Call SIS API to create final grade detail from this discipline action
-      try {
-        // Use DEGREE and COURSE_ID directly from the ActionCodeWithDetails response
-        // DEGREE is per day → multiply by entered days (duration)
-        const baseDegreePerDay = selectedPunishmentType.DEGREE || 0;
-        const totalDegree =
-          duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
-
-        const finalGradePayload = {
-          PersonId: Number(props.record?.emp_serial),
-          CourseId: selectedPunishmentType.COURSE_ID,
-          Degree: totalDegree,
-          ActionName: selectedPunishmentType.name,
-          CrimeId: props.record?.crimeCodeId,
-        };
-
-        await apiPost(
-          `sis_api/FinalGradeDetail/CreateFromDisciplineAction`,
-          finalGradePayload
-        );
-      } catch (error) {
-        console.error(
-          "فشل في استدعاء خدمة CreateFromDisciplineAction لخصم الدرجات",
-          error
-        );
-        // لا نرمي الخطأ حتى لا نفشل حفظ العقوبة
+      // Call SIS API to create final grade detail when punishment deducts degrees
+      const baseDegreePerDay = selectedPunishmentType.DEGREE ?? 0;
+      const totalDegree =
+        duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
+      if (totalDegree > 0 && selectedPunishmentType.COURSE_ID) {
+        try {
+          await punishmentStore.createFinalGradeFromDisciplineAction({
+            PersonId: Number(props.record?.emp_serial),
+            CourseId: selectedPunishmentType.COURSE_ID,
+            Degree: totalDegree,
+            ActionName: selectedPunishmentType.name,
+            CrimeId: props.record?.crimeCodeId,
+          });
+        } catch (error) {
+          // لا نرمي الخطأ حتى لا نفشل حفظ العقوبة
+        }
       }
 
       console.log("تم إضافة العقوبة بنجاح");

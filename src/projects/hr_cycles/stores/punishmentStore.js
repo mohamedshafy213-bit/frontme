@@ -475,6 +475,43 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
       }
     },
 
+    // Get current course degree (SIS API - for punishment degree validation)
+    async getCurrentCourseDegree(empSerial, courseId) {
+      if (!empSerial || !courseId) return null;
+      try {
+        const response = await apiPost(
+          "/sis_api/FinalGrade/GetCurrentDegree",
+          { empSerial: Number(empSerial), courseId: Number(courseId) },
+          false
+        );
+        const degree =
+          response?.data?.singleObject?.degree ??
+          response?.data?.degree ??
+          null;
+        return degree != null ? Number(degree) : null;
+      } catch (error) {
+        console.error("Error fetching current course degree:", error);
+        return null;
+      }
+    },
+
+    // Create final grade detail from discipline action (SIS API)
+    async createFinalGradeFromDisciplineAction(payload) {
+      try {
+        await apiPost(
+          "/sis_api/FinalGradeDetail/CreateFromDisciplineAction",
+          payload,
+          false
+        );
+      } catch (error) {
+        console.error(
+          "فشل في استدعاء خدمة CreateFromDisciplineAction لخصم الدرجات",
+          error
+        );
+        throw error;
+      }
+    },
+
     // Delete punishment
     async deletePunishment(id) {
       try {
