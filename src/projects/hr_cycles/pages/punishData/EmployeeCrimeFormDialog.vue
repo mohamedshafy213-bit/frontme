@@ -219,50 +219,44 @@
 
         <!-- Additional Details Section (appears on the right when expanded) -->
         <div v-if="isExpanded" class="additional-details-section">
-            <div class="flex flex-col gap-4">
-                <!-- Cancellation Details -->
-                <div v-if="isEdit && formData.isCanceled" class="border-2 border-red-200 rounded-lg p-4 bg-red-50">
+            <div v-if="isEdit && formData.isCanceled" class="border-2 border-red-200 rounded-lg p-4 bg-red-50 h-full">
                 <h4 class="font-bold text-red-700 mb-3">تفاصيل الرفع</h4>
-                
-                <div class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                     <div class="field flex flex-col">
-                    <label for="cancelDate" class="required mb-3">تاريخ الرفع</label>
-                    <DatePicker
-                        id="cancelDate"
-                        v-model="formData.cancelDate"
-                        :invalid="!!(errors.cancelDate && touchedFields.cancelDate)"
-                        dateFormat="dd/mm/yy"
-                        @date-select="onFieldChange('cancelDate')"
-                        @blur="onFieldBlur('cancelDate')"
-                    />
-                    <small v-if="errors.cancelDate && touchedFields.cancelDate" class="text-red-600">{{ errors.cancelDate }}</small>
+                        <label for="cancelDate" class="required mb-3">تاريخ الرفع</label>
+                        <DatePicker
+                            id="cancelDate"
+                            v-model="formData.cancelDate"
+                            :invalid="!!(errors.cancelDate && touchedFields.cancelDate)"
+                            dateFormat="dd/mm/yy"
+                            @date-select="onFieldChange('cancelDate')"
+                            @blur="onFieldBlur('cancelDate')"
+                        />
+                        <small v-if="errors.cancelDate && touchedFields.cancelDate" class="text-red-600">{{ errors.cancelDate }}</small>
                     </div>
-                    
                     <div class="field flex flex-col">
-                    <label for="cancelKararDate" class="required mb-3">تاريخ قرار الرفع</label>
-                    <DatePicker
-                        id="cancelKararDate"
-                        v-model="formData.cancelKararDate"
-                        :invalid="!!(errors.cancelKararDate && touchedFields.cancelKararDate)"
-                        dateFormat="dd/mm/yy"
-                        @date-select="onFieldChange('cancelKararDate')"
-                        @blur="onFieldBlur('cancelKararDate')"
-                    />
-                    <small v-if="errors.cancelKararDate && touchedFields.cancelKararDate" class="text-red-600">{{ errors.cancelKararDate }}</small>
+                        <label for="cancelKararDate" class="required mb-3">تاريخ قرار الرفع</label>
+                        <DatePicker
+                            id="cancelKararDate"
+                            v-model="formData.cancelKararDate"
+                            :invalid="!!(errors.cancelKararDate && touchedFields.cancelKararDate)"
+                            dateFormat="dd/mm/yy"
+                            @date-select="onFieldChange('cancelKararDate')"
+                            @blur="onFieldBlur('cancelKararDate')"
+                        />
+                        <small v-if="errors.cancelKararDate && touchedFields.cancelKararDate" class="text-red-600">{{ errors.cancelKararDate }}</small>
                     </div>
-                    
                     <div class="field flex flex-col">
                         <label for="cancelKararNo" class="required mb-3">رقم قرار الرفع</label>
                         <InputText
-                        id="cancelKararNo"
-                        v-model="formData.cancelKararNo"
-                        :invalid="!!(errors.cancelKararNo && touchedFields.cancelKararNo)"
-                        @input="onFieldChange('cancelKararNo')"
-                        @blur="onFieldBlur('cancelKararNo')"
+                            id="cancelKararNo"
+                            v-model="formData.cancelKararNo"
+                            :invalid="!!(errors.cancelKararNo && touchedFields.cancelKararNo)"
+                            @input="onFieldChange('cancelKararNo')"
+                            @blur="onFieldBlur('cancelKararNo')"
                         />
                         <small v-if="errors.cancelKararNo && touchedFields.cancelKararNo" class="text-red-600">{{ errors.cancelKararNo }}</small>
                     </div>
-                </div>
                 </div>
             </div>
         </div>
@@ -895,10 +889,12 @@ const handleSubmit = async () => {
     gap: 1rem;
     padding: 1rem;
     min-height: 0;
+    width: 100%;
 }
 
 .dialog-content.expanded-layout {
     flex-direction: row;
+    flex-wrap: nowrap;
     gap: 2rem;
     align-items: flex-start;
 }
@@ -915,10 +911,12 @@ const handleSubmit = async () => {
 
 .expanded-layout .main-form-section {
     flex: 1.2;
+    min-width: 20rem;
 }
 
 .expanded-layout .additional-details-section {
     flex: 0.8;
+    min-width: 18rem;
 }
 
 .required::after {
@@ -926,16 +924,18 @@ const handleSubmit = async () => {
     color: red;
 }
 
-/* Responsive behavior for smaller screens */
-@media (max-width: 1400px) {
+/* Responsive: stack vertically only on narrow screens */
+@media (max-width: 1100px) {
     .dialog-content.expanded-layout {
         flex-direction: column;
+        flex-wrap: wrap;
         gap: 1rem;
     }
     
     .expanded-layout .main-form-section,
     .expanded-layout .additional-details-section {
         flex: 1;
+        min-width: 0;
     }
 }
 </style>

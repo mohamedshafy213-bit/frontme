@@ -1,43 +1,36 @@
 <template>
   <Dialog
     v-model:visible="dialogVisible"
-    :header="'تفاصيل العقوبات'"
     :modal="true"
     @hide="handleClose"
-    style="width: 60rem; max-width: 90vw; max-height: 90vh"
+    :style="{ width: '52rem', maxWidth: '92vw', maxHeight: '85vh' }"
+    :contentStyle="{ overflow: 'hidden', display: 'flex', flexDirection: 'column', padding: 0 }"
   >
-    <!-- Scrollable content container -->
-    <div class="flex flex-col h-full max-h-[75vh] overflow-hidden">
-      <!-- Fixed header section -->
-      <div class="p-3 border-b border-gray-200">
-        <div v-if="record" class="mb-2 flex justify-between items-center">
-          <div>
-            <h3 class="text-base font-bold mb-1">{{ record.empName }}</h3>
-            <p class="text-gray-600 text-base">{{ record.crimeName }}</p>
-            <p class="text-blue-600 text-base font-medium">
-              الحالة: {{ record.status }}
-            </p>
-          </div>
-          <div class="flex justify-end items-center">
-            <Button
-              label="إضافة عقوبة جديدة"
-              @click="handleAddNew"
-              v-if="canAddNew"
-              class="p-button-success p-button-sm"
-            >
-                <template #icon>
-                    <Plus class="w-4 h-4" />
-                </template>
-            </Button>
-          </div>
+    <template #header>
+      <div class="flex items-center justify-between m-2 w-full ">
+        <div class="flex flex-col min-w-0">
+          <h2 class="text-lg font-semibold text-gray-900 truncate">
+            {{ record?.empName ?? 'تفاصيل العقوبات' }}
+          </h2>
+          <p class="text-sm text-gray-500 truncate">
+            {{ record?.crimeName }} · الحالة: {{ record?.status }}
+          </p>
         </div>
+        <Button
+          v-if="canAddNew"
+          label="إضافة عقوبة"
+          @click="handleAddNew"
+          class="p-button-success p-button-sm shrink-0"
+        >
+          <template #icon>
+            <Plus class="w-4 h-4" />
+          </template>
+        </Button>
       </div>
+    </template>
 
-      <!-- Scrollable punishments list -->
-      <div
-        class="flex-1 overflow-y-auto p-3"
-        style="max-height: calc(75vh - 140px)"
-      >
+    <!-- Single scroll area -->
+    <div class="flex-1 overflow-y-auto p-4 min-h-0" style="max-height: 60vh">
         <div v-if="punishmentsList.length > 0" class="flex flex-col gap-2">
           <div
             v-for="(punishment, index) in punishmentsList"
@@ -150,33 +143,6 @@
                     </template>
                   </Button>
                 </template>
-                <template v-else-if="canEdit && !punishment.isExpired">
-                  <Button
-                    outlined
-                    @click="handleEdit(index)"
-                    class="p-button-warning p-button-sm"
-                    :disabled="isEditing"
-                    v-tooltip="'تعديل العقوبة'"
-                    v-if="record.status != 'مرفوع'"
-                  >
-                    <template #icon>
-                      <Pencil class="w-4 h-4" />
-                    </template>
-                  </Button>
-                  <Button
-                    outlined
-                    severity="danger"
-                    v-if="record.status != 'مرفوع'"
-                    @click="handleDelete(index)"
-                    class="p-button-danger p-button-sm"
-                    :disabled="isEditing"
-                    v-tooltip="'حذف العقوبة'"
-                  >
-                    <template #icon>
-                      <Trash class="w-4 h-4" />
-                    </template>
-                  </Button>
-                </template>
               </div>
             </div>
 
@@ -276,7 +242,7 @@
                     v-if="editingIndex === index && punishment.isNew && punishmentHasDegreeDeduction(punishment)"
                     class="col-span-2 mt-3 p-3 rounded-lg border"
                     :class="
-                      currentCourseDegree != null && getPunishmentDeduction(punishment) <= currentCourseDegree
+                      canSaveWithDeduction
                         ? 'bg-green-50 border-green-200'
                         : 'bg-amber-50 border-amber-200'
                     "
@@ -284,27 +250,63 @@
                     <div v-if="isLoadingCurrentDegree" class="text-sm text-gray-600">
                       جاري جلب الدرجة الحالية...
                     </div>
-                    <div v-else-if="currentCourseDegree != null" class="text-sm">
-                      <span class="font-semibold">الدرجة الحالية في المادة:</span>
-                      {{ currentCourseDegree }}
-                      <span class="mx-2">|</span>
-                      <span class="font-semibold">الخصم:</span>
-                      {{ getPunishmentDeduction(punishment) }}
-                      <span
-                        v-if="getPunishmentDeduction(punishment) > currentCourseDegree"
-                        class="block mt-2 text-red-600 font-semibold"
+                    <div v-else-if="primaryCourseInfo" class="text-sm space-y-3">
+                      <div class="font-semibold">الخصم المطلوب: {{ getPunishmentDeduction(punishment) }}</div>
+                      <div class="p-2 rounded border bg-white">
+                        {{ primaryCourseInfo.courseName }} — الدرجة الحالية: {{ primaryCourseInfo.degree }}
+                        <span class="font-medium text-blue-600">
+                          → سيتم خصم {{ Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) }} منها
+                        </span>
+                      </div>
+                      <div
+                        v-if="attendanceCourseInfo && Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) < getPunishmentDeduction(punishment)"
+                        class="flex items-center gap-3 p-2 rounded border bg-white"
+                        :class="{ 'border-green-500': deductRemainderFromAttendance }"
                       >
-                        لا يمكن إضافة العقوبة - الدرجة الحالية أقل من الخصم المطلوب
-                      </span>
-                      <span
-                        v-else
-                        class="block mt-2 text-green-700 font-medium"
+                        <Checkbox
+                          v-model="deductRemainderFromAttendance"
+                          :binary="true"
+                        />
+                        <span>
+                          خصم الباقي ({{ getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) }}) من {{ attendanceCourseInfo.courseName }} — الدرجة الحالية: {{ attendanceCourseInfo.degree }}
+                          <span v-if="deductRemainderFromAttendance" class="font-medium text-green-600">
+                            (المتبقي في المادة بعد الخصم: {{ attendanceCourseInfo.degree - (getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree)) }})
+                          </span>
+                        </span>
+                      </div>
+                      <div
+                        v-if="deductRemainderFromAttendance"
+                        class="flex items-center gap-2 p-2 rounded border border-amber-200 bg-amber-50"
                       >
-                        يمكن إضافة العقوبة (الدرجة المتبقية: {{ currentCourseDegree - getPunishmentDeduction(punishment) }})
-                      </span>
+                        <input
+                          ref="specialDecisionReportInputRef"
+                          type="file"
+                          class="hidden"
+                          accept=".pdf,.doc,.docx,image/*"
+                          @change="onSpecialDecisionFileSelect"
+                        />
+                        <Button
+                          type="button"
+                          label="رفع قرار الخصم الخاص"
+                          severity="secondary"
+                          size="small"
+                          class="p-button-outlined"
+                          @click="specialDecisionReportInputRef?.click?.()"
+                        >
+                          <template #icon>
+                            <FileUp class="w-4 h-4" />
+                          </template>
+                        </Button>
+                        <span v-if="specialDecisionReportFile" class="text-xs text-gray-600 truncate max-w-[10rem]">
+                          {{ specialDecisionReportFile.name }}
+                        </span>
+                      </div>
+                      <div v-if="!canSaveWithDeduction && (getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree)) > 0" class="text-red-600 font-semibold">
+                        لا يمكن إضافة العقوبة — {{ attendanceCourseInfo ? 'يجب الموافقة على خصم الباقي من المادة البديلة' : 'لا توجد مادة بديلة كافية للخصم' }}
+                      </div>
                     </div>
                     <div v-else class="text-sm text-red-600 font-semibold">
-                      لا توجد درجة حالية في المادة - لا يمكن إضافة العقوبة
+                      لا يمكن إضافة العقوبة - لا توجد درجة في المادة الأصلية
                     </div>
                   </div>
               </div>
@@ -348,7 +350,7 @@
                     v-if="punishment.isNew && punishmentHasDegreeDeduction(punishment)"
                     class="col-span-2 mt-3 p-3 rounded-lg border"
                     :class="
-                      currentCourseDegree != null && getPunishmentDeduction(punishment) <= currentCourseDegree
+                      canSaveWithDeduction
                         ? 'bg-green-50 border-green-200'
                         : 'bg-amber-50 border-amber-200'
                     "
@@ -356,27 +358,63 @@
                     <div v-if="isLoadingCurrentDegree" class="text-sm text-gray-600">
                       جاري جلب الدرجة الحالية...
                     </div>
-                    <div v-else-if="currentCourseDegree != null" class="text-sm">
-                      <span class="font-semibold">الدرجة الحالية في المادة:</span>
-                      {{ currentCourseDegree }}
-                      <span class="mx-2">|</span>
-                      <span class="font-semibold">الخصم:</span>
-                      {{ getPunishmentDeduction(punishment) }}
-                      <span
-                        v-if="getPunishmentDeduction(punishment) > currentCourseDegree"
-                        class="block mt-2 text-red-600 font-semibold"
+                    <div v-else-if="primaryCourseInfo" class="text-sm space-y-3">
+                      <div class="font-semibold">الخصم المطلوب: {{ getPunishmentDeduction(punishment) }}</div>
+                      <div class="p-2 rounded border bg-white">
+                        {{ primaryCourseInfo.courseName }} — الدرجة الحالية: {{ primaryCourseInfo.degree }}
+                        <span class="font-medium text-blue-600">
+                          → سيتم خصم {{ Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) }} منها
+                        </span>
+                      </div>
+                      <div
+                        v-if="attendanceCourseInfo && Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) < getPunishmentDeduction(punishment)"
+                        class="flex items-center gap-3 p-2 rounded border bg-white"
+                        :class="{ 'border-green-500': deductRemainderFromAttendance }"
                       >
-                        لا يمكن إضافة العقوبة - الدرجة الحالية أقل من الخصم المطلوب
-                      </span>
-                      <span
-                        v-else
-                        class="block mt-2 text-green-700 font-medium"
+                        <Checkbox
+                          v-model="deductRemainderFromAttendance"
+                          :binary="true"
+                        />
+                        <span>
+                          خصم الباقي ({{ getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree) }}) من {{ attendanceCourseInfo.courseName }} — الدرجة الحالية: {{ attendanceCourseInfo.degree }}
+                          <span v-if="deductRemainderFromAttendance" class="font-medium text-green-600">
+                            (المتبقي في المادة بعد الخصم: {{ attendanceCourseInfo.degree - (getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree)) }})
+                          </span>
+                        </span>
+                      </div>
+                      <div
+                        v-if="deductRemainderFromAttendance"
+                        class="flex items-center gap-2 p-2 rounded border border-amber-200 bg-amber-50"
                       >
-                        يمكن إضافة العقوبة (الدرجة المتبقية: {{ currentCourseDegree - getPunishmentDeduction(punishment) }})
-                      </span>
+                        <input
+                          ref="specialDecisionReportInputRef"
+                          type="file"
+                          class="hidden"
+                          accept=".pdf,.doc,.docx,image/*"
+                          @change="onSpecialDecisionFileSelect"
+                        />
+                        <Button
+                          type="button"
+                          label="رفع قرار الخصم الخاص"
+                          severity="secondary"
+                          size="small"
+                          class="p-button-outlined"
+                          @click="specialDecisionReportInputRef?.click?.()"
+                        >
+                          <template #icon>
+                            <FileUp class="w-4 h-4" />
+                          </template>
+                        </Button>
+                        <span v-if="specialDecisionReportFile" class="text-xs text-gray-600 truncate max-w-[10rem]">
+                          {{ specialDecisionReportFile.name }}
+                        </span>
+                      </div>
+                      <div v-if="!canSaveWithDeduction && (getPunishmentDeduction(punishment) - Math.min(getPunishmentDeduction(punishment), primaryCourseInfo.degree)) > 0" class="text-red-600 font-semibold">
+                        لا يمكن إضافة العقوبة — {{ attendanceCourseInfo ? 'يجب الموافقة على خصم الباقي من المادة البديلة' : 'لا توجد مادة بديلة كافية للخصم' }}
+                      </div>
                     </div>
                     <div v-else class="text-sm text-red-600 font-semibold">
-                      لا توجد درجة حالية في المادة - لا يمكن إضافة العقوبة
+                      لا يمكن إضافة العقوبة - لا توجد درجة في المادة الأصلية
                     </div>
                   </div>
                 </div>
@@ -459,44 +497,31 @@
         </div>
 
         <!-- No Records State -->
-        <div v-else class="text-center py-6">
-          <div class="mb-3">
-            <AlertCircle class="w-12 h-12 text-gray-400 mb-3" />
-            <p class="text-gray-600">لا توجد عقوبات مسجلة</p>
-          </div>
+        <div v-else class="text-center py-8">
+          <AlertCircle class="w-10 h-10 text-gray-400 mb-2 mx-auto" />
+          <p class="text-sm text-gray-600">لا توجد عقوبات مسجلة</p>
         </div>
-      </div>
-
-      <!-- Fixed footer -->
-      <div class="flex-shrink-0 p-2 border-t border-gray-200 flex justify-end">
-        <Button
-          label="إغلاق"
-          severity="secondary"
-          @click="handleClose"
-          class="p-button-secondary p-button-sm"
-        >
-            <template #icon>
-                <X class="w-4 h-4" />
-            </template>
-        </Button>
-      </div>
     </div>
-  </Dialog>
 
-  <!-- Delete Confirmation Dialog -->
-  <DeleteDialog
-    v-model="deleteDialogVisible"
-    v-if="deleteDialogVisible"
-    @confirm="confirmDelete"
-    :itemName="deleteText"
-    :itemType="'العقوبة'"
-  />
+    <template #footer>
+      <Button
+        label="إغلاق"
+        severity="secondary"
+        @click="handleClose"
+        class="p-button-secondary p-button-sm"
+      >
+        <template #icon>
+          <X class="w-4 h-4" />
+        </template>
+      </Button>
+    </template>
+  </Dialog>
 </template>
 
 <script setup>
 import { computed, watch, ref, onMounted } from "vue";
+import { useDebounceFn } from "@vueuse/core";
 import { usePunishmentStore } from "../../stores/punishmentStore";
-import DeleteDialog from "@/components/DeleteDialog.vue";
 
 const props = defineProps({
   visible: {
@@ -514,18 +539,41 @@ const emit = defineEmits(["update:visible", "close", "refresh-data"]);
 const punishmentStore = usePunishmentStore();
 
 const dialogVisible = ref(props.visible);
-const deleteDialogVisible = ref(false);
-const deleteText = ref("");
-const deleteIndex = ref(-1);
 
 // Editing state
 const editingIndex = ref(-1);
 const originalData = ref({});
 const saving = ref(false);
 
-// Current course degree (for validation when adding punishment)
-const currentCourseDegree = ref(null);
+// Deduction: primary first, remainder from attendance
+const primaryCourseInfo = ref(null); // { courseId, courseName, degree }
+const attendanceCourseInfo = ref(null); // { courseId, courseName, degree } when remainder > 0
+const deductRemainderFromAttendance = ref(false);
+const specialDecisionReportFile = ref(null);
+const specialDecisionReportInputRef = ref(null);
 const isLoadingCurrentDegree = ref(false);
+
+const canSaveWithDeduction = computed(() => {
+  const total = getDeductionTotal();
+  if (!total || !primaryCourseInfo.value) return false;
+  const primaryDeg = primaryCourseInfo.value.degree ?? 0;
+  const primaryDeduction = Math.min(total, primaryDeg);
+  const remainder = total - primaryDeduction;
+  if (remainder <= 0) return true;
+  if (!attendanceCourseInfo.value) return false;
+  return (
+    deductRemainderFromAttendance.value &&
+    (attendanceCourseInfo.value.degree ?? 0) >= remainder
+  );
+});
+
+function getDeductionTotal(punishment) {
+  if (!punishment) {
+    const idx = editingIndex.value;
+    punishment = punishmentsList.value[idx];
+  }
+  return punishment ? getPunishmentDeduction(punishment) : 0;
+}
 
 // Punishments data
 const punishmentsList = ref([]);
@@ -641,11 +689,10 @@ const getPunishmentDeduction = (punishment) => {
 // Disable save when adding new punishment that deducts degrees and limit exceeded
 const isSaveDisabled = (index) => {
   const punishment = punishmentsList.value[index];
-  if (!punishment?.isNew || !punishmentHasDegreeDeduction(punishment)) return false;
+  if (!punishment?.isNew || !punishmentHasDegreeDeduction(punishment))
+    return false;
   if (isLoadingCurrentDegree.value) return true;
-  const deduction = getPunishmentDeduction(punishment);
-  const current = currentCourseDegree.value;
-  return current == null || deduction > current;
+  return !canSaveWithDeduction.value;
 };
 
 // Helper function to check if time inputs should be shown
@@ -760,22 +807,69 @@ const fetchLatestPunishmentDetails = async (recordId) => {
   }
 };
 
-// Fetch person's current final grade for a course (to validate punishment can be added)
-const fetchCurrentCourseDegree = async (courseId) => {
+// Fetch primary and attendance degrees; primary first, remainder from attendance if needed
+const fetchCurrentCourseDegree = async (courseId, deduction, actionCodeId) => {
   const empSerial = props.record?.emp_serial;
   if (!empSerial || !courseId) {
-    currentCourseDegree.value = null;
+    primaryCourseInfo.value = null;
+    attendanceCourseInfo.value = null;
+    deductRemainderFromAttendance.value = false;
     return;
   }
   isLoadingCurrentDegree.value = true;
-  currentCourseDegree.value = null;
+  primaryCourseInfo.value = null;
+  attendanceCourseInfo.value = null;
+  deductRemainderFromAttendance.value = false;
   try {
-    currentCourseDegree.value = await punishmentStore.getCurrentCourseDegree(
+    const totalRequired = deduction || 0;
+    const type = punishmentTypes.value.find((t) => t.id === actionCodeId);
+    const primaryName = type?.COURSE_NAME ?? "المادة الأصلية";
+
+    const primaryDegree = await punishmentStore.getCurrentCourseDegree(
       empSerial,
       courseId
     );
+    primaryCourseInfo.value = {
+      courseId,
+      courseName: primaryName,
+      degree: primaryDegree ?? 0,
+    };
+
+    const primaryDeduction = Math.min(totalRequired, primaryDegree ?? 0);
+    const remainder = totalRequired - primaryDeduction;
+
+    if (remainder > 0) {
+      const attendanceCourses = await punishmentStore.getCoursesByTypeFlags({
+        isAttendance: true,
+      });
+      const attendanceCourse = Array.isArray(attendanceCourses)
+        ? attendanceCourses[0]
+        : null;
+      if (attendanceCourse) {
+        const attendanceId = attendanceCourse.id ?? attendanceCourse.ID;
+        if (attendanceId !== courseId) {
+          const attendanceDegree = await punishmentStore.getCurrentCourseDegree(
+            empSerial,
+            attendanceId
+          );
+          const attendanceName =
+            attendanceCourse.title ??
+            attendanceCourse.TITLE ??
+            attendanceCourse.name ??
+            "السلوك والمواظبة";
+          if ((attendanceDegree ?? 0) >= remainder) {
+            attendanceCourseInfo.value = {
+              courseId: attendanceId,
+              courseName: attendanceName,
+              degree: attendanceDegree ?? 0,
+            };
+          }
+        }
+      }
+    }
   } catch (error) {
-    currentCourseDegree.value = null;
+    primaryCourseInfo.value = null;
+    attendanceCourseInfo.value = null;
   } finally {
     isLoadingCurrentDegree.value = false;
   }
@@ -827,20 +921,46 @@ watch(
   { immediate: true }
 );
 
+// Debounced fetch to avoid calling GetCurrentDegree on every days keystroke
+const debouncedFetchDegree = useDebounceFn(async (val) => {
+  if (val?.courseId != null) {
+    const p = punishmentsList.value[editingIndex.value];
+    await fetchCurrentCourseDegree(
+      val.courseId,
+      val.deduction,
+      p?.actionCodeId
+    );
+    } else {
+      primaryCourseInfo.value = null;
+      attendanceCourseInfo.value = null;
+      deductRemainderFromAttendance.value = false;
+      specialDecisionReportFile.value = null;
+    }
+  }, 400);
+
+watch(deductRemainderFromAttendance, (val) => {
+  if (!val) specialDecisionReportFile.value = null;
+});
+
+const onSpecialDecisionFileSelect = (e) => {
+  specialDecisionReportFile.value = e.target?.files?.[0] || null;
+  e.target.value = "";
+};
+
 // When editing a new punishment with degree deduction, fetch current degree
 watch(
   () => {
     const idx = editingIndex.value;
     const p = punishmentsList.value[idx];
     if (!p || !p.isNew || !punishmentHasDegreeDeduction(p)) return null;
-    return getPunishmentTypeCourseId(p);
+    return {
+      courseId: getPunishmentTypeCourseId(p),
+      deduction: getPunishmentDeduction(p),
+      actionCodeId: p.actionCodeId,
+    };
   },
-  async (courseId) => {
-    if (courseId) {
-      await fetchCurrentCourseDegree(courseId);
-    } else {
-      currentCourseDegree.value = null;
-    }
+  (val) => {
+    debouncedFetchDegree(val);
   },
   { immediate: true }
 );
@@ -857,7 +977,10 @@ const resetState = () => {
   originalData.value = {};
   saving.value = false;
   punishmentsList.value = [];
-  currentCourseDegree.value = null;
+  primaryCourseInfo.value = null;
+  attendanceCourseInfo.value = null;
+  deductRemainderFromAttendance.value = false;
+  specialDecisionReportFile.value = null;
 };
 
 const handleClose = () => {
@@ -887,17 +1010,6 @@ const handleAddNew = () => {
   punishmentsList.value.unshift(newPunishment);
   editingIndex.value = 0;
   originalData.value = { ...newPunishment };
-};
-
-const handleEdit = (index) => {
-  if (!canEdit.value) return;
-  editingIndex.value = index;
-  originalData.value = { ...punishmentsList.value[index] };
-
-  const punishment = punishmentsList.value[index];
-  punishment.days = punishment.days || 0;
-  punishment.hours = punishment.hours || 0;
-  punishment.mins = punishment.mins || 0;
 };
 
 const handleSave = async (index) => {
@@ -948,21 +1060,11 @@ const handleSave = async (index) => {
     if (hasValue) {
     }
 
-    // Validate: if action deducts from a course, ensure person has enough degree
+    // Validate: if action deducts from a course, ensure we can deduct (primary + optional attendance remainder)
     if (punishment.isNew && punishmentHasDegreeDeduction(punishment)) {
-      const baseDegreePerDay = selectedPunishmentType.DEGREE || 0;
-      const totalDeduction =
-        duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
-      const currentDegree = currentCourseDegree.value;
-      if (
-        currentDegree === null ||
-        currentDegree === undefined ||
-        totalDeduction > currentDegree
-      ) {
+      if (!canSaveWithDeduction.value) {
         punishmentStore.setError(
-          currentDegree == null
-            ? "لا يمكن إضافة العقوبة - لا توجد درجة حالية في المادة"
-            : `لا يمكن إضافة العقوبة - الدرجة الحالية (${currentDegree}) أقل من الخصم المطلوب (${totalDeduction})`
+          "لا يمكن إضافة العقوبة - لا توجد درجة كافية أو يجب الموافقة على خصم الباقي من المادة البديلة"
         );
         saving.value = false;
         return;
@@ -985,19 +1087,35 @@ const handleSave = async (index) => {
       };
 
       await punishmentStore.addPunishment(newRecordData);
-      // Call SIS API to create final grade detail when punishment deducts degrees
-      const baseDegreePerDay = selectedPunishmentType.DEGREE ?? 0;
+      // Deduct from primary first, then remainder from attendance — call createFinalGradeFromDisciplineAction per course
       const totalDegree =
-        duration != null ? Number(baseDegreePerDay) * Number(duration) : 0;
-      if (totalDegree > 0 && selectedPunishmentType.COURSE_ID) {
+        duration != null
+          ? Number(selectedPunishmentType.DEGREE ?? 0) * Number(duration)
+          : 0;
+      if (totalDegree > 0 && primaryCourseInfo.value) {
+        const primaryDeg = primaryCourseInfo.value.degree ?? 0;
+        const primaryDeduction = Math.min(totalDegree, primaryDeg);
+        const remainder = totalDegree - primaryDeduction;
+        const payload = {
+          PersonId: Number(props.record?.emp_serial),
+          ActionName: selectedPunishmentType.name,
+          CrimeId: props.record?.crimeCodeId,
+        };
         try {
-          await punishmentStore.createFinalGradeFromDisciplineAction({
-            PersonId: Number(props.record?.emp_serial),
-            CourseId: selectedPunishmentType.COURSE_ID,
-            Degree: totalDegree,
-            ActionName: selectedPunishmentType.name,
-            CrimeId: props.record?.crimeCodeId,
-          });
+          if (primaryDeduction > 0) {
+            await punishmentStore.createFinalGradeFromDisciplineAction({
+              ...payload,
+              CourseId: primaryCourseInfo.value.courseId,
+              Degree: primaryDeduction,
+            });
+          }
+          if (remainder > 0 && deductRemainderFromAttendance.value && attendanceCourseInfo.value) {
+            await punishmentStore.createFinalGradeFromDisciplineAction({
+              ...payload,
+              CourseId: attendanceCourseInfo.value.courseId,
+              Degree: remainder,
+            });
+          }
         } catch (error) {
           // لا نرمي الخطأ حتى لا نفشل حفظ العقوبة
         }
@@ -1048,51 +1166,11 @@ const handleSave = async (index) => {
 
 const handleCancel = (index) => {
   const punishment = punishmentsList.value[index];
-
   if (punishment.isNew) {
     punishmentsList.value.splice(index, 1);
-  } else {
-    Object.assign(punishmentsList.value[index], originalData.value);
   }
-
   editingIndex.value = -1;
   originalData.value = {};
 };
 
-const handleDelete = (index) => {
-  if (!canEdit.value) return;
-
-  const punishment = punishmentsList.value[index];
-
-  if (punishment.isNew) {
-    punishmentsList.value.splice(index, 1);
-    return;
-  }
-
-  deleteText.value = getActionName(punishment) || "هذه العقوبة";
-  deleteIndex.value = index;
-  deleteDialogVisible.value = true;
-};
-
-const confirmDelete = async () => {
-  if (!canEdit.value) return;
-
-  try {
-    const punishment = punishmentsList.value[deleteIndex.value];
-
-    await punishmentStore.deletePunishmentDetail(punishment.id);
-
-    punishmentsList.value.splice(deleteIndex.value, 1);
-
-    console.log("تم حذف العقوبة بنجاح");
-
-    deleteDialogVisible.value = false;
-    deleteText.value = "";
-    deleteIndex.value = -1;
-
-    emit("refresh-data");
-  } catch (error) {
-    console.error("Error deleting punishment:", error);
-  }
-};
 </script>

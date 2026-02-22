@@ -247,9 +247,9 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           punishDataId: item.PUNISH_DATA_ID || item.punishDataId,
           actionCodeId: item.ACTION_CODE_ID || item.actionCodeId,
           actionName: item.ACTION_NAME || item.actionName,
-          days: item.DAYS || item.days || 0,
-          hours: item.HOURS || item.hours || 0,
-          mins: item.MINS || item.mins || 0,
+          days: item.DAYS ?? item.days ?? item.DURATION ?? item.duration ?? 0,
+          hours: item.HOURS ?? item.hours ?? 0,
+          mins: item.MINS ?? item.mins ?? 0,
           expiryDate: item.EXPIRY_DATE || item.expiryDate,
           punishDataDetailDate: item.INSERT_DATE || item.punishDataDetailDate, // For history sorting
           isExpired: item.IS_EXPIRED || item.isExpired || false,
@@ -280,9 +280,9 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           punishDataId: item.PUNISH_DATA_ID || item.punishDataId,
           actionCodeId: item.ACTION_CODE_ID || item.actionCodeId,
           actionName: item.ACTION_NAME || item.actionName,
-          days: item.DAYS || item.days || 0,
-          hours: item.HOURS || item.hours || 0,
-          mins: item.MINS || item.mins || 0,
+          days: item.DAYS ?? item.days ?? item.DURATION ?? item.duration ?? 0,
+          hours: item.HOURS ?? item.hours ?? 0,
+          mins: item.MINS ?? item.mins ?? 0,
           punishDataDetailDate: item.INSERT_DATE || item.punishDataDetailDate,
           notes: item.NOTES || item.notes
         }));
@@ -311,6 +311,7 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
           // Direct fields from the API that we need for SIS grade deduction
           DEGREE: item.DEGREE,
           COURSE_ID: item.COURSE_ID,
+          COURSE_NAME: item.COURSE_NAME || item.courseName,
         }));
         return this.PunishmentTypesData;
       } catch (error) {
@@ -472,6 +473,26 @@ export const usePunishmentStore = defineStore("usePunishmentStore", {
         throw error;
       } finally {
         this.setLoading(false);
+      }
+    },
+
+    // Get courses by type flags (SIS API - e.g. isAttendance for fallback deduction)
+    async getCoursesByTypeFlags(flags) {
+      try {
+        const response = await apiPost(
+          "/sis_api/Course/ByTypeFlags",
+          flags,
+          false
+        );
+        return (
+          response?.data?.listOfObjects ||
+          response?.data?.objects ||
+          response?.data ||
+          []
+        );
+      } catch (error) {
+        console.error("Error fetching courses by type flags:", error);
+        return [];
       }
     },
 

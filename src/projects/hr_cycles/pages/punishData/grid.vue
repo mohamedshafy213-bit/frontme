@@ -2,17 +2,25 @@
   <div class="min-h-full w-full bg-gradient-to-br from-slate-50 to-blue-50 p-1">
     <div class="">
       <!-- Top Bar with Logo and Title -->
-      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden">
+      <div
+        class="bg-white rounded-2xl shadow-lg border border-slate-200 mb-1 overflow-hidden"
+      >
         <div class="p-2">
           <div class="flex items-center justify-between gap-6">
             <!-- Logo and Title Section -->
             <div class="flex items-center gap-3">
-              <div class="w-10 h-6 bg-red-100 rounded-lg flex items-center justify-center">
+              <div
+                class="w-10 h-6 bg-red-100 rounded-lg flex items-center justify-center"
+              >
                 <TriangleAlert class="w-5 h-5 text-red-600" />
               </div>
               <div>
-                <h1 class="text-base font-bold text-slate-800">مخالفات الطلاب</h1>
-                <p class="text-slate-600 text-xs">إدارة مخالفات وعقوبات الطلاب</p>
+                <h1 class="text-base font-bold text-slate-800">
+                  مخالفات الطلاب
+                </h1>
+                <p class="text-slate-600 text-xs">
+                  إدارة مخالفات وعقوبات الطلاب
+                </p>
               </div>
             </div>
 
@@ -23,7 +31,7 @@
                 class="bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition-colors flex items-center gap-2 px-4 py-2"
               >
                 <Trash class="w-4 h-4" />
-                <span>محو الجزائات</span>
+                <span> محو الجزائات لفترة</span>
               </Button>
               <Button
                 @click="openCreateDialog"
@@ -38,7 +46,9 @@
       </div>
 
       <!-- Main Content Card -->
-      <div class="bg-white flex flex-col w-full rounded-xl shadow-sm border border-slate-200 flex-1">
+      <div
+        class="bg-white flex flex-col w-full rounded-xl shadow-sm border border-slate-200 flex-1"
+      >
         <!-- Header with Count -->
         <div class="px-3 py-1 border-b w-full border-slate-100">
           <div class="flex items-center justify-between">
@@ -147,7 +157,7 @@
           <DataTable
             :value="paginatedEntities"
             dataKey="id"
-            class="w-full p-2"
+            class="modern-table w-full p-2"
             :paginator="false"
             :filters="filters"
             :globalFilterFields="[
@@ -174,9 +184,26 @@
               }),
             }"
           >
+            <Column
+              headerClass="selection-col-header"
+              bodyClass="selection-col-body"
+              :headerStyle="{ width: '1rem', minWidth: '1rem' }"
+              :bodyStyle="{ paddingInlineEnd: '1.5rem' }"
+            >
+              <template #body="{ data }">
+                <Checkbox
+                  :model-value="selectedCrimes.some((r) => r.id === data.id)"
+                  :binary="true"
+                  @update:model-value="toggleRowSelection(data)"
+                />
+              </template>
+            </Column>
+
             <template #empty>
               <div class="text-center py-12">
-                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div
+                  class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
                   <TriangleAlert class="w-10 h-10 text-slate-400" />
                 </div>
                 <h3 class="text-lg font-semibold text-slate-700 mb-2">
@@ -188,7 +215,12 @@
               </div>
             </template>
 
-            <Column field="empName" :header="'اسم الطالب'" :sortable="true" class="w-5/12" >
+            <Column
+              field="empName"
+              :header="'اسم الطالب'"
+              :sortable="true"
+              class="w-4/12"
+            >
               <template #body="slotProps">
                 <div class="flex items-center gap-2">
                   <div class="w-3 h-3 bg-red-500 rounded-full"></div>
@@ -199,7 +231,12 @@
               </template>
             </Column>
 
-            <Column field="crimeName" :header="'نوع المخالفة'" :sortable="true" class="w-3/12 text-center" >
+            <Column
+              field="crimeName"
+              :header="'نوع المخالفة'"
+              :sortable="true"
+              class="w-3/12 text-center"
+            >
               <template #body="slotProps">
                 <div class="flex justify-center">
                   <span
@@ -221,7 +258,12 @@
               </template>
             </Column> -->
 
-            <Column field="actionDate" :header="'تاريخ الاجراء'" :sortable="true" class="w-1/12 text-center" >
+            <Column
+              field="actionDate"
+              :header="'تاريخ الاجراء'"
+              :sortable="true"
+              class="w-1/12 text-center"
+            >
               <template #body="slotProps">
                 <div class="flex justify-center">
                   <span class="text-slate-700">
@@ -231,7 +273,12 @@
               </template>
             </Column>
 
-            <Column field="PUNISHER_NAME" :header="'المعاقب'" :sortable="true" class="w-2/12 text-center" >
+            <Column
+              field="PUNISHER_NAME"
+              :header="'المعاقب'"
+              :sortable="true"
+              class="w-2/12 text-center"
+            >
               <template #body="slotProps">
                 <div class="flex justify-center">
                   <span
@@ -245,39 +292,55 @@
               </template>
             </Column>
 
-            <Column field="sectionName" :header="'طابور'" :sortable="true" class="w-2/12 text-center" >
+            <Column
+              field="sectionName"
+              :header="'طابور'"
+              :sortable="true"
+              class="w-2/12 text-center min-w-20"
+            >
               <template #body="slotProps">
                 <div class="flex justify-center">
                   <span
                     v-if="slotProps.data.sectionName"
-                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800"
+                    class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-indigo-100 text-indigo-800"
                   >
                     {{ slotProps.data.sectionName }}
                   </span>
-                  <span v-else class="text-slate-400">-</span>
+                  <span v-else class="text-slate-400 text-xs">-</span>
                 </div>
               </template>
             </Column>
 
-            <Column field="status" :header="'الحالة'" :sortable="true" class="w-1/12 text-center" >
+            <Column
+              field="status"
+              :header="'الحالة'"
+              :sortable="true"
+              class="w-2/12 text-center min-w-20"
+            >
               <template #body="slotProps">
                 <div class="flex justify-center">
                   <span
                     :class="[
-                      'inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium',
-                      getStatusClass(slotProps.data)
+                      'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs',
+                      getStatusClass(slotProps.data),
                     ]"
                   >
-                    <XCircle v-if="slotProps.data.isCanceled" class="w-4 h-4" />
-                    <CheckCircle v-else-if="slotProps.data.isSettled" class="w-4 h-4" />
-                    <Clock v-else class="w-4 h-4" />
+                    <XCircle
+                      v-if="slotProps.data.isCanceled"
+                      class="w-3 h-3 shrink-0"
+                    />
+                    <CheckCircle
+                      v-else-if="slotProps.data.isSettled"
+                      class="w-3 h-3 shrink-0"
+                    />
+                    <Clock v-else class="w-3 h-3 shrink-0" />
                     {{ slotProps.data.status }}
                   </span>
                 </div>
               </template>
             </Column>
 
-            <Column field="actions" header="الإجراءات" class="w-1/12" >
+            <Column field="actions" header="الإجراءات" class="w-1/12">
               <template #body="slotProps">
                 <div class="flex flex-row gap-2 items-center justify-center">
                   <Button
@@ -385,7 +448,7 @@
   <DeleteDialog
     v-model="deleteDialogVisible"
     v-if="deleteDialogVisible"
-    @confirm="confirmDelete()"
+    :confirm="confirmDelete"
     :itemName="deleteText"
     :itemType="'مخالفة'"
   />
@@ -398,8 +461,6 @@ import DetailsDialog from "./DetailsDialog.vue";
 import PunishmentDetailsDialog from "./PunishmentDetailsDialog.vue";
 import EmployeeCrimeFormDialog from "./EmployeeCrimeFormDialog.vue";
 import ClearPunishmentsDialog from "./ClearPunishmentsDialog.vue";
-import DeleteDialog from "@/components/DeleteDialog.vue";
-import Paginator from "@/components/paginator.vue";
 import { usePunishmentStore } from "../../stores/punishmentStore";
 
 const punishmentStore = usePunishmentStore();
@@ -410,12 +471,14 @@ const punishmentVisible = ref(false);
 const formVisible = ref(false);
 const clearPunishmentsVisible = ref(false);
 const selectedRecord = ref(null);
+const selectedCrimes = ref([]);
 const isEdit = ref(false);
 
 // Delete dialog state
 const deleteDialogVisible = ref(false);
 const deleteText = ref("");
 const deleteRecord = ref(null);
+const isBulkDelete = ref(false);
 
 // Filter state
 const selectedEmployee = ref(null);
@@ -440,11 +503,11 @@ const statusOptions = ref([
 // Check if user has delete authority
 const hasDeleteAuthority = computed(() => {
   try {
-    const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
-    const controls = userInfo.CONTROLS || '';
-    return controls.includes('DELETE');
+    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
+    const controls = userInfo.CONTROLS || "";
+    return controls.includes("DELETE");
   } catch (error) {
-    console.error('Error checking delete authority:', error);
+    console.error("Error checking delete authority:", error);
     return false;
   }
 });
@@ -488,7 +551,7 @@ const searchEmployees = (event) => {
     filteredEmployees.value = [...allEmployees.value];
   } else {
     filteredEmployees.value = allEmployees.value.filter((employee) =>
-      employee.toLowerCase().includes(event.query.toLowerCase())
+      employee.toLowerCase().includes(event.query.toLowerCase()),
     );
   }
 };
@@ -509,14 +572,14 @@ const filteredEntities = computed(() => {
   // Filter by employee
   if (selectedEmployee.value) {
     filtered = filtered.filter(
-      (item) => item.empName === selectedEmployee.value
+      (item) => item.empName === selectedEmployee.value,
     );
   }
 
   // Filter by crime type
   if (selectedCrimeType.value) {
     filtered = filtered.filter(
-      (item) => item.crimeName === selectedCrimeType.value
+      (item) => item.crimeName === selectedCrimeType.value,
     );
   }
 
@@ -584,9 +647,11 @@ const getStatusClass = (record) => {
 };
 
 const getRowClass = (data) => {
-  if (data.isCanceled) return 'bg-red-50 hover:bg-red-100 border-l-4 border-red-400';
-  if (data.isSettled && !data.isCanceled) return 'bg-green-50 hover:bg-green-100 border-l-4 border-green-400';
-  return '';
+  if (data.isCanceled)
+    return "bg-red-50 hover:bg-red-100 border-l-4 border-red-400";
+  if (data.isSettled && !data.isCanceled)
+    return "bg-green-50 hover:bg-green-100 border-l-4 border-green-400";
+  return "";
 };
 
 // Dialog functions
@@ -629,24 +694,43 @@ const openClearPunishmentsDialog = () => {
 
 // Delete functions
 const openDeleteDialog = (record) => {
+  isBulkDelete.value = false;
   deleteRecord.value = record;
   deleteText.value = `${record.empName} - ${record.crimeName}`;
   deleteDialogVisible.value = true;
 };
 
+const openBulkDeleteDialog = () => {
+  if (!selectedCrimes.value?.length) return;
+  isBulkDelete.value = true;
+  deleteRecord.value = null;
+  deleteText.value = `المخالفات المحددة (${selectedCrimes.value.length})`;
+  deleteDialogVisible.value = true;
+};
+
+const clearSelection = () => {
+  selectedCrimes.value = [];
+};
+
 const confirmDelete = async () => {
-  if (!deleteRecord.value) return;
-  
   try {
-    await punishmentStore.deletePunishment(deleteRecord.value.id);
-    await refreshData();
-    console.log("تم حذف المخالفة بنجاح");
+    if (isBulkDelete.value && selectedCrimes.value?.length) {
+      for (const record of selectedCrimes.value) {
+        await punishmentStore.deletePunishment(record.id);
+      }
+      await refreshData();
+      selectedCrimes.value = [];
+    } else if (!isBulkDelete.value && deleteRecord.value) {
+      await punishmentStore.deletePunishment(deleteRecord.value.id);
+      await refreshData();
+    }
   } catch (error) {
-    console.error("Error deleting punishment:", error);
+    console.error("Error deleting punishment(s):", error);
   } finally {
     deleteDialogVisible.value = false;
     deleteRecord.value = null;
     deleteText.value = "";
+    isBulkDelete.value = false;
   }
 };
 </script>
