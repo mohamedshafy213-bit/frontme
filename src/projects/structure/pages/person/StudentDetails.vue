@@ -209,6 +209,10 @@
                                         class="flex justify-end gap-2 mt-4 pt-4 border-t border-surface-100 dark:border-surface-800">
                                         <Button variant="text" size="small" @click="cancelEdit('enrollment')">{{
                                             $t('cancel') }}</Button>
+                                        <Button size="small" @click="enrollmentDataRef?.openAddDialog()" class="gap-2">
+                                            <Plus class="w-4 h-4" />
+                                            {{ $t("structure.student.addEnrollment") }}
+                                        </Button>
                                     </div>
                                 </FormCard>
                             </template>

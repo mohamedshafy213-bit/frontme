@@ -1,6 +1,6 @@
 <template>
     <div class="card p-0 overflow-auto h-full flex flex-col">
-        <div class="p-4 grid gap-4 flex-1">
+        <div class=" grid gap-4 flex-1">
             <div v-if="!enrollment"
                 class="col-span-full flex flex-col items-center justify-center p-8 text-center text-surface-400 dark:text-surface-500">
                 <Award class="w-12 h-12 mb-3 opacity-20" />
@@ -8,10 +8,8 @@
             </div>
 
             <template v-else>
-                <div class="col-span-full flex items-center justify-between">
-                    <span class="text-sm font-medium text-surface-700 dark:text-surface-300">
-                        {{ $t('structure.student.medals') }}
-                    </span>
+                <div class="col-span-full flex items-center justify-between w-full">
+                    <div></div>
                     <Button v-if="!readOnly" size="small" class="gap-1" @click="openAddDialog">
                         <Plus class="w-4 h-4" />
                         {{ $t('structure.student.addMedal') }}

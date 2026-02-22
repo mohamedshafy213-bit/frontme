@@ -1,33 +1,34 @@
 <template>
-    <div class="pf-page" :dir="dir">
-        <div class="pf-shell">
+    <div
+        class="min-h-full p-4 bg-slate-50 dark:bg-slate-950 font-['Cairo','IBM_Plex_Sans_Arabic',sans-serif]"
+        :dir="dir"
+    >
+        <LoadingSection v-if="loading.details" class="min-h-full rounded-xl" />
+
+        <div v-else class="flex flex-col gap-3  mx-auto">
             <PassFailToolbar
-                :tx="tx"
-                :selected-id="selectedRegulationId"
-                :options="regulationOptions"
-                :loading="loading.list || loading.details"
-                @update:selected-id="selectedRegulationId = $event"
-                @select="onSelectRegulation"
-                @add="createNewRegulation"
-                @refresh="loadRegulations"
+                :regulation="store.selectedRegulation ?? draft"
+                @saved="onSaved"
             />
 
-            <div v-if="notice" class="pf-notice">{{ notice }}</div>
+            <div
+                v-if="notice"
+                class="rounded-lg py-2 px-3 bg-blue-100 text-blue-800 font-bold text-sm dark:bg-blue-900/50 dark:text-blue-200"
+            >
+                {{ notice }}
+            </div>
 
             <RegulationInfoCard
                 :tx="tx"
-                :draft="draft"
+                :regulation="store.selectedRegulation ?? draft"
                 :universities="universities"
                 :years="academicYears"
                 :levels="academicLevels"
                 :semesters="semesters"
-                :to-nullable-number="num"
             />
 
-            <section class="pf-rules-section">
-                <div v-if="loading.details" class="pf-loading">...</div>
-                <template v-else>
-                    <RuleCard
+            <section class="flex flex-col gap-2">
+                <RuleCard
                         v-for="cfg in RULE_CONFIGS"
                         :key="cfg.ruleType"
                         :tx="tx"
@@ -37,10 +38,9 @@
                         :categories="courseCategories"
                         :divisions="degreeDivisions"
                     />
-                </template>
             </section>
 
-            <SimulationCard
+            <!-- <SimulationCard
                 v-model:visible="showSimulateDialog"
                 :tx="tx"
                 :form="simulateForm"
@@ -48,7 +48,7 @@
                 :semesters="semesters"
                 :loading="loading.simulate"
                 @run="runSimulation"
-            />
+            /> -->
 
             <PageFooterActions
                 :tx="tx"
@@ -68,13 +68,15 @@ import RegulationInfoCard from "./components/RegulationInfoCard.vue";
 import RuleCard from "./components/RuleCard.vue";
 import SimulationCard from "./components/SimulationCard.vue";
 import PageFooterActions from "./components/PageFooterActions.vue";
-
+import { useRouter, useRoute } from "vue-router";
+import { usePassFailRegulationStore } from "@/projects/sis/stores/passFailRegulationStore";
 const { t, locale } = useI18n();
-const base = "/sis_api/api/PassFail";
-
+const router = useRouter();
+const route = useRoute();
+const store = usePassFailRegulationStore();
+const regulationId = computed(() => route.params.regulationId ? Number(route.params.regulationId) : null);
 const loading = reactive({ list: false, details: false, save: false, simulate: false });
 const notice = ref("");
-const selectedRegulationId = ref(null);
 const showSimulateDialog = ref(false);
 
 const draft = reactive({
@@ -89,7 +91,6 @@ const draft = reactive({
     priority: 10,
 });
 
-const regulationOptions = ref([]);
 
 // ═══════════════════════════════════════
 // 5 FIXED RULE CONFIGURATIONS (business)
@@ -160,19 +161,8 @@ const tx = (path, params = {}) => {
     return path.split(".").reduce((acc, k) => acc?.[k], local) || key;
 };
 
-const getList = (r) => r?.data?.objects || r?.data?.Objects || r?.data?.data || r?.data || [];
-const getSingle = (r) => r?.data?.singleObject || r?.data?.SingleObject || r?.data;
 const num = (v, d = null) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? d : Number(v));
 const bool = (v) => v === true || v === 1 || String(v).toLowerCase() === "true";
-
-const label = (x) => {
-    if (!x) return "";
-    const ar = x.nameAr || x.labelAr || x.titleAr;
-    const en = x.nameEn || x.labelEn || x.titleEn;
-    const n = x.name || x.title || x.code || "";
-    return locale.value === "ar" ? ar || n || en || "" : en || n || ar || "";
-};
-const asOptions = (arr) => (arr || []).map((x) => ({ ...x, id: num(x.id ?? x.Id), label: label(x) })).filter((x) => x.id !== null);
 
 const normalizeRule = (raw, i = 0) => ({
     uid: nextUid("rule"),
@@ -213,8 +203,8 @@ const selectRegulation = async (id) => {
     if (!id) return;
     loading.details = true;
     try {
-        const r = await apiGet(`${base}/${id}/WithRules`);
-        const data = getSingle(r) || {};
+        const r = await store.getRegulation(id);
+        const data = r || {};
         hydrateDraft(data);
         const incoming = (data.rules ?? data.Rules) || [];
         const mapped = incoming.map((x, i) => normalizeRule(x, i));
@@ -231,27 +221,16 @@ const selectRegulation = async (id) => {
     }
 };
 
-const onSelectRegulation = async () => selectRegulation(selectedRegulationId.value);
-
-const loadRegulations = async () => {
-    loading.list = true;
-    try {
-        const r = await apiGet(`${base}/GetRegulationBasedOnUniversityId`);
-        const list = getList(r);
-        regulationOptions.value = list.map((x) => ({ id: num(x.id ?? x.Id), label: x.title ?? x.Title ?? tx("empty.untitledRegulation") }));
-        if (regulationOptions.value.length && !selectedRegulationId.value) {
-            selectedRegulationId.value = regulationOptions.value[0].id;
-        }
-        if (selectedRegulationId.value) await selectRegulation(selectedRegulationId.value);
-    } catch {
-        notice.value = tx("errors.loadRegulations");
-    } finally {
-        loading.list = false;
+const onSaved = (saved) => {
+    if (regulationId.value) selectRegulation(regulationId.value);
+    else if (saved) {
+        hydrateDraft(saved);
+        const id = num(saved.id ?? saved.Id);
+        if (id) router.replace({ params: { regulationId: id } });
     }
 };
 
 const createNewRegulation = () => {
-    selectedRegulationId.value = null;
     draft.id = null;
     draft.title = "";
     draft.description = "";
@@ -284,9 +263,9 @@ const saveAll = async () => {
     try {
         let regulationId = draft.id;
         if (regulationId) {
-            await apiPut(base, { id: regulationId, ...regulationPayload() }, false);
+            await store.updateRegulation({ id: regulationId, ...regulationPayload() });
         } else {
-            const created = getSingle(await apiPost(base, regulationPayload(), false)) || {};
+            const created = await store.createRegulation(regulationPayload()) || {};
             regulationId = num(created.id ?? created.Id);
             draft.id = regulationId;
         }
@@ -294,7 +273,7 @@ const saveAll = async () => {
         for (const [i, rule] of rules.value.entries()) {
             rule.sortOrder = i + 1;
             if (rule.id) {
-                await apiPut(`${base}/Rules`, {
+                await store.updateRule({
                     id: rule.id,
                     ruleType: rule.ruleType,
                     sortOrder: rule.sortOrder,
@@ -302,9 +281,9 @@ const saveAll = async () => {
                     failureAction: rule.failureAction,
                     failureMessage: rule.failureMessage || null,
                     title: rule.title || null,
-                }, false);
+                });
             } else {
-                const createdRule = getSingle(await apiPost(`${base}/Rules`, {
+                const createdRule = await store.createRule({
                     passFailRegulationId: regulationId,
                     ruleType: rule.ruleType,
                     sortOrder: rule.sortOrder,
@@ -313,7 +292,7 @@ const saveAll = async () => {
                     failureMessage: rule.failureMessage || null,
                     title: rule.title || null,
                     universityId: draft.universityId,
-                }, false)) || {};
+                }) || {};
                 rule.id = num(createdRule.id ?? createdRule.Id);
             }
 
@@ -326,21 +305,21 @@ const saveAll = async () => {
                     gradeScaleId: p.gradeScaleId || null,
                 };
                 if (p.id) {
-                    await apiPut(`${base}/Parameters`, { id: p.id, ...body }, false);
+                    await store.updateParameter({ id: p.id, ...body });
                 } else {
-                    const createdParam = getSingle(await apiPost(`${base}/Parameters`, {
+                    const createdParam = await store.createParameter({
                         passFailRuleId: rule.id,
                         parameterKey: p.parameterKey ?? null,
                         ...body,
                         universityId: draft.universityId,
-                    }, false)) || {};
+                    }) || {};
                     p.id = num(createdParam.id ?? createdParam.Id);
                 }
             }
         }
 
         notice.value = tx("notices.saved");
-        await loadRegulations();
+        if (regulationId.value !== draft.id) router.replace({ params: { regulationId: draft.id } });
     } catch {
         notice.value = tx("errors.save");
     } finally {
@@ -376,7 +355,7 @@ const runSimulation = async () => {
                 })),
             },
         };
-        const result = getSingle(await apiPost(`${base}/Simulate`, payload, false));
+        const result = await store.simulate(payload);
         simulateResult.value = result;
         notice.value = tx("notices.simulated");
     } catch {
@@ -387,87 +366,36 @@ const runSimulation = async () => {
 };
 
 const resetPage = async () => {
-    if (selectedRegulationId.value) await selectRegulation(selectedRegulationId.value);
+    if (regulationId.value) await selectRegulation(regulationId.value);
     else createNewRegulation();
 };
 
 const loadLookups = async () => {
-    const [u, y, l, s, c, cat, div, gs] = await Promise.all([
-        apiGet("/sis_api/University"),
-        apiGet("/sis_api/AcademicYear"),
-        apiGet("/sis_api/AcademicLevel"),
-        apiGet("/sis_api/Semester"),
-        apiGet("/sis_api/Course"),
-        apiGet("/sis_api/CourseCategory"),
-        apiGet("/sis_api/LookupCourseDegreeDevision"),
-        apiGet("/sis_api/GradeScale"),
-    ]);
-    universities.value = asOptions(getList(u));
-    academicYears.value = asOptions(getList(y));
-    academicLevels.value = asOptions(getList(l));
-    semesters.value = asOptions(getList(s));
-    courses.value = asOptions(getList(c));
-    courseCategories.value = asOptions(getList(cat));
-    degreeDivisions.value = asOptions(getList(div));
-    gradeScales.value = asOptions(getList(gs));
+    const lookups = await store.getLookups();
+    // universities.value = lookups.universities || [];
+    // academicYears.value = lookups.academicYears || [];
+    // academicLevels.value = lookups.academicLevels || [];
+    // semesters.value = lookups.semesters || [];
+    // courses.value = lookups.courses || [];
+    // courseCategories.value = lookups.courseCategories || [];
+    // degreeDivisions.value = lookups.degreeDivisions || [];
+    // gradeScales.value = lookups.gradeScales || [];
 };
 
-onMounted(async () => {
-    loading.list = true;
+const loadPage = async () => {
+    loading.details = true;
     try {
         await loadLookups();
-        await loadRegulations();
+        if (regulationId.value) await selectRegulation(regulationId.value);
+        else createNewRegulation();
     } finally {
-        loading.list = false;
+        loading.details = false;
     }
+};
+
+onMounted(loadPage);
+watch(regulationId, async (id) => {
+    if (id) await selectRegulation(id);
+    else createNewRegulation();
 });
 </script>
-
-<style scoped>
-.pf-page {
-    min-height: 100%;
-    padding: 1rem;
-    background: #f8fafc;
-    font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
-}
-
-:global(.dark) .pf-page {
-    background: #020617;
-}
-
-.pf-shell {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-width: 56rem;
-    margin: 0 auto;
-}
-
-.pf-notice {
-    border-radius: 0.5rem;
-    padding: 0.55rem 0.85rem;
-    background: #dbeafe;
-    color: #1d4ed8;
-    font-weight: 700;
-    font-size: 0.85rem;
-}
-
-:global(.dark) .pf-notice {
-    background: #1e3a5f;
-    color: #93c5fd;
-}
-
-/* ── Rules Section ── */
-.pf-rules-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-}
-
-.pf-loading {
-    padding: 1.5rem;
-    text-align: center;
-    color: #94a3b8;
-    font-size: 0.88rem;
-}
-</style>
