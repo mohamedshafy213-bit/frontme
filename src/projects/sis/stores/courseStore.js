@@ -29,6 +29,9 @@ export const useCourseStore = defineStore("course", {
             try {
                 const response = await apiPost("/sis_api/Course/ByFilter", {
                     courseStatus: courseStatus,
+                    isDiscipline: false,
+                    isBonus: false,
+                    isAttendance: false,
                 }, false);
                 this.selectedCourse = null;
                 this.courses = response.data.objects || response.data || [];
